@@ -396,18 +396,28 @@ def _run_history(*, cfg, adapter, samples, profile, out: Path, system,
                 kept_tokens = original_tokens
                 if (system not in ("no_memory", "full_context")
                         and original_tokens > evidence_token_budget):
-                    context = ""
-                    kept_tokens = count(context)
-                    if kept_tokens > evidence_token_budget:
+                    base_tokens = count("")
+                    if base_tokens > evidence_token_budget:
                         raise FatalRackError(
                             "evidence ceiling smaller than reader-message overhead"
                         )
-                    for line in original.splitlines(keepends=True):
-                        candidate = context + line
-                        tokens = count(candidate)
-                        if tokens > evidence_token_budget:
-                            break
-                        context, kept_tokens = candidate, tokens
+                    lines = original.splitlines(keepends=True)
+                    prefix_tokens = {0: base_tokens, len(lines): original_tokens}
+
+                    def count_prefix(m: int) -> int:
+                        if m not in prefix_tokens:
+                            prefix_tokens[m] = count("".join(lines[:m]))
+                        return prefix_tokens[m]
+
+                    lo, hi = 0, len(lines)
+                    while lo + 1 < hi:
+                        mid = (lo + hi) // 2
+                        if count_prefix(mid) <= evidence_token_budget:
+                            lo = mid
+                        else:
+                            hi = mid
+                    context = "".join(lines[:lo])
+                    kept_tokens = prefix_tokens[lo]
                 reader_evidence.append({
                     "sample_id": sample.id, "question": question,
                     "original_text": original, "kept_text": context,

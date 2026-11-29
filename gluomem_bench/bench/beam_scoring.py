@@ -292,12 +292,16 @@ def _result(scores, category):
     for key in undefined:
         scores[key] = None
     metric = "tau_norm" if category == "event_ordering" else "llm_judge_score"
-    return {
+    result = {
         "scores": scores,
         "report_metric": metric,
         "report_score": scores[metric],
         "undefined_metrics": undefined,
     }
+    if category == "event_ordering":
+        result["final_score"] = scores.get("final_score")
+        result["f1"] = scores.get("f1")
+    return result
 
 
 def score_case(

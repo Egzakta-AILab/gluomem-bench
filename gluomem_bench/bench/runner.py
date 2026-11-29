@@ -119,7 +119,7 @@ def _make_answer_fn(cfg: AppConfig) -> AnswerFn:
     # Live path: preflight the key so a missing/empty env var fails here with
     # a named error instead of a provider 401 after ingest already ran.
     router = LMRouter(cfg)
-    router.assert_api_key(cfg.dspy.tasks[cfg.benchmark.answer.task].model)
+    router.assert_api_key(cfg.dspy.tasks[cfg.benchmark.answer.task].model or cfg.dspy.model)
     return Answerer(cfg, router=router)
 
 
@@ -538,7 +538,7 @@ def run_benchmark(
 
     # --- manifest ---------------------------------------------------------------
     answer_task = cfg.benchmark.answer.task
-    answer_model = cfg.dspy.tasks[answer_task].model
+    answer_model = cfg.dspy.tasks[answer_task].model or cfg.dspy.model
     answer_entry = cfg.models[answer_model]
     prompt_tokens = sum(p.prompt_tokens or 0 for p in predictions.values())
     completion_tokens = sum(p.completion_tokens or 0 for p in predictions.values())

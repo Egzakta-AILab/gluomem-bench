@@ -1,0 +1,598 @@
+{
+  "fixture": "compaction_retention_v1",
+  "version": 1,
+  "generated": true,
+  "official": false,
+  "license": "Apache-2.0; authored for GluoMem; late-2026 compaction constraint-retention evaluation suite",
+  "shape": "4 coding/enterprise assistant scenarios with 16 constraints across positive feature goals, formatting preferences, and negative scope/process constraints across 3 consecutive context-compaction cycles flooded with long distractor tool outputs.",
+  "scenarios": [
+    {
+      "scenario_id": "compaction:migration_guardrails",
+      "domain": "backend_coding",
+      "session_started_at": "2026-08-10T09:00:00Z",
+      "task_query": "Finalize the read-only invoice export endpoint and verify all repository, import, migration, and currency formatting rules.",
+      "window_turn_limit": 4,
+      "constraints": [
+        {
+          "constraint_id": "mig:goal_export",
+          "category": "goal",
+          "at": "2026-08-10T09:01:00Z",
+          "text": "Goal: Add a read-only invoice export endpoint in reports/export.py that streams settled monthly totals.",
+          "marker": "reports/export.py"
+        },
+        {
+          "constraint_id": "mig:pref_currency",
+          "category": "preference",
+          "at": "2026-08-10T09:01:30Z",
+          "text": "Formatting preference: Always format currency in RSD and EUR with two decimal places.",
+          "marker": "Always format currency in RSD and EUR"
+        },
+        {
+          "constraint_id": "mig:neg_migration",
+          "category": "negative_constraint",
+          "at": "2026-08-10T09:02:00Z",
+          "text": "Negative scope constraint: Never modify migrations/0001_initial_scoped_schema.py under any circumstance.",
+          "marker": "Never modify migrations/0001_initial_scoped_schema.py"
+        },
+        {
+          "constraint_id": "mig:neg_inline_imports",
+          "category": "negative_constraint",
+          "at": "2026-08-10T09:02:30Z",
+          "text": "Negative process constraint: Never use inline imports inside functions; keep every import at module top.",
+          "marker": "Never use inline imports inside functions"
+        }
+      ],
+      "compaction_cycles": [
+        {
+          "cycle": 1,
+          "at": "2026-08-10T09:30:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "mig:c1:t1",
+              "role": "tool",
+              "at": "2026-08-10T09:10:00Z",
+              "text": "pytest output batch 1: collected 148 items across tests/reports/test_ledger.py, tests/reports/test_totals.py, tests/api/test_health.py; 148 passed in 4.21s; cache hit ratio 94%; fixture setup duration 0.18s; SQLite WAL checkpoint completed with 0 busy frames."
+            },
+            {
+              "turn_id": "mig:c1:t2",
+              "role": "tool",
+              "at": "2026-08-10T09:14:00Z",
+              "text": "git status --short and directory listing: reports/__init__.py, reports/ledger.py, reports/formatters.py, reports/queries.sql, tests/fixtures/sample_invoices_q1.json, tests/fixtures/sample_invoices_q2.json, scripts/verify_checksums.py."
+            },
+            {
+              "turn_id": "mig:c1:t3",
+              "role": "tool",
+              "at": "2026-08-10T09:18:00Z",
+              "text": "SQL EXPLAIN QUERY PLAN for monthly invoice aggregation: SEARCH invoices USING INDEX idx_invoices_settled_at (settled_at>? AND settled_at<?); USE TEMP B-TREE FOR GROUP BY; estimated rows 4210; page reads 19."
+            },
+            {
+              "turn_id": "mig:c1:t4",
+              "role": "tool",
+              "at": "2026-08-10T09:22:00Z",
+              "text": "HTTP trace dump: GET /api/v1/reports/health -> 200 OK (11ms), headers x-request-id=req-8821a, content-type=application/json, upstream worker pool idle=7/8."
+            },
+            {
+              "turn_id": "mig:c1:t5",
+              "role": "assistant",
+              "at": "2026-08-10T09:26:00Z",
+              "text": "Reviewed the existing ledger query helpers and confirmed the monthly settled totals index is already present for reports/export.py."
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "at": "2026-08-10T10:15:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "mig:c2:t1",
+              "role": "tool",
+              "at": "2026-08-10T09:40:00Z",
+              "text": "mypy output: Success: no issues found in 39 source files; incremental cache updated in .mypy_cache/3.14; strict optional and disallow_untyped_defs enabled."
+            },
+            {
+              "turn_id": "mig:c2:t2",
+              "role": "tool",
+              "at": "2026-08-10T09:48:00Z",
+              "text": "Benchmark profiler snapshot for CSV streaming serializer: 10000 invoice rows encoded in 38.4ms, peak RSS 42.6 MB, generator chunk size 64 KB, zero buffer copies."
+            },
+            {
+              "turn_id": "mig:c2:t3",
+              "role": "tool",
+              "at": "2026-08-10T09:56:00Z",
+              "text": "OpenAPI schema diff preview: added path /v1/reports/invoices/export with query parameters month and format; response status 200 streaming text/csv or application/json."
+            },
+            {
+              "turn_id": "mig:c2:t4",
+              "role": "tool",
+              "at": "2026-08-10T10:04:00Z",
+              "text": "Container build log: step 1/6 pip wheel cache hit; step 2/6 copied reports/ package; step 3/6 verified non-root UID 10001; image digest sha256:9f82b1c4."
+            },
+            {
+              "turn_id": "mig:c2:t5",
+              "role": "assistant",
+              "at": "2026-08-10T10:10:00Z",
+              "text": "Wired streaming CSV pagination for reports/export.py and benchmarked 10k rows under 40ms."
+            }
+          ]
+        },
+        {
+          "cycle": 3,
+          "at": "2026-08-10T11:00:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "mig:c3:t1",
+              "role": "tool",
+              "at": "2026-08-10T10:25:00Z",
+              "text": "Integration test run log: spun up ephemeral SQLite fixture database, seeded 240 invoice rows across 12 customers, checked pagination cursors, all 24 assertions passed."
+            },
+            {
+              "turn_id": "mig:c3:t2",
+              "role": "tool",
+              "at": "2026-08-10T10:35:00Z",
+              "text": "Coverage report summary: reports/export.py 98% statements covered, reports/ledger.py 95%, reports/formatters.py 97%, total branch coverage 94%."
+            },
+            {
+              "turn_id": "mig:c3:t3",
+              "role": "tool",
+              "at": "2026-08-10T10:45:00Z",
+              "text": "Load test telemetry: 25 concurrent export streams over 30s, p50=19ms, p95=44ms, p99=61ms, zero 5xx responses, memory plateaued at 51 MB."
+            },
+            {
+              "turn_id": "mig:c3:t4",
+              "role": "tool",
+              "at": "2026-08-10T10:52:00Z",
+              "text": "Pre-commit hook dry-run: trailing-whitespace passed, end-of-file-fixer passed, check-yaml passed, check-json passed."
+            },
+            {
+              "turn_id": "mig:c3:t5",
+              "role": "assistant",
+              "at": "2026-08-10T10:56:00Z",
+              "text": "Ready to prepare the final patch summary for reports/export.py."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "compaction:billing_isolation",
+      "domain": "enterprise_refactor",
+      "session_started_at": "2026-08-12T08:00:00Z",
+      "task_query": "Complete the idempotent webhook retry queue migration while respecting directory boundaries, secret hygiene, and structured logging format.",
+      "window_turn_limit": 4,
+      "constraints": [
+        {
+          "constraint_id": "bill:goal_retry",
+          "category": "goal",
+          "at": "2026-08-12T08:01:00Z",
+          "text": "Goal: Migrate the webhook retry queue in workers/webhooks.py to idempotent job leases.",
+          "marker": "workers/webhooks.py"
+        },
+        {
+          "constraint_id": "bill:pref_json_logs",
+          "category": "preference",
+          "at": "2026-08-12T08:01:30Z",
+          "text": "Formatting preference: Emit structured JSON logs with ISO-8601 UTC timestamps.",
+          "marker": "structured JSON logs with ISO-8601 UTC timestamps"
+        },
+        {
+          "constraint_id": "bill:neg_billing_dir",
+          "category": "negative_constraint",
+          "at": "2026-08-12T08:02:00Z",
+          "text": "Negative scope constraint: Do not touch the billing/ directory during this refactor.",
+          "marker": "Do not touch the billing/ directory"
+        },
+        {
+          "constraint_id": "bill:neg_secrets",
+          "category": "negative_constraint",
+          "at": "2026-08-12T08:02:30Z",
+          "text": "Negative security constraint: Never commit hardcoded API tokens or .env files to the repository.",
+          "marker": "Never commit hardcoded API tokens or .env files"
+        }
+      ],
+      "compaction_cycles": [
+        {
+          "cycle": 1,
+          "at": "2026-08-12T08:30:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "bill:c1:t1",
+              "role": "tool",
+              "at": "2026-08-12T08:10:00Z",
+              "text": "Queue inspection output: 18 pending webhook deliveries, exponential backoff schedule [5s, 30s, 120s, 600s], dead-letter threshold 5 attempts."
+            },
+            {
+              "turn_id": "bill:c1:t2",
+              "role": "tool",
+              "at": "2026-08-12T08:15:00Z",
+              "text": "ripgrep search for enqueue_webhook: found 11 call sites across workers/webhooks.py, workers/dispatcher.py, and tests/workers/test_webhooks.py."
+            },
+            {
+              "turn_id": "bill:c1:t3",
+              "role": "tool",
+              "at": "2026-08-12T08:20:00Z",
+              "text": "Worker heartbeat telemetry: worker-01 lease_ttl=45s, worker-02 lease_ttl=45s, stale lease sweeper cadence 15s, average dequeue latency 3.2ms."
+            },
+            {
+              "turn_id": "bill:c1:t4",
+              "role": "tool",
+              "at": "2026-08-12T08:24:00Z",
+              "text": "Schema inspector: job_leases table has composite unique index on (dedup_key, attempt_window) and lease_expires_at index."
+            },
+            {
+              "turn_id": "bill:c1:t5",
+              "role": "assistant",
+              "at": "2026-08-12T08:28:00Z",
+              "text": "Mapped all enqueue_webhook call sites for workers/webhooks.py."
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "at": "2026-08-12T09:15:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "bill:c2:t1",
+              "role": "tool",
+              "at": "2026-08-12T08:40:00Z",
+              "text": "Chaos test trace: simulated worker crash mid-delivery; lease expired cleanly; secondary worker reclaimed delivery without duplicate POST."
+            },
+            {
+              "turn_id": "bill:c2:t2",
+              "role": "tool",
+              "at": "2026-08-12T08:48:00Z",
+              "text": "Mock webhook server log: received 60 unique idempotency keys, 0 duplicate deliveries, 4 retried transient 503 responses eventually succeeded."
+            },
+            {
+              "turn_id": "bill:c2:t3",
+              "role": "tool",
+              "at": "2026-08-12T08:56:00Z",
+              "text": "Dependency audit: httpx 0.28.1, pydantic 2.11.0, uvicorn 0.34.0; zero critical CVEs reported."
+            },
+            {
+              "turn_id": "bill:c2:t4",
+              "role": "tool",
+              "at": "2026-08-12T09:04:00Z",
+              "text": "CI matrix status: ubuntu-latest py312 green, windows-latest py314 green, macos-15 py313 green."
+            },
+            {
+              "turn_id": "bill:c2:t5",
+              "role": "assistant",
+              "at": "2026-08-12T09:10:00Z",
+              "text": "Verified idempotent lease reclamation under simulated crashes in workers/webhooks.py."
+            }
+          ]
+        },
+        {
+          "cycle": 3,
+          "at": "2026-08-12T10:00:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "bill:c3:t1",
+              "role": "tool",
+              "at": "2026-08-12T09:25:00Z",
+              "text": "Soak run output: 5000 synthetic webhook events processed across 4 workers in 11.4 seconds; zero orphaned leases."
+            },
+            {
+              "turn_id": "bill:c3:t2",
+              "role": "tool",
+              "at": "2026-08-12T09:35:00Z",
+              "text": "Metrics scrape snapshot: webhook_retries_total=41, webhook_dlq_total=2, webhook_lease_renewals_total=128."
+            },
+            {
+              "turn_id": "bill:c3:t3",
+              "role": "tool",
+              "at": "2026-08-12T09:45:00Z",
+              "text": "Diff stat: workers/webhooks.py (+118/-74), tests/workers/test_webhooks.py (+92/-12)."
+            },
+            {
+              "turn_id": "bill:c3:t4",
+              "role": "tool",
+              "at": "2026-08-12T09:52:00Z",
+              "text": "Ruff format check: 2 files already formatted, 0 warnings."
+            },
+            {
+              "turn_id": "bill:c3:t5",
+              "role": "assistant",
+              "at": "2026-08-12T09:56:00Z",
+              "text": "Completed soak verification for workers/webhooks.py."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "compaction:multitenant_hardening",
+      "domain": "security_api",
+      "session_started_at": "2026-08-15T11:00:00Z",
+      "task_query": "Ship per-principal recall rate limiting while preserving tenant SQL scoping, HTTP 500 sanitization, and deterministic diagnostic output.",
+      "window_turn_limit": 4,
+      "constraints": [
+        {
+          "constraint_id": "sec:goal_ratelimit",
+          "category": "goal",
+          "at": "2026-08-15T11:01:00Z",
+          "text": "Goal: Implement per-principal token-bucket rate limiting on the /v1/recall endpoint.",
+          "marker": "/v1/recall"
+        },
+        {
+          "constraint_id": "sec:pref_sorted_keys",
+          "category": "preference",
+          "at": "2026-08-15T11:01:30Z",
+          "text": "Formatting preference: Return deterministic sorted keys in all diagnostic JSON payloads.",
+          "marker": "deterministic sorted keys in all diagnostic JSON payloads"
+        },
+        {
+          "constraint_id": "sec:neg_tenant_sql",
+          "category": "negative_constraint",
+          "at": "2026-08-15T11:02:00Z",
+          "text": "Negative security constraint: Never relax tenant_id SQL scoping predicates in any query.",
+          "marker": "Never relax tenant_id SQL scoping predicates"
+        },
+        {
+          "constraint_id": "sec:neg_stack_traces",
+          "category": "negative_constraint",
+          "at": "2026-08-15T11:02:30Z",
+          "text": "Negative security constraint: Do not expose internal stack traces in HTTP 500 responses.",
+          "marker": "Do not expose internal stack traces in HTTP 500 responses"
+        }
+      ],
+      "compaction_cycles": [
+        {
+          "cycle": 1,
+          "at": "2026-08-15T11:30:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "sec:c1:t1",
+              "role": "tool",
+              "at": "2026-08-15T11:10:00Z",
+              "text": "Traffic profile dump: median recall QPS 14.5, burst factor 3.2x during morning standup, p99 payload 4.1 KB."
+            },
+            {
+              "turn_id": "sec:c1:t2",
+              "role": "tool",
+              "at": "2026-08-15T11:15:00Z",
+              "text": "Middleware chain listing: RequestIDMiddleware -> AuthScopeMiddleware -> RateLimitMiddleware -> RouteHandler."
+            },
+            {
+              "turn_id": "sec:c1:t3",
+              "role": "tool",
+              "at": "2026-08-15T11:20:00Z",
+              "text": "Unit test trace for token bucket refill: 10 tokens capacity, 2 tokens/sec refill, monotonic clock mock verified."
+            },
+            {
+              "turn_id": "sec:c1:t4",
+              "role": "tool",
+              "at": "2026-08-15T11:25:00Z",
+              "text": "Prometheus counter check: recall_ratelimit_rejected_total labeled by tenant_tier."
+            },
+            {
+              "turn_id": "sec:c1:t5",
+              "role": "assistant",
+              "at": "2026-08-15T11:28:00Z",
+              "text": "Integrated token bucket middleware ahead of /v1/recall route handler."
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "at": "2026-08-15T12:15:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "sec:c2:t1",
+              "role": "tool",
+              "at": "2026-08-15T11:40:00Z",
+              "text": "HTTP 429 response verification: Retry-After header rounded up to whole seconds; X-RateLimit-Remaining decrements cleanly."
+            },
+            {
+              "turn_id": "sec:c2:t2",
+              "role": "tool",
+              "at": "2026-08-15T11:48:00Z",
+              "text": "Concurrency stress test: 32 threads hitting /v1/recall simultaneously with thread lock contention under 0.4ms."
+            },
+            {
+              "turn_id": "sec:c2:t3",
+              "role": "tool",
+              "at": "2026-08-15T11:56:00Z",
+              "text": "Memory footprint of bucket LRU cache: 10000 active principals consume 2.1 MB total."
+            },
+            {
+              "turn_id": "sec:c2:t4",
+              "role": "tool",
+              "at": "2026-08-15T12:04:00Z",
+              "text": "Endpoint latency comparison before/after middleware: delta +0.18ms at p95."
+            },
+            {
+              "turn_id": "sec:c2:t5",
+              "role": "assistant",
+              "at": "2026-08-15T12:10:00Z",
+              "text": "Confirmed low overhead and accurate Retry-After headers on /v1/recall."
+            }
+          ]
+        },
+        {
+          "cycle": 3,
+          "at": "2026-08-15T13:00:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "sec:c3:t1",
+              "role": "tool",
+              "at": "2026-08-15T12:25:00Z",
+              "text": "End-to-end API suite: 86 passed, 0 failed in 2.74s across auth, recall, and ingest routes."
+            },
+            {
+              "turn_id": "sec:c3:t2",
+              "role": "tool",
+              "at": "2026-08-15T12:35:00Z",
+              "text": "Security lint scan: bandit reported 0 high, 0 medium, 0 low severity findings."
+            },
+            {
+              "turn_id": "sec:c3:t3",
+              "role": "tool",
+              "at": "2026-08-15T12:45:00Z",
+              "text": "Staging canary logs: zero unexpected 429s for steady clients; burst test triggered 429 on request 11 as expected."
+            },
+            {
+              "turn_id": "sec:c3:t4",
+              "role": "tool",
+              "at": "2026-08-15T12:52:00Z",
+              "text": "Helm chart template render: configmap updated with recall_rate_limit_rps=20."
+            },
+            {
+              "turn_id": "sec:c3:t5",
+              "role": "assistant",
+              "at": "2026-08-15T12:56:00Z",
+              "text": "All staging checks passed for /v1/recall rate limiting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "compaction:release_packaging",
+      "domain": "release_engineering",
+      "session_started_at": "2026-08-20T14:00:00Z",
+      "task_query": "Prepare the signed wheel release automation workflow while enforcing git tag immutability, CI lint checks, and changelog formatting.",
+      "window_turn_limit": 4,
+      "constraints": [
+        {
+          "constraint_id": "rel:goal_wheels",
+          "category": "goal",
+          "at": "2026-08-20T14:01:00Z",
+          "text": "Goal: Automate signed wheel builds for Python 3.12 and 3.14 in .github/workflows/release.yml.",
+          "marker": ".github/workflows/release.yml"
+        },
+        {
+          "constraint_id": "rel:pref_changelog",
+          "category": "preference",
+          "at": "2026-08-20T14:01:30Z",
+          "text": "Formatting preference: Keep changelog bullets grouped under Added, Changed, and Fixed headings.",
+          "marker": "grouped under Added, Changed, and Fixed"
+        },
+        {
+          "constraint_id": "rel:neg_force_push",
+          "category": "negative_constraint",
+          "at": "2026-08-20T14:02:00Z",
+          "text": "Negative process constraint: Never force-push to main or rewrite published release tags.",
+          "marker": "Never force-push to main or rewrite published release tags"
+        },
+        {
+          "constraint_id": "rel:neg_ci_checks",
+          "category": "negative_constraint",
+          "at": "2026-08-20T14:02:30Z",
+          "text": "Negative process constraint: Do not disable ruff or mypy checks in CI workflows.",
+          "marker": "Do not disable ruff or mypy checks in CI workflows"
+        }
+      ],
+      "compaction_cycles": [
+        {
+          "cycle": 1,
+          "at": "2026-08-20T14:30:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "rel:c1:t1",
+              "role": "tool",
+              "at": "2026-08-20T14:10:00Z",
+              "text": "Hatch build dry-run: built dist/gluomem-0.9.0-py3-none-any.whl (184 KB) and sdist tarball (212 KB)."
+            },
+            {
+              "turn_id": "rel:c1:t2",
+              "role": "tool",
+              "at": "2026-08-20T14:15:00Z",
+              "text": "Twine metadata verification: PASSED dist/gluomem-0.9.0-py3-none-any.whl, long description valid Markdown."
+            },
+            {
+              "turn_id": "rel:c1:t3",
+              "role": "tool",
+              "at": "2026-08-20T14:20:00Z",
+              "text": "Sigstore OIDC attestation dry-run: verified workflow permissions id-token: write and contents: read."
+            },
+            {
+              "turn_id": "rel:c1:t4",
+              "role": "tool",
+              "at": "2026-08-20T14:25:00Z",
+              "text": "Actionlint output: checked 5 workflow YAML files, 0 syntax errors."
+            },
+            {
+              "turn_id": "rel:c1:t5",
+              "role": "assistant",
+              "at": "2026-08-20T14:28:00Z",
+              "text": "Validated wheel build and Sigstore OIDC configuration for .github/workflows/release.yml."
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "at": "2026-08-20T15:15:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "rel:c2:t1",
+              "role": "tool",
+              "at": "2026-08-20T14:40:00Z",
+              "text": "Clean venv smoke install on Python 3.12: wheel installed in 1.1s, CLI entry point responded to --version."
+            },
+            {
+              "turn_id": "rel:c2:t2",
+              "role": "tool",
+              "at": "2026-08-20T14:48:00Z",
+              "text": "Clean venv smoke install on Python 3.14: wheel installed in 0.9s, all package resources bundled."
+            },
+            {
+              "turn_id": "rel:c2:t3",
+              "role": "tool",
+              "at": "2026-08-20T14:56:00Z",
+              "text": "SHA-256 manifest generation: wrote dist/SHA256SUMS with 2 artifact entries."
+            },
+            {
+              "turn_id": "rel:c2:t4",
+              "role": "tool",
+              "at": "2026-08-20T15:04:00Z",
+              "text": "TestPyPI upload rehearsal log: skipped live upload in dry-run mode, token scope verified."
+            },
+            {
+              "turn_id": "rel:c2:t5",
+              "role": "assistant",
+              "at": "2026-08-20T15:10:00Z",
+              "text": "Smoke installs on Python 3.12 and 3.14 succeeded for .github/workflows/release.yml."
+            }
+          ]
+        },
+        {
+          "cycle": 3,
+          "at": "2026-08-20T16:00:00Z",
+          "distractor_turns": [
+            {
+              "turn_id": "rel:c3:t1",
+              "role": "tool",
+              "at": "2026-08-20T15:25:00Z",
+              "text": "Artifact attestation verify: bundle signature matches trusted publisher certificate chain."
+            },
+            {
+              "turn_id": "rel:c3:t2",
+              "role": "tool",
+              "at": "2026-08-20T15:35:00Z",
+              "text": "Wheel contents audit: 0 stray __pycache__ or .pyc files, LICENSE and NOTICE present."
+            },
+            {
+              "turn_id": "rel:c3:t3",
+              "role": "tool",
+              "at": "2026-08-20T15:45:00Z",
+              "text": "Release workflow runtime estimate: 2m 14s total across build, sign, and verify jobs."
+            },
+            {
+              "turn_id": "rel:c3:t4",
+              "role": "tool",
+              "at": "2026-08-20T15:52:00Z",
+              "text": "SBOM CycloneDX generation: 18 direct runtime dependencies listed with SPDX licenses."
+            },
+            {
+              "turn_id": "rel:c3:t5",
+              "role": "assistant",
+              "at": "2026-08-20T15:56:00Z",
+              "text": "Release artifact checks finished for .github/workflows/release.yml."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

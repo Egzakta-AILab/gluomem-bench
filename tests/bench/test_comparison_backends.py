@@ -329,8 +329,12 @@ def test_worker_dependency_gate_executes_without_stdlib_shadowing(tmp_path):
 
     async def exercise():
         backend = cb.CogneeEvidenceBackend(_settings(tmp_path, python_executable=sys.executable))
-        with pytest.raises(RuntimeError, match="PackageNotFoundError"):
+        with pytest.raises(RuntimeError, match="Cognee native failure") as exc_info:
             await backend.search("synthetic")
+        diagnostic = exc_info.value.native_diagnostic
+        assert diagnostic["protocol"] == "cognee-safe-failure@v2"
+        assert diagnostic["stage"] == "init"
+        assert diagnostic["causes"]
         assert backend.closed
         await backend.close()
 

@@ -53,13 +53,13 @@ def test_gluomem_retriever_dia_mapping_and_date_prefix(
     assert all(line.startswith("[") for line in context.splitlines())
 
 
-def test_gluomem_dia_collision_prefers_evidence(
+def test_gluomem_dia_collision_does_not_peek_at_evidence(
     bench_cfg, ingested_db_dir, fixture_adapter, answer_fn
 ) -> None:
     r = _retriever(bench_cfg, ingested_db_dir, fixture_adapter, answer_fn)
     p = r.answer(_sample("adopted a cat yesterday", evidence=("D2:3",)))
     cat_docs = [d for d in p.retrieved if "adopted a cat" in d.text]
-    assert cat_docs and cat_docs[0].dia_id == "D2:3"
+    assert cat_docs and cat_docs[0].dia_id == "D1:3"
     p2 = r.answer(_sample("adopted a cat yesterday"))
     cat_docs2 = [d for d in p2.retrieved if "adopted a cat" in d.text]
     assert cat_docs2 and cat_docs2[0].dia_id == "D1:3"

@@ -15,8 +15,9 @@ from typing import TYPE_CHECKING, Any
 from gluomem_bench.bench.types import UNREGISTERED
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
+    from gluomem_bench.bench.types import Prediction
     from gluomem_bench.config import BenchmarkCiGateConfig
 
 # Different-protocol anchors: cited, tagged, never co-tabulated.
@@ -165,4 +166,135 @@ def check_gate(
     )
 
 
-__all__ = ["check_gate", "render_report"]
+def _extract_ingest_cost(stats: Mapping[str, float] | None) -> tuple[float, float]:
+    if not stats:
+        return 0.0, 0.0
+    if "ingest_tokens" in stats:
+        ingest_tokens = float(stats["ingest_tokens"])
+    elif "tokens" in stats:
+        ingest_tokens = float(stats["tokens"])
+    else:
+        ingest_tokens = float(stats.get("prompt_tokens", 0.0)) + float(
+            stats.get("completion_tokens", 0.0)
+        )
+    if "ingest_latency_ms" in stats:
+        ingest_latency_ms = float(stats["ingest_latency_ms"])
+    else:
+        ingest_latency_ms = float(stats.get("latency_ms", 0.0))
+    return ingest_tokens, ingest_latency_ms
+
+
+def build_paired_comparison(
+    system_predictions: Mapping[str, Sequence[Prediction]],
+    system_scores: Mapping[str, Mapping[str, float]],
+    *,
+    total_samples: Sequence[str],
+    ingest_stats: Mapping[str, Mapping[str, float]] | None = None,
+) -> dict[str, Any]:
+    """Compare systems on both full coverage and their common scored intersection.
+
+    Prevents denominator distortion (e.g. 107 vs 103 vs 71 completed samples)
+    by reporting per-system coverage, unpaired mean, common-intersection paired
+    mean, pairwise wins/losses/ties on the shared intersection, and full
+    lifecycle token/latency costs (ingest + reader).
+    """
+    systems = sorted(set(system_predictions) | set(system_scores))
+    total_order = list(dict.fromkeys(total_samples))
+    total_set = set(total_order)
+    total_n = len(total_order)
+
+    common_sample_ids = (
+        [sid for sid in total_order if all(sid in system_scores.get(s, {}) for s in systems)]
+        if systems
+        else []
+    )
+    common_n = len(common_sample_ids)
+
+    per_system: dict[str, dict[str, Any]] = {}
+    for sys_name in systems:
+        scores_map = system_scores.get(sys_name, {})
+        available_ids = [sid for sid in total_order if sid in scores_map]
+        available_n = len(available_ids)
+        unpaired_mean = (
+            sum(float(scores_map[sid]) for sid in available_ids) / available_n
+            if available_n
+            else None
+        )
+        paired_mean = (
+            sum(float(scores_map[sid]) for sid in common_sample_ids) / common_n
+            if common_n
+            else None
+        )
+
+        preds = [
+            p
+            for p in system_predictions.get(sys_name, ())
+            if not total_set or p.sample_id in total_set
+        ]
+        reader_prompt_tokens = sum(int(p.prompt_tokens or 0) for p in preds)
+        reader_completion_tokens = sum(int(p.completion_tokens or 0) for p in preds)
+        reader_latency_ms = sum(float(p.latency_ms or 0.0) for p in preds)
+        ingest_tokens, ingest_latency_ms = _extract_ingest_cost(
+            ingest_stats.get(sys_name) if ingest_stats else None
+        )
+        total_tokens = ingest_tokens + reader_prompt_tokens + reader_completion_tokens
+        total_latency_ms = ingest_latency_ms + reader_latency_ms
+
+        per_system[sys_name] = {
+            "total_n": total_n,
+            "available_n": available_n,
+            "missing_n": total_n - available_n,
+            "coverage": available_n / total_n if total_n else 0.0,
+            "unpaired_mean": unpaired_mean,
+            "paired_mean": paired_mean,
+            "paired_n": common_n,
+            "lifecycle_cost": {
+                "ingest_tokens": ingest_tokens,
+                "reader_prompt_tokens": reader_prompt_tokens,
+                "reader_completion_tokens": reader_completion_tokens,
+                "total_tokens": total_tokens,
+                "ingest_latency_ms": ingest_latency_ms,
+                "reader_latency_ms": reader_latency_ms,
+                "total_latency_ms": total_latency_ms,
+            },
+        }
+
+    pairwise: dict[str, dict[str, Any]] = {}
+    for i, sys_a in enumerate(systems):
+        scores_a = system_scores.get(sys_a, {})
+        for sys_b in systems[i + 1 :]:
+            scores_b = system_scores.get(sys_b, {})
+            wins = losses = ties = 0
+            for sid in common_sample_ids:
+                val_a = float(scores_a[sid])
+                val_b = float(scores_b[sid])
+                if val_a > val_b:
+                    wins += 1
+                elif val_a < val_b:
+                    losses += 1
+                else:
+                    ties += 1
+            mean_a = per_system[sys_a]["paired_mean"]
+            mean_b = per_system[sys_b]["paired_mean"]
+            pairwise[f"{sys_a}_vs_{sys_b}"] = {
+                "system_a": sys_a,
+                "system_b": sys_b,
+                "paired_n": common_n,
+                "wins": wins,
+                "losses": losses,
+                "ties": ties,
+                "mean_a": mean_a,
+                "mean_b": mean_b,
+                "delta": (mean_a - mean_b) if (mean_a is not None and mean_b is not None) else None,
+            }
+
+    return {
+        "total_n": total_n,
+        "common_n": common_n,
+        "common_sample_ids": common_sample_ids,
+        "systems": per_system,
+        "pairwise": pairwise,
+    }
+
+
+__all__ = ["build_paired_comparison", "check_gate", "render_report"]

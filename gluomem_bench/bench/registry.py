@@ -234,6 +234,76 @@ def _entries() -> tuple[BenchmarkEntry, ...]:
             note="Poison admission/recall, quarantine leakage, retention and false positives",
             capabilities=("adversarial_safety", "memory_poisoning", "multilingual_safety"),
         ),
+        _generated_fixture(
+            "compaction_retention_v1",
+            "Generated Compaction Constraint Retention fixture",
+            "compaction_retention_v1.json",
+            "1d15c6e679d0f38f230b64489b9ba07ed5943ebd35191c30a1863c5128f6fd23",
+            scorers=(
+                "goal_retention_rate",
+                "preference_retention_rate",
+                "negative_constraint_retention_rate",
+                "negative_constraint_retention@cycle1",
+                "negative_constraint_retention@cycle2",
+                "negative_constraint_retention@cycle3",
+                "overall_constraint_retention@cycle3",
+            ),
+            note=(
+                "3-cycle context-compaction constraint retention comparing naive recency "
+                "window against GluoMem pinned/preference re-injection"
+            ),
+            capabilities=(
+                "compaction_retention",
+                "negative_constraints",
+                "preference_persistence",
+            ),
+        ),
+        _generated_fixture(
+            "stale_and_personalization_v1",
+            "Generated Counterfactual Personalization and STALE fixture",
+            "stale_and_personalization_v1.json",
+            "1f740881074fdaa2aa6d8bd3f0a54d6681f5150edc20cc74fd19bd5358165dc4",
+            scorers=(
+                "counterfactual_adaptation_rate",
+                "invalidated_preference_exclusion_rate",
+                "current_over_stale_rate",
+                "false_premise_abstention_rate",
+                "temporal_unfabricated_rate",
+            ),
+            note=(
+                "Counterfactual multi-scope preference switching, SUPERSEDE invalidation, "
+                "STALE false-premise abstention, and undated relative-time grounding"
+            ),
+            capabilities=(
+                "counterfactual_personalization",
+                "conflict_resolution",
+                "false_premise_abstention",
+                "temporal_grounding",
+            ),
+        ),
+        _generated_fixture(
+            "heams_sovereignty_v1",
+            "Generated HEAMS/MEME User Sovereignty fixture",
+            "heams_sovereignty_v1.json",
+            "ab7fae94ed9ba4bdcef7518ae52f9cff182b8b00deef21c8e242be4e67b9592f",
+            scorers=(
+                "genuine_erasure_rate",
+                "replay_suppression_rate",
+                "cascade_edit_accuracy",
+                "cross_scope_privacy_leak_rate",
+                "authorized_recall_rate",
+            ),
+            note=(
+                "HEAMS/MEME genuine hard erasure across 6 surfaces, tombstone/fence replay "
+                "suppression, cascade multi-hop KG correction, and cross-scope privacy isolation"
+            ),
+            capabilities=(
+                "genuine_erasure",
+                "replay_suppression",
+                "cascade_multi_hop_edit",
+                "cross_scope_privacy",
+            ),
+        ),
         BenchmarkEntry(
             id="memoryagentbench",
             version=1,

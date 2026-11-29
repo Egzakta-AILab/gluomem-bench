@@ -14,7 +14,7 @@ zero model calls.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
@@ -45,6 +45,7 @@ class Sample:
     evidence: tuple[str, ...] = ()
     question_date: str | None = None
     task_instructions: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict, compare=False, hash=False)
 
     @property
     def reader_question(self) -> str:

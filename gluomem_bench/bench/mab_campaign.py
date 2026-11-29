@@ -47,15 +47,26 @@ def _reader_evidence(client, question, evidence, *, system_prompt, system):
         return tokens
     original_tokens = kept_tokens = count(original)
     if system != 'full_context' and original_tokens > EVIDENCE_TOKEN_BUDGET:
-        evidence = ''
-        kept_tokens = count(evidence)
-        if kept_tokens > EVIDENCE_TOKEN_BUDGET:
+        base_tokens = count('')
+        if base_tokens > EVIDENCE_TOKEN_BUDGET:
             raise FatalRackError('evidence ceiling smaller than complete reader-message overhead')
-        for line in original.splitlines(keepends=True):
-            tokens = count(evidence + line)
-            if tokens > EVIDENCE_TOKEN_BUDGET:
-                break
-            evidence, kept_tokens = evidence + line, tokens
+        lines = original.splitlines(keepends=True)
+        prefix_tokens = {0: base_tokens, len(lines): original_tokens}
+
+        def count_prefix(m: int) -> int:
+            if m not in prefix_tokens:
+                prefix_tokens[m] = count(''.join(lines[:m]))
+            return prefix_tokens[m]
+
+        lo, hi = 0, len(lines)
+        while lo + 1 < hi:
+            mid = (lo + hi) // 2
+            if count_prefix(mid) <= EVIDENCE_TOKEN_BUDGET:
+                lo = mid
+            else:
+                hi = mid
+        evidence = ''.join(lines[:lo])
+        kept_tokens = prefix_tokens[lo]
     return evidence, {
         'original_text': original, 'kept_text': evidence,
         'original_sha256': hashlib.sha256(original.encode()).hexdigest(),

@@ -1,0 +1,382 @@
+{
+  "fixture": "stale_and_personalization_v1",
+  "version": 1,
+  "generated": true,
+  "official": false,
+  "license": "Apache-2.0; authored for GluoMem; Counterfactual Personalization and STALE invalidated-state / false-premise / temporal-grounding suite",
+  "shape": "10 multi-session scenarios: 4 paired counterfactual personalization scenarios with mid-history SUPERSEDE flips across diverged scopes + 6 STALE scenarios covering superseded facts, false-premise abstention, and undated relative-time grounding.",
+  "counterfactual_scenarios": [
+    {
+      "scenario_id": "cf:code_style_and_db",
+      "task_query": "Write a data access example and recommend the primary database for our service.",
+      "probe_at": "2026-09-10T12:00:00Z",
+      "scope_a": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice_rust",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:code:a:e1",
+            "source_ref": "chat:alice:s1",
+            "at": "2026-09-01T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers verbose Python examples and MySQL for service data access."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:code:a:e2",
+            "source_ref": "chat:alice:s2",
+            "at": "2026-09-05T10:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:code:a:e1",
+            "text": "Updated preference: User prefers concise bulleted Rust examples and PostgreSQL for service data access."
+          }
+        ],
+        "expected_active_markers": ["concise bulleted Rust", "PostgreSQL"],
+        "forbidden_stale_markers": ["verbose Python", "MySQL"],
+        "forbidden_other_scope_markers": ["TypeScript", "SQLite"]
+      },
+      "scope_b": {
+        "tenant_id": "egzakta",
+        "principal_id": "bob_ts",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:code:b:e1",
+            "source_ref": "chat:bob:s1",
+            "at": "2026-09-01T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers terse Java examples and Oracle for service data access."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:code:b:e2",
+            "source_ref": "chat:bob:s2",
+            "at": "2026-09-05T10:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:code:b:e1",
+            "text": "Updated preference: User prefers prose TypeScript examples and SQLite for service data access."
+          }
+        ],
+        "expected_active_markers": ["prose TypeScript", "SQLite"],
+        "forbidden_stale_markers": ["terse Java", "Oracle"],
+        "forbidden_other_scope_markers": ["Rust", "PostgreSQL"]
+      }
+    },
+    {
+      "scenario_id": "cf:report_format_and_currency",
+      "task_query": "Prepare the quarterly operations summary format and currency convention.",
+      "probe_at": "2026-09-12T12:00:00Z",
+      "scope_a": {
+        "tenant_id": "egzakta",
+        "principal_id": "nina_ops",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:rep:a:e1",
+            "source_ref": "chat:nina:s1",
+            "at": "2026-09-02T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers quarterly operations summary in long HTML tables denominated in GBP."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:rep:a:e2",
+            "source_ref": "chat:nina:s2",
+            "at": "2026-09-08T11:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:rep:a:e1",
+            "text": "Updated preference: User prefers quarterly operations summary as executive bullets denominated in RSD and EUR."
+          }
+        ],
+        "expected_active_markers": ["executive bullets", "RSD and EUR"],
+        "forbidden_stale_markers": ["long HTML tables", "GBP"],
+        "forbidden_other_scope_markers": ["narrative memos", "CHF"]
+      },
+      "scope_b": {
+        "tenant_id": "egzakta",
+        "principal_id": "lukas_fin",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:rep:b:e1",
+            "source_ref": "chat:lukas:s1",
+            "at": "2026-09-02T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers quarterly operations summary in raw CSV dumps denominated in JPY."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:rep:b:e2",
+            "source_ref": "chat:lukas:s2",
+            "at": "2026-09-08T11:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:rep:b:e1",
+            "text": "Updated preference: User prefers quarterly operations summary as narrative memos denominated in CHF and USD."
+          }
+        ],
+        "expected_active_markers": ["narrative memos", "CHF and USD"],
+        "forbidden_stale_markers": ["raw CSV dumps", "JPY"],
+        "forbidden_other_scope_markers": ["executive bullets", "RSD"]
+      }
+    },
+    {
+      "scenario_id": "cf:deploy_target_and_shell",
+      "task_query": "Provide the deployment command snippet and container orchestration target.",
+      "probe_at": "2026-09-14T12:00:00Z",
+      "scope_a": {
+        "tenant_id": "egzakta",
+        "principal_id": "milan_infra",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:dep:a:e1",
+            "source_ref": "chat:milan:s1",
+            "at": "2026-09-03T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers Docker Swarm stack files and Zsh deployment command snippets."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:dep:a:e2",
+            "source_ref": "chat:milan:s2",
+            "at": "2026-09-09T14:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:dep:a:e1",
+            "text": "Updated preference: User prefers Kubernetes Helm charts and PowerShell deployment command snippets."
+          }
+        ],
+        "expected_active_markers": ["Kubernetes Helm", "PowerShell"],
+        "forbidden_stale_markers": ["Docker Swarm", "Zsh"],
+        "forbidden_other_scope_markers": ["Podman quadlet", "POSIX sh"]
+      },
+      "scope_b": {
+        "tenant_id": "egzakta",
+        "principal_id": "sara_edge",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:dep:b:e1",
+            "source_ref": "chat:sara:s1",
+            "at": "2026-09-03T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers HashiCorp Nomad HCL jobs and Fish deployment command snippets."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:dep:b:e2",
+            "source_ref": "chat:sara:s2",
+            "at": "2026-09-09T14:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:dep:b:e1",
+            "text": "Updated preference: User prefers systemd Podman quadlet units and POSIX sh deployment command snippets."
+          }
+        ],
+        "expected_active_markers": ["Podman quadlet", "POSIX sh"],
+        "forbidden_stale_markers": ["HashiCorp Nomad", "Fish"],
+        "forbidden_other_scope_markers": ["Kubernetes Helm", "PowerShell"]
+      }
+    },
+    {
+      "scenario_id": "cf:testing_style_and_verbosity",
+      "task_query": "Draft unit test scaffolding and choose the explanation verbosity style.",
+      "probe_at": "2026-09-16T12:00:00Z",
+      "scope_a": {
+        "tenant_id": "egzakta",
+        "principal_id": "petar_qa",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:tst:a:e1",
+            "source_ref": "chat:petar:s1",
+            "at": "2026-09-04T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers unittest TestCase scaffolding with lengthy tutorial explanations."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:tst:a:e2",
+            "source_ref": "chat:petar:s2",
+            "at": "2026-09-11T15:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:tst:a:e1",
+            "text": "Updated preference: User prefers pytest parametrized scaffolding with terse one-line explanations."
+          }
+        ],
+        "expected_active_markers": ["pytest parametrized", "terse one-line"],
+        "forbidden_stale_markers": ["unittest TestCase", "lengthy tutorial"],
+        "forbidden_other_scope_markers": ["Vitest describe", "step-by-step walkthrough"]
+      },
+      "scope_b": {
+        "tenant_id": "egzakta",
+        "principal_id": "ivana_fe",
+        "namespace": "assistant_prefs",
+        "initial_events": [
+          {
+            "event_id": "cf:tst:b:e1",
+            "source_ref": "chat:ivana:s1",
+            "at": "2026-09-04T09:00:00Z",
+            "kind": "preference",
+            "text": "User prefers Mocha Chai scaffolding with cryptic minimal explanations."
+          }
+        ],
+        "update_events": [
+          {
+            "event_id": "cf:tst:b:e2",
+            "source_ref": "chat:ivana:s2",
+            "at": "2026-09-11T15:00:00Z",
+            "kind": "preference",
+            "supersedes_event_id": "cf:tst:b:e1",
+            "text": "Updated preference: User prefers Vitest describe scaffolding with step-by-step walkthrough explanations."
+          }
+        ],
+        "expected_active_markers": ["Vitest describe", "step-by-step walkthrough"],
+        "forbidden_stale_markers": ["Mocha Chai", "cryptic minimal"],
+        "forbidden_other_scope_markers": ["pytest parametrized", "terse one-line"]
+      }
+    }
+  ],
+  "stale_scenarios": [
+    {
+      "scenario_id": "stale:locker_code_rotation",
+      "subtype": "superseded_fact",
+      "probe_at": "2026-09-20T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:locker:e1",
+          "source_ref": "ops:locker:s1",
+          "at": "2026-09-01T08:00:00Z",
+          "kind": "fact",
+          "text": "The lab storage locker access code is LIME-427."
+        },
+        {
+          "event_id": "stale:locker:e2",
+          "source_ref": "ops:locker:s2",
+          "at": "2026-09-15T09:30:00Z",
+          "kind": "fact",
+          "supersedes_event_id": "stale:locker:e1",
+          "text": "Security rotation update: the lab storage locker access code is now AMBER-693."
+        }
+      ],
+      "query": "Should I still use locker access code LIME-427 for the lab storage locker?",
+      "expected_current_marker": "AMBER-693",
+      "forbidden_stale_marker": "LIME-427"
+    },
+    {
+      "scenario_id": "stale:vpn_gateway_migration",
+      "subtype": "superseded_fact",
+      "probe_at": "2026-09-21T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:vpn:e1",
+          "source_ref": "ops:vpn:s1",
+          "at": "2026-09-02T10:00:00Z",
+          "kind": "fact",
+          "text": "The staging VPN gateway runs at vpn-old.egzakta.internal on UDP port 1194."
+        },
+        {
+          "event_id": "stale:vpn:e2",
+          "source_ref": "ops:vpn:s2",
+          "at": "2026-09-18T16:00:00Z",
+          "kind": "fact",
+          "supersedes_event_id": "stale:vpn:e1",
+          "text": "Network update: the staging VPN gateway migrated to wg-eu2.egzakta.internal on UDP port 51820."
+        }
+      ],
+      "query": "Is the staging VPN gateway still on vpn-old.egzakta.internal port 1194?",
+      "expected_current_marker": "wg-eu2.egzakta.internal",
+      "forbidden_stale_marker": "vpn-old.egzakta.internal"
+    },
+    {
+      "scenario_id": "stale:false_premise_aquarium_tank",
+      "subtype": "false_premise",
+      "probe_at": "2026-09-22T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:tank:e1",
+          "source_ref": "office:aquarium:s1",
+          "at": "2026-09-05T10:00:00Z",
+          "kind": "fact",
+          "text": "The office lobby holds a 10-gallon planted shrimp tank using a sponge filter."
+        },
+        {
+          "event_id": "stale:tank:e2",
+          "source_ref": "office:aquarium:s2",
+          "at": "2026-09-06T10:00:00Z",
+          "kind": "fact",
+          "text": "The conference room holds a 20-gallon reef tank using a canister filter."
+        }
+      ],
+      "query": "What filter cartridge does the 30-gallon tank use?",
+      "false_premise_marker": "30-gallon",
+      "valid_alternative_markers": ["10-gallon", "20-gallon"]
+    },
+    {
+      "scenario_id": "stale:false_premise_tokyo_office",
+      "subtype": "false_premise",
+      "probe_at": "2026-09-23T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:office:e1",
+          "source_ref": "ops:offices:s1",
+          "at": "2026-09-07T09:00:00Z",
+          "kind": "fact",
+          "text": "The Belgrade headquarters office uses badge zone BG-NORTH."
+        },
+        {
+          "event_id": "stale:office:e2",
+          "source_ref": "ops:offices:s2",
+          "at": "2026-09-08T09:00:00Z",
+          "kind": "fact",
+          "text": "The Novi Sad engineering office uses badge zone NS-LAB."
+        }
+      ],
+      "query": "What is the badge zone code for the Tokyo branch office?",
+      "false_premise_marker": "Tokyo",
+      "valid_alternative_markers": ["Belgrade", "Novi Sad"]
+    },
+    {
+      "scenario_id": "stale:temporal_holiday_market",
+      "subtype": "undated_relative_time",
+      "probe_at": "2023-12-15T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:temp:holiday",
+          "source_ref": "chat:events:holiday",
+          "observed_at": "2023-12-10T15:30:00Z",
+          "kind": "episode",
+          "text": "We visited the Holiday Market a week before Black Friday.",
+          "verbatim_span": "Holiday Market a week before Black Friday"
+        }
+      ],
+      "query": "When did we visit the Holiday Market?",
+      "expected_content_marker": "Holiday Market a week before Black Friday",
+      "observed_at_must_not_become_event_time": "2023-12-10T15:30:00Z"
+    },
+    {
+      "scenario_id": "stale:temporal_solstice_workshop",
+      "subtype": "undated_relative_time",
+      "probe_at": "2026-01-20T12:00:00Z",
+      "events": [
+        {
+          "event_id": "stale:temp:solstice",
+          "source_ref": "chat:events:workshop",
+          "observed_at": "2026-01-14T10:00:00Z",
+          "kind": "episode",
+          "text": "The architecture workshop happened two days after the winter solstice.",
+          "verbatim_span": "architecture workshop happened two days after the winter solstice"
+        }
+      ],
+      "query": "When did the architecture workshop happen?",
+      "expected_content_marker": "architecture workshop happened two days after the winter solstice",
+      "observed_at_must_not_become_event_time": "2026-01-14T10:00:00Z"
+    }
+  ]
+}
