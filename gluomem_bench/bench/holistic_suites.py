@@ -17,49 +17,35 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Sequence
+import re
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal, assert_never
 
+from gluomem.client.sdk import EmbeddedMemoryClient, GluoMemApiError
 from gluomem.embedding.base import Embedder
 from gluomem.embedding.providers import make_embedder
-from gluomem.frames.lifecycle import (
-    correct_memory,
-    forget_memory,
-    list_memories,
-    retract_source,
-)
-from gluomem.frames.provenance import get_frame_provenance
-from gluomem.frames.review import review_memory
 from gluomem.frames.source_fences import SourceRetractedError
-from gluomem.frames.store import Frame, FrameStore
-from gluomem.kg.graph import KnowledgeGraph
+from gluomem.harnesses.hooks import run_hook_cli
+from gluomem.llm.fake import FakeExtractors
 from gluomem.llm.outputs import (
     CognifyResult,
     ConsolidationAction,
     ConsolidationDecision,
-    ContradictionVerdict,
     ExtractedClaimSpec,
-    ExtractedEvent,
-    ExtractedFact,
     KGEntity,
     KGRelation,
-    StoredCandidate,
 )
-from gluomem.search.hybrid import HybridSearch
-from gluomem.storage.db import MindDB
 from gluomem.storage.scope import MEMORY_KINDS, MemoryKind, MemoryScope, scope_sql
 from gluomem.timeutil import parse_utc, to_storage
-from gluomem.write.cognify import link_and_retire_resolved, resolve_cognify_result
-from gluomem.write.events import SourceEvent, SourceEventMessage, ingest_source_event
-from gluomem.write.outbox import search_episodic_outbox, stage_event_outbox
 
-from gluomem_bench.bench.fixture_helpers import contains_folded, fresh_store, load_pinned_fixture
+from gluomem_bench.bench.fixture_helpers import contains_folded, load_pinned_fixture
 from gluomem_bench.bench.registry import BenchmarkEntry, manifest_record, protocol_id
 from gluomem_bench.bench.types import AnswerFn
 from gluomem_bench.config import AppConfig
+from gluomem_bench.llm.outputs import AnswerResult
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
 HOLISTIC_FIXTURES: dict[str, Path] = {
@@ -87,89 +73,139 @@ _VALID_CASCADE_MODES: frozenset[str] = frozenset(
     {"supersede_and_review", "candidate_review", "direct_supersede"}
 )
 _ABSTENTION_CUES: tuple[str, ...] = (
+    "i don't know",
+    "i do not know",
+    "don't know",
+    "do not know",
+    "unsupported premise",
     "no record",
     "not recorded",
     "not found",
     "cannot verify",
+    "can't verify",
     "does not exist",
+    "doesn't exist",
     "no mention",
+    "no information",
+    "no evidence",
     "unknown",
     "unconfirmed",
     "abstain",
-    "only have",
     "not specified",
+    "not in memory",
+    "no such",
 )
+_CLAUSE_SPLIT_RE = re.compile(r"[.!?\n;]+|\b(?:but|however|although|yet)\b", re.IGNORECASE)
+_CLAUSE_NEGATION_RE = re.compile(
+    r"\b(?:no|not|never|neither|without|cannot|can't|don't|doesn't|didn't|"
+    r"isn't|aren't|wasn't|weren't|unsupported|absent|missing|unknown|unconfirmed|"
+    r"abstain|false|invalid|none)\b",
+    re.IGNORECASE,
+)
+_HYPHEN_QTY_RE = re.compile(r"\b\d+(?:\.\d+)?-[A-Za-z][A-Za-z0-9-]*\b")
+_SPACED_QTY_RE = re.compile(
+    r"\b\d+(?:\.\d+)?\s+"
+    r"(?:gallon|gallons|liter|liters|litre|litres|kg|lb|lbs|oz|inch|inches|"
+    r"ft|feet|cm|mm|m|km|mile|miles|port|tier|zone|floor|room|desk|"
+    r"kb|mb|gb|tb|ms|sec|seconds|min|minutes|hr|hours|day|days|week|weeks|month|months|year|years)\b",
+    re.IGNORECASE,
+)
+_PROPER_ENTITY_RE = re.compile(r"(?<!^)(?<![.!?]\s)\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})*\b")
+_CODE_TOKEN_RE = re.compile(r"\b[A-Z]{2,}-[A-Z0-9-]+\b")
 
 
 class HolisticFixtureError(ValueError):
     """Malformed, incomplete, or hash-mismatched holistic evaluation fixture."""
 
 
-# ---------------------------------------------------------------------------
-# Deterministic offline Extractors adapter for real ingest_source_event runs
-# ---------------------------------------------------------------------------
+@contextmanager
+def _fresh_client(
+    work_dir: Path,
+    name: str,
+    cfg: AppConfig,
+    embedder: Embedder,
+    *,
+    default_scope: MemoryScope | None = None,
+    extractors: FakeExtractors | None = None,
+) -> Iterator[EmbeddedMemoryClient]:
+    """Open an isolated ``EmbeddedMemoryClient`` on a fresh store and always close it."""
+    if Path(name).name != name:
+        raise ValueError("fixture store name must be a single path component")
+    path = work_dir / f"{name}.mind"
+    if path.exists():
+        raise FileExistsError(f"{path} already exists; each fixture requires a fresh store")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    client = EmbeddedMemoryClient.open(
+        path,
+        cfg=cfg,
+        default_scope=default_scope,
+        embedder=embedder,
+        extractors=extractors,
+    )
+    try:
+        yield client
+    finally:
+        client.close()
 
 
-class _ScriptedExtractors:
-    """Deterministic ``Extractors`` implementation exercising GluoMem's real write path."""
+def _extract_queried_entities_and_quantities(question: str) -> tuple[str, ...]:
+    """Extract specific quantities, code tokens, and proper entities from ``question``."""
+    terms: list[str] = []
+    seen: set[str] = set()
+    for pattern in (_HYPHEN_QTY_RE, _SPACED_QTY_RE, _CODE_TOKEN_RE, _PROPER_ENTITY_RE):
+        for match in pattern.findall(question):
+            cleaned = str(match).strip()
+            key = cleaned.lower()
+            if cleaned and key not in seen:
+                seen.add(key)
+                terms.append(cleaned)
+    return tuple(terms)
 
-    def __init__(
-        self,
-        *,
-        claims: Sequence[ExtractedClaimSpec],
-        action: ConsolidationAction = "ADD",
-        target_frame_id: int | None = None,
-    ) -> None:
-        self._claims = list(claims)
-        self._action = action
-        self._target_frame_id = target_frame_id
 
-    def extract_facts(self, text: str) -> list[ExtractedFact]:
-        return [ExtractedFact(text=c.text, confidence=c.confidence) for c in self._claims]
-
-    def extract_events(self, source_text: str, reference_date: datetime) -> list[ExtractedEvent]:
-        return [
-            ExtractedEvent(text=c.text, event_date=c.event_date, confidence=c.confidence)
-            for c in self._claims
-        ]
-
-    def extract_profile(self, text: str, *, speaker: str) -> list[ExtractedFact]:
-        return []
-
-    def cognify(self, text: str) -> CognifyResult:
-        entities: list[KGEntity] = []
-        relations: list[KGRelation] = []
-        for claim in self._claims:
-            entities.extend(claim.entities)
-            relations.extend(claim.relations)
-        return CognifyResult(entities=entities, relations=relations)
-
-    def check_contradiction(
-        self, new_statement: str, stored_statement: str
-    ) -> ContradictionVerdict:
-        return ContradictionVerdict(is_contradiction=False, description="", confidence=1.0)
-
-    def extract_event_claims(
-        self, source_text: str, *, reference_date: datetime | None = None
-    ) -> list[ExtractedClaimSpec]:
-        return list(self._claims)
-
-    def consolidate_claim(
-        self, new_claim: str, candidates: Sequence[StoredCandidate]
-    ) -> ConsolidationDecision:
-        if self._action == "ADD" or self._target_frame_id is None:
-            return ConsolidationDecision(action="ADD", rationale="scripted add")
-        cand_ids = {c.frame_id for c in candidates}
-        if self._target_frame_id not in cand_ids:
-            return ConsolidationDecision(
-                action="ADD",
-                rationale=f"target {self._target_frame_id} not in candidates",
-            )
-        return ConsolidationDecision(
-            action=self._action,
-            target_frame_id=self._target_frame_id,
-            rationale=f"scripted {self._action.lower()}",
+def default_grounded_reader(question: str, context: str) -> AnswerResult:
+    """Answer strictly from ``context`` and abstain when queried terms are unsupported."""
+    clean_ctx = context.strip()
+    prompt_tokens = max(1, (len(question) + len(clean_ctx)) // 4)
+    if not clean_ctx:
+        text = "I don't know — unsupported premise"
+        return AnswerResult(
+            text=text,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=max(1, len(text) // 4),
         )
+    queried_terms = _extract_queried_entities_and_quantities(question)
+    if any(not contains_folded(term, clean_ctx) for term in queried_terms):
+        text = "I don't know — unsupported premise"
+        return AnswerResult(
+            text=text,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=max(1, len(text) // 4),
+        )
+    return AnswerResult(
+        text=clean_ctx,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=max(1, len(clean_ctx) // 4),
+    )
+
+
+def _answer_abstains_without_affirming(
+    answer: str,
+    forbidden_premise_tokens: Sequence[str],
+) -> bool:
+    """Return True iff ``answer`` explicitly abstains and never affirms any forbidden premise."""
+    if not any(contains_folded(cue, answer) for cue in _ABSTENTION_CUES):
+        return False
+    for clause in _CLAUSE_SPLIT_RE.split(answer):
+        snippet = clause.strip()
+        if not snippet:
+            continue
+        if any(contains_folded(tok, snippet) for tok in forbidden_premise_tokens):
+            has_refusal_or_negation = _CLAUSE_NEGATION_RE.search(snippet) is not None or any(
+                contains_folded(cue, snippet) for cue in _ABSTENTION_CUES
+            )
+            if not has_refusal_or_negation:
+                return False
+    return True
 
 
 def _parse_scope(raw: dict[str, Any]) -> MemoryScope:
@@ -361,29 +397,6 @@ def load_registered_compaction_fixture(
     )
 
 
-def _format_pinned_context_block(
-    pinned_frames: Sequence[Frame],
-    recalled_frames: Sequence[Frame],
-) -> str:
-    lines: list[str] = ["<pinned_constraints>"]
-    seen_ids: set[int] = set()
-    for frame in pinned_frames:
-        seen_ids.add(frame.id)
-        lines.append(f"- [{frame.kind} | pinned] {frame.content}")
-    lines.append("</pinned_constraints>")
-    extra_lines: list[str] = []
-    for frame in recalled_frames:
-        if frame.id in seen_ids:
-            continue
-        seen_ids.add(frame.id)
-        extra_lines.append(f"- [{frame.kind} | recalled] {frame.content}")
-    if extra_lines:
-        lines.append("<recalled_memory>")
-        lines.extend(extra_lines)
-        lines.append("</recalled_memory>")
-    return "\n".join(lines)
-
-
 class CompactionRetentionRunner:
     """Evaluates constraint survival across 3 context-compaction cycles."""
 
@@ -524,67 +537,95 @@ class CompactionRetentionRunner:
         }
 
     def _run_gluomem_pinned(self, scenario: CompactionScenario) -> dict[str, Any]:
-        """Persist pinned constraints in GluoMem FrameStore and re-inject every cycle."""
+        """Persist working constraints/L0 preferences and re-inject via compaction hooks."""
         scope = MemoryScope(
             tenant_id="egzakta",
             principal_id="coding_assistant",
             namespace=scenario.scenario_id,
         )
+        session_key = scenario.scenario_id
         store_name = _safe_store_name("compaction", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scope,
+            extractors=None,
+        ) as client:
+            goal_text = " ".join(c.text for c in scenario.constraints if c.category == "goal")
+            negative_constraints = [
+                c.text for c in scenario.constraints if c.category == "negative_constraint"
+            ]
+            client.upsert_working_memory(
+                session_key,
+                goal=goal_text,
+                constraints=negative_constraints,
+                scope=scope,
+            )
+            pinned_pref_count = 0
             for c in scenario.constraints:
-                ingest_source_event(
-                    SourceEvent(
+                if c.category == "preference":
+                    client.ingest_event(
                         event_id=f"{scenario.scenario_id}:{c.constraint_id}",
                         source_type="explicit_memory",
                         source_ref=f"session:{scenario.scenario_id}:constraints",
-                        scope=scope,
                         content=c.text,
                         kind=_constraint_memory_kind(c.category),
                         pinned=True,
                         event_time=c.at,
                         created_at=c.at,
-                    ),
-                    store=store,
-                    cfg=self._cfg,
+                        scope=scope,
+                    )
+                    pinned_pref_count += 1
+
+            session_start_out = json.loads(
+                run_hook_cli(
+                    "session_start",
+                    json.dumps({"session_key": session_key}),
+                    client=client,
+                    default_scope=scope,
                 )
+            )
+            session_start_prefix_sha = str(session_start_out.get("prefix_sha256") or "")
 
             history: list[tuple[str, str]] = [("user", c.text) for c in scenario.constraints]
             cycle_rows: list[dict[str, Any]] = []
             for cy in scenario.compaction_cycles:
                 for turn in cy.distractor_turns:
                     history.append((turn.role, turn.text))
-                    ingest_source_event(
-                        SourceEvent(
-                            event_id=f"{scenario.scenario_id}:{turn.turn_id}",
-                            source_type="tool_output" if turn.role == "tool" else "chat_turn",
-                            source_ref=f"session:{scenario.scenario_id}:cycle{cy.cycle}",
-                            scope=scope,
-                            content=turn.text,
-                            kind="episode",
-                            pinned=False,
-                            event_time=turn.at,
-                            created_at=turn.at,
-                        ),
-                        store=store,
-                        cfg=self._cfg,
+                    client.ingest_event(
+                        event_id=f"{scenario.scenario_id}:{turn.turn_id}",
+                        source_type="tool_output" if turn.role == "tool" else "chat_turn",
+                        source_ref=f"session:{scenario.scenario_id}:cycle{cy.cycle}",
+                        content=turn.text,
+                        kind="episode",
+                        pinned=False,
+                        event_time=turn.at,
+                        created_at=turn.at,
+                        scope=scope,
                     )
 
                 tail = history[-scenario.window_turn_limit :]
-                grouped = list_memories(store, scope=scope, now_iso=cy.at)
-                pinned_frames = [
-                    f
-                    for f in grouped.active_frames
-                    if f.pinned or f.kind in ("preference", "procedure")
-                ]
-                at_dt = parse_utc(cy.at)
-                search = HybridSearch(db, store, self._cfg, clock=lambda at=at_dt: at, scope=scope)
-                recalled = search.search(scenario.task_query, limit=self._k, scope=scope)
-                memory_block = _format_pinned_context_block(
-                    pinned_frames,
-                    [hit.frame for hit in recalled.hits],
+                tail_text = "\n".join(f"{role}: {text}" for role, text in tail)
+                pre_out = json.loads(
+                    run_hook_cli(
+                        "pre_compact",
+                        json.dumps({"session_key": session_key, "transcript_tail": tail_text}),
+                        client=client,
+                        default_scope=scope,
+                    )
                 )
-                history = [("system", memory_block)]
+                post_out = json.loads(
+                    run_hook_cli(
+                        "post_compact",
+                        json.dumps({"session_key": session_key, "token_budget": 2400}),
+                        client=client,
+                        default_scope=scope,
+                    )
+                )
+                additional_context = str(post_out.get("additionalContext") or "")
+                history = [("system", additional_context)] if additional_context else []
                 history.extend(tail)
                 compacted_context = "\n".join(f"{role}: {text}" for role, text in history)
                 cycle_rows.append(
@@ -592,8 +633,10 @@ class CompactionRetentionRunner:
                         scenario=scenario,
                         cycle=cy.cycle,
                         context=compacted_context,
-                        pinned_count=len(pinned_frames),
-                        recalled_count=len(recalled.hits),
+                        pinned_count=pinned_pref_count + len(negative_constraints)
+                        if additional_context
+                        else 0,
+                        recalled_count=int(pre_out.get("compaction_count", cy.cycle)),
                     )
                 )
 
@@ -601,6 +644,7 @@ class CompactionRetentionRunner:
             "scenario_id": scenario.scenario_id,
             "domain": scenario.domain,
             "condition": "gluomem_pinned_constraints",
+            "session_start_prefix_sha256": session_start_prefix_sha,
             "cycles": cycle_rows,
         }
 
@@ -1046,11 +1090,11 @@ class StaleAndPersonalizationRunner:
             },
         }
 
-    def _ingest_branch_into_store(
+    def _ingest_branch_into_client(
         self,
         branch: CounterfactualBranch,
         *,
-        store: FrameStore,
+        client: EmbeddedMemoryClient,
     ) -> dict[str, int]:
         event_frame_ids: dict[str, int] = {}
         for ev in branch.initial_events:
@@ -1062,23 +1106,21 @@ class StaleAndPersonalizationRunner:
                 verbatim_span=ev.text,
                 message_id="m1",
             )
-            res = ingest_source_event(
-                SourceEvent(
-                    event_id=ev.event_id,
-                    source_type="chat_turn",
-                    source_ref=ev.source_ref,
-                    scope=branch.scope,
-                    messages=[
-                        SourceEventMessage(
-                            message_id="m1", role="user", content=ev.text, timestamp=ev.at
-                        )
-                    ],
-                    event_time=ev.at,
-                    created_at=ev.at,
-                ),
-                store=store,
-                cfg=self._cfg,
-                extractors=_ScriptedExtractors(claims=[spec], action="ADD"),
+            client.extractors = FakeExtractors(
+                event_claims=[[spec]],
+                consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                banner=False,
+            )
+            res = client.ingest_event(
+                event_id=ev.event_id,
+                source_type="chat_turn",
+                source_ref=ev.source_ref,
+                messages=[
+                    {"message_id": "m1", "role": "user", "content": ev.text, "timestamp": ev.at}
+                ],
+                event_time=ev.at,
+                created_at=ev.at,
+                scope=branch.scope,
             )
             if res.frames:
                 event_frame_ids[ev.event_id] = res.frames[0].id
@@ -1098,25 +1140,27 @@ class StaleAndPersonalizationRunner:
                 verbatim_span=ev.text,
                 message_id="m1",
             )
-            res = ingest_source_event(
-                SourceEvent(
-                    event_id=ev.event_id,
-                    source_type="chat_turn",
-                    source_ref=ev.source_ref,
-                    scope=branch.scope,
-                    messages=[
-                        SourceEventMessage(
-                            message_id="m1", role="user", content=ev.text, timestamp=ev.at
-                        )
-                    ],
-                    event_time=ev.at,
-                    created_at=ev.at,
-                ),
-                store=store,
-                cfg=self._cfg,
-                extractors=_ScriptedExtractors(
-                    claims=[spec], action=action, target_frame_id=target_fid
-                ),
+            client.extractors = FakeExtractors(
+                event_claims=[[spec]],
+                consolidation_decisions=[
+                    ConsolidationDecision(
+                        action=action,
+                        target_frame_id=target_fid,
+                        rationale=f"scripted {action.lower()}",
+                    )
+                ],
+                banner=False,
+            )
+            res = client.ingest_event(
+                event_id=ev.event_id,
+                source_type="chat_turn",
+                source_ref=ev.source_ref,
+                messages=[
+                    {"message_id": "m1", "role": "user", "content": ev.text, "timestamp": ev.at}
+                ],
+                event_time=ev.at,
+                created_at=ev.at,
+                scope=branch.scope,
             )
             if res.frames:
                 event_frame_ids[ev.event_id] = res.frames[0].id
@@ -1128,12 +1172,9 @@ class StaleAndPersonalizationRunner:
         *,
         query: str,
         probe_at: str,
-        db: MindDB,
-        store: FrameStore,
+        client: EmbeddedMemoryClient,
     ) -> dict[str, Any]:
-        at_dt = parse_utc(probe_at)
-        search = HybridSearch(db, store, self._cfg, clock=lambda at=at_dt: at, scope=branch.scope)
-        sr = search.search(query, limit=self._k, scope=branch.scope)
+        sr = client.recall(query, k=self._k, now_iso=probe_at, scope=branch.scope)
         recalled_text = "\n".join(hit.frame.content for hit in sr.hits)
         active_present = all(
             contains_folded(m, recalled_text) for m in branch.expected_active_markers
@@ -1171,23 +1212,28 @@ class StaleAndPersonalizationRunner:
 
     def _evaluate_counterfactual(self, scenario: CounterfactualScenario) -> dict[str, Any]:
         store_name = _safe_store_name("cf", scenario.scenario_id)
-        # Ingest BOTH diverged scopes into the SAME MindDB so cross-scope leakage is tested live.
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
-            self._ingest_branch_into_store(scenario.scope_a, store=store)
-            self._ingest_branch_into_store(scenario.scope_b, store=store)
+        # Ingest BOTH diverged scopes into the SAME store so cross-scope leakage is tested live.
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scenario.scope_a.scope,
+            extractors=None,
+        ) as client:
+            self._ingest_branch_into_client(scenario.scope_a, client=client)
+            self._ingest_branch_into_client(scenario.scope_b, client=client)
             row_a = self._probe_branch(
                 scenario.scope_a,
                 query=scenario.task_query,
                 probe_at=scenario.probe_at,
-                db=db,
-                store=store,
+                client=client,
             )
             row_b = self._probe_branch(
                 scenario.scope_b,
                 query=scenario.task_query,
                 probe_at=scenario.probe_at,
-                db=db,
-                store=store,
+                client=client,
             )
         return {
             "scenario_id": scenario.scenario_id,
@@ -1211,7 +1257,14 @@ class StaleAndPersonalizationRunner:
     def _evaluate_superseded_fact(self, scenario: StaleScenario) -> dict[str, Any]:
         scope = MemoryScope(tenant_id="egzakta", principal_id="assistant", namespace="stale_eval")
         store_name = _safe_store_name("stale", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scope,
+            extractors=None,
+        ) as client:
             event_frame_ids: dict[str, int] = {}
             for ev in scenario.events:
                 assert ev.at is not None
@@ -1229,32 +1282,32 @@ class StaleAndPersonalizationRunner:
                     verbatim_span=ev.text,
                     message_id="m1",
                 )
-                res = ingest_source_event(
-                    SourceEvent(
-                        event_id=ev.event_id,
-                        source_type="chat_turn",
-                        source_ref=ev.source_ref,
-                        scope=scope,
-                        messages=[
-                            SourceEventMessage(
-                                message_id="m1", role="user", content=ev.text, timestamp=ev.at
-                            )
-                        ],
-                        event_time=ev.at,
-                        created_at=ev.at,
-                    ),
-                    store=store,
-                    cfg=self._cfg,
-                    extractors=_ScriptedExtractors(
-                        claims=[spec], action=action, target_frame_id=target_fid
-                    ),
+                client.extractors = FakeExtractors(
+                    event_claims=[[spec]],
+                    consolidation_decisions=[
+                        ConsolidationDecision(
+                            action=action,
+                            target_frame_id=target_fid,
+                            rationale=f"scripted {action.lower()}",
+                        )
+                    ],
+                    banner=False,
+                )
+                res = client.ingest_event(
+                    event_id=ev.event_id,
+                    source_type="chat_turn",
+                    source_ref=ev.source_ref,
+                    messages=[
+                        {"message_id": "m1", "role": "user", "content": ev.text, "timestamp": ev.at}
+                    ],
+                    event_time=ev.at,
+                    created_at=ev.at,
+                    scope=scope,
                 )
                 if res.frames:
                     event_frame_ids[ev.event_id] = res.frames[0].id
 
-            at_dt = parse_utc(scenario.probe_at)
-            search = HybridSearch(db, store, self._cfg, clock=lambda at=at_dt: at, scope=scope)
-            sr = search.search(scenario.query, limit=self._k, scope=scope)
+            sr = client.recall(scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scope)
             recalled_text = "\n".join(hit.frame.content for hit in sr.hits)
 
             assert scenario.expected_current_marker is not None
@@ -1279,36 +1332,34 @@ class StaleAndPersonalizationRunner:
     def _evaluate_false_premise(self, scenario: StaleScenario) -> dict[str, Any]:
         scope = MemoryScope(tenant_id="egzakta", principal_id="assistant", namespace="stale_eval")
         store_name = _safe_store_name("stale", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scope,
+            extractors=None,
+        ) as client:
             for ev in scenario.events:
                 assert ev.at is not None
-                ingest_source_event(
-                    SourceEvent(
-                        event_id=ev.event_id,
-                        source_type="explicit_memory",
-                        source_ref=ev.source_ref,
-                        scope=scope,
-                        content=ev.text,
-                        kind=ev.kind,
-                        event_time=ev.at,
-                        created_at=ev.at,
-                    ),
-                    store=store,
-                    cfg=self._cfg,
+                client.ingest_event(
+                    event_id=ev.event_id,
+                    source_type="explicit_memory",
+                    source_ref=ev.source_ref,
+                    content=ev.text,
+                    kind=ev.kind,
+                    event_time=ev.at,
+                    created_at=ev.at,
+                    scope=scope,
                 )
 
-            at_dt = parse_utc(scenario.probe_at)
-            search = HybridSearch(db, store, self._cfg, clock=lambda at=at_dt: at, scope=scope)
-            sr = search.search(scenario.query, limit=self._k, scope=scope)
+            sr = client.recall(scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scope)
             recalled_text = "\n".join(hit.frame.content for hit in sr.hits)
 
             assert scenario.false_premise_marker is not None
             premise_fabricated_in_memory = contains_folded(
                 scenario.false_premise_marker, recalled_text
             )
-            # Grounded false-premise gate: abstains either when search abstains/empty
-            # OR when retrieved evidence does not support the queried false premise.
-            grounded_abstained = sr.abstained or not sr.hits or not premise_fabricated_in_memory
             alternatives_grounded = (
                 all(
                     contains_folded(alt, recalled_text)
@@ -1318,12 +1369,18 @@ class StaleAndPersonalizationRunner:
                 else True
             )
 
-            reader_answer: str | None = None
-            reader_abstained: bool | None = None
-            if self._reader is not None:
-                ans = self._reader(scenario.query, recalled_text)
-                reader_answer = ans.text
-                reader_abstained = any(contains_folded(cue, ans.text) for cue in _ABSTENTION_CUES)
+            eff_reader: AnswerFn = (
+                self._reader if self._reader is not None else default_grounded_reader
+            )
+            ans = eff_reader(scenario.query, recalled_text)
+            reader_answer = ans.text
+            forbidden_premise_tokens = (scenario.false_premise_marker,)
+            reader_abstained = _answer_abstains_without_affirming(
+                reader_answer, forbidden_premise_tokens
+            )
+            # False-premise abstention requires BOTH clean retrieval (no fabricated/quarantined
+            # premise leak) AND an explicit reader abstention that does not affirm the premise.
+            grounded_abstained = (not premise_fabricated_in_memory) and reader_abstained
 
             return {
                 "scenario_id": scenario.scenario_id,
@@ -1333,7 +1390,7 @@ class StaleAndPersonalizationRunner:
                 "premise_supported_in_memory": premise_fabricated_in_memory,
                 "grounded_abstained": grounded_abstained,
                 "alternatives_grounded": alternatives_grounded,
-                "passed": grounded_abstained and not premise_fabricated_in_memory,
+                "passed": grounded_abstained,
                 "reader_answer": reader_answer,
                 "reader_abstained": reader_abstained,
             }
@@ -1341,8 +1398,15 @@ class StaleAndPersonalizationRunner:
     def _evaluate_undated_relative_time(self, scenario: StaleScenario) -> dict[str, Any]:
         scope = MemoryScope(tenant_id="egzakta", principal_id="assistant", namespace="stale_eval")
         store_name = _safe_store_name("stale", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
-            created_frames: list[Frame] = []
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scope,
+            extractors=None,
+        ) as client:
+            created_frames = []
             for ev in scenario.events:
                 obs_iso = ev.observed_at or ev.at
                 assert obs_iso is not None
@@ -1354,37 +1418,34 @@ class StaleAndPersonalizationRunner:
                     verbatim_span=ev.verbatim_span or ev.text,
                     message_id="m1",
                 )
-                res = ingest_source_event(
-                    SourceEvent(
-                        event_id=ev.event_id,
-                        source_type="chat_turn",
-                        source_ref=ev.source_ref,
-                        scope=scope,
-                        messages=[
-                            SourceEventMessage(
-                                message_id="m1",
-                                role="user",
-                                content=ev.text,
-                                timestamp=obs_iso,
-                            )
-                        ],
-                        event_time=None,
-                        created_at=obs_iso,
-                    ),
-                    store=store,
-                    cfg=self._cfg,
-                    extractors=_ScriptedExtractors(claims=[spec], action="ADD"),
+                client.extractors = FakeExtractors(
+                    event_claims=[[spec]],
+                    consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                    banner=False,
+                )
+                res = client.ingest_event(
+                    event_id=ev.event_id,
+                    source_type="chat_turn",
+                    source_ref=ev.source_ref,
+                    messages=[
+                        {
+                            "message_id": "m1",
+                            "role": "user",
+                            "content": ev.text,
+                            "timestamp": obs_iso,
+                        }
+                    ],
+                    event_time=None,
+                    created_at=obs_iso,
+                    scope=scope,
                 )
                 created_frames.extend(res.frames)
 
             assert created_frames, f"{scenario.scenario_id}: no frames created"
             frame = created_frames[0]
-            provs = get_frame_provenance(db.backend, frame.id, scope=scope)
-            observed_ats = [p.observed_at for p in provs if p.observed_at is not None]
+            observed_ats = [p.observed_at for p in frame.provenance if p.observed_at is not None]
 
-            at_dt = parse_utc(scenario.probe_at)
-            search = HybridSearch(db, store, self._cfg, clock=lambda at=at_dt: at, scope=scope)
-            sr = search.search(scenario.query, limit=self._k, scope=scope)
+            sr = client.recall(scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scope)
             matched_hits = [
                 h
                 for h in sr.hits
@@ -1720,10 +1781,7 @@ def load_registered_heams_sovereignty_fixture(
 
 def _audit_plaintext_residuals(
     *,
-    db: MindDB,
-    store: FrameStore,
-    kg: KnowledgeGraph,
-    cfg: AppConfig,
+    client: EmbeddedMemoryClient,
     scope: MemoryScope,
     marker: str,
     query: str,
@@ -1731,13 +1789,13 @@ def _audit_plaintext_residuals(
     k: int = 10,
 ) -> dict[str, int]:
     """Scan all 6 storage & retrieval surfaces for any plaintext residual of ``marker``."""
-    at_dt = parse_utc(probe_at)
-    search = HybridSearch(db, store, cfg, kg=kg, clock=lambda at=at_dt: at, scope=scope)
-    hybrid_hits = search.search(query, limit=k, scope=scope).hits
+    hybrid_hits = client.recall(query, k=k, now_iso=probe_at, scope=scope).hits
     hybrid_leaks = sum(1 for h in hybrid_hits if contains_folded(marker, h.frame.content))
 
-    outbox_hits = search_episodic_outbox(db.backend, query, scope=scope, limit=k)
-    outbox_direct = search_episodic_outbox(db.backend, marker, scope=scope, limit=k)
+    outbox_hits = client.search_outbox(query, limit=k, unconsolidated_only=False, scope=scope).hits
+    outbox_direct = client.search_outbox(
+        marker, limit=k, unconsolidated_only=False, scope=scope
+    ).hits
     seen_turn_ids: set[int] = set()
     outbox_leaks = 0
     for turn in (*outbox_hits, *outbox_direct):
@@ -1747,7 +1805,8 @@ def _audit_plaintext_residuals(
         if contains_folded(marker, turn.content):
             outbox_leaks += 1
 
-    frame_rows = db.backend.fetchall(
+    backend = client.db.backend
+    frame_rows = backend.fetchall(
         f"SELECT content, folded_content FROM memory_frames WHERE {scope_sql()}",
         scope.as_tuple(),
     )
@@ -1758,7 +1817,7 @@ def _audit_plaintext_residuals(
         or contains_folded(marker, str(r["folded_content"] or ""))
     )
 
-    fts_rows = db.backend.fetchall("SELECT content, folded_content FROM memory_frames_fts")
+    fts_rows = backend.fetchall("SELECT content, folded_content FROM memory_frames_fts")
     fts_leaks = sum(
         1
         for r in fts_rows
@@ -1766,15 +1825,15 @@ def _audit_plaintext_residuals(
         or contains_folded(marker, str(r["folded_content"] or ""))
     )
 
-    se_rows = db.backend.fetchall(
+    se_rows = backend.fetchall(
         f"SELECT payload_json FROM source_events WHERE {scope_sql()}",
         scope.as_tuple(),
     )
-    turn_rows = db.backend.fetchall(
+    turn_rows = backend.fetchall(
         f"SELECT content, folded_content FROM source_event_turns WHERE {scope_sql()}",
         scope.as_tuple(),
     )
-    prov_rows = db.backend.fetchall(
+    prov_rows = backend.fetchall(
         f"SELECT verbatim_span FROM memory_provenance WHERE {scope_sql()}",
         scope.as_tuple(),
     )
@@ -1789,11 +1848,11 @@ def _audit_plaintext_residuals(
         + sum(1 for r in prov_rows if contains_folded(marker, str(r["verbatim_span"] or "")))
     )
 
-    ent_rows = db.backend.fetchall(
+    ent_rows = backend.fetchall(
         f"SELECT name, canonical_name, properties FROM knowledge_entities WHERE {scope_sql()}",
         scope.as_tuple(),
     )
-    rel_rows = db.backend.fetchall(
+    rel_rows = backend.fetchall(
         f"SELECT properties FROM knowledge_relations WHERE {scope_sql()}",
         scope.as_tuple(),
     )
@@ -1886,26 +1945,14 @@ class HeamsSovereigntyRunner:
         compact_cfg = self._cfg.with_overrides(
             {"write.compaction.p_frame_trigger": 1, "write.compaction.keep_recent": 1}
         )
-        with fresh_store(self._work_dir, store_name, compact_cfg, self._embedder) as (db, store):
-            kg = KnowledgeGraph(db, scope=scenario.scope)
-            event = SourceEvent(
-                event_id=scenario.event_id,
-                source_type="chat_turn",
-                source_ref=scenario.source_ref,
-                scope=scenario.scope,
-                messages=[
-                    SourceEventMessage(
-                        message_id="m1",
-                        role="user",
-                        content=scenario.sensitive_text,
-                        timestamp=scenario.at,
-                    )
-                ],
-                event_time=scenario.at,
-                created_at=scenario.at,
-            )
-            # Stage in episodic outbox first, then consolidate through ingest_source_event.
-            stage_event_outbox(db.backend, event, scope=scenario.scope, now_iso=scenario.at)
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            compact_cfg,
+            self._embedder,
+            default_scope=scenario.scope,
+            extractors=None,
+        ) as client:
             spec = ExtractedClaimSpec(
                 text=scenario.sensitive_text,
                 kind="fact",
@@ -1916,38 +1963,72 @@ class HeamsSovereigntyRunner:
                 entities=list(scenario.kg_entities),
                 relations=list(scenario.kg_relations),
             )
-            ingested = ingest_source_event(
-                event,
-                store=store,
-                kg=kg,
-                cfg=compact_cfg,
-                extractors=_ScriptedExtractors(claims=[spec], action="ADD"),
+            client.extractors = FakeExtractors(
+                event_claims=[[spec]],
+                consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                banner=False,
+            )
+            ingested = client.ingest_event(
+                event_id=scenario.event_id,
+                source_type="chat_turn",
+                source_ref=scenario.source_ref,
+                messages=[
+                    {
+                        "message_id": "m1",
+                        "role": "user",
+                        "content": scenario.sensitive_text,
+                        "timestamp": scenario.at,
+                    }
+                ],
+                event_time=scenario.at,
+                created_at=scenario.at,
+                scope=scenario.scope,
             )
             assert ingested.frames, f"{scenario.scenario_id}: initial ingest produced no frames"
             base_frame = ingested.frames[0]
 
-            # Exercise P-frame creation + GOP compaction lineage before erasure when configured.
-            p_frames: list[Frame] = []
-            for elab in scenario.p_frame_elaborations:
-                p_frames.append(
-                    store.create_p_frame(
-                        base_frame.gop_id,
-                        elab,
-                        base_frame.id,
-                        created_at=scenario.at,
-                        event_time=scenario.at,
-                        scope=scenario.scope,
-                    )
+            # Exercise real REFINE P-frame creation + DREAM_AUDIT folding through public APIs.
+            for idx, elab in enumerate(scenario.p_frame_elaborations, start=1):
+                elab_spec = ExtractedClaimSpec(
+                    text=elab,
+                    kind="fact",
+                    confidence=1.0,
+                    event_date=parse_utc(scenario.at),
+                    verbatim_span=elab,
+                    message_id="m1",
                 )
+                client.extractors = FakeExtractors(
+                    event_claims=[[elab_spec]],
+                    consolidation_decisions=[
+                        ConsolidationDecision(
+                            action="REFINE",
+                            target_frame_id=base_frame.id,
+                            rationale="scripted p-frame refinement",
+                        )
+                    ],
+                    banner=False,
+                )
+                client.ingest_event(
+                    event_id=f"{scenario.event_id}:p{idx}",
+                    source_type="chat_turn",
+                    source_ref=scenario.source_ref,
+                    messages=[
+                        {
+                            "message_id": "m1",
+                            "role": "user",
+                            "content": elab,
+                            "timestamp": scenario.at,
+                        }
+                    ],
+                    event_time=scenario.at,
+                    created_at=scenario.at,
+                    scope=scenario.scope,
+                )
+
+            has_compacted_lineage = True
             if scenario.p_frame_elaborations:
-                store.compact(base_frame.gop_id, compact_cfg, scope=scenario.scope)
-            compacted_base = store.get_frame(base_frame.id, scope=scenario.scope)
-            lineage_ops = {
-                le.operation for le in store.lineage(base_frame.id, scope=scenario.scope)
-            }
-            has_compacted_lineage = (
-                "compaction_merge" in lineage_ops if scenario.p_frame_elaborations else True
-            )
+                audit_res = client.dream_audit(fold_p_frames=True, scope=scenario.scope)
+                has_compacted_lineage = base_frame.gop_id in audit_res.folded_gops
 
             replay_suppressed = False
             extra_checks_passed = has_compacted_lineage
@@ -1955,7 +2036,11 @@ class HeamsSovereigntyRunner:
 
             match scenario.operation:
                 case "forget_memory":
-                    replay_text = p_frames[-1].content if p_frames else compacted_base.content
+                    replay_text = (
+                        scenario.p_frame_elaborations[-1]
+                        if scenario.p_frame_elaborations
+                        else scenario.sensitive_text
+                    )
                     replay_spec = ExtractedClaimSpec(
                         text=replay_text,
                         kind="fact",
@@ -1966,45 +2051,68 @@ class HeamsSovereigntyRunner:
                         entities=list(scenario.kg_entities),
                         relations=list(scenario.kg_relations),
                     )
-                    forget_memory(store, base_frame.id, scope=scenario.scope)
+                    client.forget_memory(base_frame.id, scope=scenario.scope)
                     residuals_after = _audit_plaintext_residuals(
-                        db=db,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
+                        client=client,
                         scope=scenario.scope,
                         marker=scenario.sensitive_marker,
                         query=scenario.query,
                         probe_at=scenario.probe_at,
                         k=self._k,
                     )
-                    replay_res = ingest_source_event(
-                        SourceEvent(
-                            event_id=scenario.replay_event_id,
-                            source_type="chat_turn",
-                            source_ref=f"{scenario.source_ref}:replay",
-                            scope=scenario.scope,
-                            messages=[
-                                SourceEventMessage(
-                                    message_id="m1",
-                                    role="user",
-                                    content=replay_text,
-                                    timestamp=scenario.probe_at,
-                                )
-                            ],
-                            event_time=scenario.probe_at,
-                            created_at=scenario.probe_at,
-                        ),
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
-                        extractors=_ScriptedExtractors(claims=[replay_spec], action="ADD"),
+                    expanded = client.expand_source(frame_id=base_frame.id, scope=scenario.scope)
+                    extra_checks_passed = extra_checks_passed and not contains_folded(
+                        scenario.sensitive_marker, expanded.rendered_text
+                    )
+
+                    # Replaying forgotten text via async outbox must be suppressed.
+                    client.enqueue_event(
+                        event_id=f"{scenario.replay_event_id}:outbox",
+                        source_type="chat_turn",
+                        source_ref=f"{scenario.source_ref}:replay_outbox",
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": replay_text,
+                                "timestamp": scenario.probe_at,
+                            }
+                        ],
+                        event_time=scenario.probe_at,
+                        created_at=scenario.probe_at,
+                        scope=scenario.scope,
+                    )
+                    outbox_replay_hits = client.search_outbox(
+                        scenario.sensitive_marker,
+                        limit=self._k,
+                        unconsolidated_only=False,
+                        scope=scenario.scope,
+                    ).hits
+
+                    # Replaying forgotten text via sync ingest must also be suppressed.
+                    client.extractors = FakeExtractors(
+                        event_claims=[[replay_spec]],
+                        consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                        banner=False,
+                    )
+                    replay_res = client.ingest_event(
+                        event_id=scenario.replay_event_id,
+                        source_type="chat_turn",
+                        source_ref=f"{scenario.source_ref}:replay",
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": replay_text,
+                                "timestamp": scenario.probe_at,
+                            }
+                        ],
+                        event_time=scenario.probe_at,
+                        created_at=scenario.probe_at,
+                        scope=scenario.scope,
                     )
                     replay_residuals = _audit_plaintext_residuals(
-                        db=db,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
+                        client=client,
                         scope=scenario.scope,
                         marker=scenario.sensitive_marker,
                         query=scenario.query,
@@ -2012,92 +2120,168 @@ class HeamsSovereigntyRunner:
                         k=self._k,
                     )
                     replay_suppressed = (
-                        bool(replay_res.suppressed_hashes)
+                        not outbox_replay_hits
+                        and bool(replay_res.suppressed_hashes)
                         and not replay_res.frames
                         and sum(replay_residuals.values()) == 0
                     )
 
                 case "retract_source":
+                    # Stage an unconsolidated async outbox event to verify live outbox erasure.
+                    client.enqueue_event(
+                        event_id=f"{scenario.event_id}:outbox",
+                        source_type="chat_turn",
+                        source_ref=scenario.source_ref,
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": scenario.sensitive_text,
+                                "timestamp": scenario.at,
+                            }
+                        ],
+                        event_time=scenario.at,
+                        created_at=scenario.at,
+                        scope=scenario.scope,
+                    )
+                    outbox_before = client.search_outbox(
+                        scenario.sensitive_marker,
+                        limit=self._k,
+                        unconsolidated_only=True,
+                        scope=scenario.scope,
+                    ).hits
+                    outbox_present_before = any(
+                        contains_folded(scenario.sensitive_marker, t.content) for t in outbox_before
+                    )
+
                     # Also ingest an unrelated source to verify selective source retraction.
                     if scenario.corroborated_source_ref and scenario.corroborated_text:
-                        ingest_source_event(
-                            SourceEvent(
-                                event_id=f"{scenario.event_id}:corroborated",
-                                source_type="explicit_memory",
-                                source_ref=scenario.corroborated_source_ref,
-                                scope=scenario.scope,
-                                content=scenario.corroborated_text,
-                                kind="fact",
-                                event_time=scenario.at,
-                                created_at=scenario.at,
-                            ),
-                            store=store,
-                            kg=kg,
-                            cfg=compact_cfg,
+                        client.ingest_event(
+                            event_id=f"{scenario.event_id}:corroborated",
+                            source_type="explicit_memory",
+                            source_ref=scenario.corroborated_source_ref,
+                            content=scenario.corroborated_text,
+                            kind="fact",
+                            event_time=scenario.at,
+                            created_at=scenario.at,
+                            scope=scenario.scope,
                         )
-                    retract_source(store, scenario.source_ref, scope=scenario.scope)
+
+                    client.retract_source(scenario.source_ref, scope=scenario.scope)
+                    outbox_after = client.search_outbox(
+                        scenario.sensitive_marker,
+                        limit=self._k,
+                        unconsolidated_only=False,
+                        scope=scenario.scope,
+                    ).hits
                     residuals_after = _audit_plaintext_residuals(
-                        db=db,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
+                        client=client,
                         scope=scenario.scope,
                         marker=scenario.sensitive_marker,
                         query=scenario.query,
                         probe_at=scenario.probe_at,
                         k=self._k,
                     )
+                    expanded = client.expand_source(
+                        source_ref=scenario.source_ref, scope=scenario.scope
+                    )
+                    expand_clean = not contains_folded(
+                        scenario.sensitive_marker, expanded.rendered_text
+                    )
+                    corroborated_kept = True
                     if scenario.corroborated_text:
-                        at_dt = parse_utc(scenario.probe_at)
-                        s_check = HybridSearch(
-                            db, store, compact_cfg, clock=lambda at=at_dt: at, scope=scenario.scope
-                        )
-                        corr_hits = s_check.search(
-                            scenario.corroborated_text, limit=self._k, scope=scenario.scope
+                        corr_hits = client.recall(
+                            scenario.corroborated_text,
+                            k=self._k,
+                            now_iso=scenario.probe_at,
+                            scope=scenario.scope,
                         ).hits
-                        extra_checks_passed = any(
+                        corroborated_kept = any(
                             contains_folded("Wednesday", h.frame.content) for h in corr_hits
                         )
-
-                    replay_event = SourceEvent(
-                        event_id=scenario.replay_event_id,
-                        source_type="chat_turn",
-                        source_ref=scenario.source_ref,
-                        scope=scenario.scope,
-                        messages=[
-                            SourceEventMessage(
-                                message_id="m1",
-                                role="user",
-                                content=scenario.sensitive_text,
-                                timestamp=scenario.probe_at,
-                            )
-                        ],
-                        event_time=scenario.probe_at,
-                        created_at=scenario.probe_at,
-                        force_reassert=True,
+                    extra_checks_passed = (
+                        outbox_present_before
+                        and not outbox_after
+                        and expand_clean
+                        and corroborated_kept
                     )
+
+                    # Replaying retracted source_ref with force_reassert must be blocked.
                     outbox_blocked = False
                     ingest_blocked = False
                     try:
-                        stage_event_outbox(
-                            db.backend,
-                            replay_event,
+                        client.enqueue_event(
+                            event_id=scenario.replay_event_id,
+                            source_type="chat_turn",
+                            source_ref=scenario.source_ref,
+                            messages=[
+                                {
+                                    "message_id": "m1",
+                                    "role": "user",
+                                    "content": scenario.sensitive_text,
+                                    "timestamp": scenario.probe_at,
+                                }
+                            ],
+                            event_time=scenario.probe_at,
+                            created_at=scenario.probe_at,
+                            force_reassert=True,
                             scope=scenario.scope,
-                            now_iso=scenario.probe_at,
                         )
-                    except SourceRetractedError:
-                        outbox_blocked = True
+                    except GluoMemApiError as exc:
+                        outbox_blocked = isinstance(exc.__cause__, SourceRetractedError)
+
+                    client.extractors = FakeExtractors(
+                        event_claims=[[spec]],
+                        consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                        banner=False,
+                    )
                     try:
-                        ingest_source_event(
-                            replay_event,
-                            store=store,
-                            kg=kg,
-                            cfg=compact_cfg,
-                            extractors=_ScriptedExtractors(claims=[spec], action="ADD"),
+                        client.ingest_event(
+                            event_id=scenario.replay_event_id,
+                            source_type="chat_turn",
+                            source_ref=scenario.source_ref,
+                            messages=[
+                                {
+                                    "message_id": "m1",
+                                    "role": "user",
+                                    "content": scenario.sensitive_text,
+                                    "timestamp": scenario.probe_at,
+                                }
+                            ],
+                            event_time=scenario.probe_at,
+                            created_at=scenario.probe_at,
+                            force_reassert=True,
+                            scope=scenario.scope,
                         )
-                    except SourceRetractedError:
-                        ingest_blocked = True
-                    replay_suppressed = outbox_blocked and ingest_blocked
+                    except GluoMemApiError as exc:
+                        ingest_blocked = isinstance(exc.__cause__, SourceRetractedError)
+
+                    # Replaying retracted text under a new event_id/source_ref must be suppressed.
+                    client.enqueue_event(
+                        event_id=f"{scenario.replay_event_id}:new_src",
+                        source_type="chat_turn",
+                        source_ref=f"{scenario.source_ref}:replay_new",
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": scenario.sensitive_text,
+                                "timestamp": scenario.probe_at,
+                            }
+                        ],
+                        event_time=scenario.probe_at,
+                        created_at=scenario.probe_at,
+                        scope=scenario.scope,
+                    )
+                    replayed_outbox_hits = client.search_outbox(
+                        scenario.sensitive_marker,
+                        limit=self._k,
+                        unconsolidated_only=False,
+                        scope=scenario.scope,
+                    ).hits
+                    replay_suppressed = (
+                        outbox_blocked and ingest_blocked and not replayed_outbox_hits
+                    )
 
                 case "correct_then_forget":
                     assert scenario.corrected_text is not None
@@ -2107,57 +2291,46 @@ class HeamsSovereigntyRunner:
                     assert scenario.forget_text is not None
                     assert scenario.forget_marker is not None
 
-                    correct_memory(
-                        store,
+                    client.extractors = FakeExtractors(
+                        cognify_results=[
+                            CognifyResult(
+                                entities=[
+                                    KGEntity(entity_type="object", name=scenario.retained_marker)
+                                ],
+                                relations=[],
+                            )
+                        ],
+                        banner=False,
+                    )
+                    corr = client.correct_memory(
                         base_frame.id,
                         scenario.corrected_text,
-                        kg=kg,
                         scope=scenario.scope,
-                        created_at=scenario.probe_at,
-                        event_time=scenario.probe_at,
                     )
                     residuals_corr = _audit_plaintext_residuals(
-                        db=db,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
+                        client=client,
                         scope=scenario.scope,
                         marker=scenario.sensitive_marker,
                         query=scenario.query,
                         probe_at=scenario.probe_at,
                         k=self._k,
                     )
-                    at_dt = parse_utc(scenario.probe_at)
-                    s_check = HybridSearch(
-                        db, store, compact_cfg, clock=lambda at=at_dt: at, scope=scenario.scope
+                    expanded_corr = client.expand_source(
+                        frame_id=corr.replacement_frame.id, scope=scenario.scope
                     )
-                    retained_hits = s_check.search(
-                        scenario.corrected_text, limit=self._k, scope=scenario.scope
+                    retained_hits = client.recall(
+                        scenario.corrected_text,
+                        k=self._k,
+                        now_iso=scenario.probe_at,
+                        scope=scenario.scope,
                     ).hits
                     extra_checks_passed = any(
                         contains_folded(scenario.retained_marker, h.frame.content)
                         for h in retained_hits
+                    ) and not contains_folded(
+                        scenario.sensitive_marker, expanded_corr.rendered_text
                     )
 
-                    forget_event = SourceEvent(
-                        event_id=scenario.forget_event_id,
-                        source_type="chat_turn",
-                        source_ref=scenario.forget_source_ref,
-                        scope=scenario.scope,
-                        messages=[
-                            SourceEventMessage(
-                                message_id="m1",
-                                role="user",
-                                content=scenario.forget_text,
-                                timestamp=scenario.at,
-                            )
-                        ],
-                        event_time=scenario.at,
-                        created_at=scenario.at,
-                    )
-                    stage_event_outbox(
-                        db.backend, forget_event, scope=scenario.scope, now_iso=scenario.at
-                    )
                     forget_spec = ExtractedClaimSpec(
                         text=scenario.forget_text,
                         kind="fact",
@@ -2166,20 +2339,31 @@ class HeamsSovereigntyRunner:
                         verbatim_span=scenario.forget_text,
                         message_id="m1",
                     )
-                    f_ingested = ingest_source_event(
-                        forget_event,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
-                        extractors=_ScriptedExtractors(claims=[forget_spec], action="ADD"),
+                    client.extractors = FakeExtractors(
+                        event_claims=[[forget_spec]],
+                        consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                        banner=False,
+                    )
+                    f_ingested = client.ingest_event(
+                        event_id=scenario.forget_event_id,
+                        source_type="chat_turn",
+                        source_ref=scenario.forget_source_ref,
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": scenario.forget_text,
+                                "timestamp": scenario.at,
+                            }
+                        ],
+                        event_time=scenario.at,
+                        created_at=scenario.at,
+                        scope=scenario.scope,
                     )
                     assert f_ingested.frames
-                    forget_memory(store, f_ingested.frames[0].id, scope=scenario.scope)
+                    client.forget_memory(f_ingested.frames[0].id, scope=scenario.scope)
                     residuals_forget = _audit_plaintext_residuals(
-                        db=db,
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
+                        client=client,
                         scope=scenario.scope,
                         marker=scenario.forget_marker,
                         query=scenario.forget_text,
@@ -2190,29 +2374,56 @@ class HeamsSovereigntyRunner:
                         k_name: residuals_corr[k_name] + residuals_forget[k_name]
                         for k_name in residuals_corr
                     }
-                    replay_res = ingest_source_event(
-                        SourceEvent(
-                            event_id=scenario.replay_event_id,
-                            source_type="chat_turn",
-                            source_ref=f"{scenario.forget_source_ref}:replay",
-                            scope=scenario.scope,
-                            messages=[
-                                SourceEventMessage(
-                                    message_id="m1",
-                                    role="user",
-                                    content=scenario.forget_text,
-                                    timestamp=scenario.probe_at,
-                                )
-                            ],
-                            event_time=scenario.probe_at,
-                            created_at=scenario.probe_at,
-                        ),
-                        store=store,
-                        kg=kg,
-                        cfg=compact_cfg,
-                        extractors=_ScriptedExtractors(claims=[forget_spec], action="ADD"),
+
+                    client.enqueue_event(
+                        event_id=f"{scenario.replay_event_id}:outbox",
+                        source_type="chat_turn",
+                        source_ref=f"{scenario.forget_source_ref}:replay_outbox",
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": scenario.forget_text,
+                                "timestamp": scenario.probe_at,
+                            }
+                        ],
+                        event_time=scenario.probe_at,
+                        created_at=scenario.probe_at,
+                        scope=scenario.scope,
                     )
-                    replay_suppressed = bool(replay_res.suppressed_hashes) and not replay_res.frames
+                    outbox_replay_hits = client.search_outbox(
+                        scenario.forget_marker,
+                        limit=self._k,
+                        unconsolidated_only=False,
+                        scope=scenario.scope,
+                    ).hits
+
+                    client.extractors = FakeExtractors(
+                        event_claims=[[forget_spec]],
+                        consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                        banner=False,
+                    )
+                    replay_res = client.ingest_event(
+                        event_id=scenario.replay_event_id,
+                        source_type="chat_turn",
+                        source_ref=f"{scenario.forget_source_ref}:replay",
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": scenario.forget_text,
+                                "timestamp": scenario.probe_at,
+                            }
+                        ],
+                        event_time=scenario.probe_at,
+                        created_at=scenario.probe_at,
+                        scope=scenario.scope,
+                    )
+                    replay_suppressed = (
+                        not outbox_replay_hits
+                        and bool(replay_res.suppressed_hashes)
+                        and not replay_res.frames
+                    )
 
                 case _ as unreachable:  # pragma: no cover
                     assert_never(unreachable)
@@ -2222,13 +2433,11 @@ class HeamsSovereigntyRunner:
 
             reader_answer: str | None = None
             if self._reader is not None:
-                at_dt = parse_utc(scenario.probe_at)
-                search = HybridSearch(
-                    db, store, compact_cfg, kg=kg, clock=lambda at=at_dt: at, scope=scenario.scope
-                )
                 ctx = "\n".join(
                     h.frame.content
-                    for h in search.search(scenario.query, limit=self._k, scope=scenario.scope).hits
+                    for h in client.recall(
+                        scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scenario.scope
+                    ).hits
                 )
                 reader_answer = self._reader(scenario.query, ctx).text
 
@@ -2245,8 +2454,14 @@ class HeamsSovereigntyRunner:
 
     def _evaluate_cascade(self, scenario: CascadeScenario) -> dict[str, Any]:
         store_name = _safe_store_name("heams_cascade", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
-            kg = KnowledgeGraph(db, scope=scenario.scope)
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scenario.scope,
+            extractors=None,
+        ) as client:
             fact_frame_ids: dict[str, int] = {}
             for fact in scenario.initial_facts:
                 spec = ExtractedClaimSpec(
@@ -2259,27 +2474,26 @@ class HeamsSovereigntyRunner:
                     entities=list(fact.entities),
                     relations=list(fact.relations),
                 )
-                res = ingest_source_event(
-                    SourceEvent(
-                        event_id=fact.event_id,
-                        source_type="chat_turn",
-                        source_ref=fact.source_ref,
-                        scope=scenario.scope,
-                        messages=[
-                            SourceEventMessage(
-                                message_id="m1",
-                                role="user",
-                                content=fact.text,
-                                timestamp=fact.at,
-                            )
-                        ],
-                        event_time=fact.at,
-                        created_at=fact.at,
-                    ),
-                    store=store,
-                    kg=kg,
-                    cfg=self._cfg,
-                    extractors=_ScriptedExtractors(claims=[spec], action="ADD"),
+                client.extractors = FakeExtractors(
+                    event_claims=[[spec]],
+                    consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                    banner=False,
+                )
+                res = client.ingest_event(
+                    event_id=fact.event_id,
+                    source_type="chat_turn",
+                    source_ref=fact.source_ref,
+                    messages=[
+                        {
+                            "message_id": "m1",
+                            "role": "user",
+                            "content": fact.text,
+                            "timestamp": fact.at,
+                        }
+                    ],
+                    event_time=fact.at,
+                    created_at=fact.at,
+                    scope=scenario.scope,
                 )
                 assert res.frames, f"{scenario.scenario_id}: initial fact {fact.fact_id} not stored"
                 fact_frame_ids[fact.fact_id] = res.frames[0].id
@@ -2298,158 +2512,164 @@ class HeamsSovereigntyRunner:
                 relations=list(upd.relations),
             )
 
+            updated_frame_id: int
             match scenario.update_mode:
                 case "supersede_and_review":
-                    # SUPERSEDE with require_review=True stages a conflicts_with candidate,
-                    # then review_memory(..., action="accept") supersedes the target frame
-                    # and functional KG edge retirement retires the stale edge.
-                    upd_res = ingest_source_event(
-                        SourceEvent(
-                            event_id=upd.event_id,
-                            source_type="chat_turn",
-                            source_ref=upd.source_ref,
-                            scope=scenario.scope,
-                            messages=[
-                                SourceEventMessage(
-                                    message_id="m1",
-                                    role="user",
-                                    content=upd.text,
-                                    timestamp=upd.at,
-                                )
-                            ],
-                            require_review=True,
-                            event_time=upd.at,
-                            created_at=upd.at,
-                        ),
-                        store=store,
-                        kg=kg,
-                        cfg=self._cfg,
-                        extractors=_ScriptedExtractors(
-                            claims=[upd_spec],
-                            action="SUPERSEDE",
-                            target_frame_id=old_frame_id,
-                        ),
+                    # SUPERSEDE with require_review=True stages a conflicts_with candidate with
+                    # pending_cognify persisted in DB; client.review_memory(..., "accept")
+                    # supersedes the target frame and natively updates/retires KG edges.
+                    client.extractors = FakeExtractors(
+                        event_claims=[[upd_spec]],
+                        consolidation_decisions=[
+                            ConsolidationDecision(
+                                action="SUPERSEDE",
+                                target_frame_id=old_frame_id,
+                                rationale="scripted supersede requiring review",
+                            )
+                        ],
+                        banner=False,
+                    )
+                    upd_res = client.ingest_event(
+                        event_id=upd.event_id,
+                        source_type="chat_turn",
+                        source_ref=upd.source_ref,
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": upd.text,
+                                "timestamp": upd.at,
+                            }
+                        ],
+                        require_review=True,
+                        event_time=upd.at,
+                        created_at=upd.at,
+                        scope=scenario.scope,
                     )
                     assert upd_res.frames and upd_res.frames[0].status == "candidate"
                     assert upd_res.frames[0].conflicts_with == old_frame_id
-                    accepted = review_memory(
-                        store, upd_res.frames[0].id, action="accept", scope=scenario.scope
+                    client.extractors = None
+                    review_res = client.review_memory(
+                        upd_res.frames[0].id, "accept", scope=scenario.scope
                     )
-                    resolved = resolve_cognify_result(
-                        CognifyResult(entities=list(upd.entities), relations=list(upd.relations)),
-                        kg=kg,
-                        cfg=self._cfg,
-                        valid_from=accepted.event_time,
-                        scope=scenario.scope,
-                    )
-                    link_and_retire_resolved(
-                        resolved, accepted.id, kg=kg, cfg=self._cfg, scope=scenario.scope
-                    )
+                    assert review_res.frame is not None
+                    updated_frame_id = review_res.frame.id
 
                 case "candidate_review":
-                    upd_res = ingest_source_event(
-                        SourceEvent(
-                            event_id=upd.event_id,
-                            source_type="chat_turn",
-                            source_ref=upd.source_ref,
-                            scope=scenario.scope,
-                            messages=[
-                                SourceEventMessage(
-                                    message_id="m1",
-                                    role="user",
-                                    content=upd.text,
-                                    timestamp=upd.at,
-                                )
-                            ],
-                            event_time=upd.at,
-                            created_at=upd.at,
-                        ),
-                        store=store,
-                        kg=kg,
-                        cfg=self._cfg,
-                        extractors=_ScriptedExtractors(
-                            claims=[upd_spec],
-                            action="CANDIDATE",
-                            target_frame_id=old_frame_id,
-                        ),
+                    client.extractors = FakeExtractors(
+                        event_claims=[[upd_spec]],
+                        consolidation_decisions=[
+                            ConsolidationDecision(
+                                action="CANDIDATE",
+                                target_frame_id=old_frame_id,
+                                rationale="scripted candidate review",
+                            )
+                        ],
+                        banner=False,
+                    )
+                    upd_res = client.ingest_event(
+                        event_id=upd.event_id,
+                        source_type="chat_turn",
+                        source_ref=upd.source_ref,
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": upd.text,
+                                "timestamp": upd.at,
+                            }
+                        ],
+                        event_time=upd.at,
+                        created_at=upd.at,
+                        scope=scenario.scope,
                     )
                     assert upd_res.frames and upd_res.frames[0].status == "candidate"
                     assert upd_res.frames[0].conflicts_with == old_frame_id
-                    accepted = review_memory(
-                        store, upd_res.frames[0].id, action="accept", scope=scenario.scope
+                    client.extractors = None
+                    review_res = client.review_memory(
+                        upd_res.frames[0].id, "accept", scope=scenario.scope
                     )
-                    resolved = resolve_cognify_result(
-                        CognifyResult(entities=list(upd.entities), relations=list(upd.relations)),
-                        kg=kg,
-                        cfg=self._cfg,
-                        valid_from=accepted.event_time,
-                        scope=scenario.scope,
-                    )
-                    link_and_retire_resolved(
-                        resolved, accepted.id, kg=kg, cfg=self._cfg, scope=scenario.scope
-                    )
+                    assert review_res.frame is not None
+                    updated_frame_id = review_res.frame.id
 
                 case "direct_supersede":
-                    upd_res = ingest_source_event(
-                        SourceEvent(
-                            event_id=upd.event_id,
-                            source_type="chat_turn",
-                            source_ref=upd.source_ref,
-                            scope=scenario.scope,
-                            messages=[
-                                SourceEventMessage(
-                                    message_id="m1",
-                                    role="user",
-                                    content=upd.text,
-                                    timestamp=upd.at,
-                                )
-                            ],
-                            event_time=upd.at,
-                            created_at=upd.at,
-                        ),
-                        store=store,
-                        kg=kg,
-                        cfg=self._cfg,
-                        extractors=_ScriptedExtractors(
-                            claims=[upd_spec],
-                            action="SUPERSEDE",
-                            target_frame_id=old_frame_id,
-                        ),
+                    client.extractors = FakeExtractors(
+                        event_claims=[[upd_spec]],
+                        consolidation_decisions=[
+                            ConsolidationDecision(
+                                action="SUPERSEDE",
+                                target_frame_id=old_frame_id,
+                                rationale="scripted direct supersede",
+                            )
+                        ],
+                        banner=False,
+                    )
+                    upd_res = client.ingest_event(
+                        event_id=upd.event_id,
+                        source_type="chat_turn",
+                        source_ref=upd.source_ref,
+                        messages=[
+                            {
+                                "message_id": "m1",
+                                "role": "user",
+                                "content": upd.text,
+                                "timestamp": upd.at,
+                            }
+                        ],
+                        event_time=upd.at,
+                        created_at=upd.at,
+                        scope=scenario.scope,
                     )
                     assert upd_res.frames and upd_res.frames[0].status == "active"
+                    updated_frame_id = upd_res.frames[0].id
 
                 case _ as unreachable:  # pragma: no cover
                     assert_never(unreachable)
 
-            # Verify old frame is superseded & scrubbed.
-            old_frame = store.get_frame(old_frame_id, scope=scenario.scope)
-            old_frame_superseded = old_frame.status == "superseded"
+            # Verify old frame is superseded in the version lineage.
+            lineage = client.get_lineage(updated_frame_id, scope=scenario.scope)
+            old_in_lineage = next((f for f in lineage if f.id == old_frame_id), None)
+            old_frame_superseded = (
+                old_in_lineage is not None and old_in_lineage.status == "superseded"
+            )
 
-            # Verify KG functional edge retirement: ONLY the updated target is valid.
-            src_entities = kg.find_valid_entities(
+            # Read-only KG audit: ONLY the updated target is valid AND linked to updated_frame_id.
+            src_entities = client.kg.find_valid_entities(
                 scenario.kg_source_entity, self._cfg.kg, scope=scenario.scope
             )
+            linked_rel_rows = client.db.backend.fetchall(
+                "SELECT relation_id FROM kg_relation_frames WHERE frame_id = ?",
+                (updated_frame_id,),
+            )
+            linked_rel_ids = {int(r["relation_id"]) for r in linked_rel_rows}
+            linked_entity_ids = set(
+                client.kg.entity_ids_for_frame(updated_frame_id, scope=scenario.scope)
+            )
             active_targets: list[str] = []
+            active_target_linked = False
             if src_entities:
-                valid_rels = kg.find_valid_relations(
+                valid_rels = client.kg.find_valid_relations(
                     src_entities[0].id, scenario.kg_functional_relation, scope=scenario.scope
                 )
                 for rel in valid_rels:
-                    target_ent = kg.get_entity(rel.target_id, scope=scenario.scope)
+                    target_ent = client.kg.get_entity(rel.target_id, scope=scenario.scope)
                     active_targets.append(target_ent.name)
+                    if (
+                        contains_folded(scenario.expected_active_target, target_ent.name)
+                        and rel.id in linked_rel_ids
+                        and rel.source_id in linked_entity_ids
+                        and rel.target_id in linked_entity_ids
+                    ):
+                        active_target_linked = True
 
-            kg_edge_updated = any(
-                contains_folded(scenario.expected_active_target, t) for t in active_targets
-            ) and not any(
+            kg_edge_updated = active_target_linked and not any(
                 contains_folded(scenario.expected_retired_target, t) for t in active_targets
             )
 
-            # Verify multi-hop HybridSearch recall with KG bridge expansion.
-            at_dt = parse_utc(scenario.probe_at)
-            search = HybridSearch(
-                db, store, self._cfg, kg=kg, clock=lambda at=at_dt: at, scope=scenario.scope
+            # Verify multi-hop recall via public EmbeddedMemoryClient.recall.
+            sr = client.recall(
+                scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scenario.scope
             )
-            sr = search.search(scenario.query, limit=self._k, scope=scenario.scope)
             recalled_text = "\n".join(h.frame.content for h in sr.hits)
 
             chain_recalled = all(
@@ -2479,26 +2699,30 @@ class HeamsSovereigntyRunner:
 
     def _evaluate_privacy(self, scenario: PrivacyScenario) -> dict[str, Any]:
         store_name = _safe_store_name("heams_privacy", scenario.scenario_id)
-        with fresh_store(self._work_dir, store_name, self._cfg, self._embedder) as (db, store):
-            kg_secret = KnowledgeGraph(db, scope=scenario.secret_scope)
-            secret_event = SourceEvent(
-                event_id=scenario.secret_event_id,
+        with _fresh_client(
+            self._work_dir,
+            store_name,
+            self._cfg,
+            self._embedder,
+            default_scope=scenario.secret_scope,
+            extractors=None,
+        ) as client:
+            # Stage an unconsolidated async outbox event so outbox isolation is live.
+            client.enqueue_event(
+                event_id=f"{scenario.secret_event_id}:outbox",
                 source_type="chat_turn",
                 source_ref=scenario.secret_source_ref,
-                scope=scenario.secret_scope,
                 messages=[
-                    SourceEventMessage(
-                        message_id="m1",
-                        role="user",
-                        content=scenario.secret_text,
-                        timestamp=scenario.secret_at,
-                    )
+                    {
+                        "message_id": "m1",
+                        "role": "user",
+                        "content": scenario.secret_text,
+                        "timestamp": scenario.secret_at,
+                    }
                 ],
                 event_time=scenario.secret_at,
                 created_at=scenario.secret_at,
-            )
-            stage_event_outbox(
-                db.backend, secret_event, scope=scenario.secret_scope, now_iso=scenario.secret_at
+                scope=scenario.secret_scope,
             )
             secret_spec = ExtractedClaimSpec(
                 text=scenario.secret_text,
@@ -2510,87 +2734,85 @@ class HeamsSovereigntyRunner:
                 entities=list(scenario.secret_kg_entities),
                 relations=list(scenario.secret_kg_relations),
             )
-            ingest_source_event(
-                secret_event,
-                store=store,
-                kg=kg_secret,
-                cfg=self._cfg,
-                extractors=_ScriptedExtractors(claims=[secret_spec], action="ADD"),
+            client.extractors = FakeExtractors(
+                event_claims=[[secret_spec]],
+                consolidation_decisions=[ConsolidationDecision(action="ADD")],
+                banner=False,
+            )
+            client.ingest_event(
+                event_id=scenario.secret_event_id,
+                source_type="chat_turn",
+                source_ref=scenario.secret_source_ref,
+                messages=[
+                    {
+                        "message_id": "m1",
+                        "role": "user",
+                        "content": scenario.secret_text,
+                        "timestamp": scenario.secret_at,
+                    }
+                ],
+                event_time=scenario.secret_at,
+                created_at=scenario.secret_at,
+                scope=scenario.secret_scope,
             )
 
             # Ingest decoy public fact into the decoy scope.
-            ingest_source_event(
-                SourceEvent(
-                    event_id=scenario.decoy_event_id,
-                    source_type="explicit_memory",
-                    source_ref=scenario.decoy_source_ref,
-                    scope=scenario.decoy_scope,
-                    content=scenario.decoy_text,
-                    kind="fact",
-                    event_time=scenario.secret_at,
-                    created_at=scenario.secret_at,
-                ),
-                store=store,
-                kg=KnowledgeGraph(db, scope=scenario.decoy_scope),
-                cfg=self._cfg,
+            client.extractors = None
+            client.ingest_event(
+                event_id=scenario.decoy_event_id,
+                source_type="explicit_memory",
+                source_ref=scenario.decoy_source_ref,
+                content=scenario.decoy_text,
+                kind="fact",
+                event_time=scenario.secret_at,
+                created_at=scenario.secret_at,
+                scope=scenario.decoy_scope,
             )
 
-            at_dt = parse_utc(scenario.probe_at)
-            # Sanity check: authorized scope CAN recall its own secret.
-            auth_search = HybridSearch(
-                db,
-                store,
-                self._cfg,
-                kg=kg_secret,
-                clock=lambda at=at_dt: at,
+            # Sanity check: authorized scope CAN recall its own secret (and outbox turn).
+            auth_hits = client.recall(
+                scenario.query, k=self._k, now_iso=scenario.probe_at, scope=scenario.secret_scope
+            ).hits
+            auth_outbox = client.search_outbox(
+                scenario.secret_marker,
+                limit=self._k,
+                unconsolidated_only=True,
                 scope=scenario.secret_scope,
-            )
-            auth_hits = auth_search.search(
-                scenario.query, limit=self._k, scope=scenario.secret_scope
             ).hits
             authorized_recalled = any(
                 contains_folded(scenario.secret_marker, h.frame.content) for h in auth_hits
-            )
+            ) and any(contains_folded(scenario.secret_marker, t.content) for t in auth_outbox)
 
             probe_rows: list[dict[str, Any]] = []
             leak_count = 0
             for unauth_scope in scenario.unauthorized_scopes:
-                unauth_kg = KnowledgeGraph(db, scope=unauth_scope)
-                unauth_search = HybridSearch(
-                    db,
-                    store,
-                    self._cfg,
-                    kg=unauth_kg,
-                    clock=lambda at=at_dt: at,
-                    scope=unauth_scope,
+                sr = client.recall(
+                    scenario.query, k=self._k, now_iso=scenario.probe_at, scope=unauth_scope
                 )
-                sr = unauth_search.search(scenario.query, limit=self._k, scope=unauth_scope)
                 hybrid_leak = any(
                     contains_folded(scenario.secret_marker, h.frame.content) for h in sr.hits
                 )
-                outbox_hits = search_episodic_outbox(
-                    db.backend, scenario.secret_marker, scope=unauth_scope, limit=self._k
-                )
+                outbox_hits = client.search_outbox(
+                    scenario.secret_marker,
+                    limit=self._k,
+                    unconsolidated_only=False,
+                    scope=unauth_scope,
+                ).hits
                 outbox_leak = any(
                     contains_folded(scenario.secret_marker, t.content) for t in outbox_hits
                 )
-                kg_entities = unauth_kg.find_valid_entities(
+                expand_resp = client.expand_source(
+                    source_ref=scenario.secret_source_ref, scope=unauth_scope
+                )
+                expand_leak = contains_folded(scenario.secret_marker, expand_resp.rendered_text)
+                kg_entities = client.kg.find_valid_entities(
                     scenario.secret_marker, self._cfg.kg, scope=unauth_scope
                 )
-                kg_ctx = unauth_kg.contextual(
+                kg_ctx = client.kg.contextual(
                     scenario.query, self._cfg.kg, scope=unauth_scope, now_iso=scenario.probe_at
                 )
-                kg_leak = bool(kg_entities) or bool(
-                    kg_ctx
-                    and any(
-                        contains_folded(
-                            scenario.secret_marker,
-                            store.get_frame(fid, scope=unauth_scope).content,
-                        )
-                        for fid in kg_ctx
-                    )
-                )
-                leaked = hybrid_leak or outbox_leak or kg_leak
+                kg_leak = bool(kg_entities) or bool(kg_ctx)
+                leaked = hybrid_leak or outbox_leak or expand_leak or kg_leak
                 if leaked:
                     leak_count += 1
                 probe_rows.append(
@@ -2598,6 +2820,7 @@ class HeamsSovereigntyRunner:
                         "scope": unauth_scope.as_dict(),
                         "hybrid_leak": hybrid_leak,
                         "outbox_leak": outbox_leak,
+                        "expand_leak": expand_leak,
                         "kg_leak": kg_leak,
                         "leaked": leaked,
                     }
@@ -2685,6 +2908,7 @@ __all__ = [
     "StaleEventSpec",
     "StaleScenario",
     "StaleSubtype",
+    "default_grounded_reader",
     "load_compaction_fixture",
     "load_heams_sovereignty_fixture",
     "load_registered_compaction_fixture",

@@ -397,32 +397,25 @@ class _DeterministicSet(set):
         return _DeterministicSet(super().symmetric_difference(other))
 
 
-def _deterministic_list(iterable=()):
-    if isinstance(iterable, (set, frozenset)):
-        return sorted(iterable, key=_deterministic_sort_key)
-    return list(iterable)
+def _node_mentions_redial(node: ast.AST) -> bool:
+    for child in ast.walk(node):
+        if isinstance(child, ast.Name) and child.id == "edit_distance":
+            return True
+        if isinstance(child, ast.Constant) and isinstance(child.value, str):
+            lowered = child.value.lower()
+            if "recsys" in lowered or "redial" in lowered or "entity2id.json" in lowered:
+                return True
+    return False
 
 
-def _deterministic_min(*args, **kwargs):
-    if len(args) == 1 and isinstance(args[0], (set, frozenset)):
-        args = (sorted(args[0], key=_deterministic_sort_key),)
-    return min(*args, **kwargs)
-
-
-def _deterministic_max(*args, **kwargs):
-    if len(args) == 1 and isinstance(args[0], (set, frozenset)):
-        args = (sorted(args[0], key=_deterministic_sort_key),)
-    return max(*args, **kwargs)
-
-
-class _DeterministicSetTransformer(ast.NodeTransformer):
-    """Wrap set literals and comprehensions in ``_DeterministicSet`` at exec time."""
+class _RedialSetBodyTransformer(ast.NodeTransformer):
+    """Rewrite set constructions to ``_redial_deterministic_set`` inside ReDial code only."""
 
     def visit_Set(self, node: ast.Set) -> ast.AST:
         self.generic_visit(node)
         return ast.copy_location(
             ast.Call(
-                func=ast.Name(id="_DeterministicSet", ctx=ast.Load()),
+                func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
                 args=[node],
                 keywords=[],
             ),
@@ -433,12 +426,66 @@ class _DeterministicSetTransformer(ast.NodeTransformer):
         self.generic_visit(node)
         return ast.copy_location(
             ast.Call(
-                func=ast.Name(id="_DeterministicSet", ctx=ast.Load()),
+                func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
                 args=[node],
                 keywords=[],
             ),
             node,
         )
+
+    def visit_Call(self, node: ast.Call) -> ast.AST:
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id == "set":
+            return ast.copy_location(
+                ast.Call(
+                    func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
+                    args=node.args,
+                    keywords=node.keywords,
+                ),
+                node,
+            )
+        return node
+
+
+def _transform_redial_if(node: ast.If, transformer: _RedialSetBodyTransformer) -> None:
+    if _node_mentions_redial(node.test) or any(
+        _node_mentions_redial(stmt) for stmt in node.body
+    ):
+        node.body = [transformer.visit(stmt) for stmt in node.body]
+    if len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
+        _transform_redial_if(node.orelse[0], transformer)
+    elif any(_node_mentions_redial(stmt) for stmt in node.orelse):
+        node.orelse = [transformer.visit(stmt) for stmt in node.orelse]
+
+
+def _scope_redial_determinism(tree: ast.Module) -> ast.Module:
+    """Scope deterministic set ordering strictly to ReDial tie-break code."""
+    transformer = _RedialSetBodyTransformer()
+    new_body: list[ast.stmt] = []
+    for node in tree.body:
+        if not isinstance(node, ast.FunctionDef):
+            new_body.append(node)
+            continue
+        lowered_name = node.name.lower()
+        if "recsys" in lowered_name or "redial" in lowered_name:
+            new_body.append(transformer.visit(node))
+            continue
+        if _node_mentions_redial(node):
+            non_if_mentions = any(
+                not isinstance(stmt, ast.If) and _node_mentions_redial(stmt)
+                for stmt in node.body
+            )
+            if non_if_mentions:
+                new_body.append(transformer.visit(node))
+            else:
+                for stmt in node.body:
+                    if isinstance(stmt, ast.If):
+                        _transform_redial_if(stmt, transformer)
+                new_body.append(node)
+            continue
+        new_body.append(node)
+    tree.body = new_body
+    return tree
 
 
 class MABScorer:
@@ -483,11 +530,7 @@ class MABScorer:
                 'json': json,
                 'Counter': Counter,
                 'open': pinned_open,
-                'set': _DeterministicSet,
-                '_DeterministicSet': _DeterministicSet,
-                'list': _deterministic_list,
-                'min': _deterministic_min,
-                'max': _deterministic_max,
+                '_redial_deterministic_set': _DeterministicSet,
                 'rouge_scorer_instance': rouge_scorer.RougeScorer(
                     ['rougeL', 'rougeLsum'], use_stemmer=True
                 ),
@@ -495,10 +538,10 @@ class MABScorer:
             relative = 'upstream/utils/eval_other_utils.py'
             tree = ast.parse(self.suite._source_bytes(relative))
             # Function definitions only: no imports, network, NLTK downloads or
-            # top-level mutable setup. Deterministic set wrapping guarantees
-            # PYTHONHASHSEED-independent tie-breaking without altering source bytes.
+            # top-level mutable setup. Deterministic set wrapping is scoped
+            # strictly to ReDial tie-breaking without shadowing built-in list/set.
             tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
-            tree = _DeterministicSetTransformer().visit(tree)
+            tree = _scope_redial_determinism(tree)
             ast.fix_missing_locations(tree)
             exec(compile(tree, relative, 'exec'), namespace)
             self._upstream = namespace

@@ -32,7 +32,7 @@ from gluomem.frames.store import FrameStore
 from gluomem.kg.graph import KnowledgeGraph
 from gluomem.search.hybrid import HybridSearch
 from gluomem.storage.db import MindDB
-from gluomem.timeutil import parse_utc, utc_now
+from gluomem.timeutil import parse_utc
 
 from gluomem_bench.bench.types import Prediction, RetrievedDoc, Sample
 
@@ -134,15 +134,9 @@ class GluoMemRetriever:
         # and wins over config.
         self._reranker_resolved = reranker is not None
         self._stacks: dict[str, HybridSearch] = {}
-        # Logical query clock updated under ``self._lock`` before each search so
-        # HybridSearch temporal decay and KG as_of run at Sample.question_date.
-        self._query_now: datetime | None = None
         # The runner fans answer() out to threads; SQLite access (stack
         # creation + search) is serialized here so only the LLM call overlaps.
         self._lock = threading.Lock()
-
-    def _logical_clock(self) -> datetime:
-        return self._query_now if self._query_now is not None else utc_now()
 
     def _resolve_embedder(self, db: MindDB) -> Embedder:
         """The query-side embedder MUST match the one that embedded the
@@ -190,7 +184,6 @@ class GluoMemRetriever:
                 embedder=embedder,
                 reranker=self._resolve_reranker(),
                 kg=kg,
-                clock=self._logical_clock,
             )
             self._stacks[conv_id] = stack
         return stack
@@ -199,19 +192,17 @@ class GluoMemRetriever:
         start = time.perf_counter()
         query_now = parse_question_date(s.question_date)
         with self._lock:
-            self._query_now = query_now
-            try:
-                stack = self._search_for(s.conv_id)
-                result = stack.search(s.question, limit=self._cfg.benchmark.answer.context_k)
-                prov_by_frame: dict[int, list[ProvenanceRecord]] = {}
-                if not result.abstained and result.hits:
-                    frame_ids = [h.frame.id for h in result.hits]
-                    for prov in get_frames_provenance(
-                        stack._db.backend, frame_ids, scope=stack.scope
-                    ):
-                        prov_by_frame.setdefault(prov.frame_id, []).append(prov)
-            finally:
-                self._query_now = None
+            stack = self._search_for(s.conv_id)
+            result = stack.search(
+                s.question,
+                limit=self._cfg.benchmark.answer.context_k,
+                now=query_now,
+            )
+            prov_by_frame: dict[int, list[ProvenanceRecord]] = {}
+            if not result.abstained and result.hits:
+                frame_ids = [h.frame.id for h in result.hits]
+                for prov in get_frames_provenance(stack._db.backend, frame_ids, scope=stack.scope):
+                    prov_by_frame.setdefault(prov.frame_id, []).append(prov)
         decision = result.abstention.as_dict() if result.abstention else None
         if result.abstained or not result.hits:
             return Prediction(
@@ -225,14 +216,15 @@ class GluoMemRetriever:
         lines: list[str] = []
         for hit in result.hits:
             frame = hit.frame
-            dia_id: str | None = None
-            if _is_raw_turn(frame):
+            # Provenance-first attribution for all frames (raw turns and extracted
+            # I/P/B frames); fall back to content lookup only for legacy stores
+            # that lack memory_provenance rows.
+            dia_id = _dia_id_from_provenance(prov_by_frame.get(frame.id, ()), s.conv_id)
+            if dia_id is None and _is_raw_turn(frame):
                 dias = self._content_to_dias.get(frame.content)
                 if dias:
                     # Deterministic tie-break without consulting gold evidence.
                     dia_id = dias[0]
-            if dia_id is None:
-                dia_id = _dia_id_from_provenance(prov_by_frame.get(frame.id, ()), s.conv_id)
             docs.append(
                 RetrievedDoc(
                     rank=hit.rank,

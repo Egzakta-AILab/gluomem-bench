@@ -11,10 +11,14 @@ Provides benchmark, dataset ingestion, and offline tuning/ablation commands:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from gluomem.cli import _open_existing_db, _parse_override
+
+from gluomem_bench.bench.report import compare_runs
 
 if TYPE_CHECKING:
     from gluomem_bench.config import AppConfig
@@ -340,6 +344,21 @@ def _cmd_bench_replay(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_bench_compare(args: argparse.Namespace) -> int:
+    try:
+        comparison = compare_runs(args.run_dirs)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+        print(f"gluomem bench: {exc}", file=sys.stderr)
+        return 1
+    rendered = json.dumps(comparison, indent=2, sort_keys=True) + "\n"
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    return 0
+
+
 def _cmd_bench_registry(args: argparse.Namespace) -> int:  # noqa: ARG001
     import json
 
@@ -458,6 +477,21 @@ def _add_bench_parsers(sub: argparse._SubParsersAction) -> None:
 
     bench_sub.add_parser(
         "registry", help="print the benchmark registry, digests and source overlaps"
+    )
+
+    compare = bench_sub.add_parser(
+        "compare",
+        help="compare two or more bench run directories on full coverage and common intersection",
+    )
+    compare.add_argument(
+        "run_dirs",
+        nargs="+",
+        help="two or more bench run directories to compare",
+    )
+    compare.add_argument(
+        "--out",
+        default=None,
+        help="write paired comparison JSON to this file path",
     )
 
 
@@ -605,6 +639,7 @@ def _add_tune_and_ablate_parsers(sub: argparse._SubParsersAction) -> None:
 
 
 _BENCH_HANDLERS = {
+    "compare": _cmd_bench_compare,
     "replay": _cmd_bench_replay,
     "registry": _cmd_bench_registry,
     "run": _cmd_bench_run,

@@ -19,6 +19,11 @@ from gluomem_bench.bench.artifacts import sha256_file as _hash
 from gluomem_bench.bench.baselines import Bm25Retriever, FullContextRetriever, NoMemoryRetriever
 from gluomem_bench.bench.embedding_runtime import safe_failure_diagnostic
 from gluomem_bench.bench.rack import FatalRackError, RackClient
+from gluomem_bench.bench.tokenizer_policy import (
+    SUPPORTED_EVIDENCE_PACKING_MODES,
+    EvidencePackingMode,
+    pack_whole_line_prefix,
+)
 from gluomem_bench.bench.upstream_scoring import load_longmemeval_prompt, mab_substring_score
 from gluomem_bench.llm.outputs import AnswerResult
 
@@ -129,6 +134,12 @@ def verify_history(out: Path, *, expected_job=None, manifest_name="manifest.json
         inventory = manifest["artifact_sha256"]
         if not {"reader-evidence.json", "evidence-tokenizer.jsonl"} <= inventory.keys():
             raise ValueError("reader evidence inventory missing")
+        protocol_packing = protocol.get("evidence_packing_protocol")
+        if (
+            protocol_packing is not None
+            and protocol_packing not in SUPPORTED_EVIDENCE_PACKING_MODES
+        ):
+            raise ValueError("unsupported reader evidence packing protocol")
         evidence = json.loads((out / "reader-evidence.json").read_bytes())
         readers = [json.loads(line) for line in (out / "calls.jsonl").read_bytes().splitlines()
                    if line]
@@ -154,6 +165,11 @@ def verify_history(out: Path, *, expected_job=None, manifest_name="manifest.json
                     or item["kept_text"] != actual_input["evidence"]
                     or item["budget"] != protocol["evidence_token_budget"]):
                 raise ValueError("reader evidence differs from dispatched input")
+            if (
+                protocol_packing == "whole-line-bsearch-v2"
+                and item.get("packing_protocol") != "whole-line-bsearch-v2"
+            ):
+                raise ValueError("reader evidence packing protocol mismatch")
             for prefix in ("original", "kept"):
                 text = item[prefix + "_text"]
                 messages_key = json.dumps(reader_messages(item["question"], text), sort_keys=True)
@@ -194,7 +210,8 @@ def verify_history(out: Path, *, expected_job=None, manifest_name="manifest.json
 
 def run_history(*, cfg, adapter, samples, profile, out: Path, system,
                 judge_source: Path | None = None, transport=None, embedder=None,
-                outer_budget=None, evidence_token_budget=None, retriever_factory=None):
+                outer_budget=None, evidence_token_budget=None, retriever_factory=None,
+                evidence_packing_mode: EvidencePackingMode = "whole-line-linear-v1"):
     """Include cleanup and finalization in fatal accounting; never publish early."""
     accounting = {}
     try:
@@ -202,7 +219,8 @@ def run_history(*, cfg, adapter, samples, profile, out: Path, system,
                             out=out, system=system, judge_source=judge_source,
                             transport=transport, _accounting=accounting, embedder=embedder,
                             outer_budget=outer_budget, evidence_token_budget=evidence_token_budget,
-                            retriever_factory=retriever_factory)
+                            retriever_factory=retriever_factory,
+                            evidence_packing_mode=evidence_packing_mode)
     except Exception as exc:
         if accounting.get("owned"):
             budget = accounting["budget"]
@@ -235,11 +253,14 @@ def run_history(*, cfg, adapter, samples, profile, out: Path, system,
 
 def _run_history(*, cfg, adapter, samples, profile, out: Path, system,
                  judge_source: Path | None, transport, _accounting, embedder=None,
-                 outer_budget=None, evidence_token_budget=None, retriever_factory=None):
+                 outer_budget=None, evidence_token_budget=None, retriever_factory=None,
+                 evidence_packing_mode: EvidencePackingMode = "whole-line-linear-v1"):
     """One fixed history-system workload; any fatal error prevents finalization."""
     from gluomem_bench.bench.rack_trace import WorkloadBudget
 
     out = Path(out)
+    if evidence_packing_mode not in SUPPORTED_EVIDENCE_PACKING_MODES:
+        raise ValueError(f"unsupported evidence_packing_mode: {evidence_packing_mode!r}")
     if evidence_token_budget is not None and (
         type(evidence_token_budget) is not int or evidence_token_budget < 1
     ):
@@ -366,6 +387,7 @@ def _run_history(*, cfg, adapter, samples, profile, out: Path, system,
         protocol.update(evidence_token_budget=evidence_token_budget,
                         evidence_count_policy=("conservative full reader messages; "
                                                "whole-line ranked prefix"),
+                        evidence_packing_protocol=evidence_packing_mode,
                         evidence_full_context_exempt=True)
         _write(out / "protocol.json", protocol)
         evidence_client = RackClient(profile, receipt=out / "evidence-tokenizer.jsonl",
@@ -386,39 +408,24 @@ def _run_history(*, cfg, adapter, samples, profile, out: Path, system,
 
         def answer(question, context):
             if evidence_client is not None:
+                assert evidence_token_budget is not None
                 original = context
+
                 def count(text):
                     value = evidence_client.prompt_token_count(reader_messages(question, text))
                     if type(value) is not int or value < 0:
                         raise FatalRackError("invalid served evidence token count")
                     return value
-                original_tokens = count(original)
-                kept_tokens = original_tokens
-                if (system not in ("no_memory", "full_context")
-                        and original_tokens > evidence_token_budget):
-                    base_tokens = count("")
-                    if base_tokens > evidence_token_budget:
-                        raise FatalRackError(
-                            "evidence ceiling smaller than reader-message overhead"
-                        )
-                    lines = original.splitlines(keepends=True)
-                    prefix_tokens = {0: base_tokens, len(lines): original_tokens}
 
-                    def count_prefix(m: int) -> int:
-                        if m not in prefix_tokens:
-                            prefix_tokens[m] = count("".join(lines[:m]))
-                        return prefix_tokens[m]
-
-                    lo, hi = 0, len(lines)
-                    while lo + 1 < hi:
-                        mid = (lo + hi) // 2
-                        if count_prefix(mid) <= evidence_token_budget:
-                            lo = mid
-                        else:
-                            hi = mid
-                    context = "".join(lines[:lo])
-                    kept_tokens = prefix_tokens[lo]
-                reader_evidence.append({
+                context, original_tokens, kept_tokens = pack_whole_line_prefix(
+                    original,
+                    budget=evidence_token_budget,
+                    count_fn=count,
+                    mode=evidence_packing_mode,
+                    overhead_error="evidence ceiling smaller than reader-message overhead",
+                    exempt=system in ("no_memory", "full_context"),
+                )
+                evidence_row = {
                     "sample_id": sample.id, "question": question,
                     "original_text": original, "kept_text": context,
                     "original_sha256": hashlib.sha256(original.encode()).hexdigest(),
@@ -428,7 +435,10 @@ def _run_history(*, cfg, adapter, samples, profile, out: Path, system,
                     "kept_lines": len(context.splitlines()),
                     "exempt": system == "full_context", "budget": evidence_token_budget,
                     "prediction_retrieved_is_reader_evidence": False,
-                })
+                }
+                if evidence_packing_mode == "whole-line-bsearch-v2":
+                    evidence_row["packing_protocol"] = evidence_packing_mode
+                reader_evidence.append(evidence_row)
                 _write(out / "reader-evidence.json", reader_evidence)
             result = client.generate_messages("answer", reader_messages(question, context))
             return AnswerResult(text=result["text"], prompt_tokens=result["prompt_tokens"],

@@ -38,6 +38,7 @@ def _events(conv: Conversation) -> list[SourceEvent]:
             source_ref=f"beam/{conv.conv_id}/{session.index}",
             source_type="chat_turn",
             event_time=session.date_time.isoformat(),
+            created_at=session.date_time.isoformat(),
             messages=[
                 SourceEventMessage(
                     message_id=str(turn.dia_id),
@@ -224,6 +225,7 @@ def _write_meta(path: Path, meta: dict):
 def _failure_diagnostic(error, stage):
     """Bounded static categories only; validation values/messages never persist."""
     from pydantic import ValidationError
+
     from gluomem_bench.bench.embedding_runtime import safe_failure_diagnostic
 
     result = {'category': safe_failure_diagnostic(error)['type'], 'stage': stage}

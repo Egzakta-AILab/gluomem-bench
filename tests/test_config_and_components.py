@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import sqlite3
 from pathlib import Path
 
+import gluomem.extras as core_extras
 import pytest
 from gluomem.components import FakeComponentError
 from gluomem.embedding.providers import MockEmbedder, make_embedder
@@ -14,7 +16,12 @@ from pydantic import ValidationError
 from gluomem_bench import extras
 from gluomem_bench.bench.runner import _make_answer_fn, _make_judge_fns
 from gluomem_bench.cli import main
-from gluomem_bench.components import assert_ready, component_report
+from gluomem_bench.components import (
+    MIN_GLUOMEM_VERSION,
+    assert_ready,
+    check_gluomem_version,
+    component_report,
+)
 from gluomem_bench.config import AppConfig, load_config
 
 FIXTURE = str(Path(__file__).parent / "fixtures" / "locomo_tiny.json")
@@ -77,8 +84,6 @@ def test_fake_backends_require_allow_fake() -> None:
 
 def test_benchmark_component_report(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(extras, "is_available", lambda _: True)
-    import gluomem.extras as core_extras
-
     monkeypatch.setattr(core_extras, "is_available", lambda _: True)
     secret = "sk-or-very-secret-value"
     cfg = load_config(overrides={"dspy.model": "deepseek-flash"})
@@ -88,6 +93,19 @@ def test_benchmark_component_report(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "judge:haiku" in by_role
     assert report["ready"] is True
     assert_ready(cfg, env={"OPENROUTER_API_KEY": secret})
+
+
+def test_min_gluomem_version_check(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert MIN_GLUOMEM_VERSION == (0, 2, 0)
+    installed = check_gluomem_version()
+    assert installed == importlib.metadata.version("gluomem")
+
+    monkeypatch.setattr(importlib.metadata, "version", lambda pkg: "0.2.0")
+    assert check_gluomem_version() == "0.2.0"
+
+    monkeypatch.setattr(importlib.metadata, "version", lambda pkg: "0.1.0")
+    with pytest.raises(RuntimeError, match=r"gluomem>=0\.2\.0.*0\.1\.0"):
+        check_gluomem_version()
 
 
 @pytest.mark.parametrize(

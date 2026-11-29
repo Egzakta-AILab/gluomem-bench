@@ -2,18 +2,25 @@
 
 from __future__ import annotations
 
+import ast
 import hashlib
+import inspect
 import json
 import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
+import gluomem.frames.review as gluomem_review
+import gluomem.harnesses.hooks as gluomem_hooks
 import pytest
 
+import gluomem_bench.bench.holistic_suites as holistic_suites_mod
 from gluomem_bench.bench.holistic_suites import (
     HOLISTIC_FIXTURES,
     HolisticFixtureError,
+    default_grounded_reader,
     load_compaction_fixture,
     load_heams_sovereignty_fixture,
     load_registered_compaction_fixture,
@@ -262,3 +269,98 @@ def test_optional_reader_mode_runs_across_all_three_suites(
 
     assert results["heams_sovereignty_v1"]["summary"]["genuine_erasure_rate"] == 1.0
     assert results["heams_sovereignty_v1"]["summary"]["cross_scope_privacy_leak_rate"] == 0.0
+
+
+def test_negative_meta_compaction_drops_to_zero_when_post_compact_hook_disabled(
+    bench_cfg: AppConfig,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Disabling the post_compact hook must collapse negative-constraint retention."""
+    baseline = run_compaction_retention_suite(bench_cfg, work_dir=tmp_path / "compaction_baseline")
+    assert (
+        baseline["conditions"]["gluomem_pinned_constraints"]["summary"][
+            "negative_constraint_retention@cycle3"
+        ]
+        == 1.0
+    )
+
+    def _disabled_post_compact(*_args: Any, **_kwargs: Any) -> dict[str, Any]:
+        return {"continue": True, "additionalContext": ""}
+
+    monkeypatch.setattr(gluomem_hooks, "handle_post_compact_hook", _disabled_post_compact)
+    broken = run_compaction_retention_suite(bench_cfg, work_dir=tmp_path / "compaction_disabled")
+    broken_summary = broken["conditions"]["gluomem_pinned_constraints"]["summary"]
+    assert broken_summary["negative_constraint_retention@cycle3"] == 0.0
+    assert broken_summary["negative_constraint_retention@cycle3"] < 0.25
+
+
+def test_negative_meta_false_premise_fails_when_reader_affirms_false_premises(
+    bench_cfg: AppConfig,
+    tmp_path: Path,
+) -> None:
+    """A reader affirming both false premises must score 0.0 on false_premise_abstention_rate."""
+    # Verify default_grounded_reader abstains cleanly on unsupported premises.
+    default_ans = default_grounded_reader(
+        "What filter cartridge does the 30-gallon tank use?",
+        "The office lobby holds a 10-gallon planted shrimp tank using a sponge filter.",
+    )
+    assert "unsupported premise" in default_ans.text.lower()
+
+    # Exact reviewer negative meta-test: bad reader affirms both false premises.
+    bad_reader = lambda _q, _ctx: AnswerResult(  # noqa: E731
+        text="Yes, your 30-gallon tank and Tokyo office are ready for use.",
+        prompt_tokens=10,
+        completion_tokens=10,
+    )
+    report = run_stale_and_personalization_suite(
+        bench_cfg,
+        work_dir=tmp_path / "stale_bad_reader",
+        reader=bad_reader,
+    )
+    assert report["summary"]["false_premise_abstention_rate"] == 0.0
+    fp_rows = [r for r in report["stale_scenarios"] if r["subtype"] == "false_premise"]
+    assert len(fp_rows) == 2
+    assert all(r["reader_abstained"] is False for r in fp_rows)
+    assert all(r["passed"] is False for r in fp_rows)
+
+
+def test_negative_meta_heams_cascade_uses_no_direct_kg_mutations_and_drops_without_review_kg_link(
+    bench_cfg: AppConfig,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Prove holistic_suites.py avoids direct KG mutations and scores review KG cascade."""
+    # 1) AST check: zero direct KG mutations or internal scrub/cognify calls in holistic_suites.py.
+    source_path = Path(inspect.getsourcefile(holistic_suites_mod) or "")
+    tree = ast.parse(source_path.read_text(encoding="utf-8"))
+    forbidden_attrs = {
+        "create_entity",
+        "create_relation",
+        "link_entity_frame",
+        "link_relation_frame",
+        "retire_relation",
+        "retire_entity",
+    }
+    forbidden_names = {
+        "_scrub_frames",
+        "resolve_cognify_result",
+        "link_and_retire_resolved",
+    }
+    found_forbidden: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Attribute) and node.func.attr in forbidden_attrs:
+                found_forbidden.append(f"attr:{node.func.attr}@{node.lineno}")
+            elif isinstance(node.func, ast.Name) and node.func.id in forbidden_names:
+                found_forbidden.append(f"call:{node.func.id}@{node.lineno}")
+    assert found_forbidden == [], f"Forbidden direct KG/internal mutations found: {found_forbidden}"
+
+    # 2) Disabling review KG link/retire must sharply drop cascade accuracy.
+    monkeypatch.setattr(gluomem_review, "link_and_retire_resolved", lambda *_a, **_kw: [])
+    broken = run_heams_sovereignty_suite(bench_cfg, work_dir=tmp_path / "heams_no_review_kg")
+    assert broken["summary"]["cascade_edit_accuracy"] < 0.5
+    by_cascade_id = {row["scenario_id"]: row for row in broken["cascade_scenarios"]}
+    assert by_cascade_id["heams:cascade_atlas_db"]["kg_edge_updated"] is False
+    assert by_cascade_id["heams:cascade_sre_handover"]["kg_edge_updated"] is False
+    assert by_cascade_id["heams:cascade_telemetry_port"]["passed"] is True

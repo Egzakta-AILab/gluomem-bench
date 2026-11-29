@@ -10,14 +10,17 @@ table rows.
 
 from __future__ import annotations
 
+import json
+from collections import defaultdict
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from gluomem_bench.bench.types import UNREGISTERED
+from gluomem_bench.bench.metrics import qa_scores_from_records
+from gluomem_bench.bench.types import UNREGISTERED, JudgeRecord, Prediction, RetrievedDoc
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-    from gluomem_bench.bench.types import Prediction
     from gluomem_bench.config import BenchmarkCiGateConfig
 
 # Different-protocol anchors: cited, tagged, never co-tabulated.
@@ -297,4 +300,153 @@ def build_paired_comparison(
     }
 
 
-__all__ = ["build_paired_comparison", "check_gate", "render_report"]
+def _load_run_dir_for_comparison(
+    run_dir: Path,
+) -> tuple[str, list[Prediction], dict[str, float], list[str], dict[str, float]]:
+    """Load predictions, per-sample scores, sample IDs, and ingest stats from a run dir."""
+    if not run_dir.is_dir():
+        raise FileNotFoundError(f"run directory not found: {run_dir}")
+    manifest_path = run_dir / "manifest.json"
+    manifest: dict[str, Any] = (
+        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    )
+    label = str(manifest.get("retriever") or manifest.get("system") or run_dir.name)
+    sample_ids: list[str] = [str(sid) for sid in manifest.get("sample_ids", ())]
+
+    predictions: list[Prediction] = []
+    pred_scores: dict[str, float] = {}
+    predictions_path = run_dir / "predictions.jsonl"
+    if predictions_path.is_file():
+        for line in predictions_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            sid = str(row["sample_id"] if "sample_id" in row else row["sample"]["id"])
+            retrieved_raw = row.get("retrieved") or ()
+            retrieved = tuple(
+                RetrievedDoc(**d) if isinstance(d, dict) else d for d in retrieved_raw
+            )
+            predictions.append(
+                Prediction(
+                    sample_id=sid,
+                    answer=str(row.get("answer", "")),
+                    retrieved=retrieved,
+                    abstained=bool(row.get("abstained", False)),
+                    prompt_tokens=row.get("prompt_tokens"),
+                    completion_tokens=row.get("completion_tokens"),
+                    latency_ms=row.get("latency_ms"),
+                    abstention=row.get("abstention"),
+                    failure=row.get("failure"),
+                )
+            )
+            sample_ids.append(sid)
+            if isinstance(row.get("score"), (int, float)) and not isinstance(
+                row.get("score"), bool
+            ):
+                pred_scores[sid] = float(row["score"])
+
+    scores_map: dict[str, float] = {}
+    judgments_path = run_dir / "judgments.jsonl"
+    if judgments_path.is_file():
+        judgment_rows = [
+            json.loads(line)
+            for line in judgments_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        if judgment_rows and "correct" in judgment_rows[0] and "backbone" in judgment_rows[0]:
+            records = [JudgeRecord(**row) for row in judgment_rows]
+            backbones = list(
+                manifest.get("judge", {}).get("backbones") or sorted({r.backbone for r in records})
+            )
+            judge_family = str(manifest.get("judge", {}).get("family", "trio_strict"))
+            dataset_sha = str(manifest.get("dataset_sha", ""))
+            protocol = str(manifest.get("protocol", UNREGISTERED))
+            pred_ids = [p.sample_id for p in predictions] or list(
+                dict.fromkeys(r.sample_id for r in records)
+            )
+            trio, singles = qa_scores_from_records(
+                records,
+                backbones=backbones,
+                dataset_sha=dataset_sha,
+                sample_ids=pred_ids,
+                protocol=protocol,
+            )
+            if trio and judge_family == "trio_strict":
+                scores_map = {sid: float(sc.value) for sid, sc in trio.items()}
+            elif singles:
+                first_backbone = next(iter(sorted(singles)))
+                scores_map = {sid: float(sc.value) for sid, sc in singles[first_backbone].items()}
+        elif judgment_rows and "score" in judgment_rows[0]:
+            grouped: dict[str, list[float]] = defaultdict(list)
+            for row in judgment_rows:
+                grouped[str(row["sample_id"])].append(float(row["score"]))
+            scores_map = {sid: sum(vals) / len(vals) for sid, vals in grouped.items()}
+
+    if not scores_map:
+        scores_path = run_dir / "scores.json"
+        if scores_path.is_file():
+            raw_scores = json.loads(scores_path.read_text(encoding="utf-8"))
+            if isinstance(raw_scores, dict):
+                candidate = raw_scores.get("per_sample", raw_scores)
+                if isinstance(candidate, dict):
+                    scores_map = {
+                        str(k): float(v)
+                        for k, v in candidate.items()
+                        if isinstance(v, (int, float)) and not isinstance(v, bool)
+                    }
+    if not scores_map and pred_scores:
+        scores_map = pred_scores
+
+    if not predictions and not scores_map:
+        raise ValueError(f"{run_dir}: no predictions.jsonl or per-sample scores found")
+    sample_ids.extend(scores_map.keys())
+
+    ingest_stats: dict[str, float] = {}
+    usage = manifest.get("usage")
+    if isinstance(usage, dict):
+        if isinstance(usage.get("ingest_tokens"), (int, float)):
+            ingest_stats["ingest_tokens"] = float(usage["ingest_tokens"])
+        if isinstance(usage.get("ingest_latency_ms"), (int, float)):
+            ingest_stats["ingest_latency_ms"] = float(usage["ingest_latency_ms"])
+    return label, predictions, scores_map, list(dict.fromkeys(sample_ids)), ingest_stats
+
+
+def compare_runs(run_dirs: Sequence[str | Path]) -> dict[str, Any]:
+    """Load multiple bench run directories and build an intersection-paired comparison."""
+    if len(run_dirs) < 2:
+        raise ValueError("bench compare requires at least two run directories")
+    paths = [Path(d) for d in run_dirs]
+    loaded = [_load_run_dir_for_comparison(p) for p in paths]
+
+    label_counts: dict[str, int] = defaultdict(int)
+    for label, *_ in loaded:
+        label_counts[label] += 1
+
+    system_predictions: dict[str, list[Prediction]] = {}
+    system_scores: dict[str, dict[str, float]] = {}
+    ingest_stats: dict[str, dict[str, float]] = {}
+    total_samples: list[str] = []
+    run_sources: dict[str, str] = {}
+
+    for path, (label, preds, scores, sids, ingest) in zip(paths, loaded, strict=True):
+        key = label if label_counts[label] == 1 else f"{label}:{path.name}"
+        if key in system_scores:
+            key = str(path.resolve())
+        system_predictions[key] = preds
+        system_scores[key] = scores
+        if ingest:
+            ingest_stats[key] = ingest
+        total_samples.extend(sids)
+        run_sources[key] = str(path)
+
+    comparison = build_paired_comparison(
+        system_predictions,
+        system_scores,
+        total_samples=total_samples,
+        ingest_stats=ingest_stats or None,
+    )
+    comparison["run_dirs"] = run_sources
+    return comparison
+
+
+__all__ = ["build_paired_comparison", "check_gate", "compare_runs", "render_report"]

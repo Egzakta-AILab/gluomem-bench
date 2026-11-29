@@ -10,12 +10,19 @@ from typing import Any
 import pytest
 from gluomem.embedding.providers import MockEmbedder
 from gluomem.frames.store import FrameStore
+from gluomem.kg.graph import KnowledgeGraph
+from gluomem.llm.fake import NullExtractors
 from gluomem.search.hybrid import HybridSearch
 from gluomem.storage.db import MindDB
+from gluomem.write.events import _canonical_event_payload
+from gluomem.write.gate import make_scanner
 
 import gluomem_bench.bench.retriever as retriever_mod
+from gluomem_bench.bench.beam_ingest import _events as beam_events
 from gluomem_bench.bench.retriever import GluoMemRetriever, parse_question_date
+from gluomem_bench.bench.runner import ingest_per_conversation
 from gluomem_bench.bench.types import Sample
+from gluomem_bench.ingest import Conversation, Session, Turn, ingest_conversation
 from gluomem_bench.llm.extraction_eval import score_consolidation_case
 from gluomem_bench.llm.outputs import StoredCandidate
 
@@ -81,11 +88,11 @@ def test_retriever_binds_hybrid_search_clock_to_question_date(
         ],
     )
 
-    observed_clocks: list[datetime] = []
+    observed_nows: list[datetime | str | None] = []
     real_search = HybridSearch.search
 
     def spy_search(self: HybridSearch, *args: Any, **kwargs: Any) -> Any:
-        observed_clocks.append(self._clock())
+        observed_nows.append(kwargs.get("now"))
         return real_search(self, *args, **kwargs)
 
     monkeypatch.setattr(HybridSearch, "search", spy_search)
@@ -131,22 +138,160 @@ def test_retriever_binds_hybrid_search_clock_to_question_date(
     p_wall = retriever.answer(wall_sample)
 
     expected_2023 = datetime(2023, 5, 20, 14, 30, tzinfo=UTC)
-    assert observed_clocks[0] == expected_2023
-    assert observed_clocks[1] == expected_2023
-    assert observed_clocks[2].year >= 2026
+    assert observed_nows == [expected_2023, expected_2023, None]
 
     # Scores at the same logical 2023 timestamp match identically, and are
     # higher than decaying a 2023 frame against execution wall-clock time.
     assert p_lme.retrieved and p_iso.retrieved and p_wall.retrieved
     assert p_lme.retrieved[0].score == pytest.approx(p_iso.retrieved[0].score)
     assert p_lme.retrieved[0].score > p_wall.retrieved[0].score
-    # Logical clock holder resets after each answer call.
-    assert retriever._query_now is None
 
-    # Confirm HybridSearch was wired with retriever's logical clock callable.
-    stack = retriever._stacks[conv_id]
-    assert stack._clock == retriever._logical_clock
+    # Query time is passed directly via HybridSearch.search(..., now=...) without
+    # mutable clock state on the retriever.
+    assert not hasattr(retriever, "_query_now")
+    assert not hasattr(retriever, "_logical_clock")
     assert retriever_mod.parse_question_date is parse_question_date
+
+
+def test_provenance_first_attribution_and_historical_created_at_decay(
+    bench_cfg: Any, tmp_path: Path, answer_fn: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    conv_id = "conv-dup-turn"
+    duplicate_text = "Confirmed: deploy on Friday."
+    conv = Conversation(
+        conv_id=conv_id,
+        speakers=("User", "Assistant"),
+        sessions=[
+            Session(
+                index=1,
+                date_time=datetime(2023, 1, 1, 10, 0, 0),
+                turns=[Turn(speaker="User", text=duplicate_text, dia_id="s1:0")],
+            ),
+            Session(
+                index=2,
+                date_time=datetime(2023, 5, 15, 10, 0, 0),
+                turns=[Turn(speaker="User", text=duplicate_text, dia_id="s2:0")],
+            ),
+        ],
+    )
+
+    # Verify beam_ingest._events populates historical created_at without changing
+    # _canonical_event_payload hashes.
+    events = beam_events(conv)
+    assert [e.created_at for e in events] == [
+        "2023-01-01T10:00:00",
+        "2023-05-15T10:00:00",
+    ]
+    for ev in events:
+        without_created = ev.model_copy(update={"created_at": None})
+        assert _canonical_event_payload(ev) == _canonical_event_payload(without_created)
+
+    # Ingest via ingest_per_conversation with default backdate_created_at=False
+    # to verify runner enables historical backdating automatically.
+    cfg = bench_cfg.with_overrides(
+        {
+            "search.abstain.enabled": False,
+            "search.decay_halflife_days": 30.0,
+            "write.backdate_created_at": False,
+            "write.extraction_backend": "none",
+            "write.raw_turns.enabled": True,
+        }
+    )
+    assert cfg.write.backdate_created_at is False
+    embedder = MockEmbedder(dim=cfg.storage.vector_dim)
+
+    class _FakeAdapter:
+        def verify(self) -> None:
+            return None
+
+        def conversations(self) -> list[Conversation]:
+            return [conv]
+
+    monkeypatch.setattr("gluomem_bench.bench.runner.make_adapter", lambda _d, _c: _FakeAdapter())
+    db_dir = tmp_path / "stores"
+    reports = ingest_per_conversation(
+        cfg,
+        dataset="locomo",
+        db_dir=db_dir,
+        facade=NullExtractors(),
+        embedder=embedder,
+    )
+    assert len(reports) == 1
+
+    # Confirm both turns persisted their historical created_at timestamps.
+    db = MindDB(db_dir / f"{conv_id}.mind", dim=cfg.storage.vector_dim)
+    try:
+        rows = db.fetchall("SELECT gop_id, created_at FROM memory_frames ORDER BY gop_id")
+        assert [(r["gop_id"], r["created_at"]) for r in rows] == [
+            (f"{conv_id}:session:1", "2023-01-01T10:00:00"),
+            (f"{conv_id}:session:2", "2023-05-15T10:00:00"),
+        ]
+    finally:
+        db.close()
+
+    # Even when content_to_dias lists s1:0 first, historical recency decay ranks
+    # the 2023-05-15 turn #1 at question_date="2023-05-16" AND provenance-first
+    # attribution credits "s2:0" (NOT "s1:0").
+    retriever = GluoMemRetriever(
+        cfg,
+        db_dir=db_dir,
+        answer_fn=answer_fn,
+        content_to_dias={f"User: {duplicate_text}": ("s1:0", "s2:0")},
+        embedder=embedder,
+    )
+    pred = retriever.answer(
+        Sample(
+            id=f"{conv_id}:qa:0",
+            conv_id=conv_id,
+            question="Confirmed deploy on Friday",
+            gold="Friday",
+            category=1,
+            category_name="single-session-user",
+            evidence=("s2:0",),
+            question_date="2023-05-16T10:00:00Z",
+        )
+    )
+    assert len(pred.retrieved) == 2
+    assert pred.retrieved[0].dia_id == "s2:0"
+    assert pred.retrieved[1].dia_id == "s1:0"
+    assert pred.retrieved[0].score > pred.retrieved[1].score
+
+    # Also verify direct ingest_conversation with backdate_created_at=True works identically.
+    direct_dir = tmp_path / "direct"
+    direct_dir.mkdir()
+    direct_db = MindDB(direct_dir / f"{conv_id}.mind", dim=cfg.storage.vector_dim)
+    try:
+        backdated_cfg = cfg.with_overrides({"write.backdate_created_at": True})
+        ingest_conversation(
+            conv,
+            facade=NullExtractors(),
+            scanner=make_scanner(backdated_cfg),
+            store=FrameStore(direct_db, embedder=embedder, chunking=backdated_cfg.chunking),
+            kg=KnowledgeGraph(direct_db),
+            cfg=backdated_cfg,
+        )
+    finally:
+        direct_db.close()
+    direct_retriever = GluoMemRetriever(
+        cfg,
+        db_dir=direct_dir,
+        answer_fn=answer_fn,
+        content_to_dias={f"User: {duplicate_text}": ("s1:0", "s2:0")},
+        embedder=embedder,
+    )
+    direct_pred = direct_retriever.answer(
+        Sample(
+            id=f"{conv_id}:qa:1",
+            conv_id=conv_id,
+            question="Confirmed deploy on Friday",
+            gold="Friday",
+            category=1,
+            category_name="single-session-user",
+            evidence=("s2:0",),
+            question_date="2023-05-16T10:00:00Z",
+        )
+    )
+    assert direct_pred.retrieved[0].dia_id == "s2:0"
 
 
 def test_retriever_never_reads_sample_evidence(
