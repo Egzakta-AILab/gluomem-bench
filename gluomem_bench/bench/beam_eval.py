@@ -13,10 +13,14 @@ import time
 from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from gluomem_bench.bench.adapters.beam import CODE_REVISION, HF_REVISION, BeamAdapter
 from gluomem_bench.bench.baselines import Bm25Retriever, transcript
+from gluomem_bench.bench.beam_suite import (
+    score_event_ordering_calibrated,
+    score_question_aware_rubric,
+)
 from gluomem_bench.bench.rack import AnswerFormatError, RackClient
 from gluomem_bench.llm.outputs import AnswerResult
 
@@ -24,6 +28,9 @@ if TYPE_CHECKING:
     from gluomem_bench.config import AppConfig
 
 PROTOCOL = "adapted:beam_128k_rubric@v1"
+CALIBRATED_PROTOCOL = "adapted:beam_calibrated@v1"
+ScoringMode = Literal["adapted_v1", "calibrated_v1"]
+SCORING_MODES: tuple[ScoringMode, ...] = ("adapted_v1", "calibrated_v1")
 ARTIFACTS = (
     "predictions.jsonl",
     "judgments.jsonl",
@@ -81,12 +88,36 @@ def prepare_beam(parquet: Path, out: Path) -> dict:
     return manifest
 
 
-def rescore_beam(out: Path, *, check: bool = False) -> dict:
+def _protocol_for_mode(scoring_mode: ScoringMode) -> str:
+    if scoring_mode == "adapted_v1":
+        return PROTOCOL
+    if scoring_mode == "calibrated_v1":
+        return CALIBRATED_PROTOCOL
+    raise ValueError(f"unsupported BEAM scoring mode: {scoring_mode!r}")
+
+
+def rescore_beam(
+    out: Path, *, check: bool = False, scoring_mode: ScoringMode | None = None
+) -> dict:
     """No model, dataset or config access; validate coverage and artifact hashes."""
     out = Path(out)
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["protocol"] != PROTOCOL:
-        raise ValueError("unsupported BEAM scoring protocol")
+    if scoring_mode is None:
+        if manifest["protocol"] == PROTOCOL:
+            effective_mode: ScoringMode = "adapted_v1"
+        elif manifest["protocol"] == CALIBRATED_PROTOCOL:
+            effective_mode = "calibrated_v1"
+        else:
+            raise ValueError("unsupported BEAM scoring protocol")
+    else:
+        expected_protocol = _protocol_for_mode(scoring_mode)
+        if manifest["protocol"] != expected_protocol:
+            raise ValueError(
+                f"BEAM scoring protocol mismatch: manifest has {manifest['protocol']!r}, "
+                f"expected {expected_protocol!r} for scoring_mode={scoring_mode!r}"
+            )
+        effective_mode = scoring_mode
+    protocol = _protocol_for_mode(effective_mode)
     for name in ARTIFACTS:
         if _hash(out / name) != manifest["artifact_sha256"][name]:
             raise ValueError(f"artifact hash mismatch: {name}")
@@ -100,15 +131,44 @@ def rescore_beam(out: Path, *, check: bool = False) -> dict:
     ]
     if [row["sample"]["id"] for row in predictions] != manifest["sample_ids"]:
         raise ValueError("prediction coverage mismatch")
-    expected = [(p["sample"]["id"], i) for p in predictions for i in range(len(p["rubric"]))]
+    if effective_mode == "calibrated_v1":
+        expected = [
+            (p["sample"]["id"], 0)
+            if p["sample"]["category_name"] == "event_ordering"
+            else (p["sample"]["id"], i)
+            for p in predictions
+            for i in (
+                range(1)
+                if p["sample"]["category_name"] == "event_ordering"
+                else range(len(p["rubric"]))
+            )
+        ]
+    else:
+        expected = [(p["sample"]["id"], i) for p in predictions for i in range(len(p["rubric"]))]
     if [(row["sample_id"], row["nugget_index"]) for row in judgments] != expected:
         raise ValueError("judgment coverage mismatch")
     per_sample = defaultdict(list)
     lookup = {p["sample"]["id"]: p for p in predictions}
     for row in judgments:
         pred = lookup[row["sample_id"]]
+        is_cal_eo = (
+            effective_mode == "calibrated_v1"
+            and pred["sample"]["category_name"] == "event_ordering"
+        )
+        if is_cal_eo:
+            if row.get("scoring_kind") != "event_ordering_calibrated":
+                raise ValueError("invalid calibrated event_ordering judgment kind")
+            if row["rubric"] != pred["rubric"]:
+                raise ValueError("judgment rubric mismatch")
+            if type(row["score"]) not in (int, float) or not (0.0 <= float(row["score"]) <= 1.0):
+                raise ValueError("invalid calibrated event_ordering score")
+            per_sample[row["sample_id"]].append(float(row["score"]))
+            continue
         if row["rubric"] != pred["rubric"][row["nugget_index"]]:
             raise ValueError("judgment rubric mismatch")
+        if effective_mode == "calibrated_v1":
+            if row.get("probing_question") != pred["sample"]["question"]:
+                raise ValueError("question-aware rubric judgment missing probing_question binding")
         if type(row["score"]) not in (int, float) or row["score"] not in (0, 0.5, 1):
             raise ValueError("invalid nugget score")
         per_sample[row["sample_id"]].append(row["score"])
@@ -117,8 +177,8 @@ def rescore_beam(out: Path, *, check: bool = False) -> dict:
         values = per_sample[pred["sample"]["id"]]
         categories[pred["sample"]["category_name"]].append(sum(values) / len(values))
     values = [sum(v) / len(v) for v in per_sample.values()]
-    scores = {
-        "protocol": PROTOCOL,
+    scores: dict = {
+        "protocol": protocol,
         "questions": len(predictions),
         "nuggets": len(judgments),
         "rubric_question_mean": sum(values) / len(values),
@@ -128,12 +188,22 @@ def rescore_beam(out: Path, *, check: bool = False) -> dict:
         "answer_failures": sum(p["failure"] is not None for p in predictions),
         "judge_failures": sum(j["failure"] is not None for j in judgments),
     }
-    report = (
-        "# BEAM 128K adapted rubric evaluation\n\n"
-        "Not a native BEAM headline score. Event ordering is rubric compliance, not tau.\n\n"
-        f"Questions: {scores['questions']}; nuggets: {scores['nuggets']}; "
-        f"question-mean rubric compliance: {scores['rubric_question_mean']:.6f}\n"
-    )
+    if effective_mode == "calibrated_v1":
+        scores["scoring_mode"] = effective_mode
+        report = (
+            "# BEAM 128K calibrated evaluation\n\n"
+            f"Protocol: {protocol}. Event ordering uses calibrated tau_norm * f1; "
+            "rubric evaluation is question-aware.\n\n"
+            f"Questions: {scores['questions']}; judgments: {scores['nuggets']}; "
+            f"question-mean score: {scores['rubric_question_mean']:.6f}\n"
+        )
+    else:
+        report = (
+            "# BEAM 128K adapted rubric evaluation\n\n"
+            "Not a native BEAM headline score. Event ordering is rubric compliance, not tau.\n\n"
+            f"Questions: {scores['questions']}; nuggets: {scores['nuggets']}; "
+            f"question-mean rubric compliance: {scores['rubric_question_mean']:.6f}\n"
+        )
     if check:
         if json.loads((out / "scores.json").read_text(encoding="utf-8")) != scores:
             raise ValueError("scores differ from offline rescore")
@@ -154,6 +224,7 @@ def run_beam(
     limit: int | None = None,
     db_dir: Path | None = None,
     embedder=None,
+    scoring_mode: ScoringMode = "adapted_v1",
 ) -> dict:
     """Fresh run only; fatal failures preserve actual progress without a score."""
     out = Path(out)
@@ -169,6 +240,7 @@ def run_beam(
             limit=limit,
             db_dir=db_dir,
             embedder=embedder,
+            scoring_mode=scoring_mode,
         )
     except Exception as exc:
         out.mkdir(parents=True, exist_ok=True)
@@ -202,9 +274,11 @@ def _run_beam(
     limit: int | None = None,
     db_dir: Path | None = None,
     embedder=None,
+    scoring_mode: ScoringMode = "adapted_v1",
 ) -> dict:
     """Sequential runner; preserves every selected failure in the denominator."""
     started = time.perf_counter()
+    protocol = _protocol_for_mode(scoring_mode)
     client.check()
     adapter = BeamAdapter(cfg)
     adapter.verify()
@@ -318,28 +392,129 @@ def _run_beam(
                     "failure": failure,
                 },
             )
-            for index, nugget in enumerate(rubrics[sample.id]):
-                judge_failure = failure
-                verdict = {"score": 0, "reason": "answer failed"}
-                if failure is None:
-                    verdict = client.complete(
-                        "rubric",
-                        {"question": sample.question, "rubric": nugget, "prediction": answer},
-                        {
-                            "score": {"type": "number", "enum": [0, 0.5, 1]},
-                            "reason": {"type": "string"},
-                        },
+            if scoring_mode == "calibrated_v1" and sample.category_name == "event_ordering":
+                reference_events = list(rubrics[sample.id])
+                if failure is not None:
+                    eo_result = score_event_ordering_calibrated(
+                        reference_events,
+                        "",
+                        equivalent=lambda _ref, _cand: False,
+                    )
+                else:
+
+                    def _equivalent(
+                        reference_item: str,
+                        candidate_item: str,
+                        *,
+                        sample_question: str = sample.question,
+                    ) -> bool:
+                        verdict = client.complete(
+                            "rubric",
+                            {
+                                "question": sample_question,
+                                "reference_event": reference_item,
+                                "candidate_event": candidate_item,
+                            },
+                            {
+                                "equivalent": {"type": "number", "enum": [0, 1]},
+                                "reason": {"type": "string"},
+                            },
+                        )
+                        return bool(verdict["equivalent"] == 1)
+
+                    eo_result = score_event_ordering_calibrated(
+                        reference_events, answer, equivalent=_equivalent
                     )
                 _append(
                     out / "judgments.jsonl",
                     {
                         "sample_id": sample.id,
-                        "nugget_index": index,
-                        "rubric": nugget,
-                        **verdict,
-                        "failure": judge_failure,
+                        "nugget_index": 0,
+                        "rubric": reference_events,
+                        "scoring_kind": "event_ordering_calibrated",
+                        "score": float(eo_result["final_score"] or 0.0),
+                        "final_score": eo_result["final_score"],
+                        "tau_norm": eo_result["tau_norm"],
+                        "f1": eo_result["f1"],
+                        "matched_events": eo_result["matched_events"],
+                        "protocol": eo_result["protocol"],
+                        "failure": failure,
                     },
                 )
+            elif scoring_mode == "calibrated_v1":
+                nugget_verdicts: list[dict] = []
+
+                def _satisfy(
+                    probing_question: str,
+                    nugget: str,
+                    candidate_answer: str,
+                    *,
+                    sample_failure: str | None = failure,
+                    verdicts_out: list[dict] = nugget_verdicts,
+                ) -> float:
+                    if sample_failure is not None:
+                        verdict = {"score": 0, "reason": "answer failed"}
+                    else:
+                        verdict = client.complete(
+                            "rubric",
+                            {
+                                "probing_question": probing_question,
+                                "question": probing_question,
+                                "rubric": nugget,
+                                "prediction": candidate_answer,
+                            },
+                            {
+                                "score": {"type": "number", "enum": [0, 0.5, 1]},
+                                "reason": {"type": "string"},
+                            },
+                        )
+                    verdicts_out.append(verdict)
+                    return float(verdict["score"])
+
+                qa_result = score_question_aware_rubric(
+                    sample.question,
+                    list(rubrics[sample.id]),
+                    answer,
+                    satisfy=_satisfy,
+                )
+                for index, (nugget, verdict) in enumerate(
+                    zip(rubrics[sample.id], nugget_verdicts, strict=True)
+                ):
+                    _append(
+                        out / "judgments.jsonl",
+                        {
+                            "sample_id": sample.id,
+                            "nugget_index": index,
+                            "rubric": nugget,
+                            "probing_question": qa_result["probing_question"],
+                            "scoring_kind": "question_aware_rubric",
+                            **verdict,
+                            "failure": failure,
+                        },
+                    )
+            else:
+                for index, nugget in enumerate(rubrics[sample.id]):
+                    judge_failure = failure
+                    verdict = {"score": 0, "reason": "answer failed"}
+                    if failure is None:
+                        verdict = client.complete(
+                            "rubric",
+                            {"question": sample.question, "rubric": nugget, "prediction": answer},
+                            {
+                                "score": {"type": "number", "enum": [0, 0.5, 1]},
+                                "reason": {"type": "string"},
+                            },
+                        )
+                    _append(
+                        out / "judgments.jsonl",
+                        {
+                            "sample_id": sample.id,
+                            "nugget_index": index,
+                            "rubric": nugget,
+                            **verdict,
+                            "failure": judge_failure,
+                        },
+                    )
         check_workload()
     finally:
         close_engine()
@@ -363,7 +538,8 @@ def _run_beam(
     _json(
         out / "manifest.json",
         {
-            "protocol": PROTOCOL,
+            "protocol": protocol,
+            **({"scoring_mode": scoring_mode} if scoring_mode == "calibrated_v1" else {}),
             "official_result": False,
             "dataset_sha256": adapter.sha,
             "source": "Mohammadta/BEAM",
@@ -379,4 +555,4 @@ def _run_beam(
             "artifact_sha256": {name: _hash(out / name) for name in ARTIFACTS},
         },
     )
-    return rescore_beam(out)
+    return rescore_beam(out, scoring_mode=scoring_mode)

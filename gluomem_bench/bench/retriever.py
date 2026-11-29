@@ -6,8 +6,10 @@ is per-conversation and HybridSearch has no conversation scoping, so one DB
 per conversation keeps retrieval uncontaminated and matches the "one user's
 memory" semantics of the published numbers.
 
-Context lines are date-prefixed (``[event_time or created_at] content``) —
-deliberate prompt signal for the temporal question category.
+Context lines are date-prefixed: frames with an explicit ``event_time`` render
+``[event_time] content``, while undated frames render
+``[observed created_at] content`` so observation timestamps are never presented
+as event dates.
 
 Abstention: when the search abstains (or returns nothing) the retriever
 answers ``benchmark.answer.abstain_text`` WITHOUT an LLM call; usable LoCoMo
@@ -16,22 +18,26 @@ categories carry no abstention gold, so the simple policy is the honest one.
 
 from __future__ import annotations
 
+import re
 import threading
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from gluomem.embedding.providers import make_embedder
 from gluomem.embedding.reranker import make_reranker
+from gluomem.frames.provenance import ProvenanceRecord, get_frames_provenance
 from gluomem.frames.store import FrameStore
 from gluomem.kg.graph import KnowledgeGraph
 from gluomem.search.hybrid import HybridSearch
 from gluomem.storage.db import MindDB
+from gluomem.timeutil import parse_utc
 
 from gluomem_bench.bench.types import Prediction, RetrievedDoc, Sample
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
 
     from gluomem.embedding.base import Embedder
     from gluomem.embedding.reranker import Reranker
@@ -40,9 +46,65 @@ if TYPE_CHECKING:
     from gluomem_bench.bench.types import AnswerFn
     from gluomem_bench.config import AppConfig
 
+_LONGMEMEVAL_WEEKDAY_RE = re.compile(r"\s*\([A-Za-z]+\)\s*")
+
+
+def parse_question_date(raw: str | None) -> datetime | None:
+    """Parse a sample ``question_date`` into an aware UTC ``datetime``.
+
+    Supports ISO-8601 strings (via ``gluomem.timeutil.parse_utc``) as well as
+    LongMemEval ``YYYY/MM/DD (Day) HH:MM`` and ``YYYY/MM/DD`` formats. Returns
+    ``None`` when empty or unparseable.
+    """
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    try:
+        return parse_utc(text)
+    except ValueError:
+        pass
+    cleaned = _LONGMEMEVAL_WEEKDAY_RE.sub(" ", text).strip()
+    for fmt in ("%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(cleaned, fmt).replace(tzinfo=UTC)
+        except ValueError:
+            continue
+    return None
+
 
 def _is_raw_turn(frame: Frame) -> bool:
     return ":session:" in frame.gop_id and frame.source == "import"
+
+
+def _dia_id_from_provenance(records: Sequence[ProvenanceRecord], conv_id: str) -> str | None:
+    """Deterministically attribute an extracted frame to its turn/session ID.
+
+    Prefers ``message_id`` when present, otherwise extracts the session ID from
+    ``source_ref`` (stripping ``"{conv_id}:session:"`` or ``"session:"`` prefix
+    when present). Never inspects ``Sample.evidence``.
+    """
+    for prov in records:
+        if prov.message_id is not None:
+            mid = prov.message_id.strip()
+            if mid:
+                return mid
+    conv_session_prefix = f"{conv_id}:session:"
+    for prov in records:
+        ref = prov.source_ref.strip()
+        if not ref:
+            continue
+        if ref.startswith(conv_session_prefix):
+            stripped = ref[len(conv_session_prefix) :].strip()
+            if stripped:
+                return stripped
+        if ref.startswith("session:"):
+            stripped = ref[len("session:") :].strip()
+            if stripped:
+                return stripped
+        return ref
+    return None
 
 
 class GluoMemRetriever:
@@ -128,10 +190,19 @@ class GluoMemRetriever:
 
     def answer(self, s: Sample) -> Prediction:
         start = time.perf_counter()
+        query_now = parse_question_date(s.question_date)
         with self._lock:
-            result = self._search_for(s.conv_id).search(
-                s.question, limit=self._cfg.benchmark.answer.context_k
+            stack = self._search_for(s.conv_id)
+            result = stack.search(
+                s.question,
+                limit=self._cfg.benchmark.answer.context_k,
+                now=query_now,
             )
+            prov_by_frame: dict[int, list[ProvenanceRecord]] = {}
+            if not result.abstained and result.hits:
+                frame_ids = [h.frame.id for h in result.hits]
+                for prov in get_frames_provenance(stack._db.backend, frame_ids, scope=stack.scope):
+                    prov_by_frame.setdefault(prov.frame_id, []).append(prov)
         decision = result.abstention.as_dict() if result.abstention else None
         if result.abstained or not result.hits:
             return Prediction(
@@ -141,19 +212,19 @@ class GluoMemRetriever:
                 latency_ms=(time.perf_counter() - start) * 1000.0,
                 abstention=decision,
             )
-        evidence = set(s.evidence)
         docs: list[RetrievedDoc] = []
         lines: list[str] = []
         for hit in result.hits:
             frame = hit.frame
-            dia_id: str | None = None
-            if _is_raw_turn(frame):
+            # Provenance-first attribution for all frames (raw turns and extracted
+            # I/P/B frames); fall back to content lookup only for legacy stores
+            # that lack memory_provenance rows.
+            dia_id = _dia_id_from_provenance(prov_by_frame.get(frame.id, ()), s.conv_id)
+            if dia_id is None and _is_raw_turn(frame):
                 dias = self._content_to_dias.get(frame.content)
                 if dias:
-                    # Repeated statements share content; when the retrieved
-                    # text IS an evidence turn's text, credit that dia_id
-                    # (same information, deterministic tie-break).
-                    dia_id = next((d for d in dias if d in evidence), dias[0])
+                    # Deterministic tie-break without consulting gold evidence.
+                    dia_id = dias[0]
             docs.append(
                 RetrievedDoc(
                     rank=hit.rank,
@@ -163,7 +234,10 @@ class GluoMemRetriever:
                     frame_id=frame.id,
                 )
             )
-            lines.append(f"[{frame.event_time or frame.created_at}] {frame.content}")
+            if frame.event_time:
+                lines.append(f"[{frame.event_time}] {frame.content}")
+            else:
+                lines.append(f"[observed {frame.created_at}] {frame.content}")
         out = self._answer_fn(s.reader_question, "\n".join(lines))
         return Prediction(
             sample_id=s.id,
@@ -200,4 +274,4 @@ class GluoMemRetriever:
         }
 
 
-__all__ = ["GluoMemRetriever"]
+__all__ = ["GluoMemRetriever", "parse_question_date"]

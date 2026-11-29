@@ -174,7 +174,7 @@ def validate_bundle(out: Path, manifest: dict, *, expected=None, require_real=Fa
         raise ValueError("profile differs from admitted configuration")
     cfg = _json(out / "effective-config.json")
     if require_real:
-        if (cfg["components"]["allow_fake"] or cfg["dspy"]["default_model"] != "rack-qwen"
+        if (cfg["components"]["allow_fake"] or cfg["dspy"]["model"] != "rack-qwen"
                 or any(t["model"] != "rack-qwen" for t in cfg["dspy"]["tasks"].values())
                 or cfg["models"]["rack-qwen"]["provider_model"] != "openai/" + profile.model
                 or cfg["models"]["rack-qwen"]["api_base"] != profile.base_url):

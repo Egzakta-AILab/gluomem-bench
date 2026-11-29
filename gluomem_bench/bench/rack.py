@@ -16,6 +16,23 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+_TRANSIENT_HTTP_STATUSES = frozenset({429, 502, 503, 504})
+_TRANSIENT_EXCEPTIONS = (
+    httpx.TimeoutException,
+    httpx.ConnectError,
+    httpx.RemoteProtocolError,
+)
+
+
+def _is_transient_error(exc: Exception) -> bool:
+    if isinstance(exc, _TRANSIENT_EXCEPTIONS):
+        return True
+    if isinstance(exc, httpx.HTTPStatusError):
+        response = getattr(exc, "response", None)
+        return response is not None and response.status_code in _TRANSIENT_HTTP_STATUSES
+    return False
+
+
 class FatalRackError(ValueError):
     """Unsupported context, incomplete generation or invalid transport protocol."""
 
@@ -63,6 +80,8 @@ class RackProfile(BaseModel):
     max_generation_calls: int = Field(default=128, ge=1, le=16384)
     max_run_seconds: int = Field(default=900, ge=1, le=21600)
     generation_budgets: GenerationBudgets | ContextGenerationBudgets | None = None
+    transient_retries: int = Field(default=0, ge=0, le=5)
+    retry_backoff_seconds: float = Field(default=0.5, ge=0.0, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def rack_only(self):
@@ -150,14 +169,6 @@ def controlled_config(profile: RackProfile, *, data: Path, sha256: str, embedder
     from gluomem_bench.config import AppConfig, ModelEntry, _default_bench_dspy_tasks
 
     class IsolatedConfig(AppConfig):
-        def with_overrides(self, overrides):
-            # The legacy method calls global load_config(), losing this isolated
-            # instance and reintroducing ambient/commercial model defaults.
-            from gluomem.config.app_config import _deep_merge, dotted_to_nested
-
-            merged = _deep_merge(self.model_dump(mode="json"), dotted_to_nested(overrides))
-            return type(self).model_validate(merged)
-
         @classmethod
         def settings_customise_sources(
             cls, settings_cls, init_settings, env_settings, dotenv_settings, file_secret_settings
@@ -196,7 +207,7 @@ def controlled_config(profile: RackProfile, *, data: Path, sha256: str, embedder
         embedding={"model": "minilm"},
         search={"rerank": {"enabled": False, "model": "minilm"}},
         dspy={
-            "default_model": "rack-qwen",
+            "model": "rack-qwen",
             "tasks": tasks,
             "adapter": "json",
             "cache": {"disk": False},
@@ -205,7 +216,6 @@ def controlled_config(profile: RackProfile, *, data: Path, sha256: str, embedder
             "parallelism": 1,
             "max_concurrent_llm": 1,
             "conv_parallelism": 1,
-            "contradiction": {"model": "rack-qwen"},
         },
         benchmark={
             "parallelism": 1,
@@ -403,46 +413,90 @@ class RackClient:
                 # Persistence is not claimed; retain the initiating exception.
                 self._origin_receipt_failed = True
 
-    def _request(self, method: str, path: str, payload: dict | None = None):
+    def _write_receipt_row(self, row: dict[str, Any]) -> None:
+        self.receipt.parent.mkdir(parents=True, exist_ok=True)
+        with self.receipt.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        payload: dict | None = None,
+        *,
+        charge_generation: bool = False,
+    ) -> Any:
         self.check()
-        started = time.perf_counter()
         base = (
             self.profile.base_url.removesuffix("/v1")
             if path == "/tokenize"
             else self.profile.base_url
         )
-        row: dict[str, Any] = {"method": method, "url": base + path, "request": payload}
-        try:
-            timeout = self.profile.timeout_seconds
-            if self.budget is not None:
-                timeout = min(timeout, self.budget.remaining())
-            response = self._client.request(method, row["url"], json=payload, timeout=timeout)
-            row["status"] = response.status_code
+        url = base + path
+        max_retries = self.profile.transient_retries
+        stage = {
+            "/tokenize": "tokenize",
+            "/models": "discovery",
+            "/chat/completions": "generation",
+        }.get(path, "guard")
+        for attempt in range(max_retries + 1):
+            if attempt > 0:
+                self.check()
+            if charge_generation and self.budget is not None:
+                self.budget.begin_call()
+            attempt_started = time.perf_counter()
+            row: dict[str, Any] = {"method": method, "url": url, "request": payload}
+            if max_retries > 0 or attempt > 0:
+                row["attempt"] = attempt
+            if attempt > 0:
+                row["retries"] = attempt
             try:
-                row["response"] = response.json()
-            except ValueError:
-                row["response_text"] = response.text
+                timeout = self.profile.timeout_seconds
+                if self.budget is not None:
+                    timeout = min(timeout, self.budget.remaining())
+                response = self._client.request(method, url, json=payload, timeout=timeout)
+                row["status"] = response.status_code
+                try:
+                    row["response"] = response.json()
+                except ValueError:
+                    row["response_text"] = response.text
+                    response.raise_for_status()
+                    raise ValueError("rack returned a non-JSON response") from None
                 response.raise_for_status()
-                raise ValueError("rack returned a non-JSON response") from None
-            response.raise_for_status()
-            return row["response"]
-        except Exception as exc:
-            # Discovery/tokenizer failures invalidate shared admission. A single
-            # generation timeout does not establish transport-health failure.
-            if path != "/chat/completions" or isinstance(exc, httpx.ConnectError):
-                # Classify connection-health evidence here, not arbitrary errors
-                # handed to _latch by native encoders or unrelated callers.
-                exc.__dict__['shared_failure'] = True
-            stage = {'/tokenize': 'tokenize', '/models': 'discovery',
-                     '/chat/completions': 'generation'}.get(path, 'guard')
-            self._latch(exc, stage=stage)
-            row["error"] = self._failure_origin
-            raise
-        finally:
-            row["elapsed_seconds"] = time.perf_counter() - started
-            self.receipt.parent.mkdir(parents=True, exist_ok=True)
-            with self.receipt.open("a", encoding="utf-8") as stream:
-                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                row["elapsed_seconds"] = time.perf_counter() - attempt_started
+                self._write_receipt_row(row)
+                return row["response"]
+            except Exception as exc:
+                if attempt < max_retries and _is_transient_error(exc):
+                    context = getattr(self.budget, "outer_budget", None) or self.budget
+                    job = getattr(context, "job", None)
+                    job_id = getattr(job, "job_id", self.receipt.parent.name)
+                    exc.__dict__["_rack_stage"] = stage
+                    row["error"] = failure_origin(exc, job_id=job_id)
+                    row["elapsed_seconds"] = time.perf_counter() - attempt_started
+                    self._write_receipt_row(row)
+                    delay = self.profile.retry_backoff_seconds * (2**attempt)
+                    if self.budget is not None:
+                        remaining = self.budget.remaining()
+                        if delay >= remaining:
+                            if path != "/chat/completions" or isinstance(exc, httpx.ConnectError):
+                                exc.__dict__["shared_failure"] = True
+                            self._latch(exc, stage=stage)
+                            raise
+                    if delay > 0:
+                        time.sleep(delay)
+                    continue
+                # Discovery/tokenizer failures invalidate shared admission. A single
+                # generation timeout does not establish transport-health failure.
+                if path != "/chat/completions" or isinstance(exc, httpx.ConnectError):
+                    # Classify connection-health evidence here, not arbitrary errors
+                    # handed to _latch by native encoders or unrelated callers.
+                    exc.__dict__["shared_failure"] = True
+                self._latch(exc, stage=stage)
+                row["error"] = self._failure_origin
+                row["elapsed_seconds"] = time.perf_counter() - attempt_started
+                self._write_receipt_row(row)
+                raise
 
     def preflight(self):
         try:
@@ -543,9 +597,9 @@ class RackClient:
             with self.generation_lease(
                 tokens + output_budget + self.profile.schema_reserve_tokens
             ):
-                if self.budget is not None:
-                    self.budget.begin_call()
-                response = self._request("POST", "/chat/completions", payload)
+                response = self._request(
+                    "POST", "/chat/completions", payload, charge_generation=True
+                )
             self.check()
             if response.get("model") != self.profile.model:
                 raise SharedRackError("response model differs from exact rack model")
@@ -620,9 +674,7 @@ class RackClient:
         with self.generation_lease(
             tokens + output_budget + self.profile.schema_reserve_tokens
         ):
-            if self.budget is not None:
-                self.budget.begin_call()
-            response = self._request("POST", "/chat/completions", payload)
+            response = self._request("POST", "/chat/completions", payload, charge_generation=True)
         if self.budget is not None:
             self.budget.check()
         if response.get("model") != self.profile.model:

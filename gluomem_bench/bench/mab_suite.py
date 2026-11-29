@@ -22,13 +22,18 @@ The upstream MIT license is retained in the external verified snapshot.
 """
 from __future__ import annotations
 
+import ast
 import copy
 import hashlib
+import io
 import json
-from dataclasses import dataclass
-from typing import Any
-from pathlib import Path
+import os
+import re
+import string
 from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
 
 CODE_REVISION = '538026089d1a8a8eff05121d0db89b388f360eba'
 DATA_REVISION = '7ea066982b140a19337e17e60d45d4076e042faf'
@@ -339,6 +344,150 @@ def _digest(text):
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
+def _deterministic_sort_key(value: Any) -> tuple[str, Any]:
+    if isinstance(value, str):
+        return ("str", value)
+    if isinstance(value, bool):
+        return ("bool", int(value))
+    if isinstance(value, (int, float)):
+        return ("num", value)
+    if isinstance(value, tuple):
+        return ("tuple", tuple(_deterministic_sort_key(item) for item in value))
+    return (type(value).__qualname__, repr(value))
+
+
+class _DeterministicSet(set):
+    """Set subclass whose iteration order is sorted and PYTHONHASHSEED-independent."""
+
+    def __iter__(self):
+        return iter(sorted(super().__iter__(), key=_deterministic_sort_key))
+
+    def __or__(self, other):
+        return _DeterministicSet(super().__or__(other))
+
+    def __and__(self, other):
+        return _DeterministicSet(super().__and__(other))
+
+    def __sub__(self, other):
+        return _DeterministicSet(super().__sub__(other))
+
+    def __xor__(self, other):
+        return _DeterministicSet(super().__xor__(other))
+
+    def copy(self):
+        return _DeterministicSet(super().copy())
+
+    def pop(self):
+        if not self:
+            raise KeyError("pop from an empty set")
+        item = min(super().__iter__(), key=_deterministic_sort_key)
+        self.remove(item)
+        return item
+
+    def union(self, *others):
+        return _DeterministicSet(super().union(*others))
+
+    def intersection(self, *others):
+        return _DeterministicSet(super().intersection(*others))
+
+    def difference(self, *others):
+        return _DeterministicSet(super().difference(*others))
+
+    def symmetric_difference(self, other):
+        return _DeterministicSet(super().symmetric_difference(other))
+
+
+def _node_mentions_redial(node: ast.AST) -> bool:
+    for child in ast.walk(node):
+        if isinstance(child, ast.Name) and child.id == "edit_distance":
+            return True
+        if isinstance(child, ast.Constant) and isinstance(child.value, str):
+            lowered = child.value.lower()
+            if "recsys" in lowered or "redial" in lowered or "entity2id.json" in lowered:
+                return True
+    return False
+
+
+class _RedialSetBodyTransformer(ast.NodeTransformer):
+    """Rewrite set constructions to ``_redial_deterministic_set`` inside ReDial code only."""
+
+    def visit_Set(self, node: ast.Set) -> ast.AST:
+        self.generic_visit(node)
+        return ast.copy_location(
+            ast.Call(
+                func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
+                args=[node],
+                keywords=[],
+            ),
+            node,
+        )
+
+    def visit_SetComp(self, node: ast.SetComp) -> ast.AST:
+        self.generic_visit(node)
+        return ast.copy_location(
+            ast.Call(
+                func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
+                args=[node],
+                keywords=[],
+            ),
+            node,
+        )
+
+    def visit_Call(self, node: ast.Call) -> ast.AST:
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id == "set":
+            return ast.copy_location(
+                ast.Call(
+                    func=ast.Name(id="_redial_deterministic_set", ctx=ast.Load()),
+                    args=node.args,
+                    keywords=node.keywords,
+                ),
+                node,
+            )
+        return node
+
+
+def _transform_redial_if(node: ast.If, transformer: _RedialSetBodyTransformer) -> None:
+    if _node_mentions_redial(node.test) or any(
+        _node_mentions_redial(stmt) for stmt in node.body
+    ):
+        node.body = [transformer.visit(stmt) for stmt in node.body]
+    if len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
+        _transform_redial_if(node.orelse[0], transformer)
+    elif any(_node_mentions_redial(stmt) for stmt in node.orelse):
+        node.orelse = [transformer.visit(stmt) for stmt in node.orelse]
+
+
+def _scope_redial_determinism(tree: ast.Module) -> ast.Module:
+    """Scope deterministic set ordering strictly to ReDial tie-break code."""
+    transformer = _RedialSetBodyTransformer()
+    new_body: list[ast.stmt] = []
+    for node in tree.body:
+        if not isinstance(node, ast.FunctionDef):
+            new_body.append(node)
+            continue
+        lowered_name = node.name.lower()
+        if "recsys" in lowered_name or "redial" in lowered_name:
+            new_body.append(transformer.visit(node))
+            continue
+        if _node_mentions_redial(node):
+            non_if_mentions = any(
+                not isinstance(stmt, ast.If) and _node_mentions_redial(stmt)
+                for stmt in node.body
+            )
+            if non_if_mentions:
+                new_body.append(transformer.visit(node))
+            else:
+                for stmt in node.body:
+                    if isinstance(stmt, ast.If):
+                        _transform_redial_if(stmt, transformer)
+                new_body.append(node)
+            continue
+        new_body.append(node)
+    tree.body = new_body
+    return tree
+
+
 class MABScorer:
     """Execute pinned official post_process, without upstream import side effects.
 
@@ -357,11 +506,6 @@ class MABScorer:
     @property
     def upstream(self):
         if self._upstream is None:
-            import ast
-            import io
-            import os
-            import re
-            import string
             try:
                 import numpy as np
                 from editdistance import eval as edit_distance
@@ -373,16 +517,32 @@ class MABScorer:
                 expected = './processed_data/Recsys_Redial/entity2id.json'
                 if str(path).replace('\\', '/') != expected:
                     raise ValueError(f'unexpected upstream scorer open: {path}')
-                return io.StringIO(self.suite._source_bytes('entity2id.json').decode('utf-8'))
+                raw = self.suite._source_bytes('entity2id.json').decode('utf-8')
+                canonical = json.dumps(json.loads(raw), sort_keys=True, ensure_ascii=False)
+                return io.StringIO(canonical)
 
-            namespace = {'np': np, 'edit_distance': edit_distance, 'os': os, 're': re,
-                'string': string, 'json': json, 'Counter': Counter, 'open': pinned_open,
-                'rouge_scorer_instance': rouge_scorer.RougeScorer(['rougeL', 'rougeLsum'], use_stemmer=True)}
+            namespace = {
+                'np': np,
+                'edit_distance': edit_distance,
+                'os': os,
+                're': re,
+                'string': string,
+                'json': json,
+                'Counter': Counter,
+                'open': pinned_open,
+                '_redial_deterministic_set': _DeterministicSet,
+                'rouge_scorer_instance': rouge_scorer.RougeScorer(
+                    ['rougeL', 'rougeLsum'], use_stemmer=True
+                ),
+            }
             relative = 'upstream/utils/eval_other_utils.py'
             tree = ast.parse(self.suite._source_bytes(relative))
             # Function definitions only: no imports, network, NLTK downloads or
-            # top-level mutable setup. Called functions retain original bodies.
+            # top-level mutable setup. Deterministic set wrapping is scoped
+            # strictly to ReDial tie-breaking without shadowing built-in list/set.
             tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+            tree = _scope_redial_determinism(tree)
+            ast.fix_missing_locations(tree)
             exec(compile(tree, relative, 'exec'), namespace)
             self._upstream = namespace
         return self._upstream

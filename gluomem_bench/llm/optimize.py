@@ -289,13 +289,14 @@ def optimize_task(
         else load_trainset(trainset_path, task)
     )
     check_trainset(task, trainset)
+    model_ref = cfg.dspy.tasks[task].model or cfg.dspy.model
     if teleprompter_factory is None:
-        entry = cfg.models[cfg.dspy.tasks[task].model]
+        entry = cfg.models[model_ref]
         key_env = entry.api_key_env or "OPENROUTER_API_KEY"
         if not os.environ.get(key_env):
             raise RuntimeError(
                 f"optimization for task '{task}' calls the real model "
-                f"'{cfg.dspy.tasks[task].model}' and needs {key_env} set; "
+                f"'{model_ref}' and needs {key_env} set; "
                 f"export it (or pass a teleprompter_factory for dry runs)"
             )
         teleprompter_factory = _default_teleprompter_factory(cfg)
@@ -311,7 +312,7 @@ def optimize_task(
         compiled,
         cfg.dspy.artifacts.dir,
         task,
-        model_ref=cfg.dspy.tasks[task].model,
+        model_ref=model_ref,
     )
 
 

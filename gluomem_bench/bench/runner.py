@@ -119,7 +119,7 @@ def _make_answer_fn(cfg: AppConfig) -> AnswerFn:
     # Live path: preflight the key so a missing/empty env var fails here with
     # a named error instead of a provider 401 after ingest already ran.
     router = LMRouter(cfg)
-    router.assert_api_key(cfg.dspy.tasks[cfg.benchmark.answer.task].model)
+    router.assert_api_key(cfg.dspy.tasks[cfg.benchmark.answer.task].model or cfg.dspy.model)
     return Answerer(cfg, router=router)
 
 
@@ -538,7 +538,7 @@ def run_benchmark(
 
     # --- manifest ---------------------------------------------------------------
     answer_task = cfg.benchmark.answer.task
-    answer_model = cfg.dspy.tasks[answer_task].model
+    answer_model = cfg.dspy.tasks[answer_task].model or cfg.dspy.model
     answer_entry = cfg.models[answer_model]
     prompt_tokens = sum(p.prompt_tokens or 0 for p in predictions.values())
     completion_tokens = sum(p.completion_tokens or 0 for p in predictions.values())
@@ -684,11 +684,18 @@ def ingest_per_conversation(
     adapter = make_adapter(dataset, cfg)
     adapter.verify()
     db_dir.mkdir(parents=True, exist_ok=True)
-    scanner = make_scanner(cfg)
+    # Preserve historical session timestamps as created_at so recency decay
+    # reflects historical observation order rather than wall-clock ingest time.
+    eff_cfg = (
+        cfg
+        if cfg.write.backdate_created_at
+        else cfg.with_overrides({"write.backdate_created_at": True})
+    )
+    scanner = make_scanner(eff_cfg)
     # One embedder for the whole batch (loading MiniLM per conversation
     # wastes ~20s and churns memory).
     if embedder is None:
-        embedder = make_embedder(cfg)
+        embedder = make_embedder(eff_cfg)
 
     def snapshot() -> dict[str, dict[str, int]]:
         acc = getattr(facade, "usage", None)
@@ -748,12 +755,12 @@ def ingest_per_conversation(
         # snapshot per-conv in sequential mode and report tokens/cost/time at the
         # (exact) batch total otherwise.
         usage_before = None if parallel else snapshot()
-        db = MindDB(db_path, dim=cfg.storage.vector_dim)
+        db = MindDB(db_path, dim=eff_cfg.storage.vector_dim)
         try:
-            store = FrameStore(db, embedder=embedder, chunking=cfg.chunking)
+            store = FrameStore(db, embedder=embedder, chunking=eff_cfg.chunking)
             kg = KnowledgeGraph(db)
             report = ingest_conversation(
-                conv, facade=facade, scanner=scanner, store=store, kg=kg, cfg=cfg
+                conv, facade=facade, scanner=scanner, store=store, kg=kg, cfg=eff_cfg
             )
         except Exception as exc:  # noqa: BLE001 - recorded, batch continues
             failures.append(conv.conv_id)

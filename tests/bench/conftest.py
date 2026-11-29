@@ -16,6 +16,7 @@ FIXTURE = Path(__file__).parent.parent / "fixtures" / "locomo_tiny.json"
 FIXTURE_SHA = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
 
 BENCH_OVERRIDES: dict[str, object] = {
+    "dspy.model": "mock",
     "benchmark.datasets_dir": str(FIXTURE.parent),
     "benchmark.datasets.locomo.file": FIXTURE.name,
     "benchmark.datasets.locomo.sha256": FIXTURE_SHA,
@@ -48,7 +49,7 @@ def rack_profile_path(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def bench_cfg() -> AppConfig:
-    return load_config().with_overrides(dict(BENCH_OVERRIDES))
+    return load_config(overrides=dict(BENCH_OVERRIDES))
 
 
 @pytest.fixture

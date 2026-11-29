@@ -17,6 +17,11 @@ from types import SimpleNamespace
 
 from gluomem_bench.bench.error_privacy import safe_error
 from gluomem_bench.bench.rack import FatalRackError, RackClient, SharedRackError
+from gluomem_bench.bench.tokenizer_policy import (
+    SUPPORTED_EVIDENCE_PACKING_MODES,
+    EvidencePackingMode,
+    pack_whole_line_prefix,
+)
 
 PROTOCOL = 'mab-native-task-document-campaign@v1'
 FULL_MODE = 'full-campaign-v1'
@@ -33,38 +38,55 @@ def _digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def _reader_evidence(client, question, evidence, *, system_prompt, system):
+def _reader_evidence(
+    client,
+    question,
+    evidence,
+    *,
+    system_prompt,
+    system,
+    packing_mode: EvidencePackingMode = 'whole-line-linear-v1',
+):
     """Count complete reader messages; keep only a ranked whole-line prefix."""
     original = evidence
     counts = []
+
     def count(text):
         messages = _messages(question, text, system_prompt=system_prompt)
         tokens = client.prompt_token_count(messages)
         if type(tokens) is not int or tokens < 0:
             raise FatalRackError('invalid served evidence token count')
-        counts.append({'text_sha256': hashlib.sha256(text.encode()).hexdigest(),
-                       'messages_sha256': _digest(messages), 'tokens': tokens})
+        counts.append({
+            'text_sha256': hashlib.sha256(text.encode()).hexdigest(),
+            'messages_sha256': _digest(messages),
+            'tokens': tokens,
+        })
         return tokens
-    original_tokens = kept_tokens = count(original)
-    if system != 'full_context' and original_tokens > EVIDENCE_TOKEN_BUDGET:
-        evidence = ''
-        kept_tokens = count(evidence)
-        if kept_tokens > EVIDENCE_TOKEN_BUDGET:
-            raise FatalRackError('evidence ceiling smaller than complete reader-message overhead')
-        for line in original.splitlines(keepends=True):
-            tokens = count(evidence + line)
-            if tokens > EVIDENCE_TOKEN_BUDGET:
-                break
-            evidence, kept_tokens = evidence + line, tokens
-    return evidence, {
-        'original_text': original, 'kept_text': evidence,
+
+    evidence, original_tokens, kept_tokens = pack_whole_line_prefix(
+        original,
+        budget=EVIDENCE_TOKEN_BUDGET,
+        count_fn=count,
+        mode=packing_mode,
+        overhead_error='evidence ceiling smaller than complete reader-message overhead',
+        exempt=system == 'full_context',
+    )
+    receipt = {
+        'original_text': original,
+        'kept_text': evidence,
         'original_sha256': hashlib.sha256(original.encode()).hexdigest(),
         'kept_sha256': hashlib.sha256(evidence.encode()).hexdigest(),
-        'original_tokens': original_tokens, 'kept_tokens': kept_tokens,
-        'original_lines': len(original.splitlines()), 'kept_lines': len(evidence.splitlines()),
-        'budget': EVIDENCE_TOKEN_BUDGET, 'exempt': system == 'full_context',
+        'original_tokens': original_tokens,
+        'kept_tokens': kept_tokens,
+        'original_lines': len(original.splitlines()),
+        'kept_lines': len(evidence.splitlines()),
+        'budget': EVIDENCE_TOKEN_BUDGET,
+        'exempt': system == 'full_context',
         'counts': counts,
     }
+    if packing_mode == 'whole-line-bsearch-v2':
+        receipt['packing_protocol'] = packing_mode
+    return evidence, receipt
 
 
 _EXECUTION_AUTHORITY = object()
@@ -658,6 +680,7 @@ def score_prediction(scorer, case, prediction, *, client=None, judge_qualificati
 def run_history(*, suite, history_id, case_ids, cfg, profile, out, system,
                 embedder, outer_budget, authored=False, chunk_chars=4096,
                 judge_qualification=None, cognee_settings=None, cognee_admission=None,
+                evidence_packing_mode: EvidencePackingMode = 'whole-line-linear-v1',
                 _execution_authority=None):
     """Run exactly selected question occurrences, sharing ingestion/reader budget.
 
@@ -667,6 +690,8 @@ def run_history(*, suite, history_id, case_ids, cfg, profile, out, system,
     """
     if not authored and _execution_authority is not _EXECUTION_AUTHORITY:
         raise ValueError('native execution requires scoped approval through execute(spec_path, approval_path)')
+    if evidence_packing_mode not in SUPPORTED_EVIDENCE_PACKING_MODES:
+        raise ValueError(f'unsupported evidence_packing_mode: {evidence_packing_mode!r}')
     if system not in {'gluomem', 'mem0', 'cognee', 'no_memory', 'bm25', 'dense', 'hybrid', 'full_context'}:
         raise ValueError('system not admitted by MAB document seam')
     if not authored and not suite.receipt:
@@ -778,6 +803,8 @@ def run_history(*, suite, history_id, case_ids, cfg, profile, out, system,
             'top_k': cfg.benchmark.answer.context_k, 'judge_qualification': judge_qualification,
             'evidence_token_budget': EVIDENCE_TOKEN_BUDGET,
             'evidence_count_policy': 'complete reader messages; whole-line ranked prefix',
+            **({'evidence_packing_protocol': evidence_packing_mode}
+               if evidence_packing_mode == 'whole-line-bsearch-v2' else {}),
             'reader_system': reader_system, 'reader_template_agent': 'rag',
             'cognee_admission': cognee_admission,
             'reader_packaging': 'adapted JSON evidence/question; no fabricated memorize dialogue'})
@@ -831,7 +858,8 @@ def run_history(*, suite, history_id, case_ids, cfg, profile, out, system,
             def native_answer(question, original):
                 nonlocal evidence, evidence_receipt, response
                 evidence, evidence_receipt = _reader_evidence(client, question, original,
-                    system_prompt=reader_system, system=system)
+                    system_prompt=reader_system, system=system,
+                    packing_mode=evidence_packing_mode)
                 response = client.generate_messages('answer', _messages(question, evidence,
                     system_prompt=reader_system))
                 return SimpleNamespace(text=response['text'], prompt_tokens=response['prompt_tokens'],
@@ -907,7 +935,8 @@ def run_history(*, suite, history_id, case_ids, cfg, profile, out, system,
                 evidence = '\n'.join(hit.text for hit in hits)
             if system != 'cognee':
                 evidence, evidence_receipt = _reader_evidence(client, questions[case.sample.id], evidence,
-                    system_prompt=reader_system, system=system)
+                    system_prompt=reader_system, system=system,
+                    packing_mode=evidence_packing_mode)
             if system == 'full_context':
                 try:
                     client.admit_context(evidence_receipt['kept_tokens'],
@@ -1324,10 +1353,18 @@ def _verify_payload(out, result):
             self._counts.setdefault(key, []).append((messages, count))
             return count
     saved_tokenizer = SavedTokenizer()
+    protocol_packing = protocol.get('evidence_packing_protocol')
+    if protocol_packing is not None and protocol_packing not in SUPPORTED_EVIDENCE_PACKING_MODES:
+        raise ValueError('unsupported reader evidence packing protocol')
     for row in rows:
         receipt = row['evidence_receipt']
+        row_packing = receipt.get('packing_protocol')
+        if protocol_packing is not None and row_packing != protocol_packing:
+            raise ValueError('reader evidence packing protocol mismatch')
+        packing_mode = protocol_packing or row_packing or 'whole-line-linear-v1'
         kept, expected_receipt = _reader_evidence(saved_tokenizer, row['question'],
-            receipt['original_text'], system_prompt=protocol['reader_system'], system=protocol['system'])
+            receipt['original_text'], system_prompt=protocol['reader_system'],
+            system=protocol['system'], packing_mode=packing_mode)
         na = row.get('status') == 'not_applicable'
         if (receipt != expected_receipt or row['evidence'] != kept
                 or (not na and row['reader_receipt']['admitted_prompt_tokens'] != receipt['kept_tokens'])

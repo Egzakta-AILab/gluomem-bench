@@ -103,10 +103,19 @@ def retrieval_scores(
     if not s.evidence:
         return []
     gold = set(s.evidence)
+    session_gold = {g for g in gold if ":" not in g}
     out: list[Score] = []
     for k in ks:
         top = {d.dia_id for d in p.retrieved[:k] if d.dia_id is not None}
-        inter = len(top & gold)
+        matched_gold: set[str] = set()
+        for d_id in top:
+            if d_id in gold:
+                matched_gold.add(d_id)
+            elif ":" in d_id and session_gold:
+                prefix = d_id.rsplit(":", 1)[0]
+                if prefix in session_gold:
+                    matched_gold.add(prefix)
+        inter = len(matched_gold)
         out.extend(
             (
                 Score(

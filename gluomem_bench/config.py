@@ -7,9 +7,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 import dotenv
-from pydantic import BaseModel, Field, model_validator
-from pydantic_settings import BaseSettings, PydanticBaseSettingsSource
-
+from gluomem.config.app_config import (
+    _PYDANTIC_DEFAULTS as _CORE_DEFAULTS,
+)
 from gluomem.config.app_config import (
     ABSTAIN_SCORES,
     AbstainConfig,
@@ -43,6 +43,7 @@ from gluomem.config.app_config import (
     WriteConfig,
     WriteDedupConfig,
     WriteExtractionCacheConfig,
+    _deep_merge,
     _default_dspy_tasks,
     _default_models,
     _PydanticDefaultsSource,
@@ -52,6 +53,8 @@ from gluomem.config.app_config import (
 from gluomem.config.app_config import (
     AppConfig as CoreAppConfig,
 )
+from pydantic import BaseModel, Field, model_validator
+from pydantic_settings import BaseSettings, PydanticBaseSettingsSource
 
 _BENCH_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,7 +64,6 @@ def _default_bench_dspy_tasks() -> dict[str, DspyTaskConfig]:
     tasks.setdefault(
         "answer",
         DspyTaskConfig(
-            model="deepseek-flash",
             module="predict",
             temperature=0.0,
             max_tokens=1024,
@@ -70,8 +72,12 @@ def _default_bench_dspy_tasks() -> dict[str, DspyTaskConfig]:
     return tasks
 
 
-def _default_bench_dspy_config() -> DspyConfig:
-    return DspyConfig(tasks=_default_bench_dspy_tasks())
+def _default_bench_dspy_fields() -> dict[str, Any]:
+    """Materialize optional defaults without selecting a commercial model."""
+    return {
+        **_CORE_DEFAULTS["dspy"],
+        "tasks": {k: v.model_dump() for k, v in _default_bench_dspy_tasks().items()},
+    }
 
 
 class BenchmarkJudgeConfig(BaseModel):
@@ -181,7 +187,7 @@ _BENCH_PYDANTIC_DEFAULTS: dict[str, Any] = {
     "kg": KgConfig().model_dump(),
     "safety": SafetyConfig().model_dump(),
     "write": WriteConfig().model_dump(),
-    "dspy": _default_bench_dspy_config().model_dump(),
+    "dspy": _default_bench_dspy_fields(),
     "benchmark": BenchmarkConfig().model_dump(),
 }
 
@@ -189,7 +195,7 @@ _BENCH_PYDANTIC_DEFAULTS: dict[str, Any] = {
 class AppConfig(CoreAppConfig):
     """Benchmark-aware ``AppConfig`` extending Core ``gluomem.config.AppConfig``."""
 
-    dspy: DspyConfig = Field(default_factory=_default_bench_dspy_config)
+    dspy: DspyConfig = Field(...)
     benchmark: BenchmarkConfig = Field(default_factory=BenchmarkConfig)
 
     @classmethod
@@ -310,8 +316,10 @@ class AppConfig(CoreAppConfig):
 
     def with_overrides(self, overrides: dict[str, Any]) -> AppConfig:
         """Return a new validated ``AppConfig`` with dotted-key overrides on top."""
-        merged = {**self._load_overrides, **overrides}
-        return load_config(overrides=merged)
+        merged = _deep_merge(self.model_dump(mode="json"), dotted_to_nested(overrides))
+        cfg = type(self).model_validate(merged)
+        cfg._load_overrides = {**self._load_overrides, **overrides}
+        return cfg
 
 
 BenchAppConfig = AppConfig

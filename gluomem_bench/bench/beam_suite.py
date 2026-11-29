@@ -6,12 +6,19 @@ BeamAdapter supplies QA/rubric/bridge semantics; this adapter qualifies split ID
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import math
+import re
+from collections import Counter
+from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 
 from gluomem_bench.bench.adapters.beam import CATEGORIES, BeamAdapter
 from gluomem_bench.bench.adapters.locomo import DatasetError
+from gluomem_bench.ingest import Conversation, Session, Turn
 
 SPLITS = ("100K", "500K", "1M", "10M")
 HF_REVISION = "3205395e897e7318c7b094ef4e6047b9b82dbb03"
@@ -162,9 +169,6 @@ def iter_parquet_adapters(split: str, data_dir: Path, *, require_timestamps: boo
 
 def admission_receipt(split: str, data_dir: Path, *, upstream_dir: Path | None = None) -> dict:
     """Full parse coverage and chat-only input hashes, not benchmark results."""
-    from collections import Counter
-    from dataclasses import asdict
-
     spec = dataset_spec(split)
     source = upstream_source_receipt(upstream_dir) if upstream_dir is not None else None
     history_receipts = []
@@ -236,8 +240,6 @@ def admission_receipt(split: str, data_dir: Path, *, upstream_dir: Path | None =
 
 def main(argv=None):
     """python -m gluomem_bench.bench.beam_suite admit --split 10M ..."""
-    import argparse
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["admit"])
     parser.add_argument("--split", choices=SPLITS, required=True)
@@ -288,6 +290,99 @@ def scoring_gates() -> dict:
     }
 
 
+KNOWN_BEAM_REFERENCE_ANOMALIES: dict[str, dict[str, str]] = {
+    "beam-100K-9:qa:11": {
+        "reason": "plan_vs_realized_chat_mismatch",
+        "expected_in_plan": "May 22",
+        "realized_in_chat": "May 20, 2024 at 2 PM",
+    },
+    "beam-100K-13:qa:6": {
+        "reason": "ambiguous_in_session_update",
+        "earlier_state": "7 series / 4,200 pages",
+        "updated_state": "8 series / 4,800 pages",
+    },
+}
+
+_INLINE_NUMBERED_MARKER_RE = re.compile(r"(?:^|(?<=\s))(\d+)([.)])\s+")
+_LEADING_LIST_MARKER_RE = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s+")
+_INLINE_BULLET_START_RE = re.compile(r"^\s*([-*•])\s+")
+
+
+def _split_inline_numbered(line: str) -> list[str] | None:
+    matches = list(_INLINE_NUMBERED_MARKER_RE.finditer(line))
+    if len(matches) < 2:
+        return None
+    for delim in (".", ")"):
+        run: list[re.Match[str]] = []
+        expected = 1
+        for match in matches:
+            if match.group(2) != delim:
+                continue
+            if int(match.group(1)) == expected:
+                run.append(match)
+                expected += 1
+        if len(run) >= 2:
+            parts: list[str] = []
+            prefix = line[: run[0].start()].strip()
+            if prefix:
+                parts.append(prefix)
+            for idx, match in enumerate(run):
+                end = run[idx + 1].start() if idx + 1 < len(run) else len(line)
+                parts.append(line[match.start() : end].strip())
+            return parts
+    for delim in (".", ")"):
+        delim_matches = [m for m in matches if m.group(2) == delim]
+        if len(delim_matches) >= 2:
+            nums = [int(m.group(1)) for m in delim_matches]
+            if all(b > a for a, b in zip(nums, nums[1:], strict=False)):
+                parts = []
+                prefix = line[: delim_matches[0].start()].strip()
+                if prefix:
+                    parts.append(prefix)
+                for idx, match in enumerate(delim_matches):
+                    end = (
+                        delim_matches[idx + 1].start()
+                        if idx + 1 < len(delim_matches)
+                        else len(line)
+                    )
+                    parts.append(line[match.start() : end].strip())
+                return parts
+    return None
+
+
+def segment_ordered_items(answer: str) -> list[str]:
+    """Structurally split ordered/bulleted lists across single or multiple lines.
+
+    Splits inline numbered lists (``1. ... 2. ...`` or ``1) ... 2) ...``),
+    inline bullet lists (``- ... - ...`` / ``• ... • ...``), and newline-separated
+    lists, stripping leading numbering/bullets and dropping blank lines.
+    """
+    if not isinstance(answer, str):
+        raise ValueError("string answer required")
+    items: list[str] = []
+    for raw_line in answer.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        segments = _split_inline_numbered(line)
+        if segments is None:
+            bullet_start = _INLINE_BULLET_START_RE.match(line)
+            if bullet_start is not None:
+                marker = re.escape(bullet_start.group(1))
+                split_bullets = re.split(rf"\s+(?={marker}\s+)", line)
+                segments = split_bullets if len(split_bullets) >= 2 else [line]
+            elif "• " in line:
+                split_bullets = re.split(r"\s+(?=•\s+)", line)
+                segments = split_bullets if len(split_bullets) >= 2 else [line]
+            else:
+                segments = [line]
+        for segment in segments:
+            cleaned = _LEADING_LIST_MARKER_RE.sub("", segment).strip()
+            if cleaned:
+                items.append(cleaned)
+    return items
+
+
 def score_rubric(scores: list[float]) -> dict:
     """Saved nugget verdicts only; not a native BEAM judge implementation."""
     if not scores or any(type(v) not in (int, float) or v not in (0, 0.5, 1) for v in scores):
@@ -299,18 +394,52 @@ def score_rubric(scores: list[float]) -> dict:
     }
 
 
-def score_event_ordering(reference: list[str], answer: str, *, equivalent=None) -> dict:
+def score_question_aware_rubric(
+    question: str, rubric: list[str], answer: str, *, satisfy=None
+) -> dict:
+    """Evaluate rubric nuggets while supplying ``probing_question`` alongside each nugget."""
+    if satisfy is None:
+        raise RuntimeError("an explicit question-aware rubric judge is required")
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("nonempty probing question required")
+    if (
+        not isinstance(rubric, list)
+        or not rubric
+        or any(not isinstance(item, str) or not item.strip() for item in rubric)
+    ):
+        raise ValueError("nonempty string rubric nuggets required")
+    if not isinstance(answer, str):
+        raise ValueError("string answer required")
+    nugget_scores: list[float] = []
+    for nugget in rubric:
+        verdict = satisfy(question, nugget, answer)
+        if isinstance(verdict, bool):
+            nugget_scores.append(1.0 if verdict else 0.0)
+        elif type(verdict) in (int, float) and verdict in (0, 0.5, 1):
+            nugget_scores.append(float(verdict))
+        else:
+            raise ValueError("question-aware rubric judge must return bool or 0/0.5/1 number")
+    return {
+        "protocol": "adapted:beam_question_aware_rubric@v1",
+        "probing_question": question,
+        "rubric_compliance": sum(nugget_scores) / len(nugget_scores),
+        "nuggets": len(nugget_scores),
+        "nugget_scores": nugget_scores,
+    }
+
+
+def score_event_ordering(
+    reference: list[str], answer: str, *, equivalent=None, segment_items: bool = False
+) -> dict:
     """Pinned scorer's greedy alignment + objective tau-b tail.
 
     ``equivalent(reference_item, system_line) -> bool`` is an explicit semantic
     judge seam, not an implementation of the upstream LLM. No implicit exact
-    matching fallback. Newline splitting includes blank lines as upstream does.
-    Upstream NaN is retained as JSON-safe None, with defined=False (a deviation
-    in serialization, not a fabricated score). Reporting uses tau_norm, NOT the
-    scorer's F1-weighted final_score. Always adapted until judge admission.
+    matching fallback. When ``segment_items=False`` (default), newline splitting
+    includes blank lines as upstream does and ``report_metric`` remains
+    ``"tau_norm"``. Upstream NaN is retained as JSON-safe None, with
+    ``defined=False``. Always adapted until judge admission.
     """
-    import math
-
     if equivalent is None:
         raise RuntimeError("an explicit semantic equivalence judge is required")
     if (
@@ -319,9 +448,10 @@ def score_event_ordering(reference: list[str], answer: str, *, equivalent=None) 
         or not isinstance(answer, str)
     ):
         raise ValueError("nonempty string reference list and string answer required")
+    items = segment_ordered_items(answer) if segment_items else answer.split("\n")
     used = set()
     canonical = []
-    for line in answer.split("\n"):
+    for line in items:
         matched = None
         for index, item in enumerate(reference):
             if index not in used:
@@ -358,17 +488,33 @@ def score_event_ordering(reference: list[str], answer: str, *, equivalent=None) 
             concordance += (dx * dy > 0) - (dx * dy < 0)
     denominator = math.sqrt(untied_x * untied_y)
     tau_norm = (concordance / denominator + 1) / 2 if denominator else None
+    final_score = 0.0 if tp == 0 else (tau_norm * f1 if tau_norm is not None else None)
     return {
         "protocol": "adapted:beam_event_ordering_semantic_seam@v1",
         "report_metric": "tau_norm",
         "system_canonical": canonical,
+        "matched_events": tp,
         "precision": precision,
         "recall": recall,
         "f1": f1,
         "tau_norm": tau_norm,
-        "final_score": tau_norm * f1 if tau_norm is not None else None,
+        "final_score": final_score,
         "defined": tau_norm is not None,
     }
+
+
+def score_event_ordering_calibrated(reference: list[str], answer: str, *, equivalent=None) -> dict:
+    """Calibrated event ordering: structural list segmentation + ``tau_norm * f1``.
+
+    Reports ``final_score`` (which is ``0.0`` whenever zero reference events
+    match, such as ``"I don't know"`` or blank outputs) and yields identical
+    ``tau_norm`` and ``final_score`` across single-line and multi-line lists.
+    """
+    result = score_event_ordering(reference, answer, equivalent=equivalent, segment_items=True)
+    result["protocol"] = "adapted:beam_event_ordering_calibrated@v1"
+    result["report_metric"] = "final_score"
+    result["report_score"] = result["final_score"]
+    return result
 
 
 class BeamSuiteAdapter(BeamAdapter):
@@ -395,8 +541,6 @@ class BeamSuiteAdapter(BeamAdapter):
                     for batch in active[0][1]:
                         flattened.append([m for turn in batch["turns"] for m in turn])
                 batches = flattened
-            from collections import Counter
-
             counts = Counter(m["id"] for batch in batches for m in batch)
             cid = f"beam-{split}-{r['conversation_id']}"
             # Actual 1M upstream histories reset numeric IDs across batches.
@@ -428,12 +572,16 @@ class BeamSuiteAdapter(BeamAdapter):
         self.verify()
         return self.path
 
+    def load(self):
+        samples = super().load()
+        for sample in samples:
+            anomaly = KNOWN_BEAM_REFERENCE_ANOMALIES.get(sample.id)
+            meta = {"reference_anomaly": dict(anomaly)} if anomaly is not None else {}
+            object.__setattr__(sample, "metadata", meta)
+        return samples
+
     def conversations(self):
         """Carry anchors forward only; preserve changes even inside a batch."""
-        from datetime import datetime
-
-        from gluomem_bench.ingest import Conversation, Session, Turn
-
         result = []
         for r in self._raw_questions():
             cid = f"beam-{r['conversation_id']}"

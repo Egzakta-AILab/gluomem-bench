@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from gluomem_bench.bench.beam_eval import prepare_beam, rescore_beam, run_beam
+from gluomem_bench.bench.beam_eval import SCORING_MODES, prepare_beam, rescore_beam, run_beam
 from gluomem_bench.bench.rack import RackClient, RackProfile, controlled_config
 
 
@@ -23,6 +23,12 @@ def add_parsers(sub):
     rescore = commands.add_parser("rescore", help="offline artifact verification and rescore")
     rescore.add_argument("run_dir", type=Path)
     rescore.add_argument("--check", action="store_true")
+    rescore.add_argument(
+        "--scoring-mode",
+        choices=SCORING_MODES,
+        default="adapted_v1",
+        help="BEAM scoring mode (adapted_v1 or calibrated_v1)",
+    )
     run = commands.add_parser("run", help="sequential rack-only evaluation")
     run.add_argument("--data", type=Path, required=True)
     run.add_argument("--sha256", required=True)
@@ -31,6 +37,12 @@ def add_parsers(sub):
     run.add_argument("--limit", type=int, default=1, help="explicitly set for larger campaigns")
     run.add_argument("--retriever", choices=["full_context", "bm25", "gluomem"], default="bm25")
     run.add_argument("--db-dir", type=Path)
+    run.add_argument(
+        "--scoring-mode",
+        choices=SCORING_MODES,
+        default="adapted_v1",
+        help="BEAM scoring mode (adapted_v1 or calibrated_v1)",
+    )
     ingest = commands.add_parser("ingest", help="production SourceEvent extraction/consolidation")
     ingest.add_argument("--data", type=Path, required=True)
     ingest.add_argument("--sha256", required=True)
@@ -53,7 +65,7 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.beam_command == "prepare":
             result = prepare_beam(args.parquet, args.out)
         elif args.beam_command == "rescore":
-            result = rescore_beam(args.run_dir, check=args.check)
+            result = rescore_beam(args.run_dir, check=args.check, scoring_mode=args.scoring_mode)
         else:
             profile = RackProfile.model_validate_json(args.profile.read_text(encoding="utf-8"))
             cfg = controlled_config(profile, data=args.data, sha256=args.sha256)
@@ -98,6 +110,7 @@ def dispatch(args: argparse.Namespace) -> int:
                         db_dir=args.db_dir,
                         retriever=args.retriever,
                         limit=args.limit,
+                        scoring_mode=args.scoring_mode,
                     )
                 finally:
                     client.close()

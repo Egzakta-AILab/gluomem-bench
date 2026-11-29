@@ -196,8 +196,13 @@ def test_production_refuses_latched_client_before_tokenizer_or_trace(tmp_path, m
     )
     client._latch(FatalRackError("prior failure"))
     try:
-        with pytest.raises(FatalRackError, match="prior failure"):
+        with pytest.raises(FatalRackError) as exc_info:
             lm(messages=[{"role": "user", "content": "source"}])
+        origin = json.loads(str(exc_info.value))
+        assert origin["code"] == "rack-guard"
+        assert origin["error_class"] == "FatalRackError"
+        assert origin["stage"] == "guard"
+        assert "prior failure" not in str(exc_info.value)
         assert requests == provider_calls == []
         assert not trace.exists()
     finally:

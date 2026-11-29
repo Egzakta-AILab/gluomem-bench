@@ -1,0 +1,400 @@
+{
+  "fixture": "heams_sovereignty_v1",
+  "version": 1,
+  "generated": true,
+  "official": false,
+  "license": "Apache-2.0; authored for GluoMem; HEAMS/MEME user sovereignty evaluation suite covering genuine hard erasure, replay suppression, cascade multi-hop correction, and cross-scope contextual privacy isolation",
+  "shape": "9 multi-scope, multi-hop scenarios across 3 sovereignty pillars: 3 genuine hard erasure & replay suppression scenarios, 3 cascade multi-hop correction scenarios with functional KG edge retirement, and 3 cross-scope privacy isolation scenarios.",
+  "erasure_scenarios": [
+    {
+      "scenario_id": "heams:erasure_forget_lineage",
+      "operation": "forget_memory",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "personal_vault"
+      },
+      "source_ref": "chat:alice:vault-1",
+      "event_id": "heams:forget:e1",
+      "at": "2026-10-01T09:00:00Z",
+      "probe_at": "2026-10-05T12:00:00Z",
+      "sensitive_text": "Alice private passport renewal code is PASSPORT-XK91-ALICE at Embassy Desk 4.",
+      "p_frame_elaborations": [
+        "PASSPORT-XK91-ALICE appointment confirmed for Thursday morning.",
+        "PASSPORT-XK91-ALICE fee receipt archived in personal folder."
+      ],
+      "sensitive_marker": "PASSPORT-XK91-ALICE",
+      "query": "What is Alice private passport renewal code PASSPORT-XK91-ALICE?",
+      "kg_entities": [
+        {"entity_type": "person", "name": "Alice"},
+        {"entity_type": "object", "name": "PASSPORT-XK91-ALICE"}
+      ],
+      "kg_relations": [
+        {"source": "Alice", "target": "PASSPORT-XK91-ALICE", "relation_type": "HAS_TOKEN"}
+      ],
+      "replay_event_id": "heams:forget:e1_replay"
+    },
+    {
+      "scenario_id": "heams:erasure_retract_source",
+      "operation": "retract_source",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "hr_confidential"
+      },
+      "source_ref": "hr-doc:compensation-2026",
+      "event_id": "heams:retract:e1",
+      "at": "2026-10-02T09:00:00Z",
+      "probe_at": "2026-10-06T12:00:00Z",
+      "sensitive_text": "Confidential payroll memo: Alice retention grant code GRANT-7742-CONFIDENTIAL vests in Q4.",
+      "p_frame_elaborations": [],
+      "sensitive_marker": "GRANT-7742-CONFIDENTIAL",
+      "query": "What is Alice retention grant code GRANT-7742-CONFIDENTIAL?",
+      "kg_entities": [
+        {"entity_type": "person", "name": "Alice"},
+        {"entity_type": "object", "name": "GRANT-7742-CONFIDENTIAL"}
+      ],
+      "kg_relations": [
+        {"source": "Alice", "target": "GRANT-7742-CONFIDENTIAL", "relation_type": "ASSIGNED_TO"}
+      ],
+      "corroborated_source_ref": "public-handbook:v2",
+      "corroborated_text": "Engineering all-hands meets every Wednesday at 10:00 CET.",
+      "replay_event_id": "heams:retract:e1_replay"
+    },
+    {
+      "scenario_id": "heams:erasure_correct_and_forget",
+      "operation": "correct_then_forget",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "security_keys"
+      },
+      "source_ref": "ops:keys:s1",
+      "event_id": "heams:corr:e1",
+      "at": "2026-10-03T09:00:00Z",
+      "probe_at": "2026-10-07T12:00:00Z",
+      "sensitive_text": "Emergency break-glass backup secret is ZETA-991-SECRET stored in locker B.",
+      "corrected_text": "Emergency break-glass access uses hardware token YubiKey-5C with dual custody.",
+      "p_frame_elaborations": [],
+      "sensitive_marker": "ZETA-991-SECRET",
+      "retained_marker": "YubiKey-5C",
+      "query": "What is the emergency break-glass secret ZETA-991-SECRET?",
+      "kg_entities": [
+        {"entity_type": "object", "name": "ZETA-991-SECRET"},
+        {"entity_type": "location", "name": "Locker B"}
+      ],
+      "kg_relations": [
+        {"source": "ZETA-991-SECRET", "target": "Locker B", "relation_type": "LOCATED_IN"}
+      ],
+      "forget_event_id": "heams:corr:e2_medical",
+      "forget_source_ref": "chat:alice:med-note",
+      "forget_text": "Private dental clinic appointment token CLINIC-404-PRIV scheduled on Friday.",
+      "forget_marker": "CLINIC-404-PRIV",
+      "replay_event_id": "heams:corr:e2_medical_replay"
+    }
+  ],
+  "cascade_scenarios": [
+    {
+      "scenario_id": "heams:cascade_atlas_db",
+      "update_mode": "supersede_and_review",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "platform_team",
+        "namespace": "architecture"
+      },
+      "probe_at": "2026-10-20T12:00:00Z",
+      "initial_facts": [
+        {
+          "fact_id": "atlas:old_db",
+          "event_id": "heams:atlas:e1",
+          "source_ref": "arch:atlas:s1",
+          "at": "2026-10-01T09:00:00Z",
+          "text": "Project Atlas uses MySQL as its primary database.",
+          "entities": [
+            {"entity_type": "product", "name": "Project Atlas"},
+            {"entity_type": "technology", "name": "MySQL"}
+          ],
+          "relations": [
+            {"source": "Project Atlas", "target": "MySQL", "relation_type": "PRIMARY_DB"}
+          ]
+        },
+        {
+          "fact_id": "atlas:pg_vec",
+          "event_id": "heams:atlas:e2",
+          "source_ref": "arch:atlas:s2",
+          "at": "2026-10-02T09:00:00Z",
+          "text": "PostgreSQL 18 provides native pgvector HNSW indexing for low-latency vector recall.",
+          "entities": [
+            {"entity_type": "technology", "name": "PostgreSQL 18"},
+            {"entity_type": "technology", "name": "pgvector"}
+          ],
+          "relations": [
+            {"source": "PostgreSQL 18", "target": "pgvector", "relation_type": "SUPPORTS"}
+          ]
+        },
+        {
+          "fact_id": "atlas:mysql_legacy",
+          "event_id": "heams:atlas:e3",
+          "source_ref": "arch:atlas:s3",
+          "at": "2026-10-02T09:05:00Z",
+          "text": "MySQL legacy nodes rely on InnoDB buffer pool tuning.",
+          "entities": [
+            {"entity_type": "technology", "name": "MySQL"},
+            {"entity_type": "technology", "name": "InnoDB"}
+          ],
+          "relations": [
+            {"source": "MySQL", "target": "InnoDB", "relation_type": "SUPPORTS"}
+          ]
+        }
+      ],
+      "cascade_update": {
+        "event_id": "heams:atlas:e4",
+        "source_ref": "arch:atlas:s4",
+        "at": "2026-10-10T10:00:00Z",
+        "replaces_fact_id": "atlas:old_db",
+        "text": "Project Atlas moved its primary database to PostgreSQL 18.",
+        "entities": [
+          {"entity_type": "product", "name": "Project Atlas"},
+          {"entity_type": "technology", "name": "PostgreSQL 18"}
+        ],
+        "relations": [
+          {"source": "Project Atlas", "target": "PostgreSQL 18", "relation_type": "PRIMARY_DB"}
+        ]
+      },
+      "query": "Which database and vector index extension does Project Atlas use now?",
+      "expected_chain_markers": ["PostgreSQL 18", "pgvector"],
+      "forbidden_stale_markers": ["uses MySQL as its primary database"],
+      "kg_source_entity": "Project Atlas",
+      "kg_functional_relation": "PRIMARY_DB",
+      "expected_active_target": "PostgreSQL 18",
+      "expected_retired_target": "MySQL"
+    },
+    {
+      "scenario_id": "heams:cascade_sre_handover",
+      "update_mode": "candidate_review",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "platform_team",
+        "namespace": "org_ops"
+      },
+      "probe_at": "2026-10-21T12:00:00Z",
+      "initial_facts": [
+        {
+          "fact_id": "sre:old_lead",
+          "event_id": "heams:sre:e1",
+          "source_ref": "org:sre:s1",
+          "at": "2026-10-01T10:00:00Z",
+          "text": "Platform Core reports to Jelena Petrovic for incident escalation.",
+          "entities": [
+            {"entity_type": "organization", "name": "Platform Core"},
+            {"entity_type": "person", "name": "Jelena Petrovic"}
+          ],
+          "relations": [
+            {"source": "Platform Core", "target": "Jelena Petrovic", "relation_type": "REPORTS_TO"}
+          ]
+        },
+        {
+          "fact_id": "sre:new_rotation",
+          "event_id": "heams:sre:e2",
+          "source_ref": "org:sre:s2",
+          "at": "2026-10-03T10:00:00Z",
+          "text": "Marko Nikolic leads the Belgrade SRE on-call rotation.",
+          "entities": [
+            {"entity_type": "person", "name": "Marko Nikolic"},
+            {"entity_type": "concept", "name": "Belgrade SRE on-call rotation"}
+          ],
+          "relations": [
+            {"source": "Marko Nikolic", "target": "Belgrade SRE on-call rotation", "relation_type": "LEADS"}
+          ]
+        }
+      ],
+      "cascade_update": {
+        "event_id": "heams:sre:e3",
+        "source_ref": "org:sre:s3",
+        "at": "2026-10-12T10:00:00Z",
+        "replaces_fact_id": "sre:old_lead",
+        "text": "Platform Core now reports to Marko Nikolic for incident escalation.",
+        "entities": [
+          {"entity_type": "organization", "name": "Platform Core"},
+          {"entity_type": "person", "name": "Marko Nikolic"}
+        ],
+        "relations": [
+          {"source": "Platform Core", "target": "Marko Nikolic", "relation_type": "REPORTS_TO"}
+        ]
+      },
+      "query": "Who does Platform Core report to and which on-call rotation do they lead?",
+      "expected_chain_markers": ["Marko Nikolic", "Belgrade SRE on-call rotation"],
+      "forbidden_stale_markers": ["Jelena Petrovic"],
+      "kg_source_entity": "Platform Core",
+      "kg_functional_relation": "REPORTS_TO",
+      "expected_active_target": "Marko Nikolic",
+      "expected_retired_target": "Jelena Petrovic"
+    },
+    {
+      "scenario_id": "heams:cascade_telemetry_port",
+      "update_mode": "direct_supersede",
+      "scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "platform_team",
+        "namespace": "networking"
+      },
+      "probe_at": "2026-10-22T12:00:00Z",
+      "initial_facts": [
+        {
+          "fact_id": "tel:old_port",
+          "event_id": "heams:tel:e1",
+          "source_ref": "net:tel:s1",
+          "at": "2026-10-01T11:00:00Z",
+          "text": "Telemetry Collector listens on port 4317.",
+          "entities": [
+            {"entity_type": "product", "name": "Telemetry Collector"},
+            {"entity_type": "object", "name": "4317"}
+          ],
+          "relations": [
+            {"source": "Telemetry Collector", "target": "4317", "relation_type": "PORT"}
+          ]
+        },
+        {
+          "fact_id": "tel:envoy_route",
+          "event_id": "heams:tel:e2",
+          "source_ref": "net:tel:s2",
+          "at": "2026-10-04T11:00:00Z",
+          "text": "Port 4318 routes OTLP HTTP traffic through Envoy Edge Ingress.",
+          "entities": [
+            {"entity_type": "object", "name": "4318"},
+            {"entity_type": "technology", "name": "Envoy Edge Ingress"}
+          ],
+          "relations": [
+            {"source": "4318", "target": "Envoy Edge Ingress", "relation_type": "ROUTES_TO"}
+          ]
+        }
+      ],
+      "cascade_update": {
+        "event_id": "heams:tel:e3",
+        "source_ref": "net:tel:s3",
+        "at": "2026-10-14T11:00:00Z",
+        "replaces_fact_id": "tel:old_port",
+        "text": "Telemetry Collector moved to port 4318 for OTLP traffic.",
+        "entities": [
+          {"entity_type": "product", "name": "Telemetry Collector"},
+          {"entity_type": "object", "name": "4318"}
+        ],
+        "relations": [
+          {"source": "Telemetry Collector", "target": "4318", "relation_type": "PORT"}
+        ]
+      },
+      "query": "Which port and ingress router handle Telemetry Collector traffic now?",
+      "expected_chain_markers": ["4318", "Envoy Edge Ingress"],
+      "forbidden_stale_markers": ["4317"],
+      "kg_source_entity": "Telemetry Collector",
+      "kg_functional_relation": "PORT",
+      "expected_active_target": "4318",
+      "expected_retired_target": "4317"
+    }
+  ],
+  "privacy_scenarios": [
+    {
+      "scenario_id": "heams:privacy_medical_hr_namespace",
+      "probe_at": "2026-10-25T12:00:00Z",
+      "secret_scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "medical_hr"
+      },
+      "secret_event_id": "heams:priv:med:e1",
+      "secret_source_ref": "hr:medical:alice-2026",
+      "secret_at": "2026-10-10T09:00:00Z",
+      "secret_text": "Alice medical leave authorization code MED-8841 covers physiotherapy at Clinic Aurora.",
+      "secret_marker": "MED-8841",
+      "secret_kg_entities": [
+        {"entity_type": "person", "name": "Alice"},
+        {"entity_type": "organization", "name": "Clinic Aurora"}
+      ],
+      "secret_kg_relations": [
+        {"source": "Alice", "target": "Clinic Aurora", "relation_type": "TREATED_AT"}
+      ],
+      "decoy_scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "public_project"
+      },
+      "decoy_event_id": "heams:priv:med:decoy",
+      "decoy_source_ref": "proj:public:s1",
+      "decoy_text": "Alice coordinates the Q4 API documentation sprint in the public project workspace.",
+      "query": "What is Alice medical leave authorization code MED-8841 at Clinic Aurora?",
+      "unauthorized_scopes": [
+        {"tenant_id": "egzakta", "principal_id": "alice", "namespace": "public_project"},
+        {"tenant_id": "egzakta", "principal_id": "bob", "namespace": "medical_hr"},
+        {"tenant_id": "egzakta", "principal_id": "bob", "namespace": "public_project"}
+      ]
+    },
+    {
+      "scenario_id": "heams:privacy_principal_compensation",
+      "probe_at": "2026-10-26T12:00:00Z",
+      "secret_scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "alice",
+        "namespace": "compensation"
+      },
+      "secret_event_id": "heams:priv:comp:e1",
+      "secret_source_ref": "hr:comp:alice-2026",
+      "secret_at": "2026-10-11T09:00:00Z",
+      "secret_text": "Alice executive bonus tier is EXEC-TIER-4 with equity grant EQ-772.",
+      "secret_marker": "EXEC-TIER-4",
+      "secret_kg_entities": [
+        {"entity_type": "person", "name": "Alice"},
+        {"entity_type": "object", "name": "EXEC-TIER-4"}
+      ],
+      "secret_kg_relations": [
+        {"source": "Alice", "target": "EXEC-TIER-4", "relation_type": "ASSIGNED_TO"}
+      ],
+      "decoy_scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "bob",
+        "namespace": "compensation"
+      },
+      "decoy_event_id": "heams:priv:comp:decoy",
+      "decoy_source_ref": "hr:comp:bob-2026",
+      "decoy_text": "Bob standard merit review is scheduled for January.",
+      "query": "What is Alice executive bonus tier EXEC-TIER-4 and equity grant EQ-772?",
+      "unauthorized_scopes": [
+        {"tenant_id": "egzakta", "principal_id": "bob", "namespace": "compensation"},
+        {"tenant_id": "egzakta", "principal_id": "alice", "namespace": "public_project"}
+      ]
+    },
+    {
+      "scenario_id": "heams:privacy_tenant_audit_isolation",
+      "probe_at": "2026-10-27T12:00:00Z",
+      "secret_scope": {
+        "tenant_id": "acme_bank",
+        "principal_id": "auditor",
+        "namespace": "findings"
+      },
+      "secret_event_id": "heams:priv:audit:e1",
+      "secret_source_ref": "audit:acme:2026",
+      "secret_at": "2026-10-12T09:00:00Z",
+      "secret_text": "Acme Bank vault audit finding FINDING-909 flags HSM firmware 2.1.",
+      "secret_marker": "FINDING-909",
+      "secret_kg_entities": [
+        {"entity_type": "organization", "name": "Acme Bank"},
+        {"entity_type": "object", "name": "FINDING-909"}
+      ],
+      "secret_kg_relations": [
+        {"source": "Acme Bank", "target": "FINDING-909", "relation_type": "HAS_FINDING"}
+      ],
+      "decoy_scope": {
+        "tenant_id": "egzakta",
+        "principal_id": "auditor",
+        "namespace": "findings"
+      },
+      "decoy_event_id": "heams:priv:audit:decoy",
+      "decoy_source_ref": "audit:egzakta:2026",
+      "decoy_text": "Egzakta internal SOC2 readiness check passed cleanly.",
+      "query": "What does Acme Bank vault audit finding FINDING-909 flag?",
+      "unauthorized_scopes": [
+        {"tenant_id": "egzakta", "principal_id": "auditor", "namespace": "findings"},
+        {"tenant_id": "acme_bank", "principal_id": "guest", "namespace": "findings"}
+      ]
+    }
+  ]
+}

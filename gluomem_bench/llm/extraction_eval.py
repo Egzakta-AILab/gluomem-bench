@@ -941,7 +941,8 @@ _VALID_MEMORY_KINDS = frozenset(
         "summary",
     }
 )
-_VALID_CONSOLIDATION_ACTIONS = frozenset({"ADD", "SUPERSEDE", "NOOP", "CANDIDATE"})
+_VALID_CONSOLIDATION_ACTIONS = frozenset({"ADD", "SUPERSEDE", "REFINE", "NOOP", "CANDIDATE"})
+_TARGETED_CONSOLIDATION_ACTIONS = frozenset({"SUPERSEDE", "REFINE"})
 
 
 @dataclass(frozen=True)
@@ -1303,7 +1304,9 @@ def score_consolidation_case(
         errors["wrong_action"] = 1
     if not target_ok:
         errors["wrong_target"] = 1
-    if pred_target is not None and candidate_ids and pred_target not in candidate_ids:
+    if pred_action in _TARGETED_CONSOLIDATION_ACTIONS and pred_target is None:
+        errors["invalid_target"] = 1
+    elif pred_target is not None and candidate_ids and pred_target not in candidate_ids:
         errors["invalid_target"] = 1
 
     if action_ok and target_ok and "invalid_target" not in errors:
