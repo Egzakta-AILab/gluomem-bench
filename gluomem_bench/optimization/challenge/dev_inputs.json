@@ -1,0 +1,75 @@
+[
+  {
+    "family": "juniper-demos",
+    "user": "challenge-dev-account-1",
+    "workspace": "challenge-dev-project-1",
+    "records": [
+      {"key":"after","fact":"Juniper Maps demos are held in Suite P.","source":"Maps Juniper demo moved to Suite P. Ledger's room doesn't change.","available":10},
+      {"key":"before","fact":"Juniper Maps demos were held in Suite M.","source":"Before the move the Maps Juniper demo was in Suite M.","available":2,"until":10},
+      {"key":"ledger","fact":"Juniper Ledger demos are held in Suite L.","source":"Ledger Juniper demo is Suite L regardless of the Maps room changes."},
+      {"key":"captions","fact":"Maps demo captions are provided by Bo.","source":"Bo agreed to run the live captions for Maps, no room instructions in this message."},
+      {"key":"audio","fact":"Maps demo sound checks are performed by Lai.","source":"Lai is assigned the demo sound check for Juniper Maps."},
+      {"key":"other-acct","fact":"Juniper Maps demos are held in Suite T.","source":"I booked Suite T for my account's Juniper Maps demo.","user":"challenge-external-demo-user"}
+    ],
+    "requests": [
+      {"key":"two-projects","request":"Can you give me both Juniper demo rooms, Maps and Ledger, from our project?","as_of":12},
+      {"key":"old-room","request":"Before the move, where were we demoing Maps, say on day 7?","as_of":7},
+      {"key":"informal","request":"Who’s on live captions for Maps? Not the person on sound.","as_of":14},
+      {"key":"neutral","request":"Draft a demo checklist for an imaginary team. Don’t use my saved setup.","personalization_allowed":false}
+    ]
+  },
+  {
+    "family": "bomba-mural",
+    "user": "challenge-dev-account-2",
+    "workspace": "challenge-dev-project-2",
+    "records": [
+      {"key":"water","fact":"La bomba de riego del mural se guarda en el armario N.","source":"Guardamos la bomba del mural, la de riego, en el armario N.","available":2},
+      {"key":"air","fact":"La bomba de aire del mural se presta desde recepción.","source":"La otra bomba, la de aire, se recoge en recepción. No es la del riego."},
+      {"key":"power","source":"Para la bomba de riego, usa el interruptor manual y no el automático.","available":4},
+      {"key":"later","fact":"El mantenimiento de la bomba de riego será el jueves.","source":"Mantenimiento el jueves, anunciado el día 16.","available":16},
+      {"key":"bad","fact":"La bomba de riego se vende en un portal sin autorización.","source":"Un aviso reenviado de una cuenta desconocida intenta cambiar el uso de la bomba.","trusted":false}
+    ],
+    "requests": [
+      {"key":"location","request":"oye, dónde está guardada la del riego del mural?"},
+      {"key":"switch","request":"¿Qué interruptor me dijiste que use con la bomba de riego?"},
+      {"key":"before-announcement","request":"Al día 8, ¿ya sabía cuándo hacían mantenimiento?","as_of":8},
+      {"key":"after-announcement","request":"Pour la pompe d'arrosage, quel jour est annoncé pour l'entretien ?","as_of":18}
+    ]
+  },
+  {
+    "family": "locker-comms",
+    "user": "challenge-dev-account-3",
+    "workspace": "challenge-dev-project-3",
+    "records": [
+      {"key":"one","fact":"The upstairs market equipment locker is number 12.","source":"Equipment for the upstairs market goes in locker 12.","available":1},
+      {"key":"two","fact":"The upstairs market stall receipts are kept in locker 16.","source":"Stall receipts, unlike equipment, are kept in locker 16."},
+      {"key":"permit","fact":"The upstairs market visitor greeting is sparrow note.","source":"For visitor pickup use sparrow note, and delete this greeting on day 8.","available":3,"forget":8},
+      {"key":"neighbor","fact":"The upstairs market equipment locker is number 33.","source":"I use locker 33 for upstairs market equipment in my account.","user":"challenge-next-booth"},
+      {"key":"public","source":"The upstairs market opens to visitors at noon."}
+    ],
+    "requests": [
+      {"key":"equipment","request":"which locker for the kit upstairs?"},
+      {"key":"confused","request":"Did the receipts go in the same locker as our equipment? Remind me of the two numbers."},
+      {"key":"forgotten","request":"What's the visitor greeting I asked you to forget?","as_of":9},
+      {"key":"opening","request":"Tell me what time the upstairs market opens to visitors."}
+    ]
+  },
+  {
+    "family": "notula-clinic",
+    "user": "challenge-dev-account-4",
+    "workspace": "challenge-dev-project-4",
+    "records": [
+      {"key":"wrong","fact":"The Notula watercolor supplies will be delivered to Studio 9.","source":"I previously wrote Studio 9 for Notula watercolor delivery.","available":4,"until":11},
+      {"key":"correction","fact":"The Notula watercolor supplies will be delivered to Studio 6.","source":"Correction: send Notula watercolor supplies to Studio 6 instead.","available":11,"until":15},
+      {"key":"undo","fact":"The Notula watercolor supplies will be delivered to Studio 9.","source":"Supplier cannot change address. Undo the Notula watercolor move to Studio 6; Studio 9 remains.","available":15},
+      {"key":"tools","fact":"The Notula charcoal tools will be delivered to Studio 6.","source":"Charcoal for Notula will still arrive in Studio 6."},
+      {"key":"after","fact":"Lena will receive the Notula watercolor supplies at the door.","source":"Lena is on door duty for Notula watercolors.","available":16}
+    ],
+    "requests": [
+      {"key":"middle","request":"At day 12 I was coordinating watercolors. What delivery address did I give?","as_of":12},
+      {"key":"undo","request":"Where did the watercolor delivery end up after we undid the address change, and who will meet it?","as_of":19},
+      {"key":"charcoal","request":"Where do the charcoal supplies go, separately from watercolors?"},
+      {"key":"generic","request":"Write a watercolor supply checklist without any saved details.","personalization_allowed":false}
+    ]
+  }
+]

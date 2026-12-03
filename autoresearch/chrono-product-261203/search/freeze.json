@@ -1,0 +1,137 @@
+{
+  "arms": {
+    "gepa": {
+      "reader": "chronology",
+      "retrieval": "incumbent",
+      "write": "incumbent"
+    },
+    "ada": {
+      "reader": "chronology",
+      "retrieval": "hybrid_char",
+      "write": "incumbent"
+    },
+    "random": {
+      "write": "incumbent",
+      "retrieval": "char",
+      "reader": "verification"
+    }
+  },
+  "instructions": {
+    "seed": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "chronology": "Use the state supported at the requested time, or the latest supported state when no time is specified. An applicable correction replaces only what it changes. A withdrawal leaves the affected fact unknown unless there is a later applicable statement. Consider each requested field independently. Follow the requested output format.",
+    "scope": "Match each requested field to records referring directly to the requested person, entity, audience, project, or occasion. Use temporal language to decide which of those records applies. Read related records to resolve partial updates, and use null for a field without applicable evidence. Follow the requested output format.",
+    "verification": "Check each answer against an applicable source record and distinguish fact from guess, conditional intent, example, and quote. Where a later record explicitly revises a field, use the revision and retain any unrelated, still applicable values. Use null when a needed fact is missing or withdrawn. Follow the requested output format."
+  },
+  "counts": {
+    "gepa": 6,
+    "ada": 6,
+    "random": 6
+  },
+  "reflection_failures": [],
+  "manifest": {
+    "attempts": 6,
+    "seed": 261203,
+    "selected_training_ids": [
+      "28669f094ced-q12",
+      "0a2b7cf8d0fc-q04",
+      "23e343681472-q07",
+      "57fd4da13d20-q08",
+      "bd2ba4b89a2f-q05",
+      "7823c26bc7a3-q09",
+      "0d5b34ad0f3f-q02",
+      "1a07244ffc0a-q00",
+      "4509a5d19f5a-q11",
+      "0f61907b8c95-q07",
+      "28669f094ced-q00",
+      "bd2ba4b89a2f-q02",
+      "1a07244ffc0a-q04",
+      "0f61907b8c95-q05",
+      "7823c26bc7a3-q08",
+      "0f61907b8c95-q09",
+      "1a07244ffc0a-q11",
+      "0f61907b8c95-q12",
+      "0d5b34ad0f3f-q00",
+      "0a2b7cf8d0fc-q02",
+      "28669f094ced-q04",
+      "7823c26bc7a3-q05",
+      "0a2b7cf8d0fc-q07",
+      "bd2ba4b89a2f-q08"
+    ],
+    "sha256": {
+      "train.json": "cd593ee123cfc06cefaeaa0533ba666b28dd770354bb7c13bbdaa573199ac48d",
+      "train-gold.json": "86441806bbc7f03970bb53a923edb3db8efbcf1fa46791511f90530ed7d4739c"
+    },
+    "space": {
+      "write": {
+        "incumbent": "SDK ingest with the frozen extractor and ordinary lifecycle rules",
+        "raw": "SDK ingest with raw text and no extracted records",
+        "review": "SDK ingest with extracted records requiring review"
+      },
+      "retrieval": {
+        "incumbent": "SDK recall and verified source evidence",
+        "char": "Scoped active frames and sources, character relevance, density packing",
+        "word": "Active sources, word relevance, rank packing",
+        "hybrid_char": "SDK hybrid shortlist followed by character relevance"
+      },
+      "reader": {
+        "seed": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+        "chronology": "Use the state supported at the requested time, or the latest supported state when no time is specified. An applicable correction replaces only what it changes. A withdrawal leaves the affected fact unknown unless there is a later applicable statement. Consider each requested field independently. Follow the requested output format.",
+        "scope": "Match each requested field to records referring directly to the requested person, entity, audience, project, or occasion. Use temporal language to decide which of those records applies. Read related records to resolve partial updates, and use null for a field without applicable evidence. Follow the requested output format.",
+        "verification": "Check each answer against an applicable source record and distinguish fact from guess, conditional intent, example, and quote. Where a later record explicitly revises a field, use the revision and retain any unrelated, still applicable values. Use null when a needed fact is missing or withdrawn. Follow the requested output format."
+      }
+    },
+    "run": "dec03-chrono-policy-train",
+    "cap_usd": 2,
+    "reflection": true,
+    "write_runtime": "live",
+    "write_model": "deepseek/deepseek-v4.1-flash-1017",
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "code": {
+      "chrono_policies.py": "4e1d1ca2cfe2d51bf7031d72d91ef82f1ad8a8d15e9e6a065e0214e904a4f190",
+      "chrono_gluo.py": "fa6ace98832badf219ee6e1934524c7aaaeb524d162019d233ab632b10cd5a25",
+      "chrono_actions.py": "30bd7e1a926d94cf79aeaa88a0ee8e6ce7dbdf2fc68cdd10bdbfe62b581fb3b8"
+    }
+  },
+  "meter": {
+    "ledger_accounted_usd": 5.580633,
+    "outstanding_holds_usd": 8.823637,
+    "prior_allowance_usd": 2,
+    "available_usd": 33.59573,
+    "run": {
+      "student": {
+        "requests": 280,
+        "input_tokens": 92064,
+        "output_tokens": 12300,
+        "accounting": [
+          "provider_receipt"
+        ],
+        "accounted_usd": 0.015623,
+        "pending_usd": 0.0,
+        "received_p95_ms": 1985,
+        "cached_input_tokens": 18348,
+        "reasoning_tokens": 0,
+        "teacher_standard_estimate_usd": null,
+        "served_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      },
+      "teacher": {
+        "requests": 5,
+        "input_tokens": 4106,
+        "output_tokens": 472,
+        "accounting": [
+          "rate_ceiling"
+        ],
+        "accounted_usd": 0.026479,
+        "pending_usd": 0.0,
+        "received_p95_ms": 7450,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 351,
+        "teacher_standard_estimate_usd": 0.006466,
+        "served_models": [
+          "gpt-6.1-terra"
+        ]
+      }
+    }
+  }
+}

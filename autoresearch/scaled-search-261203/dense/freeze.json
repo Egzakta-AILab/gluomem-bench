@@ -1,0 +1,66 @@
+{
+  "frozen_at_utc": "2026-12-03T10:45:06.715151+00:00",
+  "run": "dec03-scaled-dense-v1",
+  "selection_basis": {
+    "split": "train",
+    "n": 120,
+    "training_receipt_sha256": "7f43ab6a16a57f8f684ee584e204135277ab7182b50ab61b42541830ca08e598",
+    "family_group_macro_train": {
+      "bm25": {
+        "all_support_at_5": 0.525,
+        "all_support_at_20": 0.6499999999999999,
+        "packed_complete": 0.5884615384615385,
+        "packed_recall": 0.673469679829974,
+        "packet_bytes": 4073.2153846153847
+      },
+      "dense": {
+        "all_support_at_5": 0.49807692307692303,
+        "all_support_at_20": 0.7346153846153847,
+        "packed_complete": 0.625,
+        "packed_recall": 0.7142412856751091,
+        "packet_bytes": 4079.5903846153847
+      },
+      "dense_lexical_rrf": {
+        "all_support_at_5": 0.5134615384615384,
+        "all_support_at_20": 0.7596153846153846,
+        "packed_complete": 0.5634615384615385,
+        "packed_recall": 0.6640518060371001,
+        "packet_bytes": 4079.707692307692
+      }
+    },
+    "policy_chosen_for": "Largest train packed complete support and packed recall among the tested rankers."
+  },
+  "policy": {
+    "ranker": "minilm_plain",
+    "checkpoint_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "checkpoint": "sentence-transformers/all-MiniLM-L6-v2",
+    "lexical_shortlist": "Union of the top 40 word-BM25 and top 40 character-ngram-BM25 hits",
+    "candidate_depth_per_channel": 40,
+    "shortlist_order": "MiniLM mean-pooled normalized cosine; lexical RRF order breaks ties",
+    "tail_order": "Remaining full lexical word+character RRF hits",
+    "encoder_max_tokens": 256,
+    "cpu_threads": 4,
+    "pack": "Chronological output of rank-order 4096-byte whole-unit greedy pack, no neighbors"
+  },
+  "reader": {
+    "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "reader_model": "deepseek/deepseek-v4.1-flash-1017",
+    "native_judge_model": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "packet_bytes": 4096,
+  "model_cap_usd": 1.5,
+  "max_simultaneous_requests": 3,
+  "panel_file_sha256": "cafb350a4ca7442aaa4eed96653fc78da106ff722d3df737a0dc84638e6289d8",
+  "panels": {
+    "validation": 128,
+    "confirmation": 448
+  },
+  "validation_gate": {
+    "metric": "Complete paired native outcomes, group macro within task, task macro within family, equal family macro.",
+    "read_base_after": "All dense validation trials have redacted grade receipts.",
+    "formula": "(native macro delta >= 0 or worst-family native score improvement >= 0.05) and no family delta < -0.075",
+    "worst_family": "Compare each arm\u2019s minimum native family score over matched usable pairs.",
+    "coverage": "Gate undefined if some frozen family or task has no complete pair.",
+    "never_tune_on_validation": true
+  }
+}

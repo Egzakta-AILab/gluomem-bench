@@ -1,0 +1,27 @@
+{
+  "role": "second prospective synthetic confirmation with frozen policies",
+  "files": {
+    "gluomem_bench\\optimization\\temporal_combination_second.py": "9d27f5c09be424faa38c88621da95feeaf0f3be8b58dc2323384ef7379757036",
+    "gluomem_bench\\optimization\\temporal_combination.py": "f04aae56a3f488598360b64454e6cfd1fbd4e4fe637e70c0cd2cde54e5039f92",
+    "gluomem_bench\\optimization\\temporal_combination_joint.py": "316f408a08fa6cc7161313e17149fcd38d1beeba7ece157be5a431e7612ca5e4",
+    "gluomem_bench\\optimization\\temporal_combination_cached.py": "da699dac1943920dc59ee8d61f41395527ce1b9b69c381e100d2024ca0ad0e1a",
+    "autoresearch\\combine-261203\\temporal\\freeze.json": "d66c3176566baba0b7c6b00baf5a9c9602595e651bf707d88108db844a95c272",
+    "autoresearch\\combine-261203\\temporal\\blind\\joint\\freeze.json": "05bb59e61ca925c873fd7d774fada169a59a4c050a74a961a3850e10547c8329",
+    "autoresearch\\combine-261203\\temporal\\combined\\freeze.json": "08b4874c4b1e5aa8073804d9d216927b0e17ba3dd9a50bcdf629749f9239c532",
+    "autoresearch\\combine-261203\\temporal\\combined\\any\\freeze.json": "f209a6a7a01f5e050b0ced025f83aad7a372e068d89b94dba920b118bee04a17"
+  },
+  "arms": [
+    "active_control",
+    "routed_lineage",
+    "joint",
+    "gated_selected",
+    "gated_any"
+  ],
+  "gate_selected": "history mode plus a verified witness from the selected active handle",
+  "gate_any": "history mode plus any verified witness in the mixed-time packet",
+  "gates_else": "use the exact active control payload and cached reader response",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "ledger_run": "dec03-combine-temporal-second-v1",
+  "cap_microdollars": 90000,
+  "total_temporal_cap_microdollars": 790000
+}

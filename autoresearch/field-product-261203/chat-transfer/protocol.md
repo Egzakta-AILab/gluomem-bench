@@ -1,0 +1,7 @@
+# Everyday chat transfer
+
+Four invented histories each contain five dated user–assistant exchanges and seven chronological requests. The 20 simulated action calls have field names from their forms, while the eight ordinary questions carry no retrieval hints. No request supplies subject metadata. Each change arrives as a new statement in chat. The runner does not call correction, retraction, or consolidation APIs for the conversational changes.
+
+The same reader prompt and DeepSeek Flash SKU serve all arms. The incumbent uses native hybrid recall with the 4,096-byte ceiling. The other arms share one source-first store per history and permit 1,536 bytes. They use the verified SDK selector without hints, the verified SDK selector with action field hints, or compact citations over ordered verified hybrid witnesses. The latter retains the native public recall snapshots for audit. For each request, arms with identical evidence share the reader response.
+
+The scorer requires all action values and exact keys after case and whitespace normalization. The four known ordinary answers require their specified fact mentions. The four unrelated requests require null. The action ledger caps the inventoried replay at $1.75 with no more than three active provider requests. The meter denies provider data collection. Read charges in the paired report attribute each shared receipt to every arm it served. The total in the usage report charges each provider call once.

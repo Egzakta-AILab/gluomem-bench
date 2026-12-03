@@ -1,0 +1,373 @@
+{
+  "code_revision": "538026089d1a8a8eff05121d0db89b388f360eba",
+  "data_revision": "7ea066982b140a19337e17e60d45d4076e042faf",
+  "validation_only": true,
+  "outbound_model_calls": 0,
+  "packet_hash_matches": 192,
+  "histories_by_task": {
+    "icl_banking77_5900shot_balance": 1,
+    "detective_qa": 8
+  },
+  "native_positive_and_format_controls": {
+    "icl_banking77_5900shot_balance": {
+      "cases": 16,
+      "passing_predictions": {
+        "reference_verbatim": 16,
+        "answer_prefix": 16,
+        "explanation_after_newline": 16,
+        "explanation_same_line": 0,
+        "incorrect_control": 0,
+        "official_label_prefix": 0,
+        "label_prefix_uppercase": 0,
+        "answer_then_label_prefix": 0,
+        "json_label": 0
+      }
+    },
+    "detective_qa": {
+      "cases": 16,
+      "passing_predictions": {
+        "reference_verbatim": 16,
+        "answer_prefix": 16,
+        "explanation_after_newline": 16,
+        "explanation_same_line": 0,
+        "incorrect_control": 0,
+        "letter_only": 0,
+        "option_text_only": 3,
+        "json_answer": 0,
+        "prompt_demo_json_reasoning": 0,
+        "markdown_fenced_demo_json": 0
+      }
+    }
+  },
+  "live_validation_replay": {
+    "base": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "retrieval": "base",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.0,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 52.125,
+          "distinct_demo_labels_in_packet": 37.5,
+          "gold_label_demo_in_packet": 15,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "retrieval": "base",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3875.4375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 1,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "manual": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "retrieval": "manual",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.0,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 53.5,
+          "distinct_demo_labels_in_packet": 38.1875,
+          "gold_label_demo_in_packet": 15,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "retrieval": "manual",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3831.5625,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 1,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "random": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "retrieval": "gepa",
+          "reader": "resolve"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.6875,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 54.0,
+          "distinct_demo_labels_in_packet": 38.3125,
+          "gold_label_demo_in_packet": 16,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "retrieval": "gepa",
+          "reader": "resolve"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3879.375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 0,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "gepa": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "reader": "check",
+          "retrieval": "gepa"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.6875,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 54.0,
+          "distinct_demo_labels_in_packet": 38.3125,
+          "gold_label_demo_in_packet": 16,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "reader": "check",
+          "retrieval": "gepa"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3879.375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 0,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "ada": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "reader": "seed",
+          "retrieval": "gepa"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.6875,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 54.0,
+          "distinct_demo_labels_in_packet": 38.3125,
+          "gold_label_demo_in_packet": 16,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "reader": "seed",
+          "retrieval": "gepa"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3879.375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 0,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "reader_only": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "retrieval": "base",
+          "reader": "resolve"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.0,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 52.125,
+          "distinct_demo_labels_in_packet": 37.5,
+          "gold_label_demo_in_packet": 15,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "retrieval": "base",
+          "reader": "resolve"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3875.4375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 1,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    },
+    "rank_only": {
+      "icl_banking77_5900shot_balance": {
+        "config": {
+          "retrieval": "gepa",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3833.6875,
+        "judge_calls": 0,
+        "evidence": {
+          "complete_demos_in_packet": 54.0,
+          "distinct_demo_labels_in_packet": 38.3125,
+          "gold_label_demo_in_packet": 16,
+          "gold_label_demo_in_source": 16,
+          "gold_label_demos_in_source": 76.5,
+          "distinct_demo_labels_in_source": 77.0,
+          "complete_demos_in_source": 5897.0
+        },
+        "answer_hash_format_matches": {
+          "gold_label_prefix": 15,
+          "different_label_prefix": 1
+        }
+      },
+      "detective_qa": {
+        "config": {
+          "retrieval": "gepa",
+          "reader": "seed"
+        },
+        "n": 16,
+        "scored": 16,
+        "zero": 16,
+        "bytes_mean": 3879.375,
+        "judge_calls": 0,
+        "evidence": {
+          "gold_option_body_matches_final_prompt_option": 16,
+          "substantive_gold_body": 16,
+          "exact_gold_body_in_packet": 0,
+          "exact_gold_body_in_source": 4,
+          "demonstrated_answer_reasoning_json": 16
+        },
+        "answer_hash_format_matches": {
+          "unmatched": 16
+        }
+      }
+    }
+  }
+}

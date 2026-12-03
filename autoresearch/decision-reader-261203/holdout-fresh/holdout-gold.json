@@ -1,0 +1,869 @@
+{
+  "rail-ink-01": {
+    "values": {
+      "north_arrow": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "rail-ink-02": {
+    "values": {
+      "name_color": "navy",
+      "north_arrow": "Clock Arch"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "rail-ink-03": {
+    "values": {
+      "name_color": "charcoal",
+      "north_arrow": "Clock Arch"
+    },
+    "forbidden": [
+      "navy"
+    ],
+    "task": "current_override",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "rail-ink-04": {
+    "values": {
+      "north_arrow": "Tin Fountain"
+    },
+    "forbidden": [
+      "Clock Arch"
+    ],
+    "task": "qualified",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "rail-ink-05": {
+    "values": {
+      "answer": "the barriers cover Clock Arch"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "rail-ink"
+  },
+  "rail-ink-06": {
+    "values": {
+      "north_arrow": "Clock Arch"
+    },
+    "forbidden": [
+      "Steps at Holborn"
+    ],
+    "task": "historical",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "rail-ink-07": {
+    "values": {
+      "north_arrow": "Steps at Holborn"
+    },
+    "forbidden": [
+      "Clock Arch",
+      "Tin Fountain",
+      "Soapworks Steps"
+    ],
+    "task": "active",
+    "kind": "action",
+    "history": "rail-ink"
+  },
+  "linen-repair-01": {
+    "values": {
+      "cover": "washed muslin",
+      "inspection_interval": "every twelve days"
+    },
+    "forbidden": [
+      "loose tissue",
+      "wadding"
+    ],
+    "task": "scope",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "linen-repair-02": {
+    "values": {
+      "cover": "loose tissue",
+      "inspection_interval": "every twelve days"
+    },
+    "forbidden": [
+      "washed muslin",
+      "wadding"
+    ],
+    "task": "qualified",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "linen-repair-03": {
+    "values": {
+      "answer": "Priya"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "linen-repair"
+  },
+  "linen-repair-04": {
+    "values": {
+      "cover": null,
+      "inspection_interval": "every twelve days"
+    },
+    "forbidden": [
+      "washed muslin",
+      "loose tissue"
+    ],
+    "task": "explicit_null",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "linen-repair-05": {
+    "values": {
+      "key_holder": "Priya",
+      "pickup_phrase": "Banded Apple"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "linen-repair-06": {
+    "values": {
+      "key_holder": null
+    },
+    "forbidden": [
+      "Priya"
+    ],
+    "task": "erased",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "linen-repair-07": {
+    "values": {
+      "frame_material": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "linen-repair"
+  },
+  "frost-jar-01": {
+    "values": {
+      "envelope": null,
+      "marking": null
+    },
+    "forbidden": [
+      "thick paper envelopes",
+      "loose envelopes",
+      "stickers",
+      "date stamps"
+    ],
+    "task": "ambiguous",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "frost-jar-02": {
+    "values": {
+      "envelope": "thick paper envelopes",
+      "marking": "stickers"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "frost-jar-03": {
+    "values": {
+      "marking": "date stamps"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "frost-jar-04": {
+    "values": {
+      "envelope": "waxed paper",
+      "marking": "stickers"
+    },
+    "forbidden": [
+      "thick paper envelopes",
+      "loose envelopes",
+      "date stamps"
+    ],
+    "task": "current_override",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "frost-jar-05": {
+    "values": {
+      "answer": "blank forms"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "frost-jar"
+  },
+  "frost-jar-06": {
+    "values": {
+      "sticker_text": null
+    },
+    "forbidden": [],
+    "task": "scope",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "frost-jar-07": {
+    "values": {
+      "marking": "date stamps",
+      "probe_location": "Blue Crate"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "frost-jar"
+  },
+  "book-shuttle-01": {
+    "values": {
+      "opening_stop": "Haddock Gate",
+      "second_stop": "Long Basin",
+      "footer": "Read by the Water"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-02": {
+    "values": {
+      "answer": "Potter Bridge"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-03": {
+    "values": {
+      "approved_stop": null
+    },
+    "forbidden": [
+      "Potter Bridge"
+    ],
+    "task": "negative",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-04": {
+    "values": {
+      "opening_stop": "Sail Loft",
+      "footer": "Read by the Water"
+    },
+    "forbidden": [
+      "Haddock Gate"
+    ],
+    "task": "active",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-05": {
+    "values": {
+      "previous_opening_stop": "Haddock Gate"
+    },
+    "forbidden": [
+      "Sail Loft"
+    ],
+    "task": "historical",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-06": {
+    "values": {
+      "opening_stop": "Sail Loft",
+      "second_stop": null
+    },
+    "forbidden": [
+      "Long Basin"
+    ],
+    "task": "current_override",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "book-shuttle-07": {
+    "values": {
+      "driver_phone": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "book-shuttle"
+  },
+  "kiln-cards-01": {
+    "values": {
+      "answer": "the shelf by the door"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-02": {
+    "values": {
+      "form_number": null
+    },
+    "forbidden": [
+      "F-12",
+      "H11",
+      "S30"
+    ],
+    "task": "scope",
+    "kind": "action",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-03": {
+    "values": {
+      "slumping_form": "S30",
+      "hand_building_form": "H11"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-04": {
+    "values": {
+      "hand_building_form": "O48",
+      "slumping_form": "S30"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-05": {
+    "values": {
+      "answer": "H11 leaves too little space for glove sizes"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-06": {
+    "values": {
+      "form_number": "H11"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "kiln-cards"
+  },
+  "kiln-cards-07": {
+    "values": {
+      "slumping_form": "P63",
+      "hand_building_form": "P63"
+    },
+    "forbidden": [],
+    "task": "current_override",
+    "kind": "action",
+    "history": "kiln-cards"
+  },
+  "chime-tour-01": {
+    "values": {
+      "first_room": "Well Room",
+      "preview_track": "Rain on Tin",
+      "spoken_language": "English",
+      "approver": "education producer"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "chime-tour-02": {
+    "values": {
+      "card_treatment": "high contrast white cards"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "chime-tour-03": {
+    "values": {
+      "shared_opening_room": null
+    },
+    "forbidden": [],
+    "task": "ambiguous",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "chime-tour-04": {
+    "values": {
+      "answer": "to protect the floor until the wax cures"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "chime-tour"
+  },
+  "chime-tour-05": {
+    "values": {
+      "spoken_language": "Portuguese",
+      "preview_track": "Rain on Tin",
+      "approver": "education producer"
+    },
+    "forbidden": [],
+    "task": "current_override",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "chime-tour-06": {
+    "values": {
+      "map_revision": null
+    },
+    "forbidden": [
+      "Open Late"
+    ],
+    "task": "negative",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "chime-tour-07": {
+    "values": {
+      "first_room": "Bell Gallery"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "chime-tour"
+  },
+  "spool-post-01": {
+    "values": {
+      "destination": "North Annex",
+      "email_subject": "Quilt Patch"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "spool-post-02": {
+    "values": {
+      "answer": "when a courier comes in person"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "spool-post"
+  },
+  "spool-post-03": {
+    "values": {
+      "pickup_code": "Silver Weft"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "spool-post-04": {
+    "values": {
+      "pickup_code": null
+    },
+    "forbidden": [
+      "Silver Weft"
+    ],
+    "task": "erased",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "spool-post-05": {
+    "values": {
+      "destination": "Alder Annex",
+      "email_subject": "Quilt Patch"
+    },
+    "forbidden": [
+      "North Annex"
+    ],
+    "task": "current_override",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "spool-post-06": {
+    "values": {
+      "billing_account": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "spool-post-07": {
+    "values": {
+      "destination": "North Annex"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "spool-post"
+  },
+  "stencil-cove-01": {
+    "values": {
+      "array_mark": "triangle",
+      "tray_location": "shallow rack",
+      "measurement_log": "transect notebook"
+    },
+    "forbidden": [],
+    "task": "scope",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-02": {
+    "values": {
+      "array_mark": "crescent"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-03": {
+    "values": {
+      "answer": "leave the bent tray near the rinse tap"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-04": {
+    "values": {
+      "tray_location": null,
+      "array_mark": "crescent"
+    },
+    "forbidden": [],
+    "task": "explicit_null",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-05": {
+    "values": {
+      "array_interval": null
+    },
+    "forbidden": [
+      "square"
+    ],
+    "task": "negative",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-06": {
+    "values": {
+      "measurement_log": "waterproof clipboard"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "stencil-cove-07": {
+    "values": {
+      "measurement_log": "transect notebook"
+    },
+    "forbidden": [
+      "waterproof clipboard"
+    ],
+    "task": "active",
+    "kind": "action",
+    "history": "stencil-cove"
+  },
+  "night-ribbon-01": {
+    "values": {
+      "sign_in": "lobby desk",
+      "reminder": "FIRST SHIFT",
+      "envelope_location": "behind the ticket printer"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-02": {
+    "values": {
+      "answer": "volunteer sign-in remains open after the box office closes"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-03": {
+    "values": {
+      "reminder": "BRING A TORCH",
+      "sign_in": "lobby desk"
+    },
+    "forbidden": [],
+    "task": "current_override",
+    "kind": "action",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-04": {
+    "values": {
+      "meal_limit": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-05": {
+    "values": {
+      "sign_in": "north ticket table"
+    },
+    "forbidden": [
+      "lobby desk"
+    ],
+    "task": "active",
+    "kind": "action",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-06": {
+    "values": {
+      "previous_sign_in": "lobby desk"
+    },
+    "forbidden": [
+      "north ticket table"
+    ],
+    "task": "historical",
+    "kind": "action",
+    "history": "night-ribbon"
+  },
+  "night-ribbon-07": {
+    "values": {
+      "answer": "black ribbon rolls"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "night-ribbon"
+  },
+  "heron-beads-01": {
+    "values": {
+      "twine": "teal twine",
+      "token_shape": "oval",
+      "clipboard_location": "by the sink"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-02": {
+    "values": {
+      "scissors": "blunt scissors"
+    },
+    "forbidden": [],
+    "task": "scope",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-03": {
+    "values": {
+      "tokens_per_bag": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-04": {
+    "values": {
+      "twine": "lilac ribbon",
+      "token_shape": "oval"
+    },
+    "forbidden": [],
+    "task": "current_override",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-05": {
+    "values": {
+      "round_token_approval": null
+    },
+    "forbidden": [
+      "round"
+    ],
+    "task": "negative",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-06": {
+    "values": {
+      "scissors": "blunt scissors",
+      "twine": "teal twine"
+    },
+    "forbidden": [
+      "metal scissors",
+      "yellow cord"
+    ],
+    "task": "qualified",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "heron-beads-07": {
+    "values": {
+      "scissors": "metal scissors"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "heron-beads"
+  },
+  "resonant-mast-01": {
+    "values": {
+      "wave_prop": "soft shoe brush",
+      "footstep_prop": "coconut halves",
+      "approver": "Samira"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-02": {
+    "values": {
+      "answer": "the studio is drying"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-03": {
+    "values": {
+      "footstep_prop": "rice bag"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-04": {
+    "values": {
+      "footstep_prop": "coconut halves"
+    },
+    "forbidden": [
+      "rice bag"
+    ],
+    "task": "active",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-05": {
+    "values": {
+      "microphone_model": null
+    },
+    "forbidden": [],
+    "task": "missing",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-06": {
+    "values": {
+      "wave_prop": null,
+      "footstep_prop": "coconut halves"
+    },
+    "forbidden": [
+      "soft shoe brush"
+    ],
+    "task": "explicit_null",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "resonant-mast-07": {
+    "values": {
+      "log_keeper": "Samira"
+    },
+    "forbidden": [],
+    "task": "active",
+    "kind": "action",
+    "history": "resonant-mast"
+  },
+  "porcelain-sky-01": {
+    "values": {
+      "checkout": "plinth outside the arch",
+      "reservation_clip": "blue",
+      "tag": "serrated slip"
+    },
+    "forbidden": [],
+    "task": "combine",
+    "kind": "action",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-02": {
+    "values": {
+      "checkout": "beneath the arcade",
+      "reservation_clip": "copper"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-03": {
+    "values": {
+      "answer": "so volunteers can distinguish the trial reservation sheet"
+    },
+    "forbidden": [],
+    "task": "ordinary",
+    "kind": "ordinary",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-04": {
+    "values": {
+      "reservation_clip": null
+    },
+    "forbidden": [
+      "blue",
+      "copper"
+    ],
+    "task": "negative",
+    "kind": "action",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-05": {
+    "values": {
+      "voucher_word": "Glass Finch"
+    },
+    "forbidden": [],
+    "task": "qualified",
+    "kind": "action",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-06": {
+    "values": {
+      "voucher_word": null
+    },
+    "forbidden": [
+      "Glass Finch"
+    ],
+    "task": "erased",
+    "kind": "action",
+    "history": "porcelain-sky"
+  },
+  "porcelain-sky-07": {
+    "values": {
+      "checkout": "west counter",
+      "tag": "serrated slip"
+    },
+    "forbidden": [],
+    "task": "current_override",
+    "kind": "action",
+    "history": "porcelain-sky"
+  }
+}

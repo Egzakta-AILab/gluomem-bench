@@ -1,0 +1,793 @@
+{
+  "run": "dec03-efficient-reader-v1",
+  "student": "deepseek/deepseek-v4.1-flash-1017",
+  "prior_manifest": "293bd593abff108e6a550f03713784260040eade84d3a1274d6037f15a654660",
+  "train": [
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-30",
+      "example": "conv-30:qa:67"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-43",
+      "example": "conv-43:qa:9"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-30",
+      "example": "conv-30:qa:33"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-43",
+      "example": "conv-43:qa:34"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-43",
+      "example": "conv-43:qa:173"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:3"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-43",
+      "example": "conv-43:qa:23"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:20"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:68"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-48",
+      "example": "conv-48:qa:88"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:58"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-48",
+      "example": "conv-48:qa:48"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:2"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:13"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:17"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:11"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-12",
+      "example": "beam-100K-12:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-12",
+      "example": "beam-100K-12:qa:8"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "0e5e2d1a",
+      "example": "0e5e2d1a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "06f04340",
+      "example": "06f04340"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "2c63a862",
+      "example": "2c63a862"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "0a995998",
+      "example": "0a995998"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "118b2229",
+      "example": "118b2229"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "031748ae",
+      "example": "031748ae_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "031748ae",
+      "example": "031748ae"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "18dcd5a5",
+      "example": "18dcd5a5"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "07b6f563",
+      "example": "07b6f563"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "4dfccbf7",
+      "example": "4dfccbf8"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "10d9b85a",
+      "example": "10d9b85a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "1e043500",
+      "example": "1e043500"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-0:qa:30"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-1:qa:71"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_full",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-3:qa:66"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_131072",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-16:qa:98"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-5:qa:67"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-3:qa:93"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-6:qa:82"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-2:qa:25"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_clinic150_7050shot_balance",
+      "group": "mab-Test_Time_Learning-row-2",
+      "example": "mab-Test_Time_Learning-row-2:qa:31"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-7:qa:3"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_banking77_5900shot_balance",
+      "group": "mab-Test_Time_Learning-row-1",
+      "example": "mab-Test_Time_Learning-row-1:qa:28"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa1_197K",
+      "group": "mab-Accurate_Retrieval-row-0",
+      "example": "mab-Accurate_Retrieval-row-0:qa:70"
+    }
+  ],
+  "dev": [
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:121"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:38"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:52"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:12"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:97"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:60"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:64"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:19"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:70"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:18"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:23"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:6"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:87"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:49"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:13"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:36"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:19"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:9"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:15"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:3"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:13"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:16"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:10"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:5"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:3"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:0"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1568498a",
+      "example": "1568498a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "06878be2",
+      "example": "06878be2"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "0bc8ad92",
+      "example": "0bc8ad93"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "078150f1",
+      "example": "078150f1"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "001be529",
+      "example": "001be529"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "19b5f2b3",
+      "example": "19b5f2b3_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "06db6396",
+      "example": "06db6396"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1903aded",
+      "example": "1903aded"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "0a34ad58",
+      "example": "0a34ad58"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "2ebe6c90",
+      "example": "2ebe6c92"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "099778bb",
+      "example": "099778bb"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "19b5f2b3",
+      "example": "19b5f2b3"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "2698e78f",
+      "example": "2698e78f_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "0f05491a",
+      "example": "0f05491a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1b9b7252",
+      "example": "1b9b7252"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "195a1a1b",
+      "example": "195a1a1b"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:7"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:46"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:36"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:7"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:47"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:74"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:4"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:18"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:62"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:78"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:77"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:10"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:72"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:41"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:80"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:6"
+    }
+  ],
+  "arms": {
+    "train": [
+      "seed4k",
+      "budget2k",
+      "concise2k",
+      "compact2k",
+      "compact3k",
+      "concise4k"
+    ]
+  },
+  "options": {
+    "seed4k": {
+      "candidate": {
+        "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 4096,
+      "excerpt": false
+    },
+    "manual4k": {
+      "candidate": {
+        "instructions": "Use the supplied records to complete the request. Distinguish people, past and current states, events and plans. Check every requested part against the records. If the records leave a needed fact unknown, say which fact is missing. For a recommendation or procedure, apply the user's stated constraints. Follow the requested format and language.",
+        "program": {
+          "architecture": "fusion",
+          "window": 1,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 4096,
+      "excerpt": false
+    },
+    "budget2k": {
+      "candidate": {
+        "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 2048,
+      "excerpt": false
+    },
+    "concise2k": {
+      "candidate": {
+        "instructions": "Give the shortest complete answer supported by the records. Follow the requested format. Track who said what, dates and corrections. Include every requested item. When information is missing, say so briefly. Omit preambles and unsolicited explanations.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 2048,
+      "excerpt": false
+    },
+    "compact2k": {
+      "candidate": {
+        "instructions": "Give the shortest complete answer supported by the records. Follow the requested format. Track who said what, dates and corrections. Include every requested item. When information is missing, say so briefly. Omit preambles and unsolicited explanations.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 2048,
+      "excerpt": true
+    },
+    "compact3k": {
+      "candidate": {
+        "instructions": "Give the shortest complete answer supported by the records. Follow the requested format. Track who said what, dates and corrections. Include every requested item. When information is missing, say so briefly. Omit preambles and unsolicited explanations.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 3072,
+      "excerpt": true
+    },
+    "concise4k": {
+      "candidate": {
+        "instructions": "Give the shortest complete answer supported by the records. Follow the requested format. Track who said what, dates and corrections. Include every requested item. When information is missing, say so briefly. Omit preambles and unsolicited explanations.",
+        "program": {
+          "architecture": "turn",
+          "window": 0,
+          "neighbors": 0,
+          "pack": "rank"
+        }
+      },
+      "byte_cap": 4096,
+      "excerpt": false
+    }
+  },
+  "max_output_tokens": 768,
+  "code_sha256": {
+    "compact_evidence.py": "7dea29f2d8f1bc416e003fa0171af91202592048c860eace8ac3bf1fa889e447",
+    "efficient_reader.py": "be72c36f987417a41f5082913a7c86351dd5cfef5829aecaaa58a681f71acdfe",
+    "multitask_live.py": "1bbcbaa3682ee5ed6915345100474d2729effd0184a361c729694f68f01a64a2"
+  },
+  "selection": "Best training quality with >=10% fewer answer tokens and lower reader cost than fresh seed; if none qualify use best quality. Second pick cheapest within two quality points of first among others, or cheapest other.",
+  "promotion": "On development: quality >= both controls, no dataset more than 5 points below seed, >=10% fewer total reader tokens and lower reader cost than seed. Public development pass qualifies only for product confirmation.",
+  "cap_microdollars": 3000000
+}

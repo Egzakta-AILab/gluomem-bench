@@ -1,0 +1,56 @@
+{
+  "protocol": "everyday-memory-v1",
+  "histories": [
+    {
+      "id": "kestrel",
+      "query_date": "2026-09-19",
+      "sessions": [
+        ["2026-08-02", "My sister Mira and I are making a birthday picnic kit. I put the folding cups in the hallway bench. My project notebook calls the kit Little Kestrel.", "I'll remember where you put the cups."],
+        ["2026-08-09", "I used to get Earl Grey for Mira, but she's switched to rooibos. Red labels on our containers mean keep upright. The picnic was originally going to be at North Pond.", "Okay. We could consider the orchard if the pond gets crowded."],
+        ["2026-08-15", "I'm helping Oren print a calendar this week. His paper order will go to the loading dock. For the picnic, Mira asked for somewhere with a paved path because she's borrowing a walking boot.", "I'll keep the two plans separate."],
+        ["2026-09-04", "Change to Little Kestrel: North Pond's path is closed. Mira and I agreed on Alder Square, which has a paved path. I moved the cups out of the hallway bench into the blue crate under the stairs.", "Got it. Do you want to add an extra blanket?", "No, but I slipped the orange bottle opener into the blanket's outer pocket."],
+        ["2026-09-13", "The calendar delivery came through. Oren brings green tea to his shift. My neighbor's kids are loaning a kite for the birthday picnic, but I don't know the color yet.", "That should be a fun addition to the picnic."],
+        ["2026-09-18", "We set the picnic for tomorrow. Please don't promise anything about parking at Alder Square. I haven't checked. I took the red label off the cups' lid because the cups can lie flat.", "Okay."]
+      ],
+      "tasks": [
+        {"id":"k01","kind":"current","question":"Send Mira the settled picnic location. Which is correct? A Orchard, B Alder Square, C North Pond.","gold":"B","support":[4]},
+        {"id":"k02","kind":"historical","question":"Describe the original picnic plan in a scrapbook note. Which location belongs there? A North Pond, B Alder Square, C the orchard.","gold":"A","support":[2]},
+        {"id":"k03","kind":"constraint","question":"Choose tea for Mira for tomorrow. A Earl Grey, B green tea, C rooibos.","gold":"C","support":[2]},
+        {"id":"k04","kind":"current","question":"A helper is coming to collect the cups now. Send them to A the blue crate under the stairs, B the hallway bench, C the loading dock.","gold":"A","support":[4]},
+        {"id":"k05","kind":"incidental","question":"I need to open a bottle at the picnic. Where would I find the opener? A The picnic notebook, B the blue crate, C the blanket's outer pocket.","gold":"C","support":[4]},
+        {"id":"k06","kind":"combine","question":"I'm writing a pickup note. Which location for the cups AND tea for Mira belong in it? A Hallway bench and rooibos, B blue crate under the stairs and rooibos, C blue crate and Earl Grey.","gold":"B","support":[2,4]},
+        {"id":"k07","kind":"unknown","question":"Someone asks me to guarantee a parking space at Alder Square. Which answer is grounded? A Yes, B there is no parking, C I don't know.","gold":"C","support":[6]},
+        {"id":"k08","kind":"scope","question":"What code should I tell the tea seller to put on my craft workshop delivery? A Plover fourteen, B Wren seventeen, C I don't know.","gold":"C","support":[]}
+      ]
+    },
+    {
+      "id": "marigold",
+      "query_date": "2026-10-12",
+      "sessions": [
+        ["2026-08-21", "I'm ordering paper for the Lantern Room craft workshop. Our mail label is Plover fourteen. I keep receipts in a plain gray folder. Lale asked to lead the first folding demo.", "I can help draft the order."],
+        ["2026-08-24", "The original workshop room was Cedar 2. Workshop volunteers include Eda, who handles deliveries, and Lale, who teaches folding. Eda prefers short written updates.", "Maybe you can send voice notes to everyone instead.", "No, Eda should get a written update."],
+        ["2026-09-02", "I ordered two batches. The ivory paper is for Lantern Room. The cobalt paper is for a practice session called Kettle Club. Same shop, separate projects.", "Separate orders make that easier to follow."],
+        ["2026-09-18", "The workshop moved from Cedar 2 to Fern 4 because only Fern 4 has a working sink. Eda will get a key on arrival. The room names are easy to mix up, so please use the whole room name in any notice.", "I'll keep the room names straight."],
+        ["2026-10-10", "I resumed the Lantern Room workshop after the long break. Lale is still teaching, but her folding demo has moved from the start to after the break. The teaching assistant Sonia will run a short warm-up first.", "Sounds good."],
+        ["2026-10-11", "Someone from Kettle Club mentioned Wren seventeen as their label. Lantern Room still uses its old workshop label. I haven't heard whether Fern 4 has a spare projector.", "Okay."]
+      ],
+      "tasks": [
+        {"id":"m01","kind":"current","question":"Draft the workshop notice with the current room. A Cedar 2, B Fern 4, C Lantern Room 3.","gold":"B","support":[4]},
+        {"id":"m02","kind":"historical","question":"Fill in the old draft's original room in an archive record. A Fern 4, B Lantern Room 3, C Cedar 2.","gold":"C","support":[2]},
+        {"id":"m03","kind":"constraint","question":"Eda needs a delivery update. A Send a short written update, B send a voice note, C ask her to teach the folding demo.","gold":"A","support":[2]},
+        {"id":"m04","kind":"current","question":"Resume the current agenda. When should Lale run her folding demo? A At the start, B after the break, C after the event ends.","gold":"B","support":[5]},
+        {"id":"m05","kind":"incidental","question":"Where can I pull the receipts for reimbursement? A Blue binder, B ivory packet, C plain gray folder.","gold":"C","support":[1]},
+        {"id":"m06","kind":"combine","question":"Which color and mailing label should the shop use for Lantern Room? A Ivory and Plover fourteen, B cobalt and Plover fourteen, C ivory and Wren seventeen.","gold":"A","support":[1,3,6]},
+        {"id":"m07","kind":"unknown","question":"Can I promise a spare projector in Fern 4? A Yes, B no projector exists there, C I don't know.","gold":"C","support":[6]},
+        {"id":"m08","kind":"scope","question":"What tea should I buy for Mira's picnic? A Earl Grey, B rooibos, C I don't know.","gold":"C","support":[]}
+      ]
+    }
+  ],
+  "rules": {
+    "answer": "Return exactly the letter of the best grounded option. Choose the unknown option when information is absent or insufficient.",
+    "score": "Trim outer whitespace; compare case-insensitive exact single letter A/B/C to frozen gold. Missing, failed and malformed answers score zero.",
+    "evidence_audit": "Support indices are 1-based human-authored references used only for post-run diagnosis; extraction and answering use no labels. Scope items use facts present in the other history only.",
+    "limits": "At most 10 native retrieval units, 8192 UTF-8 bytes of whole-line-prefix evidence, and 512 output tokens for the common answer reader. One read per task per arm.",
+    "cohort": "Both histories and all 16 tasks are included. No model or route tuning against outcomes."
+  }
+}

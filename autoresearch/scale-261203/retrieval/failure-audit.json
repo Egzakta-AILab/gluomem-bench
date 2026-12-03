@@ -1,0 +1,230 @@
+{
+  "plan_sha256": "6bb42e1320b8efa8a322b4451ff8b89d96ee10c277d6fc8d4c763506ff75ee91",
+  "attribution_limits": {
+    "eligible": "Short single-hop or single-session references absent from the question and found verbatim in exactly one annotated support turn.",
+    "missing": "The packet omits the literal. Alternative support may exist.",
+    "retained": "A score can fall despite retention of the complete answer-bearing turn. Reader or grading error is possible. This cannot establish evidence sufficiency or distinguish reader behavior from grading.",
+    "unknown": "Other tasks require semantic or multi-source evidence examination.",
+    "scores": "Below-full scores include partial credits. Paired losses use a strictly lower native numeric score and require both grades."
+  },
+  "classes": {
+    "native_answer_literal_absent": "The packet omits the short literal found in the annotated source.",
+    "native_answer_turn_retained": "The packet retains the complete annotated answer-bearing turn.",
+    "answer_literal_without_complete_turn": "The short reference appears without the complete annotated turn.",
+    "outside_conservative_attribution_scope": "The native label does not admit conservative literal attribution.",
+    "native_grade_unavailable": "The saved reader outcome lacks a usable native grade."
+  },
+  "by_arm": {
+    "candidate": {
+      "planned": 192,
+      "native_graded": 191,
+      "technical_ungraded": 1,
+      "literal_eligible": 16,
+      "below_full_native_credit": 85,
+      "native_answer_literal_absent": 3,
+      "native_answer_turn_retained": 0,
+      "answer_literal_without_complete_turn": 0,
+      "outside_conservative_attribution_scope": 82
+    },
+    "char_density": {
+      "planned": 192,
+      "native_graded": 192,
+      "technical_ungraded": 0,
+      "literal_eligible": 16,
+      "below_full_native_credit": 79,
+      "native_answer_literal_absent": 3,
+      "native_answer_turn_retained": 0,
+      "answer_literal_without_complete_turn": 0,
+      "outside_conservative_attribution_scope": 76
+    },
+    "best_turns": {
+      "planned": 192,
+      "native_graded": 192,
+      "technical_ungraded": 0,
+      "literal_eligible": 16,
+      "below_full_native_credit": 84,
+      "native_answer_literal_absent": 1,
+      "native_answer_turn_retained": 0,
+      "answer_literal_without_complete_turn": 0,
+      "outside_conservative_attribution_scope": 83
+    }
+  },
+  "hybrid_losses_vs_char": {
+    "complete_pairs": 191,
+    "candidate_lower_score": 23,
+    "outside_conservative_attribution_scope": 22,
+    "unpaired_missing_grade": 1,
+    "native_answer_literal_absent": 1
+  },
+  "hybrid_vs_char_packet_evidence_transitions_among_losses": {
+    "outside_conservative_attribution_scope / outside_conservative_attribution_scope": 22,
+    "native_answer_literal_absent / native_answer_turn_retained": 1
+  },
+  "examples_by_hybrid_failure_class": {
+    "outside_conservative_attribution_scope": [
+      {
+        "case_hash": "2550f3ea20dc176a",
+        "corpus": "locomo",
+        "task": "multi-hop",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "3e748e284e094da1",
+        "corpus": "locomo",
+        "task": "multi-hop",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "eff0f65119e115ae",
+        "corpus": "locomo",
+        "task": "temporal",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "b24151d0abe5c971",
+        "corpus": "locomo",
+        "task": "single-hop",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "588e1efc6318b0b3",
+        "corpus": "locomo",
+        "task": "multi-hop",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "d96b9bc6a0fb5290",
+        "corpus": "beam_128k",
+        "task": "preference_following",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "f099778645246d87",
+        "corpus": "beam_128k",
+        "task": "summarization",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "01931b461d6f6414",
+        "corpus": "beam_128k",
+        "task": "summarization",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "a2629e7d367551a6",
+        "corpus": "beam_128k",
+        "task": "contradiction_resolution",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "bfecab12a5a95cde",
+        "corpus": "beam_128k",
+        "task": "preference_following",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "922337039e58087d",
+        "corpus": "beam_128k",
+        "task": "event_ordering",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "85f3d35300a4564a",
+        "corpus": "beam_128k",
+        "task": "multi_session_reasoning",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "2ce5b360ef3deead",
+        "corpus": "beam_128k",
+        "task": "event_ordering",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "6f37de30a7b72ac0",
+        "corpus": "beam_128k",
+        "task": "preference_following",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "33777860549110fe",
+        "corpus": "beam_128k",
+        "task": "contradiction_resolution",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "5bf141682642896b",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "3e64f5509b33c9c1",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "bed8f2429be4f0f1",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "single-session-assistant",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "5a262f3bcdb7b16c",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "8699feb35c2f89fc",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "0e2d7ed3eab9569c",
+        "corpus": "memoryagentbench",
+        "task": "factconsolidation_sh_64k",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      },
+      {
+        "case_hash": "25442513abf08dba",
+        "corpus": "memoryagentbench",
+        "task": "factconsolidation_sh_6k",
+        "failure_class": "The native label does not admit conservative literal attribution.",
+        "char_evidence_class": "outside_conservative_attribution_scope"
+      }
+    ],
+    "native_answer_literal_absent": [
+      {
+        "case_hash": "1cc2af2b756c0ec7",
+        "corpus": "longmemeval_s_disjoint",
+        "task": "single-session-assistant",
+        "failure_class": "The packet omits the short literal found in the annotated source.",
+        "char_evidence_class": "native_answer_turn_retained"
+      }
+    ]
+  }
+}

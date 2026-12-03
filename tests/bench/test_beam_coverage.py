@@ -1,5 +1,6 @@
 """Input receipts prove processing, not retention of private plaintext."""
 
+import hashlib
 import json
 from typing import cast
 
@@ -185,8 +186,6 @@ def test_redacted_coverage_rejects_tampering(tmp_path, mock_embedder, mutation):
 
 
 def test_expected_hash_matches_independent_full_scoped_envelope(tmp_path):
-    import hashlib
-
     cfg, _, _ = beam_data(tmp_path)
     event = beam_ingest._events(BeamAdapter(cfg).conversations()[0])[0]
     expected = {
@@ -195,7 +194,17 @@ def test_expected_hash_matches_independent_full_scoped_envelope(tmp_path):
         "source_type": "chat_turn",
         "source_ref": event.source_ref,
         "scope": {"tenant_id": "local", "principal_id": "default", "namespace": "personal"},
-        "messages": [m.model_dump() for m in event.messages],
+        # This fixture uses only transport roles. Its original four-field
+        # envelope hash must remain stable as optional author metadata evolves.
+        "messages": [
+            {
+                "message_id": m.message_id,
+                "role": m.role,
+                "content": m.content,
+                "timestamp": m.timestamp,
+            }
+            for m in event.messages
+        ],
         "content": None,
         "kind": None,
         "confidence": 1.0,
@@ -210,6 +219,31 @@ def test_expected_hash_matches_independent_full_scoped_envelope(tmp_path):
         ).hexdigest()
     )
     assert event.messages[1].role == "assistant"
+
+
+def test_partial_source_withdrawal_keeps_fixed_receipt_and_checks_survivors(tmp_path):
+    from gluomem.storage.scope import DEFAULT_SCOPE
+    from gluomem.write.events import _canonical_event_payload
+
+    cfg, _, _ = beam_data(tmp_path)
+    assert beam_ingest._config_sha(cfg) == beam_ingest._config_sha(
+        cfg.with_overrides({"benchmark.answer.include_sources": True})
+    )
+    event = beam_ingest._events(BeamAdapter(cfg).conversations()[0])[0]
+    encoded, _ = _canonical_event_payload(event.model_copy(update={"scope": DEFAULT_SCOPE}))
+    payload = json.loads(encoded)
+    payload["messages"][0]["content"] = ""
+    row = {"id": 1, **beam_ingest._expected_receipt(event)}
+
+    def projected_row():
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode())
+        return {**row, "payload_json": json.dumps({**payload, "_redacted": digest.hexdigest()})}
+
+    _, retention = beam_ingest._validate_rows([projected_row()], [event])
+    assert retention == {"retained_plaintext_messages": 1, "redacted_events": 1}
+    payload["messages"][1]["content"] = "A replacement text that was never submitted"
+    with pytest.raises(ValueError, match="incompatible"):
+        beam_ingest._validate_rows([projected_row()], [event])
 
 
 def test_fresh_ingest_refusal_never_deletes_a_prior_completion_receipt(tmp_path, mock_embedder):

@@ -1,0 +1,61 @@
+{
+  "cohort": {
+    "hashes": {
+      "holdout.json": "3820f83539fcc9cca9a63c8a97d4f8137c2889ff6cb47c75b32ad990b22fb632",
+      "holdout-gold.json": "5faf8a0d1901c0dfa1e14e0d6ea25ce0dfdcd33dfade9bcc5ba6358016c3df22"
+    },
+    "scope_count": 6,
+    "asks": 54,
+    "asks_without_subject": 11,
+    "asks_with_multiple_fields": 20,
+    "tasks": {
+      "cold_start": 2,
+      "current": 9,
+      "cross_project": 2,
+      "combine": 8,
+      "correction": 6,
+      "historical": 6,
+      "explicit_override": 6,
+      "withdrawal": 6,
+      "surviving_source": 6,
+      "unrelated_field": 2,
+      "partial": 1
+    }
+  },
+  "baseline": {
+    "hybrid": {
+      "rows": 54,
+      "statuses": {
+        "ok": 54
+      },
+      "latency_median_ms": 18.25375000044005,
+      "packet_bytes_mean": 1473.7222222222222,
+      "packet_max_bytes": 2665,
+      "packet_empty": 2
+    },
+    "sdk_selector": {
+      "rows": 54,
+      "statuses": {
+        "ok": 54
+      },
+      "latency_median_ms": 0.6664999964414164,
+      "packet_bytes_mean": 465.44444444444446,
+      "packet_max_bytes": 960,
+      "packet_empty": 2
+    },
+    "all_verified_packet_max_bytes": 6720,
+    "all_verified_packet_asks_over_compact": 23,
+    "historical_requests_with_verified_prior_witness": 6,
+    "mutations": {
+      "write": 27,
+      "correct": 6,
+      "withdraw": 6
+    },
+    "mutation_latency_median_ms": {
+      "correct": 1148.8166999988607,
+      "withdraw": 2.88649999856716,
+      "write": 3233.895899989875
+    },
+    "store_bytes": 21467136
+  }
+}

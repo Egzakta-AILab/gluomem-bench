@@ -1,0 +1,79 @@
+{
+  "phase_cases": {
+    "discovery": 191,
+    "validation": 207,
+    "confirmation": 934
+  },
+  "histories_disjoint": true,
+  "original_baseline_and_challenger_reproduced": true,
+  "teacher_max_request_bytes": 5455,
+  "teacher_receipts": 18,
+  "accepted_terra": {
+    "gepa": 6,
+    "ada": 10
+  },
+  "traces": {
+    "gepa-31": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 16,
+      "winner_fitness": 0.6111163071129136,
+      "nominated_policy_from_terra": false
+    },
+    "gepa-89": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 18,
+      "winner_fitness": 0.5660980737544996,
+      "nominated_policy_from_terra": false
+    },
+    "ada-31": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 22,
+      "winner_fitness": 0.5934071589894289,
+      "nominated_policy_from_terra": false
+    },
+    "ada-89": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 24,
+      "winner_fitness": 0.5671989703019243,
+      "nominated_policy_from_terra": false
+    },
+    "random-31": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 21,
+      "winner_fitness": 0.6186198949913875,
+      "nominated_policy_from_terra": false
+    },
+    "random-89": {
+      "discovery_unique_settings": 24,
+      "discovery_unique_lane_vectors": 21,
+      "winner_fitness": 0.6099808362729782,
+      "nominated_policy_from_terra": false
+    }
+  },
+  "confirmation_pairwise": [
+    {
+      "first": "gepa",
+      "second": "ada",
+      "equal_lane": 815,
+      "cases_won": 15,
+      "cases_lost": 13,
+      "ties": 906
+    },
+    {
+      "first": "gepa",
+      "second": "random",
+      "equal_lane": 665,
+      "cases_won": 25,
+      "cases_lost": 40,
+      "ties": 869
+    },
+    {
+      "first": "ada",
+      "second": "random",
+      "equal_lane": 768,
+      "cases_won": 11,
+      "cases_lost": 28,
+      "ties": 895
+    }
+  ]
+}

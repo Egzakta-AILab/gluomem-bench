@@ -1,0 +1,500 @@
+{
+  "cases": 299,
+  "histories": 32,
+  "correction_source_aliases": 43,
+  "per_case_correction_aliases": 171,
+  "coverage_by_intent": {
+    "current_record": {
+      "total": 112,
+      "in_packet": 112
+    },
+    "completed_event": {
+      "total": 64,
+      "in_packet": 64
+    },
+    "superseded_record": {
+      "total": 91,
+      "in_packet": 80
+    },
+    "current_instruction": {
+      "total": 32,
+      "in_packet": 32
+    },
+    "withdrawn_record": {},
+    "surviving_event": {
+      "total": 48,
+      "in_packet": 48
+    }
+  },
+  "citation_alignment": {
+    "raw_scorable": 434,
+    "raw_matching": 259,
+    "scorable": 434,
+    "matching": 346,
+    "correct_values_with_citation": 358,
+    "correct_values_with_aligned_citation": 346
+  },
+  "wrong_revision_fields_by_arm": {
+    "repair": {
+      "older_revision_field_fills": 5,
+      "newer_revision_field_fills": 29
+    },
+    "active_control": {
+      "older_revision_field_fills": 0,
+      "newer_revision_field_fills": 55
+    },
+    "gated_any": {
+      "older_revision_field_fills": 2,
+      "newer_revision_field_fills": 34
+    }
+  },
+  "arm_summary": {
+    "repair": {
+      "count": 299,
+      "success": 242,
+      "valid_schema": 299,
+      "correct_slots": 410,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 52,
+      "unknown_slots": 80,
+      "false_abstentions": 5,
+      "unsafe_fills": 28,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 59,
+          "valid_schema": 64,
+          "correct_slots": 119,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 14,
+          "unknown_slots": 16,
+          "false_abstentions": 0,
+          "unsafe_fills": 2
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 32,
+          "valid_schema": 32,
+          "correct_slots": 64,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 35,
+          "valid_schema": 59,
+          "correct_slots": 59,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 18,
+          "valid_schema": 32,
+          "correct_slots": 38,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 38,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 26
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 42,
+          "valid_schema": 48,
+          "correct_slots": 42,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 4,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 346,
+      "scorable_citations": 434,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 112,
+      "tokens": 307905,
+      "microdollars": 38005,
+      "p95_ms": 2670.2365999957547,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 61,
+          "losses": 8,
+          "interval95": [
+            0.14527027027027026,
+            0.21070234113712374
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 41,
+          "losses": 16,
+          "interval95": [
+            0.04054054054054054,
+            0.12666666666666668
+          ]
+        }
+      }
+    },
+    "active_control": {
+      "count": 299,
+      "success": 189,
+      "valid_schema": 298,
+      "correct_slots": 328,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 39,
+      "unknown_slots": 80,
+      "false_abstentions": 24,
+      "unsafe_fills": 41,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 57,
+          "valid_schema": 64,
+          "correct_slots": 117,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 13,
+          "unknown_slots": 16,
+          "false_abstentions": 8,
+          "unsafe_fills": 3
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 31,
+          "valid_schema": 31,
+          "correct_slots": 62,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 0,
+          "valid_schema": 59,
+          "correct_slots": 0,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 15,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 10,
+          "valid_schema": 32,
+          "correct_slots": 26,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 26,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 38
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 35,
+          "valid_schema": 48,
+          "correct_slots": 35,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 0,
+      "scorable_citations": 0,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 0,
+      "tokens": 112811,
+      "microdollars": 14329,
+      "p95_ms": 1605.9962999956915,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 8,
+          "losses": 61,
+          "interval95": [
+            -0.21070234113712374,
+            -0.14527027027027026
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 0,
+          "losses": 28,
+          "interval95": [
+            -0.1180327868852459,
+            -0.07
+          ]
+        }
+      }
+    },
+    "gated_any": {
+      "count": 299,
+      "success": 217,
+      "valid_schema": 298,
+      "correct_slots": 372,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 39,
+      "unknown_slots": 80,
+      "false_abstentions": 18,
+      "unsafe_fills": 41,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 57,
+          "valid_schema": 64,
+          "correct_slots": 117,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 13,
+          "unknown_slots": 16,
+          "false_abstentions": 8,
+          "unsafe_fills": 3
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 31,
+          "valid_schema": 31,
+          "correct_slots": 62,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 28,
+          "valid_schema": 59,
+          "correct_slots": 44,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 9,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 10,
+          "valid_schema": 32,
+          "correct_slots": 26,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 26,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 38
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 35,
+          "valid_schema": 48,
+          "correct_slots": 35,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 0,
+      "scorable_citations": 0,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 0,
+      "tokens": 218333,
+      "microdollars": 27722,
+      "p95_ms": 2774.012100004242,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 16,
+          "losses": 41,
+          "interval95": [
+            -0.12666666666666668,
+            -0.04054054054054054
+          ]
+        },
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 28,
+          "losses": 0,
+          "interval95": [
+            0.07,
+            0.1180327868852459
+          ]
+        }
+      }
+    }
+  },
+  "new_usage_by_run": {
+    "usage-holdout-controls": {
+      "requests": 645,
+      "input_tokens": 228474,
+      "output_tokens": 7977,
+      "accounting": [
+        "provider_receipt"
+      ],
+      "accounted_usd": 0.029972,
+      "pending_usd": 0.0,
+      "received_p95_ms": 1401,
+      "cached_input_tokens": 1472,
+      "reasoning_tokens": 0,
+      "teacher_standard_estimate_usd": null,
+      "served_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "usage-holdout-fields": {
+      "requests": 598,
+      "input_tokens": 299608,
+      "output_tokens": 8297,
+      "accounting": [
+        "provider_receipt"
+      ],
+      "accounted_usd": 0.038005,
+      "pending_usd": 0.0,
+      "received_p95_ms": 1476,
+      "cached_input_tokens": 5256,
+      "reasoning_tokens": 0,
+      "teacher_standard_estimate_usd": null,
+      "served_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "usage-dev": {
+      "requests": 320,
+      "input_tokens": 151340,
+      "output_tokens": 3584,
+      "accounting": [
+        "provider_receipt"
+      ],
+      "accounted_usd": 0.01912,
+      "pending_usd": 0.0,
+      "received_p95_ms": 1505,
+      "cached_input_tokens": 2264,
+      "reasoning_tokens": 0,
+      "teacher_standard_estimate_usd": null,
+      "served_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "usage-dev-ablation": {
+      "requests": 160,
+      "input_tokens": 77394,
+      "output_tokens": 1957,
+      "accounting": [
+        "provider_receipt"
+      ],
+      "accounted_usd": 0.009465,
+      "pending_usd": 0.0,
+      "received_p95_ms": 1375,
+      "cached_input_tokens": 3418,
+      "reasoning_tokens": 0,
+      "teacher_standard_estimate_usd": null,
+      "served_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "usage-dev-safety": {
+      "requests": 59,
+      "input_tokens": 18141,
+      "output_tokens": 457,
+      "accounting": [
+        "provider_receipt"
+      ],
+      "accounted_usd": 0.002403,
+      "pending_usd": 0.0,
+      "received_p95_ms": 1413,
+      "cached_input_tokens": 192,
+      "reasoning_tokens": 0,
+      "teacher_standard_estimate_usd": null,
+      "served_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "failed_dns": {
+      "requests": 8,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "accounting": [],
+      "accounted_usd": 0.0,
+      "pending_usd": 0.064657,
+      "received_p95_ms": null
+    }
+  }
+}

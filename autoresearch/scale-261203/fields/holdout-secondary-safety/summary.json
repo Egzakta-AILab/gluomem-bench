@@ -1,0 +1,710 @@
+{
+  "new_call_inputs": 167,
+  "arms": {
+    "repair": {
+      "count": 299,
+      "success": 242,
+      "valid_schema": 299,
+      "correct_slots": 410,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 52,
+      "unknown_slots": 80,
+      "false_abstentions": 5,
+      "unsafe_fills": 28,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 59,
+          "valid_schema": 64,
+          "correct_slots": 119,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 14,
+          "unknown_slots": 16,
+          "false_abstentions": 0,
+          "unsafe_fills": 2
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 32,
+          "valid_schema": 32,
+          "correct_slots": 64,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 35,
+          "valid_schema": 59,
+          "correct_slots": 59,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 18,
+          "valid_schema": 32,
+          "correct_slots": 38,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 38,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 26
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 42,
+          "valid_schema": 48,
+          "correct_slots": 42,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 4,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 346,
+      "scorable_citations": 434,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 112,
+      "tokens": 307905,
+      "microdollars": 38005,
+      "p95_ms": 2670.2365999957547,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 61,
+          "losses": 8,
+          "interval95": [
+            0.14527027027027026,
+            0.21070234113712374
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 41,
+          "losses": 16,
+          "interval95": [
+            0.04054054054054054,
+            0.12666666666666668
+          ]
+        },
+        "review_disagreement": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 30,
+          "losses": 4,
+          "interval95": [
+            0.05136986301369863,
+            0.12333333333333334
+          ]
+        },
+        "review_and_subject": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 32,
+          "losses": 13,
+          "interval95": [
+            0.02356902356902357,
+            0.10457516339869281
+          ]
+        }
+      },
+      "null_precision": 0.9122807017543859,
+      "null_recall": 0.65,
+      "older_revision_field_fills": 5,
+      "newer_revision_field_fills": 29
+    },
+    "active_control": {
+      "count": 299,
+      "success": 189,
+      "valid_schema": 298,
+      "correct_slots": 328,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 39,
+      "unknown_slots": 80,
+      "false_abstentions": 24,
+      "unsafe_fills": 41,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 57,
+          "valid_schema": 64,
+          "correct_slots": 117,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 13,
+          "unknown_slots": 16,
+          "false_abstentions": 8,
+          "unsafe_fills": 3
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 31,
+          "valid_schema": 31,
+          "correct_slots": 62,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 0,
+          "valid_schema": 59,
+          "correct_slots": 0,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 15,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 10,
+          "valid_schema": 32,
+          "correct_slots": 26,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 26,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 38
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 35,
+          "valid_schema": 48,
+          "correct_slots": 35,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 0,
+      "scorable_citations": 0,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 0,
+      "tokens": 112811,
+      "microdollars": 14329,
+      "p95_ms": 1605.9962999956915,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 8,
+          "losses": 61,
+          "interval95": [
+            -0.21070234113712374,
+            -0.14527027027027026
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 0,
+          "losses": 28,
+          "interval95": [
+            -0.1180327868852459,
+            -0.07
+          ]
+        },
+        "review_disagreement": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 9,
+          "losses": 36,
+          "interval95": [
+            -0.12542372881355932,
+            -0.056291390728476824
+          ]
+        },
+        "review_and_subject": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 11,
+          "losses": 45,
+          "interval95": [
+            -0.15017064846416384,
+            -0.07868852459016394
+          ]
+        }
+      },
+      "null_precision": 0.6190476190476191,
+      "null_recall": 0.4875,
+      "older_revision_field_fills": 0,
+      "newer_revision_field_fills": 55
+    },
+    "gated_any": {
+      "count": 299,
+      "success": 217,
+      "valid_schema": 298,
+      "correct_slots": 372,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 39,
+      "unknown_slots": 80,
+      "false_abstentions": 18,
+      "unsafe_fills": 41,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 57,
+          "valid_schema": 64,
+          "correct_slots": 117,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 13,
+          "unknown_slots": 16,
+          "false_abstentions": 8,
+          "unsafe_fills": 3
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 31,
+          "valid_schema": 31,
+          "correct_slots": 62,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 28,
+          "valid_schema": 59,
+          "correct_slots": 44,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 9,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 56,
+          "valid_schema": 64,
+          "correct_slots": 88,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 1,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 10,
+          "valid_schema": 32,
+          "correct_slots": 26,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 26,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 38
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 35,
+          "valid_schema": 48,
+          "correct_slots": 35,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 0,
+      "scorable_citations": 0,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 0,
+      "tokens": 218333,
+      "microdollars": 27722,
+      "p95_ms": 2774.012100004242,
+      "latency_rows": 299,
+      "archive_call_attributions": 0,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 16,
+          "losses": 41,
+          "interval95": [
+            -0.12666666666666668,
+            -0.04054054054054054
+          ]
+        },
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 28,
+          "losses": 0,
+          "interval95": [
+            0.07,
+            0.1180327868852459
+          ]
+        },
+        "review_disagreement": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 28,
+          "losses": 27,
+          "interval95": [
+            -0.043478260869565216,
+            0.04697986577181208
+          ]
+        },
+        "review_and_subject": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 30,
+          "losses": 36,
+          "interval95": [
+            -0.0711864406779661,
+            0.0297029702970297
+          ]
+        }
+      },
+      "null_precision": 0.6842105263157895,
+      "null_recall": 0.4875,
+      "older_revision_field_fills": 2,
+      "newer_revision_field_fills": 34
+    },
+    "review_disagreement": {
+      "count": 299,
+      "success": 216,
+      "valid_schema": 299,
+      "correct_slots": 372,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 55,
+      "unknown_slots": 80,
+      "false_abstentions": 52,
+      "unsafe_fills": 25,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 61,
+          "valid_schema": 64,
+          "correct_slots": 123,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 14,
+          "unknown_slots": 16,
+          "false_abstentions": 0,
+          "unsafe_fills": 2
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 32,
+          "valid_schema": 32,
+          "correct_slots": 64,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 9,
+          "valid_schema": 59,
+          "correct_slots": 17,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 41,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 55,
+          "valid_schema": 64,
+          "correct_slots": 87,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 5,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 19,
+          "valid_schema": 32,
+          "correct_slots": 41,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 41,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 23
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 40,
+          "valid_schema": 48,
+          "correct_slots": 40,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 6,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 314,
+      "scorable_citations": 384,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 112,
+      "tokens": 364036,
+      "microdollars": 44696,
+      "p95_ms": 3345.9209999945015,
+      "latency_rows": 299,
+      "archive_call_attributions": 598,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 4,
+          "losses": 30,
+          "interval95": [
+            -0.12333333333333334,
+            -0.05136986301369863
+          ]
+        },
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 36,
+          "losses": 9,
+          "interval95": [
+            0.056291390728476824,
+            0.12542372881355932
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 27,
+          "losses": 28,
+          "interval95": [
+            -0.04697986577181208,
+            0.043478260869565216
+          ]
+        },
+        "review_and_subject": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 2,
+          "losses": 9,
+          "interval95": [
+            -0.04421768707482993,
+            -0.0033222591362126247
+          ]
+        }
+      },
+      "null_precision": 0.514018691588785,
+      "null_recall": 0.6875,
+      "older_revision_field_fills": 2,
+      "newer_revision_field_fills": 32
+    },
+    "review_and_subject": {
+      "count": 299,
+      "success": 223,
+      "valid_schema": 299,
+      "correct_slots": 389,
+      "slots": 491,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 74,
+      "unknown_slots": 80,
+      "false_abstentions": 59,
+      "unsafe_fills": 6,
+      "by_intent": {
+        "current_record": {
+          "count": 64,
+          "success": 62,
+          "valid_schema": 64,
+          "correct_slots": 125,
+          "slots": 128,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 16,
+          "unknown_slots": 16,
+          "false_abstentions": 3,
+          "unsafe_fills": 0
+        },
+        "completed_event": {
+          "count": 32,
+          "success": 32,
+          "valid_schema": 32,
+          "correct_slots": 64,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 0,
+          "unsafe_fills": 0
+        },
+        "superseded_record": {
+          "count": 59,
+          "success": 9,
+          "valid_schema": 59,
+          "correct_slots": 17,
+          "slots": 91,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 41,
+          "unsafe_fills": 0
+        },
+        "current_instruction": {
+          "count": 64,
+          "success": 53,
+          "valid_schema": 64,
+          "correct_slots": 85,
+          "slots": 96,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 8,
+          "unsafe_fills": 0
+        },
+        "withdrawn_record": {
+          "count": 32,
+          "success": 27,
+          "valid_schema": 32,
+          "correct_slots": 58,
+          "slots": 64,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 58,
+          "unknown_slots": 64,
+          "false_abstentions": 0,
+          "unsafe_fills": 6
+        },
+        "surviving_event": {
+          "count": 48,
+          "success": 40,
+          "valid_schema": 48,
+          "correct_slots": 40,
+          "slots": 48,
+          "stale_or_withdrawn_output": 0,
+          "correct_unknowns": 0,
+          "unknown_slots": 0,
+          "false_abstentions": 7,
+          "unsafe_fills": 0
+        }
+      },
+      "citations_matching": 314,
+      "scorable_citations": 358,
+      "withdrawn_exposures": 0,
+      "nonhistorical_exposure": 112,
+      "tokens": 364036,
+      "microdollars": 44696,
+      "p95_ms": 3345.9209999945015,
+      "latency_rows": 299,
+      "archive_call_attributions": 598,
+      "paired": {
+        "repair": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 13,
+          "losses": 32,
+          "interval95": [
+            -0.10457516339869281,
+            -0.02356902356902357
+          ]
+        },
+        "active_control": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 45,
+          "losses": 11,
+          "interval95": [
+            0.07868852459016394,
+            0.15017064846416384
+          ]
+        },
+        "gated_any": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 36,
+          "losses": 30,
+          "interval95": [
+            -0.0297029702970297,
+            0.0711864406779661
+          ]
+        },
+        "review_disagreement": {
+          "cases": 299,
+          "histories": 32,
+          "wins": 9,
+          "losses": 2,
+          "interval95": [
+            0.0033222591362126247,
+            0.04421768707482993
+          ]
+        }
+      },
+      "null_precision": 0.556390977443609,
+      "null_recall": 0.925,
+      "older_revision_field_fills": 2,
+      "newer_revision_field_fills": 32
+    }
+  }
+}

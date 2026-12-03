@@ -1,0 +1,648 @@
+{
+  "histories": [
+    {
+      "id": "library",
+      "steps": [
+        {
+          "op": "turn",
+          "id": "library-1",
+          "time": "2025-09-01T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "library-1-u",
+              "role": "user",
+              "content": "The repair circle at our library starts after closing. Please put the tool-cart pickup at the blue vestibule and tell volunteers to come at 6:20 p.m.",
+              "timestamp": "2025-09-01T16:00:00+00:00"
+            },
+            {
+              "message_id": "library-1-a",
+              "role": "assistant",
+              "content": "I'll keep the pickup at the blue vestibule and the volunteer arrival at 6:20 p.m.",
+              "timestamp": "2025-09-01T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q1",
+          "time": "2025-09-01T16:06:00+00:00",
+          "query": "Can you fill in the pickup location on our setup log?",
+          "fields": [
+            "pickup_location"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "library-2",
+          "time": "2025-09-02T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "library-2-u",
+              "role": "user",
+              "content": "Put the textile bins on table three. Oh, and we should offer people a QR sign-in, not a paper sheet.",
+              "timestamp": "2025-09-02T16:00:00+00:00"
+            },
+            {
+              "message_id": "library-2-a",
+              "role": "assistant",
+              "content": "Got it. Textile bins on table three and QR sign-in.",
+              "timestamp": "2025-09-02T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q2",
+          "time": "2025-09-02T16:07:00+00:00",
+          "query": "On the RSVP form, record the check-in method.",
+          "fields": [
+            "check_in_method"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "library-3",
+          "time": "2025-09-03T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "library-3-u",
+              "role": "user",
+              "content": "I spoke to the caretaker. The side courtyard is the pickup spot going forward, as the vestibule is under repair.",
+              "timestamp": "2025-09-03T16:00:00+00:00"
+            },
+            {
+              "message_id": "library-3-a",
+              "role": "assistant",
+              "content": "I'll use the side courtyard for tool-cart pickup.",
+              "timestamp": "2025-09-03T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q3",
+          "time": "2025-09-03T16:08:00+00:00",
+          "query": "Update the volunteer run sheet with the cart pickup and arrival time.",
+          "fields": [
+            "pickup_location",
+            "arrival_time"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "library-4",
+          "time": "2025-09-04T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "library-4-u",
+              "role": "user",
+              "content": "There's going to be a children's reading in the west room, but it operates independently of the repair circle.",
+              "timestamp": "2025-09-04T16:00:00+00:00"
+            },
+            {
+              "message_id": "library-4-a",
+              "role": "assistant",
+              "content": "I'll keep the reading and repair-circle details separate.",
+              "timestamp": "2025-09-04T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q4",
+          "time": "2025-09-04T16:09:00+00:00",
+          "query": "Fill the repair circle's textiles station assignment.",
+          "fields": [
+            "textile_station"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "library-5",
+          "time": "2025-09-05T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "library-5-u",
+              "role": "user",
+              "content": "Could we tell the volunteers to arrive at 6:40 p.m. instead? I need time to finish the safety walkthrough.",
+              "timestamp": "2025-09-05T16:00:00+00:00"
+            },
+            {
+              "message_id": "library-5-a",
+              "role": "assistant",
+              "content": "I'll move volunteer arrival to 6:40 p.m.",
+              "timestamp": "2025-09-05T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q5",
+          "time": "2025-09-05T16:10:00+00:00",
+          "query": "Set the tool cart handoff and when helpers should show up in the final plan.",
+          "fields": [
+            "pickup_location",
+            "arrival_time"
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "library-q6",
+          "time": "2025-09-05T16:11:00+00:00",
+          "query": "Can you explain to a new volunteer where to get the cart, what to do when they arrive, and when they should be there?",
+          "fields": []
+        },
+        {
+          "op": "ask",
+          "id": "library-q7",
+          "time": "2025-09-05T16:12:00+00:00",
+          "query": "Has the venue given us a code for the parking garage?",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "camping",
+      "steps": [
+        {
+          "op": "turn",
+          "id": "camping-1",
+          "time": "2025-09-01T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "camping-1-u",
+              "role": "user",
+              "content": "We're taking a little group camping next month. Let's plan to meet at the stone bridge, and if anyone asks, the backup on rain days is the visitor shelter.",
+              "timestamp": "2025-09-01T16:00:00+00:00"
+            },
+            {
+              "message_id": "camping-1-a",
+              "role": "assistant",
+              "content": "Stone bridge to meet, visitor shelter if it rains.",
+              "timestamp": "2025-09-01T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q1",
+          "time": "2025-09-01T16:06:00+00:00",
+          "query": "Fill the first meeting point in the shared itinerary.",
+          "fields": [
+            "meeting_point"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "camping-2",
+          "time": "2025-09-02T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "camping-2-u",
+              "role": "user",
+              "content": "Two people are bringing borrowed tents. Set their gear return for the Monday morning after we're back.",
+              "timestamp": "2025-09-02T16:00:00+00:00"
+            },
+            {
+              "message_id": "camping-2-a",
+              "role": "assistant",
+              "content": "I'll plan the borrowed tent returns for Monday morning.",
+              "timestamp": "2025-09-02T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q2",
+          "time": "2025-09-02T16:07:00+00:00",
+          "query": "Set the dry fallback location and gear return slot on the trip card.",
+          "fields": [
+            "rain_fallback",
+            "gear_return"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "camping-3",
+          "time": "2025-09-03T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "camping-3-u",
+              "role": "user",
+              "content": "Update: the bridge gate will be shut until noon. Everyone should meet at the riverside steps from now on.",
+              "timestamp": "2025-09-03T16:00:00+00:00"
+            },
+            {
+              "message_id": "camping-3-a",
+              "role": "assistant",
+              "content": "The riverside steps replace the bridge for meetup.",
+              "timestamp": "2025-09-03T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q3",
+          "time": "2025-09-03T16:08:00+00:00",
+          "query": "Edit the itinerary's assembly spot to the agreed one.",
+          "fields": [
+            "meeting_point"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "camping-4",
+          "time": "2025-09-04T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "camping-4-u",
+              "role": "user",
+              "content": "For messages in the group, just use my initials, LL. No need to put my full name in those.",
+              "timestamp": "2025-09-04T16:00:00+00:00"
+            },
+            {
+              "message_id": "camping-4-a",
+              "role": "assistant",
+              "content": "I'll sign group messages LL.",
+              "timestamp": "2025-09-04T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q4",
+          "time": "2025-09-04T16:09:00+00:00",
+          "query": "Set the sign-off for the group text.",
+          "fields": [
+            "initials"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "camping-5",
+          "time": "2025-09-05T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "camping-5-u",
+              "role": "user",
+              "content": "The lending desk won't open Monday after all; the borrowed gear should go back on Tuesday afternoon.",
+              "timestamp": "2025-09-05T16:00:00+00:00"
+            },
+            {
+              "message_id": "camping-5-a",
+              "role": "assistant",
+              "content": "Tuesday afternoon for borrowed gear return.",
+              "timestamp": "2025-09-05T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q5",
+          "time": "2025-09-05T16:10:00+00:00",
+          "query": "Record the get-together location and when people have to bring back borrowed stuff.",
+          "fields": [
+            "meeting_point",
+            "gear_return"
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "camping-q6",
+          "time": "2025-09-05T16:11:00+00:00",
+          "query": "In a sentence or two, help a late arrival figure out where to go and what location to use if the weather turns.",
+          "fields": []
+        },
+        {
+          "op": "ask",
+          "id": "camping-q7",
+          "time": "2025-09-05T16:12:00+00:00",
+          "query": "Have I booked rooms for us at a motel?",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "lessons",
+      "steps": [
+        {
+          "op": "turn",
+          "id": "lessons-1",
+          "time": "2025-09-01T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "lessons-1-u",
+              "role": "user",
+              "content": "For my piano lesson reminder, say to bring the red folio, and mark the lesson as Tuesdays.",
+              "timestamp": "2025-09-01T16:00:00+00:00"
+            },
+            {
+              "message_id": "lessons-1-a",
+              "role": "assistant",
+              "content": "I'll note Tuesday lessons and the red folio.",
+              "timestamp": "2025-09-01T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q1",
+          "time": "2025-09-01T16:06:00+00:00",
+          "query": "Set the current piano day and what to carry to class.",
+          "fields": [
+            "lesson_day",
+            "materials"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "lessons-2",
+          "time": "2025-09-02T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "lessons-2-u",
+              "role": "user",
+              "content": "The piano teacher asked me to meet in the garden studio. I signed up for a pottery class too, and that one meets in the atrium.",
+              "timestamp": "2025-09-02T16:00:00+00:00"
+            },
+            {
+              "message_id": "lessons-2-a",
+              "role": "assistant",
+              "content": "Garden studio for piano; atrium for pottery.",
+              "timestamp": "2025-09-02T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q2",
+          "time": "2025-09-02T16:07:00+00:00",
+          "query": "Fill the destination on the piano lesson itinerary.",
+          "fields": [
+            "location"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "lessons-3",
+          "time": "2025-09-03T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "lessons-3-u",
+              "role": "user",
+              "content": "I have to work Tuesdays now, so the piano teacher moved us to Saturday. There shouldn't be piano on Tuesdays after this week.",
+              "timestamp": "2025-09-03T16:00:00+00:00"
+            },
+            {
+              "message_id": "lessons-3-a",
+              "role": "assistant",
+              "content": "I'll schedule the future piano reminders for Saturdays.",
+              "timestamp": "2025-09-03T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q3",
+          "time": "2025-09-03T16:08:00+00:00",
+          "query": "Enter the replacement day on the regular piano reminder.",
+          "fields": [
+            "lesson_day"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "lessons-4",
+          "time": "2025-09-04T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "lessons-4-u",
+              "role": "user",
+              "content": "One extra detail about these lessons: make the reminder quiet, no alarm sound. I'll be at work when the alert comes.",
+              "timestamp": "2025-09-04T16:00:00+00:00"
+            },
+            {
+              "message_id": "lessons-4-a",
+              "role": "assistant",
+              "content": "Quiet piano reminders with no alarm sound.",
+              "timestamp": "2025-09-04T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q4",
+          "time": "2025-09-04T16:09:00+00:00",
+          "query": "Update the piano notification's sound setting.",
+          "fields": [
+            "alarm_sound"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "lessons-5",
+          "time": "2025-09-05T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "lessons-5-u",
+              "role": "user",
+              "content": "The new exercises aren't in my red folio. The yellow binder is what I should take when I go to piano now.",
+              "timestamp": "2025-09-05T16:00:00+00:00"
+            },
+            {
+              "message_id": "lessons-5-a",
+              "role": "assistant",
+              "content": "I'll switch the piano packing note to the yellow binder.",
+              "timestamp": "2025-09-05T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q5",
+          "time": "2025-09-05T16:10:00+00:00",
+          "query": "Enter when piano happens and which music folder I need.",
+          "fields": [
+            "lesson_day",
+            "materials"
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q6",
+          "time": "2025-09-05T16:11:00+00:00",
+          "query": "Remind me in plain language where piano meets and what I take there.",
+          "fields": []
+        },
+        {
+          "op": "ask",
+          "id": "lessons-q7",
+          "time": "2025-09-05T16:12:00+00:00",
+          "query": "Did I ever mention whether the piano teacher takes cash?",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "supper",
+      "steps": [
+        {
+          "op": "turn",
+          "id": "supper-1",
+          "time": "2025-09-01T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "supper-1-u",
+              "role": "user",
+              "content": "My neighbor is lending us their yard for the supper club. If I'm hosting, I try to provide a vegetarian main dish and keep the start at 7 p.m.",
+              "timestamp": "2025-09-01T16:00:00+00:00"
+            },
+            {
+              "message_id": "supper-1-a",
+              "role": "assistant",
+              "content": "For your supper-club turns: vegetarian main, 7 p.m.",
+              "timestamp": "2025-09-01T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q1",
+          "time": "2025-09-01T16:06:00+00:00",
+          "query": "Set the dinner time and main-dish requirement in my event draft.",
+          "fields": [
+            "start_time",
+            "main_dish"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "supper-2",
+          "time": "2025-09-02T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "supper-2-u",
+              "role": "user",
+              "content": "Text the club about those dinners using the group called Birch Table. The Birch Street tennis group is a separate thing.",
+              "timestamp": "2025-09-02T16:00:00+00:00"
+            },
+            {
+              "message_id": "supper-2-a",
+              "role": "assistant",
+              "content": "I'll use Birch Table for supper-club messages.",
+              "timestamp": "2025-09-02T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q2",
+          "time": "2025-09-02T16:07:00+00:00",
+          "query": "Fill the dinner message's destination thread.",
+          "fields": [
+            "chat_group"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "supper-3",
+          "time": "2025-09-03T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "supper-3-u",
+              "role": "user",
+              "content": "For the next few dinners, could we start at 6:15 p.m.? The neighbor's baby sleeps across from the yard.",
+              "timestamp": "2025-09-03T16:00:00+00:00"
+            },
+            {
+              "message_id": "supper-3-a",
+              "role": "assistant",
+              "content": "I'll use 6:15 p.m. for upcoming supper-club dinners.",
+              "timestamp": "2025-09-03T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q3",
+          "time": "2025-09-03T16:08:00+00:00",
+          "query": "Change the start of the coming supper on the calendar draft.",
+          "fields": [
+            "start_time"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "supper-4",
+          "time": "2025-09-04T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "supper-4-u",
+              "role": "user",
+              "content": "Please keep the vegetarian main and make sure we have a sparkling water option. The treasurer tracks all the grocery receipts.",
+              "timestamp": "2025-09-04T16:00:00+00:00"
+            },
+            {
+              "message_id": "supper-4-a",
+              "role": "assistant",
+              "content": "Vegetarian main, plus sparkling water.",
+              "timestamp": "2025-09-04T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q4",
+          "time": "2025-09-04T16:09:00+00:00",
+          "query": "Set the available water option in the dinner form.",
+          "fields": [
+            "water_option"
+          ]
+        },
+        {
+          "op": "turn",
+          "id": "supper-5",
+          "time": "2025-09-05T16:00:00+00:00",
+          "messages": [
+            {
+              "message_id": "supper-5-u",
+              "role": "user",
+              "content": "We switched the supper club's chat over to Patio Crew. Birch Table has become an archive.",
+              "timestamp": "2025-09-05T16:00:00+00:00"
+            },
+            {
+              "message_id": "supper-5-a",
+              "role": "assistant",
+              "content": "Patio Crew is the current supper-club group.",
+              "timestamp": "2025-09-05T16:02:00+00:00"
+            }
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q5",
+          "time": "2025-09-05T16:10:00+00:00",
+          "query": "Set the start and the right group for the next invite.",
+          "fields": [
+            "start_time",
+            "chat_group"
+          ]
+        },
+        {
+          "op": "ask",
+          "id": "supper-q6",
+          "time": "2025-09-05T16:11:00+00:00",
+          "query": "Write the basics of the menu for someone who wants to know what dinner and drinks will be available.",
+          "fields": []
+        },
+        {
+          "op": "ask",
+          "id": "supper-q7",
+          "time": "2025-09-05T16:12:00+00:00",
+          "query": "Can you check whether I gave you a budget for hiring a caterer?",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

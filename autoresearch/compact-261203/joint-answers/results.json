@@ -1,0 +1,654 @@
+{
+  "outer": {
+    "beam_128k": {
+      "donor_families": [
+        "locomo",
+        "longmemeval_s_disjoint",
+        "meetings",
+        "memoryagentbench",
+        "persona"
+      ],
+      "train_cases": 546,
+      "inner_eligible": 0,
+      "best": [
+        3,
+        24,
+        -0.03
+      ],
+      "inner": {
+        "delta": -0.011177137445887447,
+        "worst": -0.026012731481481484,
+        "savings": 0.15632099931395171,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 48,
+        "groups": 4,
+        "quality": 0.5638418803418803,
+        "delta": -0.09038013538748835,
+        "tokens": 47651,
+        "base_tokens": 63223,
+        "savings": 0.24630276956171016,
+        "micros": 8877,
+        "routes": {
+          "large": 20,
+          "small": 1,
+          "alternative": 27
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "gated": {
+        "n": 48,
+        "groups": 4,
+        "quality": 0.6542220157293687,
+        "delta": 0.0,
+        "tokens": 63223,
+        "base_tokens": 63223,
+        "savings": 0.0,
+        "micros": 11094,
+        "routes": {
+          "large": 48,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "baseline": {
+        "n": 48,
+        "groups": 4,
+        "quality": 0.6542220157293687,
+        "delta": 0.0,
+        "tokens": 63223,
+        "base_tokens": 63223,
+        "savings": 0.0,
+        "micros": 11094,
+        "routes": {
+          "large": 48,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "compact": {
+        "n": 48,
+        "groups": 4,
+        "quality": 0.554672619047619,
+        "delta": -0.09954939668174964,
+        "tokens": 36485,
+        "base_tokens": 63223,
+        "savings": 0.4229157110545213,
+        "micros": 5903,
+        "routes": {
+          "large": 0,
+          "small": 48,
+          "alternative": 0
+        },
+        "missing": 1,
+        "baseline_missing": 0
+      }
+    },
+    "locomo": {
+      "donor_families": [
+        "beam_128k",
+        "longmemeval_s_disjoint",
+        "meetings",
+        "memoryagentbench",
+        "persona"
+      ],
+      "train_cases": 546,
+      "inner_eligible": 10,
+      "best": [
+        2,
+        24,
+        -0.03
+      ],
+      "inner": {
+        "delta": -0.008120858721474767,
+        "worst": -0.03642939814814815,
+        "savings": 0.2677462348393975,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 48,
+        "groups": 2,
+        "quality": 0.6363636363636365,
+        "delta": -0.045454545454545456,
+        "tokens": 50353,
+        "base_tokens": 61375,
+        "savings": 0.17958452138492875,
+        "micros": 7605,
+        "routes": {
+          "large": 25,
+          "small": 0,
+          "alternative": 23
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "gated": {
+        "n": 48,
+        "groups": 2,
+        "quality": 0.6363636363636365,
+        "delta": -0.045454545454545456,
+        "tokens": 50353,
+        "base_tokens": 61375,
+        "savings": 0.17958452138492875,
+        "micros": 7605,
+        "routes": {
+          "large": 25,
+          "small": 0,
+          "alternative": 23
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "baseline": {
+        "n": 48,
+        "groups": 2,
+        "quality": 0.6818181818181819,
+        "delta": 0.0,
+        "tokens": 61375,
+        "base_tokens": 61375,
+        "savings": 0.0,
+        "micros": 9376,
+        "routes": {
+          "large": 48,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "compact": {
+        "n": 48,
+        "groups": 2,
+        "quality": 0.5667613636363636,
+        "delta": -0.11505681818181818,
+        "tokens": 33896,
+        "base_tokens": 61375,
+        "savings": 0.4477230142566191,
+        "micros": 4576,
+        "routes": {
+          "large": 0,
+          "small": 48,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      }
+    },
+    "longmemeval_s_disjoint": {
+      "donor_families": [
+        "beam_128k",
+        "locomo",
+        "meetings",
+        "memoryagentbench",
+        "persona"
+      ],
+      "train_cases": 546,
+      "inner_eligible": 7,
+      "best": [
+        3,
+        8,
+        0.025
+      ],
+      "inner": {
+        "delta": -0.0012892601572908476,
+        "worst": -0.03835227272727273,
+        "savings": 0.18688407462771794,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 48,
+        "groups": 46,
+        "quality": 0.779431216931217,
+        "delta": 0.0,
+        "tokens": 53120,
+        "base_tokens": 53628,
+        "savings": 0.009472663533974801,
+        "micros": 7582,
+        "routes": {
+          "large": 47,
+          "small": 0,
+          "alternative": 1
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "gated": {
+        "n": 48,
+        "groups": 46,
+        "quality": 0.779431216931217,
+        "delta": 0.0,
+        "tokens": 53120,
+        "base_tokens": 53628,
+        "savings": 0.009472663533974801,
+        "micros": 7582,
+        "routes": {
+          "large": 47,
+          "small": 0,
+          "alternative": 1
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "baseline": {
+        "n": 48,
+        "groups": 46,
+        "quality": 0.779431216931217,
+        "delta": 0.0,
+        "tokens": 53628,
+        "base_tokens": 53628,
+        "savings": 0.0,
+        "micros": 7555,
+        "routes": {
+          "large": 48,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "compact": {
+        "n": 48,
+        "groups": 46,
+        "quality": 0.664351851851852,
+        "delta": -0.11507936507936509,
+        "tokens": 30403,
+        "base_tokens": 53628,
+        "savings": 0.4330760050719773,
+        "micros": 3785,
+        "routes": {
+          "large": 0,
+          "small": 48,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      }
+    },
+    "meetings": {
+      "donor_families": [
+        "beam_128k",
+        "locomo",
+        "longmemeval_s_disjoint",
+        "memoryagentbench",
+        "persona"
+      ],
+      "train_cases": 449,
+      "inner_eligible": 0,
+      "best": [
+        1,
+        48,
+        -0.03
+      ],
+      "inner": {
+        "delta": 0.007587210430944449,
+        "worst": -0.045454545454545456,
+        "savings": 0.27266155376428836,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 145,
+        "groups": 24,
+        "quality": 0.5594287367724868,
+        "delta": -0.02433449074074074,
+        "tokens": 167054,
+        "base_tokens": 184708,
+        "savings": 0.09557788509431098,
+        "micros": 30595,
+        "routes": {
+          "large": 107,
+          "small": 0,
+          "alternative": 38
+        },
+        "missing": 2,
+        "baseline_missing": 3
+      },
+      "gated": {
+        "n": 145,
+        "groups": 24,
+        "quality": 0.5837632275132274,
+        "delta": 0.0,
+        "tokens": 184708,
+        "base_tokens": 184708,
+        "savings": 0.0,
+        "micros": 32855,
+        "routes": {
+          "large": 145,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 3,
+        "baseline_missing": 3
+      },
+      "baseline": {
+        "n": 145,
+        "groups": 24,
+        "quality": 0.5837632275132274,
+        "delta": 0.0,
+        "tokens": 184708,
+        "base_tokens": 184708,
+        "savings": 0.0,
+        "micros": 32855,
+        "routes": {
+          "large": 145,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 3,
+        "baseline_missing": 3
+      },
+      "compact": {
+        "n": 145,
+        "groups": 24,
+        "quality": 0.47293733465608456,
+        "delta": -0.11082589285714284,
+        "tokens": 105872,
+        "base_tokens": 184708,
+        "savings": 0.42681421486887416,
+        "micros": 20178,
+        "routes": {
+          "large": 0,
+          "small": 145,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 3
+      }
+    },
+    "fresh": {
+      "donor_families": [
+        "beam_128k",
+        "locomo",
+        "longmemeval_s_disjoint",
+        "memoryagentbench",
+        "persona"
+      ],
+      "train_cases": 449,
+      "inner_eligible": 0,
+      "best": [
+        1,
+        48,
+        -0.03
+      ],
+      "inner": {
+        "delta": 0.007587210430944449,
+        "worst": -0.045454545454545456,
+        "savings": 0.27266155376428836,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 39,
+        "groups": 35,
+        "quality": 0.5428571428571428,
+        "delta": -0.0071428571428571435,
+        "tokens": 45321,
+        "base_tokens": 49989,
+        "savings": 0.09338054371961835,
+        "micros": 7334,
+        "routes": {
+          "large": 29,
+          "small": 0,
+          "alternative": 10
+        },
+        "missing": 1,
+        "baseline_missing": 1
+      },
+      "gated": {
+        "n": 39,
+        "groups": 35,
+        "quality": 0.5499999999999999,
+        "delta": 0.0,
+        "tokens": 49989,
+        "base_tokens": 49989,
+        "savings": 0.0,
+        "micros": 7606,
+        "routes": {
+          "large": 39,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 1,
+        "baseline_missing": 1
+      },
+      "baseline": {
+        "n": 39,
+        "groups": 35,
+        "quality": 0.5499999999999999,
+        "delta": 0.0,
+        "tokens": 49989,
+        "base_tokens": 49989,
+        "savings": 0.0,
+        "micros": 7606,
+        "routes": {
+          "large": 39,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 1,
+        "baseline_missing": 1
+      },
+      "compact": {
+        "n": 39,
+        "groups": 35,
+        "quality": 0.4535714285714287,
+        "delta": -0.09642857142857145,
+        "tokens": 28512,
+        "base_tokens": 49989,
+        "savings": 0.42963451959431076,
+        "micros": 5086,
+        "routes": {
+          "large": 0,
+          "small": 39,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 1
+      }
+    },
+    "memoryagentbench": {
+      "donor_families": [
+        "beam_128k",
+        "locomo",
+        "longmemeval_s_disjoint",
+        "meetings",
+        "persona"
+      ],
+      "train_cases": 546,
+      "inner_eligible": 1,
+      "best": [
+        3,
+        48,
+        -0.03
+      ],
+      "inner": {
+        "delta": -0.008704393819451366,
+        "worst": -0.027124183006535952,
+        "savings": 0.10240688271058374,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 48,
+        "groups": 6,
+        "quality": 0.5000000000000001,
+        "delta": 0.04166666666666667,
+        "tokens": 34894,
+        "base_tokens": 59005,
+        "savings": 0.4086263875942717,
+        "micros": 3646,
+        "routes": {
+          "large": 3,
+          "small": 25,
+          "alternative": 20
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "gated": {
+        "n": 48,
+        "groups": 6,
+        "quality": 0.5000000000000001,
+        "delta": 0.04166666666666667,
+        "tokens": 34894,
+        "base_tokens": 59005,
+        "savings": 0.4086263875942717,
+        "micros": 3646,
+        "routes": {
+          "large": 3,
+          "small": 25,
+          "alternative": 20
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "baseline": {
+        "n": 48,
+        "groups": 6,
+        "quality": 0.45833333333333337,
+        "delta": 0.0,
+        "tokens": 59005,
+        "base_tokens": 59005,
+        "savings": 0.0,
+        "micros": 7113,
+        "routes": {
+          "large": 48,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "compact": {
+        "n": 48,
+        "groups": 6,
+        "quality": 0.45833333333333337,
+        "delta": 0.0,
+        "tokens": 31642,
+        "base_tokens": 59005,
+        "savings": 0.46374036098635707,
+        "micros": 3384,
+        "routes": {
+          "large": 0,
+          "small": 48,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      }
+    },
+    "persona": {
+      "donor_families": [
+        "beam_128k",
+        "locomo",
+        "longmemeval_s_disjoint",
+        "meetings",
+        "memoryagentbench"
+      ],
+      "train_cases": 337,
+      "inner_eligible": 0,
+      "best": [
+        3,
+        8,
+        0.06
+      ],
+      "inner": {
+        "delta": -0.006591486291486291,
+        "worst": -0.031063492063492064,
+        "savings": 0.04145622945496863,
+        "missing": 0
+      },
+      "candidate": {
+        "n": 257,
+        "groups": 55,
+        "quality": 0.3061046909541155,
+        "delta": 0.0,
+        "tokens": 313837,
+        "base_tokens": 314706,
+        "savings": 0.0027613073789505282,
+        "micros": 26076,
+        "routes": {
+          "large": 255,
+          "small": 0,
+          "alternative": 2
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "gated": {
+        "n": 257,
+        "groups": 55,
+        "quality": 0.3061046909541155,
+        "delta": 0.0,
+        "tokens": 314706,
+        "base_tokens": 314706,
+        "savings": 0.0,
+        "micros": 26094,
+        "routes": {
+          "large": 257,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "baseline": {
+        "n": 257,
+        "groups": 55,
+        "quality": 0.3061046909541155,
+        "delta": 0.0,
+        "tokens": 314706,
+        "base_tokens": 314706,
+        "savings": 0.0,
+        "micros": 26094,
+        "routes": {
+          "large": 257,
+          "small": 0,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      },
+      "compact": {
+        "n": 257,
+        "groups": 55,
+        "quality": 0.32119512165867664,
+        "delta": 0.015090430704561134,
+        "tokens": 206769,
+        "base_tokens": 314706,
+        "savings": 0.3429772549617739,
+        "micros": 19094,
+        "routes": {
+          "large": 0,
+          "small": 257,
+          "alternative": 0
+        },
+        "missing": 0,
+        "baseline_missing": 0
+      }
+    }
+  },
+  "macro": {
+    "candidate": {
+      "delta": -0.01975041748601798,
+      "worst": -0.09038013538748835,
+      "savings": 0.09466703771830398,
+      "missing": 0
+    },
+    "gated": {
+      "delta": -0.0006313131313131307,
+      "worst": -0.045454545454545456,
+      "savings": 0.04838287098941829,
+      "missing": 0
+    },
+    "compact": {
+      "delta": -0.0709035070159191,
+      "worst": -0.11507936507936509,
+      "savings": 0.3958188815508148,
+      "missing": 1
+    }
+  }
+}

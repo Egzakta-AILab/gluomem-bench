@@ -1,0 +1,9 @@
+# Adaptive policy search protocol
+
+Search parameters include rank-membership disagreement in the first eight word and character results, word-packet query-term coverage, and word score gap. For each criterion test low and high cutoffs, and allow a deterministic per-request alternative evidence allowance. A common 60% switched-request ceiling is an optimizer and promotion gate on each complete split. This is in addition to the previous family floors, abstention floors, action safety, missing-grade, and settled reader cost gates. Observed API cost is an evaluation outcome only.
+
+Both arms use the seed reader so the switch has a fully measured response on every confirmation example. The alternative is the previously measured character BM25 with density packing. Every policy uses at most one reader call and the existing 4 KiB evidence cap. Extra retrieval computation is treated as a cost of routing even when the baseline reader is retained.
+
+Use 24 evaluations per method per seed, including the common starting policy. Compare GEPA, AdaEvolve and uniform random using three matching seeds. Freeze the validation-selected eligible nominee, the unconstrained validation-best challenger, and all method nominees before accessing policy confirmation results. Dev selection requires improvement over baseline and a nonnegative worst-case missing-grade macro difference. Confirmation requires strict improvement and passage of all gates. Prior archives include public confirmation scores and were used to develop the feasible reader/retrieval arm inventory. Treat all public confirmation results as exploratory.
+
+Archived action receipts receive the existing V2 provable schema-key overlay. Other stale metrics stay as recorded when raw responses are absent. The experiment has no provider calls.

@@ -1,0 +1,44 @@
+                if operation == "write":
+                    stage = "add"
+                    source = request["source"]
+                    if source in source_ids:
+                        raise ValueError("Source already exists")
+                    known = set(source_ids.values())
+                    added = await native.add(
+                        data=request["text"], dataset_name=settings["dataset"],
+                        run_in_background=False, embedding_config=embedding,
+                    )
+                    if added.status not in {"PipelineRunCompleted", "PipelineRunAlreadyCompleted"}:
+                        raise ValueError("Native add did not complete")
+                    dataset_id = added.dataset_id
+                    candidates = {row.id for row in await native.datasets.list_data(dataset_id)} - known
+                    if len(candidates) != 1:
+                        raise ValueError("Source does not resolve to one newly added native document")
+                    source_ids[source], = candidates
+                    stage = "cognify"
+                    await native.cognify(
+                        datasets=[settings["dataset"]], chunk_size=settings["chunk_size"],
+                        chunks_per_batch=1, data_per_batch=1, run_in_background=False,
+                        raise_on_error=True, extractor="llm", embedding_config=embedding,
+                    )
+                    result = {"data_id": str(source_ids[source]), "dataset_id": str(dataset_id)}
+                elif operation == "correct":
+                    stage = "update"
+                    data_id = source_ids[request["source"]]
+                    result = await native.update(data_id=data_id, dataset_id=dataset_id,
+                                                 data=request["text"], extractor="llm")
+                    if result["status"] not in {"incremental", "unchanged", "full_rebuild"}:
+                        raise RuntimeError("Native update did not complete")
+                    result = json.loads(json.dumps(result, default=str))
+                elif operation == "withdraw":
+                    stage = "delete"
+                    source = request["source"]
+                    data_id = source_ids[source]
+                    result = await native.datasets.delete_data(dataset_id=dataset_id, data_id=data_id)
+                    if result.get("status") != "success":
+                        raise RuntimeError("Native deletion did not complete")
+                    remaining = {row.id for row in await native.datasets.list_data(dataset_id)}
+                    if data_id in remaining:
+                        raise ValueError("Withdrawn data is still listed")
+                    del source_ids[source]
+                    result = {**result, "data_id": str(data_id)}

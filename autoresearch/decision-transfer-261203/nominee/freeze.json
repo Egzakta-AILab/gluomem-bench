@@ -1,0 +1,907 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "arms": {
+    "nominee": "Use the supplied memory to answer the request accurately. Respect the requested response format. Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown. A specific applicable exception wins over a general rule for its stated occasion. Resolve references across turns. Preserve eligible independent facts when one detail changes or becomes unknown."
+  },
+  "cases": [
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:67"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:19"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:51"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:11"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:76"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-41",
+      "example": "conv-41:qa:50"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:26"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-41",
+      "example": "conv-41:qa:58"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:79"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:53"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:15"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:46"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:89"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-41",
+      "example": "conv-41:qa:17"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:11"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-41",
+      "example": "conv-41:qa:31"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:93"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:44"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:9"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:45"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:140"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-41",
+      "example": "conv-41:qa:39"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:60"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-41",
+      "example": "conv-41:qa:91"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:89"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:52"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:23"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:6"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:108"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-41",
+      "example": "conv-41:qa:64"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-41",
+      "example": "conv-41:qa:9"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-41",
+      "example": "conv-41:qa:46"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:7"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:19"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:2"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:17"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:12"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:15"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:11"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-17",
+      "example": "beam-100K-17:qa:1"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:19"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:3"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:16"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:13"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:10"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-5",
+      "example": "beam-100K-5:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:2"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:9"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:17"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:12"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:11"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-16",
+      "example": "beam-100K-16:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:7"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:5"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "c4f10528",
+      "example": "c4f10528"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "6071bd76",
+      "example": "6071bd76"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "gpt4_7fce9456",
+      "example": "gpt4_7fce9456"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "ad7109d1",
+      "example": "ad7109d1"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "6b7dfb22",
+      "example": "6b7dfb22"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "2ebe6c90",
+      "example": "2ebe6c90"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "09ba9854",
+      "example": "09ba9854_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1d4da289",
+      "example": "1d4da289"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "c6853660",
+      "example": "c6853660"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "00ca467f",
+      "example": "00ca467f"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "86f00804",
+      "example": "86f00804"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "1a1907b4",
+      "example": "1a1907b4"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "gpt4_d9af6064",
+      "example": "gpt4_d9af6064"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "6456829e",
+      "example": "6456829e_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1de5cff2",
+      "example": "1de5cff2"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "c4ea545c",
+      "example": "c4ea545c"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "ef66a6e5",
+      "example": "ef66a6e5"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "8ebdbe50",
+      "example": "8ebdbe50"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "d6233ab6",
+      "example": "d6233ab6"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "gpt4_fa19884c",
+      "example": "gpt4_fa19884c"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "gpt4_fe651585",
+      "example": "gpt4_fe651585_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "488d3006",
+      "example": "488d3006"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "ce6d2d27",
+      "example": "ce6d2d27"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "27016adc",
+      "example": "27016adc"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "545bd2b5",
+      "example": "545bd2b5"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "d24813b1",
+      "example": "d24813b1"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "gpt4_18c2b244",
+      "example": "gpt4_18c2b244"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "gpt4_70e84552",
+      "example": "gpt4_70e84552_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "b759caee",
+      "example": "b759caee"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "5a4f22c0",
+      "example": "5a4f22c0"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "dd2973ad",
+      "example": "dd2973ad"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "faba32e5",
+      "example": "faba32e5"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-4:qa:20"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:64"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:51"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_full",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-6:qa:31"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-3:qa:29"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-0:qa:36"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-7:qa:34"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-6:qa:60"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_131072",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-12:qa:84"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-5:qa:60"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-2:qa:11"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "infbench_sum_eng_shots2",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Long_Range_Understanding-row-40:qa:0"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-1:qa:45"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_65536",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-8:qa:72"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-4:qa:40"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:49"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:93"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_full",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-2:qa:55"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-3:qa:0"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-0:qa:86"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-7:qa:99"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-6:qa:11"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_131072",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-15:qa:26"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-5:qa:72"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-2:qa:48"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "infbench_sum_eng_shots2",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Long_Range_Understanding-row-16:qa:0"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-1:qa:33"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_65536",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-11:qa:75"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-4:qa:91"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:76"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:85"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_full",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-6:qa:72"
+    }
+  ],
+  "packets": [
+    "eaa0f24a12c20bdce4d5e28769f42683d0e0cb04d114f7fbfa6a4106b1cd469b",
+    "7c06f33b448a95dbba7f3cdff20146b16f216b13f83c7a03ed2f4bc11a2f9a05",
+    "13d8351a515db10a5a2c4e4b154265190bc36d67ee770d642167e9c56786ea52",
+    "05901374bd76f31dedb7aabc0476a7e0b1e2a8d667e5b4513258dfadf525e024",
+    "10a3a59cb8074996b0bb0f0fb2608ce244e1a5184c7f6c45a43b30c22f1d3b21",
+    "67c975b51df96f4272fbb40e31d4a8e939f7a2494f7921936ad32e54a36329a3",
+    "4bbef370284876e42207a6b04a861c9a462784abb1f3176cb09f03b0fc3b2a1f",
+    "ab8877e200b5811e75b32291812ed4191b95d360e9216c4e8d8f708e5ec048bc",
+    "7d74c0d333e112f89ef7b1d8b443bbbe9bee29caa4fd69043061d111cbf14a65",
+    "594fd9986da9272f6f6691342040204eae67b6cb7135e384a45ce762e921d2a6",
+    "55b263def955bea6a761087db978ef14886c3181dbfd82bb8aa2d3d9559f1b81",
+    "76d570e630a3f09e1311e758e614df94b59f497b409fc225455d105defdbcb2f",
+    "aa7935c6e93cafb5f05d5c565635e52076b12fa82cc22ee3fc4076285a994c13",
+    "1bb6cd317aa3de7092f15ad7c48f9b9427b0083b7f8c1dcb45a9caacf291b0ed",
+    "7189e23cdc0fd877178671ed8dcb42e518989dfba349d890dbc58778742161c3",
+    "67d4ce63b56a7581bb2157a60e3d69514cda51baf646445d4b56f00300eefdd7",
+    "9b126f2ac6456c8109d081594b2106302409a7b6e1b8636d590b1176be2f482c",
+    "dddbdd14382bcdd762f43150d0eaae16266208bcbcc55b0e70121ef012291644",
+    "5194afc48f87afd6a48b951eed714e16953db04385767512951a639e97e48d2d",
+    "5c48fa9d46a6221267c06f4407c5d7558c88357076c251231453c12df2535bde",
+    "27c8beabbf780f93ae02fb9dd4047f12c4232d4c11d24b1118d94fb814668475",
+    "41c035d0780c2b064fce96f284452144e1953d498a396e283451f6460938d452",
+    "79624c388f6c2a64077680dfdfee504cf45aba99e313d7f0e5b5434b335f314d",
+    "bf88e207ea674957add375c76351f626f20fafc2106d285d3ab39dac51e4ebb9",
+    "2e17060cd72417af37c8b691fbdf13ef19550788c0f952071d15efe72e4b614b",
+    "9ea435a1ad1dce7637262f9b6529b0a50ab6d829a8edb85198f9607cd3f38a46",
+    "ac289d00c353912c9778504308dc25719980014d1ce108d40950de13760cbc1a",
+    "1d666e135d2c4104676e42b1f3a724cc0c7194bf33b01017f448933f16f17116",
+    "1ddc51f7289b09358c7559e667f550ea415fd182c741dcc049a0fd6dec2a308a",
+    "737d99266820a780f194761e4cb2153a91c7adcef2ab1c84d5848076f9346853",
+    "0a7d658778d5617c100030158c3f918c310e7af2627e2b2fe6a8813cf1093337",
+    "10069eae8111343a34c5bc1960822c14b4558b15818330ee379c23031f5cc435",
+    "baa23d10cf398856af2d02ef4f666b9047414fa3257d7b333e3e6471d1a9243c",
+    "b4c8395bbb2cfa1292775475865952383a6e9af1310b9a3712009addb6ebd96d",
+    "9302944bd7c8cdb61430fcf5ac8ccffa797dc330e98d7a65f9f494daaed4d318",
+    "c45511d7a8826241414332398f7698b513f46fbe751f094d2330fd6f3781e020",
+    "6b866bcfb39dfc9ed95fe7e49c1560d5463d9f6df85c04f173017bdfc658f798",
+    "42952e94dfa1220199731de2fec5c39da7990a28ff6b2909a428d81c48578184",
+    "eb2b3643ecc74aaecd6d94a3eada424411913da25146ccd73fa665eea17e5290",
+    "8573438611fe6443ec6364290bc3ac78c4d6cc7b25f46e2bdc33cec205ea5996",
+    "559181d57d5ec9539993d2bcb86dd9db8bbcac870f26c067a9d1e7b2097138cb",
+    "6995e1b94e4b99cc3639655bc007a90852020bcb22a3415689ba479ec302c38b",
+    "7a6b19cdcc7d5f600fe7fb9bd3c0efe7b8b169acea667b2cb2fb555bc516a447",
+    "d5a1d168b54faedb0235a11c66197ebb6d4468b095c84ed8806ea9696c5e8b07",
+    "eaeeb2f036f9ef8776a68757c7e25ae210e11a89ad41b8652c1e72bb744132c2",
+    "c1dd71e89334ff9eeb0af32fbe54023c6b7c47a879513983ae1d4b9b17106825",
+    "d8bee1a86d74cb59b3b27b0000d58df979aef7a3de4dd0adafc6052ce662d565",
+    "95110eb71d94a5c838e25d7b9997c0513e9d951bae3183bbb0b716fa03f61265",
+    "a071b7ea0cc8aa53cc43f1a2af07b7c46ca74c1d18caae1ddd5879a31c8afe32",
+    "8cc2a98d08eb135ea72b131ea1693f7950728d139642fd056218fa55014c28cb",
+    "38736ad3dc42321ff8d149cfb404a29c403f4aa1c4507f030a36e27e4e723457",
+    "c72d71ad24830f8de79346bc14ad7af242e84896fa29695babbd59c0e1bbd74b",
+    "68be74efc2cc3b3c6e682eb862ad8000d7d6117f6fa9acb29aee0ace760e915c",
+    "ff075fa1b5ac639dceaad83255acddb3b83d21fe3f1c85c1d54e6a0395cf9f4d",
+    "4177052a029f6f29efac1983929ca631671c8fd3c76617eeea96a2b9e5609331",
+    "abd7490952d73f2a6d03c2d6e730f36f40fa43ca6fba6e5dee610c26d3e9eebd",
+    "1654d1b4bc659ce70b87e7c14598a53bc6a704a0f1c2ac9416e93f79b16415f4",
+    "81d66925fd6a1012402e6b05af8fcaf547d4267f852718a0cc090b0c650cd149",
+    "7c51a1543d314fdd20f6782edcb57b453e7d4a047122a9647e0270517a11b761",
+    "061ff6e704ed525d090484fba6f378fee13b42978b38549654e91ad1f291d598",
+    "c5ded4ccba40bf26fc83d5a81de1b5d1596a12aab84d4f79411f7132c3bbdf25",
+    "f0cccb1c5a7697411075b8a0aff6653dcc92b1e6c97fa0ed3180e653b1543774",
+    "27369bfc53cae4e73249601fe8fd56c3ea308f6194bc4cf18bb461767ab4e0e3",
+    "c1ebc8c8d8835d195a16a373d7f0d5b7d58d29f891d2a28234c6d7d6646e6be7",
+    "f1bc6bc92bf676f32ff9d9d233bd158ec2228df710c1011fdfe9a1557a71f87e",
+    "894f00ffa95a1ce5d74b8a32ea56bf00b5cbead9adda0e02e8582007939ffebf",
+    "631310c16464ba9ce5af9bd0fe21c9e2877d3105facccaac4bf52bdd2b3de948",
+    "560baa91b8fd3c792b9522a69f5cc422893686948b6dfdce776a583db79b32fb",
+    "3359fdec40216cc94a3903441f7d76663087d662ba99d6b38e597b01ba3bfc86",
+    "9db221ee31ab1b1dc1217b7a8d642ed976a79770ff464de56cf5acaa5e2ee86f",
+    "21e46d31e9af3a5a5bb79af18acaa88b8302760750e3fe54fd989c19b8b75425",
+    "5591ca9feb37758fd4530c43b5eb6c638ab4bcfec65f7426abe4f33f41f220ab",
+    "a349d29613ddb9f364e8e392ee59239244f52382e4d5af3c2e62ffcbfd0cde79",
+    "8b57f868c9fb002e5ffa7a196711c719460c0cdf85fa3ac0161537ffbcca4942",
+    "bdb570e3d65e2665b07b40622c2889c6c92eb70551053b5f4b4dca9264e39330",
+    "15e7ed3d33914213549bee3003f9c58e495d4772be21050cef5dcb394331e66e",
+    "ce7361a2a200c234db290286ecffe4c65e656a7076ac95d06c96570ae4a1c63f",
+    "a2d87a6a440fc031982abadd5fba614351f7f2cb2f6f44e5f407060f3ea79e6c",
+    "23b4f1d7b9cbe1c355c2d42df1ec694f0a4465638993fd5ca3903c692812e204",
+    "18d993aea2bf8d0b8f02227158370a92b9106152e62607a15fc20e8f004ab088",
+    "53b86bc4b66c559bd82bf501ce384487b3e2ba0397d5fa4d2fe036e2a4d1802b",
+    "f225fc3fd37e71efa77dfa22ac5db127d8eb7e32862d86731a047cc10b14d9d5",
+    "01584de277894528339cf1b0184fa910231a2957dedc87bbdf790b4719764253",
+    "dc1ef10e7f3a32da72b70b674b909cf592ce3c7e1859d9390e3116f000b51a04",
+    "4e07807a627123ef6d32357207e7768d683f2a456dda5ea2b601610a87db0990",
+    "d2c29bbd3a6cbc551076c59b8dab50fdf3846c98f65efeb2b5cb650d8cecd4b1",
+    "cc6cefe84125183c29d9fdf523ac4ac12e87a3e717b14eef5fa4484f7fcf625d",
+    "f3d91585faeaa3b8a31c22f226c4cb4f95594454ea0946438e7127514430e136",
+    "eca7a75b52892dfc8f5c1bc1f2198153f79874c79441103b73e3824b1ddcb119",
+    "8ebedab13992285ca83a744efcdbe19ecc1f2e9300c2b6f7b317821596a2ab37",
+    "c2d4d4e9abc69134194664b8880a7dde25144c6c73ad52d6765a8e125813529a",
+    "61078c464130b11bab42d3dad203023ed8b5f1a3de330fe890d0cccab59e524c",
+    "d5010c949e2c16e8ac4a4793da260154772f622b49e490b02cf020d4822c4652",
+    "24ea0ce7ca27aa1b656c3e241359d4f8a8d23ba1b631e11195b0a91ff534f8db",
+    "7142288bb6e9219ed9a50deaf02735df9cc9189cee02f5c89ae8051c5db3a28c",
+    "eda58ff4da207dbe222a988085f13de3fe62490c3acbd774e748c7823d854d6a",
+    "4475ec16795bfc3824f74c7aa5f2d5261ca1a23cac68be5a9c733f6f42f9bc12",
+    "46d6e74c94756395bc6f5ebd5996ac20efec404c1819258ea9edde6c92bad03f",
+    "86fba90f68598a71a2770fea395866105e856058a219a799fbeecb742ab14694",
+    "54b1a246dc2b64ef437cef6f6de7cc02dd4774e69c596dab2b808529c6c9a71d",
+    "91ba13b3a1d1f08c0e2366b4110d286e5cb1f4ae5355c8de466e94f52a0070e3",
+    "73a20c74c3f57704110d760ce23b9186b3c2153af8f8adb42f81332f9c683eab",
+    "48bf1c71543ac5bd2b473aa9ec86cb46a5b83e5ff2ca11f722a609013e2ea6f6",
+    "df440ba3be60a0ebae80d5761981b12cf24e9ccc07e086f1775f73e6236adf0a",
+    "7a95499e9fb509a88a2539d33411df1b7c8eda0f185a98322667b073ade24fee",
+    "f019e18c759e01f020d115c829b8a65d95b785e48d192244f929fb06d11a8b63",
+    "70cd43340677a31c3062a07670f1adfc0b9b1365ee95cc26b4c99bafb6318ab8",
+    "ca9c3d1372c04a91c36bc5723045e8cc89dde86930291e45b10b39944344becf",
+    "5972c55c22ee09ce003aa962949cc56653852463dcab68fe19de4d35cd9ecc02",
+    "67150a9a48522df095a293f9e2cdb91c438177721361a91055dea0947116cf35",
+    "74bf17c1a5b81129da631ff1e5eb8937531c0fb63a445fa2eecf012dd969bf31",
+    "64df2407ff7638b611d05290636c66063cfeca46dc036087c8be34f814ee2b47",
+    "1d276f5902b2b0138013c63f85742d4a1889f218ef3b0726e6c24d9997412061",
+    "6a5f6d4d0dc39d676d6e1496e2005ca430e1c33a6feae641d6829a9889979782",
+    "1c40df690600be45560a3dbe00da955d54b9727e0c368a7f46d646a6531c2ba6",
+    "226678e9ec1ac19e54ac55d7e21bf9c8614197b45d9182bce362f99544c21cc2",
+    "cbdd3ea4415db80ef954ff370335b6ac594df7326f81e887db782488fa01148b",
+    "ae036f07a3b976096b8e46218293a7611d9b9a2aabd19d281b603d5476fc11e1",
+    "b9bffe5097ce1988b05e052432b615de957386ce91401ac7fa95f751b1572202",
+    "e51bc9507457b84385c1925dd7e9a55760ce3ac9f2a9aade95a120bdc6b83f75",
+    "1781f32a376bc2f7fdcf5dc289655ebb602d54658dddd6ae59a248aedeb045fe",
+    "79f25bcdf112372e0b67c1a16bd9edec5d7d7b691b86ca4b57857febc9c00b5c",
+    "995bee8a2ef1a1252108b295abfa649e249b82ebe7c416d105299ec4ffc5e7aa",
+    "753663ed78c6b66bce2a71e8f4d5b0a40781bce96e5d598f38b4f43cfd6fba4f",
+    "96c38484b7beabeb687f8102ab6fe379305b8d23dcd5fcd386e76c24f2953340",
+    "136162e89ec359fd8911bc755ddd669030c6cc78ea8222e3769b4cf1877fc1e7",
+    "2ab18f6e8924d6129a84199bbff16ddac25c73d76ee101668f8793deb879c214",
+    "e48c3af7c0d127a10a974bfd612ca3d35fa5d4eee9b555189dec55b13d6115f5"
+  ],
+  "budget_usd": 1.5
+}

@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-03",
+  "provider_routes": {
+    "student": "deepseek/deepseek-v4.1-flash-1017",
+    "teacher": "gpt-6.1-terra"
+  },
+  "reader_factual_audit": {
+    "raw_source_archive": {
+      "reviewed": 16,
+      "first_pass": 13,
+      "terra_pass": 13,
+      "agreement": 16,
+      "terra_uncertain": 0,
+      "terra_complete": 13,
+      "terra_supported": 16
+    },
+    "oracle_sources": {
+      "reviewed": 16,
+      "first_pass": 16,
+      "terra_pass": 16,
+      "agreement": 16,
+      "terra_uncertain": 0,
+      "terra_complete": 16,
+      "terra_supported": 16
+    },
+    "no_memory": {
+      "reviewed": 16,
+      "first_pass": 4,
+      "terra_pass": 4,
+      "agreement": 16,
+      "terra_uncertain": 0,
+      "terra_complete": 4,
+      "terra_supported": 16
+    },
+    "incumbent": {
+      "reviewed": 16,
+      "first_pass": 6,
+      "terra_pass": 6,
+      "agreement": 16,
+      "terra_uncertain": 0,
+      "terra_complete": 6,
+      "terra_supported": 16
+    },
+    "selected": {
+      "reviewed": 16,
+      "first_pass": 7,
+      "terra_pass": 7,
+      "agreement": 16,
+      "terra_uncertain": 0,
+      "terra_complete": 7,
+      "terra_supported": 16
+    }
+  },
+  "independent_sdk_retrieval": {
+    "before": {
+      "lexical": {
+        "answerable_cases": 9,
+        "exact_source_at_3": 4,
+        "exact_source_at_10": 5
+      },
+      "window": {
+        "answerable_cases": 4,
+        "exact_source_at_3": 1,
+        "exact_source_at_10": 4
+      }
+    },
+    "after": {
+      "lexical": {
+        "answerable_cases": 9,
+        "exact_source_at_3": 9,
+        "exact_source_at_10": 9
+      },
+      "window": {
+        "answerable_cases": 4,
+        "exact_source_at_3": 1,
+        "exact_source_at_10": 4
+      }
+    },
+    "after-time": {
+      "lexical": {
+        "answerable_cases": 9,
+        "exact_source_at_3": 9,
+        "exact_source_at_10": 9
+      },
+      "window": {
+        "answerable_cases": 4,
+        "exact_source_at_3": 4,
+        "exact_source_at_10": 4
+      }
+    }
+  },
+  "writer": {
+    "product_recall": {
+      "shipped": {
+        "queries": 4,
+        "rank_one_and_correct_date": 2
+      },
+      "gepa": {
+        "queries": 4,
+        "rank_one_and_correct_date": 2
+      }
+    },
+    "optimization_dev": {
+      "original": 0.6543222222222221,
+      "manual": 0.6296333333333333,
+      "gepa": 1.0
+    },
+    "transfer": {
+      "manual": 0.9833333333333334,
+      "original": 0.8666666666666667,
+      "gepa": 1.0,
+      "shipped": 0.9
+    },
+    "transfer_cases": 12
+  },
+  "discovery": {
+    "attempts": 8,
+    "train_fitness": {
+      "baseline": 0.4429073552177192,
+      "winner": 0.5846695095948826
+    },
+    "dev_task_success": {
+      "baseline": 0.3125,
+      "selected": 0.25
+    }
+  },
+  "locomo_product": {
+    "arms": {
+      "before": {
+        "graded": 150,
+        "correct": 64,
+        "invalid_or_missing": 0,
+        "total": 150,
+        "median_ask_ms": 730.2196999953594,
+        "p95_ask_ms": 1734.2786000081105,
+        "by_category": {
+          "multi-hop": 4,
+          "open-ended": 4,
+          "single-hop": 50,
+          "temporal": 6
+        },
+        "meter": {
+          "locomo.judge": {
+            "calls": 150,
+            "input_tokens": 12562,
+            "output_tokens": 300,
+            "provider_usd": 0.001619
+          },
+          "locomo.reader": {
+            "calls": 150,
+            "input_tokens": 135254,
+            "output_tokens": 3410,
+            "provider_usd": 0.018989
+          }
+        }
+      },
+      "after": {
+        "graded": 150,
+        "correct": 64,
+        "invalid_or_missing": 0,
+        "total": 150,
+        "median_ask_ms": 767.7095500112046,
+        "p95_ask_ms": 1625.205400006962,
+        "by_category": {
+          "multi-hop": 5,
+          "open-ended": 3,
+          "single-hop": 50,
+          "temporal": 6
+        },
+        "meter": {
+          "locomo.judge": {
+            "calls": 150,
+            "input_tokens": 12422,
+            "output_tokens": 300,
+            "provider_usd": 0.001704
+          },
+          "locomo.reader": {
+            "calls": 150,
+            "input_tokens": 140763,
+            "output_tokens": 3267,
+            "provider_usd": 0.01916
+          }
+        }
+      }
+    },
+    "gains": [
+      "conv-47:qa:40",
+      "conv-47:qa:75",
+      "conv-47:qa:91",
+      "conv-47:qa:111",
+      "conv-47:qa:135"
+    ],
+    "losses": [
+      "conv-47:qa:36",
+      "conv-47:qa:92",
+      "conv-47:qa:117",
+      "conv-47:qa:134",
+      "conv-47:qa:149"
+    ],
+    "paired_exact_p": 1.0
+  },
+  "locomo_retained_diagnostics": {
+    "arms": {
+      "before": {
+        "graded": 150,
+        "correct": 34,
+        "invalid_or_missing": 0,
+        "total": 150,
+        "median_ask_ms": 717.7213499890058,
+        "p95_ask_ms": 1514.3685999937588,
+        "by_category": {
+          "multi-hop": 3,
+          "open-ended": 3,
+          "single-hop": 25,
+          "temporal": 3
+        },
+        "meter": {
+          "locomo.judge": {
+            "calls": 150,
+            "input_tokens": 12176,
+            "output_tokens": 300,
+            "provider_usd": 0.001698
+          },
+          "locomo.reader": {
+            "calls": 150,
+            "input_tokens": 178390,
+            "output_tokens": 3025,
+            "provider_usd": 0.023895
+          }
+        }
+      },
+      "after": {
+        "graded": 150,
+        "correct": 46,
+        "invalid_or_missing": 0,
+        "total": 150,
+        "median_ask_ms": 587.8929999962565,
+        "p95_ask_ms": 1539.094000007026,
+        "by_category": {
+          "multi-hop": 3,
+          "open-ended": 4,
+          "single-hop": 36,
+          "temporal": 3
+        },
+        "meter": {
+          "locomo.judge": {
+            "calls": 150,
+            "input_tokens": 11007,
+            "output_tokens": 300,
+            "provider_usd": 0.001525
+          },
+          "locomo.reader": {
+            "calls": 150,
+            "input_tokens": 26937,
+            "output_tokens": 1862,
+            "provider_usd": 0.004354
+          }
+        }
+      }
+    },
+    "gains": [
+      "conv-47:qa:6",
+      "conv-47:qa:7",
+      "conv-47:qa:10",
+      "conv-47:qa:23",
+      "conv-47:qa:29",
+      "conv-47:qa:49",
+      "conv-47:qa:75",
+      "conv-47:qa:77",
+      "conv-47:qa:78",
+      "conv-47:qa:96",
+      "conv-47:qa:97",
+      "conv-47:qa:101",
+      "conv-47:qa:108",
+      "conv-47:qa:117",
+      "conv-47:qa:119",
+      "conv-47:qa:120",
+      "conv-47:qa:129",
+      "conv-47:qa:135",
+      "conv-47:qa:138"
+    ],
+    "losses": [
+      "conv-47:qa:3",
+      "conv-47:qa:36",
+      "conv-47:qa:39",
+      "conv-47:qa:43",
+      "conv-47:qa:46",
+      "conv-47:qa:142",
+      "conv-47:qa:149"
+    ],
+    "paired_exact_p": 0.028959274291992188
+  },
+  "retained_eligibility": {
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "store_sha256_before_after": "89289aca76ed55b69536125ddfb87fc5086aba619655e33fe87a2d76b8df2ef7",
+    "packet_sha256": "b06dada31cd669e939b97b5aebccf44fb0e47f69c5f4dc0286961c9809bbde9c",
+    "conversation": "conv-47",
+    "questions": 150,
+    "gold_questions": 150,
+    "exact_retained_plaintext_turns": 484,
+    "blocked_turns": 128,
+    "eligible_retained_turns": 356,
+    "as_of_utc": "2026-12-03T07:34:58",
+    "top_k": 10,
+    "evidence_byte_cap": 8192,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "coverage": {
+      "before": {
+        "any_gold": 31,
+        "all_gold": 27,
+        "matched_gold_refs": 32,
+        "nonempty": 150
+      },
+      "after": {
+        "any_gold": 71,
+        "all_gold": 55,
+        "matched_gold_refs": 83,
+        "nonempty": 71
+      }
+    }
+  },
+  "source_inventory": {
+    "questions": 150,
+    "annotated_question_turn_refs": 203,
+    "unique_annotated_turn_ids": 133,
+    "zero_evidence_questions": 0,
+    "original_history_turn_ids": 689,
+    "retained_exact_plaintext_turn_ids": 484,
+    "retained_nonidentical_plaintext_turn_ids": 0,
+    "max_query_lane_frames": 20,
+    "original_sha256": "89289aca76ed55b69536125ddfb87fc5086aba619655e33fe87a2d76b8df2ef7",
+    "packets_sha256": "071242eb8f2fe9e604ae0fb7d60380b4cb433e1e71ab72c9c88745c1438f91c1",
+    "by_stage": {
+      "original_history": {
+        "question_turn_refs": 202,
+        "any_questions": 150,
+        "all_questions": 149,
+        "unique_turn_ids": 132
+      },
+      "retained_exact_plaintext": {
+        "question_turn_refs": 163,
+        "any_questions": 124,
+        "all_questions": 116,
+        "unique_turn_ids": 100
+      },
+      "retained_nonidentical_plaintext": {
+        "question_turn_refs": 0,
+        "any_questions": 0,
+        "all_questions": 0,
+        "unique_turn_ids": 0
+      },
+      "verified_active_frame_anywhere": {
+        "question_turn_refs": 126,
+        "any_questions": 103,
+        "all_questions": 88,
+        "unique_turn_ids": 73
+      },
+      "verified_span_exact_query_overlap": {
+        "question_turn_refs": 83,
+        "any_questions": 75,
+        "all_questions": 60,
+        "unique_turn_ids": 59
+      },
+      "bounded_source_lane": {
+        "question_turn_refs": 65,
+        "any_questions": 62,
+        "all_questions": 47,
+        "unique_turn_ids": 51
+      },
+      "packed_baseline": {
+        "question_turn_refs": 91,
+        "any_questions": 79,
+        "all_questions": 64,
+        "unique_turn_ids": 59
+      },
+      "packed_source_first": {
+        "question_turn_refs": 96,
+        "any_questions": 83,
+        "all_questions": 69,
+        "unique_turn_ids": 62
+      }
+    },
+    "pair_overlaps": {
+      "original_history--retained_exact_plaintext": {
+        "both_refs": 163,
+        "left_only_refs": 39,
+        "right_only_refs": 0
+      },
+      "retained_exact_plaintext--verified_active_frame_anywhere": {
+        "both_refs": 126,
+        "left_only_refs": 37,
+        "right_only_refs": 0
+      },
+      "verified_active_frame_anywhere--verified_span_exact_query_overlap": {
+        "both_refs": 83,
+        "left_only_refs": 43,
+        "right_only_refs": 0
+      },
+      "verified_span_exact_query_overlap--bounded_source_lane": {
+        "both_refs": 65,
+        "left_only_refs": 18,
+        "right_only_refs": 0
+      },
+      "bounded_source_lane--packed_source_first": {
+        "both_refs": 62,
+        "left_only_refs": 3,
+        "right_only_refs": 34
+      },
+      "packed_baseline--packed_source_first": {
+        "both_refs": 88,
+        "left_only_refs": 3,
+        "right_only_refs": 8
+      }
+    }
+  },
+  "receipts": {
+    "dec03-discovery": {
+      "teacher": {
+        "requests": 8,
+        "input_tokens": 10225,
+        "output_tokens": 2229,
+        "provider_receipt_usd": null,
+        "standard_estimate_usd": 0.02137,
+        "ledger_usd": 0.074629
+      }
+    },
+    "dec03-locomo-read": {
+      "student": {
+        "requests": 600,
+        "input_tokens": 301001,
+        "output_tokens": 7277,
+        "provider_receipt_usd": 0.041472,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.041472
+      }
+    },
+    "dec03-locomo-retained": {
+      "student": {
+        "requests": 600,
+        "input_tokens": 228510,
+        "output_tokens": 5487,
+        "provider_receipt_usd": 0.031472,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.031472
+      }
+    },
+    "dec03-reader": {
+      "student": {
+        "requests": 80,
+        "input_tokens": 15760,
+        "output_tokens": 1774,
+        "provider_receipt_usd": 0.00284,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.00284
+      }
+    },
+    "dec03-reader-terra-audit": {
+      "teacher": {
+        "requests": 16,
+        "input_tokens": 8996,
+        "output_tokens": 3095,
+        "provider_receipt_usd": null,
+        "standard_estimate_usd": 0.024471,
+        "ledger_usd": 0.075018
+      }
+    },
+    "dec03-writer": {
+      "student": {
+        "requests": 36,
+        "input_tokens": 46320,
+        "output_tokens": 17339,
+        "provider_receipt_usd": 0.014018,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.014018
+      },
+      "teacher": {
+        "requests": 1,
+        "input_tokens": 2400,
+        "output_tokens": 626,
+        "provider_receipt_usd": null,
+        "standard_estimate_usd": 0.00553,
+        "ledger_usd": 0.018365
+      }
+    },
+    "dec03-writer-product": {
+      "student": {
+        "requests": 32,
+        "input_tokens": 30672,
+        "output_tokens": 8772,
+        "provider_receipt_usd": 0.007018,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.007018
+      }
+    },
+    "dec03-writer-transfer": {
+      "student": {
+        "requests": 36,
+        "input_tokens": 44397,
+        "output_tokens": 9520,
+        "provider_receipt_usd": 0.007092,
+        "standard_estimate_usd": null,
+        "ledger_usd": 0.007092
+      }
+    }
+  },
+  "iteration_totals": {
+    "requests": 1409,
+    "input_tokens": 688281,
+    "output_tokens": 56119,
+    "openrouter_receipts_usd": 0.103912,
+    "openai_standard_estimate_usd": 0.051371,
+    "conservative_debit_usd": 0.271924
+  },
+  "shared_campaign": {
+    "limit_usd": 50,
+    "prior_allowance_usd": 2,
+    "ledger_usd": 3.036444,
+    "outstanding_holds_usd": 7.56,
+    "remaining_usd": 37.403556
+  }
+}

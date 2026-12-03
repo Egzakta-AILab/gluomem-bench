@@ -121,10 +121,14 @@ class GluoMemRetriever:
         content_to_dias: Mapping[str, tuple[str, ...]],
         embedder: Embedder | None = None,
         reranker: Reranker | None = None,
+        include_sources: bool | None = None,
     ) -> None:
         self._cfg = cfg
         self._db_dir = Path(db_dir)
         self._answer_fn = answer_fn
+        self._include_sources = (
+            cfg.benchmark.answer.include_sources if include_sources is None else include_sources
+        )
         self._content_to_dias = content_to_dias
         self._embedder = embedder
         self._reranker = reranker
@@ -197,6 +201,7 @@ class GluoMemRetriever:
                 s.question,
                 limit=self._cfg.benchmark.answer.context_k,
                 now=query_now,
+                **({"include_sources": True} if self._include_sources else {}),
             )
             prov_by_frame: dict[int, list[ProvenanceRecord]] = {}
             if not result.abstained and result.hits:
@@ -234,7 +239,18 @@ class GluoMemRetriever:
                     frame_id=frame.id,
                 )
             )
-            if frame.event_time:
+            if self._include_sources:
+                from gluomem.search.sources import format_source_evidence
+
+                if frame.event_time:
+                    lines.append(f"[event time {frame.event_time}] {frame.content}")
+                elif not any(source.observed_at for source in hit.sources):
+                    lines.append(f"[frame recorded {frame.created_at}] {frame.content}")
+                else:
+                    lines.append(frame.content)
+                for source in hit.sources:
+                    lines.append(format_source_evidence(source, event_time=frame.event_time))
+            elif frame.event_time:
                 lines.append(f"[{frame.event_time}] {frame.content}")
             else:
                 lines.append(f"[observed {frame.created_at}] {frame.content}")
@@ -259,6 +275,7 @@ class GluoMemRetriever:
         rerank = self._cfg.search.rerank
         return {
             "embedder": self._cfg.embedding.model,
+            "include_sources": self._include_sources,
             "rerank": {
                 "enabled": rerank.enabled,
                 "model": rerank.model,

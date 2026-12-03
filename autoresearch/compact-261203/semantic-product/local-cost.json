@@ -1,0 +1,68 @@
+{
+  "encoder_cold_model_load_ms": 8732.56930000207,
+  "native_encoder_model_load_ms": 376.29780000133906,
+  "groups": {
+    "conv-44": {
+      "source_ingest_ms": 729.803099995479,
+      "cold_projection_and_first_query_ms": 1517.2318000113592,
+      "cache_after_build": {
+        "hits": 0,
+        "builds": 1,
+        "projections": 1
+      },
+      "cache_after_warm": {
+        "hits": 96,
+        "builds": 1,
+        "projections": 1
+      },
+      "control_p95_ms": {
+        "native_character": 32.565799992880784,
+        "compact_character": 30.36259999498725,
+        "compact_native": 40.037399987340905,
+        "native_character_2048": 29.95500000542961,
+        "compact_native_2048": 40.26510000403505
+      },
+      "semantic_warm": {
+        "product_semantic_2048": {
+          "p50_ms": 42.02350000559818,
+          "p95_ms": 67.97159998677671
+        },
+        "product_semantic_4096": {
+          "p50_ms": 41.27790000347886,
+          "p95_ms": 68.51100000494625
+        }
+      }
+    },
+    "conv-47": {
+      "source_ingest_ms": 932.8204000048572,
+      "cold_projection_and_first_query_ms": 1464.8245999997016,
+      "cache_after_build": {
+        "hits": 0,
+        "builds": 1,
+        "projections": 1
+      },
+      "cache_after_warm": {
+        "hits": 300,
+        "builds": 1,
+        "projections": 1
+      },
+      "control_p95_ms": {
+        "native_character": 33.25209999457002,
+        "compact_character": 29.852699997718446,
+        "compact_native": 40.67159999976866,
+        "native_character_2048": 31.066700001247227,
+        "compact_native_2048": 40.36189999897033
+      },
+      "semantic_warm": {
+        "product_semantic_2048": {
+          "p50_ms": 65.51455000590067,
+          "p95_ms": 74.46909999998752
+        },
+        "product_semantic_4096": {
+          "p50_ms": 65.48300000577001,
+          "p95_ms": 73.92409999738447
+        }
+      }
+    }
+  }
+}

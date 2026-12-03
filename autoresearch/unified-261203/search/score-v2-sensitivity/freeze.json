@@ -1,0 +1,79 @@
+{
+  "public_confirmation_groups": 124,
+  "public_history_and_question_overlap": 0,
+  "archive_confirmation_previously_evaluated_outside_this_search": true,
+  "training_unique_router_programs": 30,
+  "method_budget_including_shared_seed": 8,
+  "test_selected_using_development_only": true,
+  "baseline": null,
+  "space": {
+    "alternative": [
+      "char_seed",
+      "char_check",
+      "char_resolve"
+    ],
+    "switch": [
+      "always",
+      "low_128",
+      "low_256",
+      "low_512",
+      "low_2048",
+      "low_3968",
+      "high_128",
+      "high_256",
+      "high_512",
+      "high_2048",
+      "high_3968"
+    ]
+  },
+  "seed_policy": {
+    "alternative": "char_seed",
+    "switch": "high_2048"
+  },
+  "cost_limit_multiplier": 1.1,
+  "allowed_family_regression": 0.05,
+  "outcomes_manifest_sha256": "8ff17203226004f2ab40cd99ffc95e6face63e04a858aba181e4de0bb8453468",
+  "independent_synthetic_confirmation_source_sha256": "2cf646a3f64d95bb162f55c2f0ff4687fa74d920b45f8a6b5a8babe8a85a33e8",
+  "independent_synthetic_confirmation_gold_sha256": "5e43a4092908f0e8a39538ead5dd55c617bff63a2b3485af1884b698ff96d94a",
+  "nominees": {
+    "baseline": null,
+    "random_42": {
+      "alternative": "char_seed",
+      "switch": "always"
+    },
+    "gepa_42": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    },
+    "ada_42": {
+      "alternative": "char_seed",
+      "switch": "always"
+    },
+    "random_187": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    },
+    "gepa_187": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    },
+    "ada_187": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    },
+    "random_10943": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    },
+    "gepa_10943": {
+      "alternative": "char_seed",
+      "switch": "always"
+    },
+    "ada_10943": {
+      "alternative": "char_seed",
+      "switch": "high_2048"
+    }
+  },
+  "selected": "baseline",
+  "top_challenger": "random_42"
+}

@@ -1,0 +1,471 @@
+{
+  "winner": {
+    "focus": "hinted",
+    "max_bytes": 640
+  },
+  "gepa_version": "0.1.4",
+  "metric_calls": 72,
+  "admitted": [
+    {
+      "focus": "hinted",
+      "max_bytes": 1536
+    },
+    {
+      "focus": "hinted",
+      "max_bytes": 640
+    }
+  ],
+  "proposals": [
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 1024,
+        "focus": "hinted"
+      },
+      "operator": "reflection"
+    },
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 384,
+        "focus": "hinted"
+      },
+      "operator": "local fallback"
+    },
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 640,
+        "focus": "hinted"
+      },
+      "operator": "local fallback"
+    }
+  ],
+  "evaluations": [
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "fitness": 0.8886819444444444,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 206.94444444444446,
+      "mean_packet_bytes": 354.77777777777777,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999145,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.499759,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.4997595,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 240.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.9997635,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997625,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.9996615,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 338.5,
+          "mean_packet_bytes": 778.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998425,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998345,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.99984,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 1024
+      },
+      "fitness": 0.8886819444444444,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 206.94444444444446,
+      "mean_packet_bytes": 354.77777777777777,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999145,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.499759,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.4997595,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 240.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.9997635,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997625,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.9996615,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 338.5,
+          "mean_packet_bytes": 778.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998425,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998345,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.99984,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 384
+      },
+      "fitness": 0.7776202777777778,
+      "exact": 0.7777777777777778,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 157.5,
+      "mean_packet_bytes": 223.0,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999145,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": -0.000168,
+          "exact": 0.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 168.0,
+          "mean_packet_bytes": 249.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.499828,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 172.0,
+          "mean_packet_bytes": 271.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.999837,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 163.0,
+          "mean_packet_bytes": 247.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9998305,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 169.5,
+          "mean_packet_bytes": 270.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.4998235,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 176.5,
+          "mean_packet_bytes": 271.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998425,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998345,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.99984,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 640
+      },
+      "fitness": 0.8886905555555555,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 198.33333333333334,
+      "mean_packet_bytes": 328.6666666666667,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999145,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.499759,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.4997595,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 240.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.9997635,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997625,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.999739,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 261.0,
+          "mean_packet_bytes": 543.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998425,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998345,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.99984,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

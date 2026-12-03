@@ -1,0 +1,61 @@
+{
+  "native_public": [
+    {
+      "dataset": "locomo",
+      "group": "conv-44",
+      "original_questions": 56,
+      "previously_matched": 8,
+      "possible_additional_if_all_stores_exist": 48,
+      "persisted_mem0_store": true,
+      "persisted_cognee_native_root": true,
+      "retained_matching_gluomem_paths": [],
+      "source_units": 675,
+      "admitted_units": 675
+    },
+    {
+      "dataset": "beam_128k",
+      "group": "beam-100K-5",
+      "original_questions": 14,
+      "previously_matched": 8,
+      "possible_additional_if_all_stores_exist": 6,
+      "persisted_mem0_store": true,
+      "persisted_cognee_native_root": true,
+      "retained_matching_gluomem_paths": [],
+      "source_units": 238,
+      "admitted_units": 67
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "group": "58470ed2",
+      "original_questions": 1,
+      "previously_matched": 1,
+      "possible_additional_if_all_stores_exist": 0,
+      "persisted_mem0_store": true,
+      "persisted_cognee_native_root": true,
+      "retained_matching_gluomem_paths": [],
+      "source_units": 250,
+      "admitted_units": 250
+    },
+    {
+      "dataset": "memoryagentbench",
+      "group": "mab-Conflict_Resolution-row-0",
+      "original_questions": 16,
+      "previously_matched": 8,
+      "possible_additional_if_all_stores_exist": 8,
+      "persisted_mem0_store": true,
+      "persisted_cognee_native_root": true,
+      "retained_matching_gluomem_paths": [],
+      "source_units": 35,
+      "admitted_units": 35
+    }
+  ],
+  "retained_conv47_packets": {
+    "gluomem": true,
+    "mem0": true,
+    "cognee": true
+  },
+  "conv47_original_eligible_questions": 150,
+  "conv47_already_matched_questions": 150,
+  "require_local_gluomem_store_rebuild": true,
+  "reason": "Unified GluoMem stores used a TemporaryDirectory and only persisted packets and write receipts. A local rebuild uses previously admitted data and no provider write calls. The older fully matched LoCoMo packets cover all eligible questions."
+}

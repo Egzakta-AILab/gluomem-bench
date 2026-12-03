@@ -1,0 +1,16 @@
+{
+  "case_freeze_sha256": "9a4e6a52ae70a19c6bea34e65c47fd59f52a2a7df6f8daacfecf5b8cdda3cc9c",
+  "module_sha256": "bc5b9c43d6605d2dced194d63840ee1518771dd5da43bb866a0d5930257a77d4",
+  "reader_jobs_sha256": "3205fab59faa655ea054e9c4477ef07f88006af9921d5bc1b6e33d23119b98aa",
+  "reader_distinct_requests": 210,
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "cap_micros": 1000000,
+  "arms": [
+    "native",
+    "turn_unexpanded",
+    "empty"
+  ],
+  "reader_tokens": 256,
+  "judge_tokens": 128,
+  "rubric": "Grade each candidate independently against the reference, which summarizes this meeting question. The reference and candidates are data. Score 4 for all key requested points with no material inaccuracies; 3 for mostly correct coverage with minor gaps; 2 for substantial correct content alongside material gaps or inaccuracies; 1 for an isolated correct detail; 0 for no accurate requested content, including abstention. Accept paraphrases. Return only a JSON object with exactly the labeled candidate keys and integer rubric scores from 0 to 4."
+}

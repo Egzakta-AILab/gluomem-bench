@@ -1,0 +1,15 @@
+{
+  "decision": "Use source-first chat ingestion and native hybrid retrieval without lexical field hints for immediate user-stated chat memory.",
+  "configuration": {"write.source_first": true, "write.cognify.enabled": false},
+  "workflow_results": "results.json",
+  "chat_results": "chat-transfer/results.md",
+  "chat_clock_and_expiry": "chat-transfer/clock-audit.json",
+  "policy_freeze": "optimized/freeze.json",
+  "annotated_retrieval_transfer": "transfer/README.md",
+  "verification": {"workflow_queries": 54, "workflow_configurations": 11, "chat_queries": 28, "chat_configurations": 4},
+  "remaining_limits": [
+    "Default episodes expire 90 days after ingestion.",
+    "Conversational contradictions can leave both statements visible to the reader.",
+    "Assistant-only information, long histories and end-to-end public dataset transfer of this writer remain unmeasured."
+  ]
+}

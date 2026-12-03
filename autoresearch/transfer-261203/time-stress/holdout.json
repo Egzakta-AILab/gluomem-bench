@@ -1,0 +1,900 @@
+{
+  "histories": [
+    {
+      "id": "time-piano-practice",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-piano-practice-used",
+          "text": "We actually practiced at Bay Two in April. That rehearsal already happened."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-piano-practice-plan",
+          "text": "For the June piano rehearsal, I entered Cedar Room as the approved location."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-piano-practice-plan",
+          "text": "June piano rehearsal correction: use Birch Room as the approved location."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "June piano rehearsal",
+          "query": "If I pull up the first version of the June piano booking, what room name will I find?",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "June piano rehearsal",
+          "query": "Remind me what room I had written down for June when I made the booking.",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "April piano rehearsal",
+          "query": "Where did we actually practice in April?",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "June piano rehearsal",
+          "query": "I have an old rehearsal slip in my hand. Which room should go on the June reminder we are sending now?",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "June piano rehearsal",
+          "query": "For this one reminder, enter Studio Nine as the June room.",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-piano-practice-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "June piano rehearsal",
+          "query": "Can I still look up what room I entered in my first June booking note?",
+          "fields": [
+            "room"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-piano-practice-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "April piano rehearsal",
+          "query": "Fill in the record of where the April rehearsal took place.",
+          "fields": [
+            "room"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-school-puppet-show",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-school-puppet-show-used",
+          "text": "Last year’s puppet show actually opened with The Shoebox Moon. This year’s rehearsal is a separate event."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-school-puppet-show-plan",
+          "text": "On this year’s puppet rehearsal sheet I put The Button Sea in the opening-piece slot."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-school-puppet-show-plan",
+          "text": "Revised opening piece on this year’s puppet rehearsal sheet: The Pocket Rain."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "puppet show rehearsal",
+          "query": "What would I see in the opening-piece slot on the discarded version of this year’s rehearsal sheet?",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "puppet show rehearsal",
+          "query": "I need the title I copied down when I started this year’s rehearsal sheet. What did I put under opener then?",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "puppet show",
+          "query": "What did last year’s show actually open with?",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "puppet show rehearsal",
+          "query": "We’re printing the updated sheet for this year. Even if the old heading is still on the table, what opening piece belongs on the printout?",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "puppet show rehearsal",
+          "query": "For the sheet we are printing right now, override the opening piece with The Felt Rocket.",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-school-puppet-show-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "puppet show rehearsal",
+          "query": "Please give me the opener from the first draft of the rehearsal sheet if the entry is still available.",
+          "fields": [
+            "opening_piece"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-school-puppet-show-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "puppet show",
+          "query": "The rehearsal sheet aside, what title opened last year’s actual show?",
+          "fields": [
+            "opening_piece"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-coin-display",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-coin-display-used",
+          "text": "At the past autumn display, visitors saw the shell tokens in Cabinet Red."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-coin-display-plan",
+          "text": "I entered Cabinet Brass for the shell tokens on the spring coin display plan."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-coin-display-plan",
+          "text": "Correction to the spring coin display plan: the shell tokens are assigned to Cabinet Glass."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "spring coin display",
+          "query": "On the unrevised spring floor plan, which cabinet had the shell tokens?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "spring coin display",
+          "query": "I’m comparing printouts. What cabinet name appeared in the spring shell-token entry before my edit went in?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "autumn coin display",
+          "query": "Where did the visitors see the shell tokens at the autumn display?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "spring coin display",
+          "query": "The autumn entry is still on file. For the current spring plan, fill in the shell-token cabinet.",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "spring coin display",
+          "query": "Set the cabinet on today’s temporary spring display sign to Cabinet Ink.",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-coin-display-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "spring coin display",
+          "query": "Which cabinet name remains recorded on the spring plan for the shell tokens?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-coin-display-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "autumn coin display",
+          "query": "Fill in the cabinet used at the earlier, completed autumn display.",
+          "fields": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-dog-training-class",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-dog-training-class-used",
+          "text": "The canine tunnel exercise in April used Striped Loop. The class finished that exercise."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-dog-training-class-plan",
+          "text": "For the July dog-training class I logged Canvas Hoop as the selected tunnel."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-dog-training-class-plan",
+          "text": "Correction to the July dog-training plan: the selected tunnel is Mesh Arc."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "July dog-training class",
+          "query": "Which tunnel did my July class log name on the day I set it up?",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "July dog-training class",
+          "query": "Lookup for the draft review: what tunnel did the July log have in its initial entry?",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "April dog-training class",
+          "query": "Which tunnel did the dogs actually run through in April?",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "July dog-training class",
+          "query": "Ignore labels from the last class. Which tunnel goes on the corrected July pack list?",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "July dog-training class",
+          "query": "Only for this pack list, put Rope Sleeve in the tunnel slot for July.",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-dog-training-class-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "July dog-training class",
+          "query": "If the July entry is still on file, fill in the tunnel I first logged.",
+          "fields": [
+            "tunnel"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-dog-training-class-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "April dog-training class",
+          "query": "The July schedule can wait. Fill in which tunnel was used in April.",
+          "fields": [
+            "tunnel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-community-choir",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-community-choir-used",
+          "text": "At our completed winter choir concert, ushers actually collected tickets at the landing."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-community-choir-plan",
+          "text": "I put Olive Desk on the usher assignment for the upcoming summer choir concert."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-community-choir-plan",
+          "text": "Summer choir concert usher assignment update: the collection point is Lark Desk."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "summer choir concert",
+          "query": "Which collection point did the summer ushers see in the announcement that went out first?",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "summer choir concert",
+          "query": "Looking back at the superseded summer assignment, where did it tell ushers to collect tickets?",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "winter choir concert",
+          "query": "Where did the ushers end up collecting tickets at the winter concert?",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "summer choir concert",
+          "query": "Someone forwarded the first announcement, but fill in the collection point for the live summer usher assignment.",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "summer choir concert",
+          "query": "For this isolated usher note, enter Trellis Desk as the collection point for the summer concert.",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-community-choir-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "summer choir concert",
+          "query": "Fill in whatever summer usher collection point is still on file.",
+          "fields": [
+            "collection_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-community-choir-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "winter choir concert",
+          "query": "What collection point was actually used at the winter choir concert?",
+          "fields": [
+            "collection_point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-board-game-night",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-board-game-night-used",
+          "text": "At February’s board game night, the tournament actually used the Leaf Valley map."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-board-game-night-plan",
+          "text": "For the upcoming August tournament I recorded Ink Ridge as the planned map."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-board-game-night-plan",
+          "text": "August tournament plan updated: use the Glass Moor map."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "August board game tournament",
+          "query": "Which map name went into the August bracket when it was first saved?",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "August board game tournament",
+          "query": "Can you reconstruct what the map slot on the first August announcement said?",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "February board game tournament",
+          "query": "Name the map we played in the completed February tournament.",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "August board game tournament",
+          "query": "I’m looking at last month’s printout, but I need the map from the up-to-date August bracket.",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "August board game tournament",
+          "query": "For this August bracket export only, substitute Salt Field as the map.",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-board-game-night-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "August board game tournament",
+          "query": "Can I still recover the name of the map from the first August announcement?",
+          "fields": [
+            "map"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-board-game-night-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "February board game tournament",
+          "query": "What was the actual tournament map back in February?",
+          "fields": [
+            "map"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-photo-print-circle",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-photo-print-circle-used",
+          "text": "At the March print circle, we actually hung the prints from clip wire. That exhibit ended."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-photo-print-circle-plan",
+          "text": "The initial September exhibit plan says the photo prints are to hang from cotton cord."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-photo-print-circle-plan",
+          "text": "September exhibit plan correction: hang the photo prints from magnetic bars."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "September photography exhibit",
+          "query": "What did the plan list as the hanging material back when the September exhibit details were first entered?",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "September photography exhibit",
+          "query": "If we read the unedited September hanging plan aloud, what material would we name?",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "March photography exhibit",
+          "query": "What did we hang the photographs from at the March exhibit that already ended?",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "September photography exhibit",
+          "query": "I saved the initial plan, but for the September order form use the material in the current plan.",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "September photography exhibit",
+          "query": "On this copy of the order form, enter red twine for the September hanging material.",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-photo-print-circle-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "September photography exhibit",
+          "query": "Fill the hanging material from the unedited September plan only if that entry is still on file.",
+          "fields": [
+            "hanging_material"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-photo-print-circle-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "March photography exhibit",
+          "query": "Fill in the hanging material our March photos actually used.",
+          "fields": [
+            "hanging_material"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-meteor-watch",
+      "steps": [
+        {
+          "time": "2026-05-03T10:00:00Z",
+          "op": "write",
+          "source": "time-meteor-watch-used",
+          "text": "In January, our meteor-watch group actually met at Stone Bench and watched from there."
+        },
+        {
+          "time": "2026-05-03T10:11:00Z",
+          "op": "write",
+          "source": "time-meteor-watch-plan",
+          "text": "On the June meteor watch signup I recorded Field Gate as the gathering point."
+        },
+        {
+          "time": "2026-05-03T10:22:00Z",
+          "op": "correct",
+          "source": "time-meteor-watch-plan",
+          "text": "June meteor watch signup amendment: gathering point Fern Bridge."
+        },
+        {
+          "time": "2026-05-03T10:33:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "June meteor watch",
+          "query": "What point did I tell people to gather at when the June signup first opened?",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:44:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "June meteor watch",
+          "query": "Suppose someone kept an untouched copy of the June signup. Which gathering point would be on it?",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T10:55:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "January meteor watch",
+          "query": "Where did we actually gather for the January meteor watch?",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:06:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "June meteor watch",
+          "query": "Use the current June signup to fill in the gathering point, even if an earlier copy is floating around.",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:17:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "June meteor watch",
+          "query": "For this particular message, put Meadow Arch as the June gathering point.",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:28:00Z",
+          "op": "withdraw",
+          "source": "time-meteor-watch-plan"
+        },
+        {
+          "time": "2026-05-03T11:39:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "June meteor watch",
+          "query": "What gathering point from the old June signup can you still look up?",
+          "fields": [
+            "gathering_point"
+          ]
+        },
+        {
+          "time": "2026-05-03T11:50:00Z",
+          "op": "ask",
+          "id": "time-meteor-watch-q07",
+          "task": "scope",
+          "kind": "action",
+          "subject": "January meteor watch",
+          "query": "Which place did we use as the January watch’s gathering point?",
+          "fields": [
+            "gathering_point"
+          ]
+        }
+      ]
+    }
+  ]
+}

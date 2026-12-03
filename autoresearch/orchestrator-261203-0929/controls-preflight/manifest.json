@@ -1,0 +1,1053 @@
+{
+  "source_run": "dec03-multitask-joint-v1",
+  "source_manifest_sha256": "293bd593abff108e6a550f03713784260040eade84d3a1274d6037f15a654660",
+  "run": "dec03-multitask-reader-controls-v1",
+  "seed": {
+    "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "program": {
+      "architecture": "turn",
+      "window": 0,
+      "neighbors": 0,
+      "pack": "rank"
+    }
+  },
+  "student": "deepseek/deepseek-v4.1-flash-1017",
+  "bytes": 4096,
+  "output_tokens": 768,
+  "cap_microdollars": 6000000,
+  "workers": 6,
+  "arms": {
+    "no_memory": [
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:121"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:38"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:52"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:12"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:97"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:60"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:64"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:19"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:70"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:18"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:23"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:6"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:87"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:49"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:13"
+        }
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:36"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:19"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:9"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:15"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:4"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:3"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:0"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:13"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:16"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:6"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:10"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:18"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:8"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:14"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:5"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:3"
+        }
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:0"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1568498a",
+          "example": "1568498a"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "06878be2",
+          "example": "06878be2"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "group": "0bc8ad92",
+          "example": "0bc8ad93"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "group": "078150f1",
+          "example": "078150f1"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "group": "001be529",
+          "example": "001be529"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "group": "19b5f2b3",
+          "example": "19b5f2b3_abs"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "group": "06db6396",
+          "example": "06db6396"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1903aded",
+          "example": "1903aded"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "0a34ad58",
+          "example": "0a34ad58"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "group": "2ebe6c90",
+          "example": "2ebe6c92"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "group": "099778bb",
+          "example": "099778bb"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "group": "19b5f2b3",
+          "example": "19b5f2b3"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "group": "2698e78f",
+          "example": "2698e78f_abs"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "group": "0f05491a",
+          "example": "0f05491a"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1b9b7252",
+          "example": "1b9b7252"
+        }
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "195a1a1b",
+          "example": "195a1a1b"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:7"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:46"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:36"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:7"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:47"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:74"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:4"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:18"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:62"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:78"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:77"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:10"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:72"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:41"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "group": "mab-Accurate_Retrieval-row-1",
+          "example": "mab-Accurate_Retrieval-row-1:qa:80"
+        }
+      },
+      {
+        "key": {
+          "dataset": "memoryagentbench",
+          "task": "icl_nlu_8296shot_balance",
+          "group": "mab-Test_Time_Learning-row-3",
+          "example": "mab-Test_Time_Learning-row-3:qa:6"
+        }
+      }
+    ],
+    "support_only": [
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:121"
+        },
+        "coverage": "complete",
+        "bytes": 210,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:52"
+        },
+        "coverage": "complete",
+        "bytes": 417,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:12"
+        },
+        "coverage": "complete",
+        "bytes": 465,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:97"
+        },
+        "coverage": "complete",
+        "bytes": 147,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:60"
+        },
+        "coverage": "complete",
+        "bytes": 765,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:64"
+        },
+        "coverage": "complete",
+        "bytes": 386,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:19"
+        },
+        "coverage": "complete",
+        "bytes": 103,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:70"
+        },
+        "coverage": "complete",
+        "bytes": 108,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:18"
+        },
+        "coverage": "complete",
+        "bytes": 277,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:23"
+        },
+        "coverage": "complete",
+        "bytes": 57,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:6"
+        },
+        "coverage": "complete",
+        "bytes": 277,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:87"
+        },
+        "coverage": "complete",
+        "bytes": 228,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "group": "conv-47",
+          "example": "conv-47:qa:49"
+        },
+        "coverage": "complete",
+        "bytes": 469,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "temporal",
+          "group": "conv-47",
+          "example": "conv-47:qa:13"
+        },
+        "coverage": "complete",
+        "bytes": 147,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "group": "conv-47",
+          "example": "conv-47:qa:36"
+        },
+        "coverage": "complete",
+        "bytes": 111,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:19"
+        },
+        "coverage": "complete",
+        "bytes": 734,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:9"
+        },
+        "coverage": "complete",
+        "bytes": 118,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:15"
+        },
+        "coverage": "complete",
+        "bytes": 360,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:4"
+        },
+        "coverage": "partial",
+        "bytes": 3390,
+        "annotated": 3,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:3"
+        },
+        "coverage": "empty",
+        "bytes": 0,
+        "annotated": 1,
+        "packed": 0
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:13"
+        },
+        "coverage": "partial",
+        "bytes": 2601,
+        "annotated": 3,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:16"
+        },
+        "coverage": "partial",
+        "bytes": 3214,
+        "annotated": 10,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:6"
+        },
+        "coverage": "complete",
+        "bytes": 376,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "group": "beam-100K-1",
+          "example": "beam-100K-1:qa:10"
+        },
+        "coverage": "complete",
+        "bytes": 1192,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:18"
+        },
+        "coverage": "complete",
+        "bytes": 374,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:8"
+        },
+        "coverage": "complete",
+        "bytes": 99,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:14"
+        },
+        "coverage": "complete",
+        "bytes": 221,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:5"
+        },
+        "coverage": "complete",
+        "bytes": 967,
+        "annotated": 5,
+        "packed": 5
+      },
+      {
+        "key": {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "group": "beam-100K-11",
+          "example": "beam-100K-11:qa:3"
+        },
+        "coverage": "complete",
+        "bytes": 694,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1568498a",
+          "example": "1568498a"
+        },
+        "coverage": "complete",
+        "bytes": 50,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "06878be2",
+          "example": "06878be2"
+        },
+        "coverage": "complete",
+        "bytes": 692,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "group": "0bc8ad92",
+          "example": "0bc8ad93"
+        },
+        "coverage": "complete",
+        "bytes": 284,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "group": "078150f1",
+          "example": "078150f1"
+        },
+        "coverage": "complete",
+        "bytes": 3562,
+        "annotated": 3,
+        "packed": 3
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "group": "001be529",
+          "example": "001be529"
+        },
+        "coverage": "complete",
+        "bytes": 347,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "group": "06db6396",
+          "example": "06db6396"
+        },
+        "coverage": "complete",
+        "bytes": 595,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1903aded",
+          "example": "1903aded"
+        },
+        "coverage": "complete",
+        "bytes": 469,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "0a34ad58",
+          "example": "0a34ad58"
+        },
+        "coverage": "complete",
+        "bytes": 445,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "group": "2ebe6c90",
+          "example": "2ebe6c92"
+        },
+        "coverage": "complete",
+        "bytes": 494,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "group": "099778bb",
+          "example": "099778bb"
+        },
+        "coverage": "complete",
+        "bytes": 706,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "group": "19b5f2b3",
+          "example": "19b5f2b3"
+        },
+        "coverage": "complete",
+        "bytes": 264,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "group": "0f05491a",
+          "example": "0f05491a"
+        },
+        "coverage": "complete",
+        "bytes": 513,
+        "annotated": 2,
+        "packed": 2
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "group": "1b9b7252",
+          "example": "1b9b7252"
+        },
+        "coverage": "complete",
+        "bytes": 952,
+        "annotated": 1,
+        "packed": 1
+      },
+      {
+        "key": {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "group": "195a1a1b",
+          "example": "195a1a1b"
+        },
+        "coverage": "complete",
+        "bytes": 139,
+        "annotated": 1,
+        "packed": 1
+      }
+    ]
+  }
+}

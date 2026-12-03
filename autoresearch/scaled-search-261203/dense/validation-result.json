@@ -1,0 +1,950 @@
+{
+  "baseline_arm": "outcome.validation.00",
+  "dense_arm": "dense.validation.00",
+  "questions": 128,
+  "baseline_resources": {
+    "reader": {
+      "requests": 128,
+      "settled": 128,
+      "pending": 0,
+      "request_questions": 128,
+      "settled_usd_or_teacher_ceiling": 0.022494,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 147805,
+      "output_tokens": 12191,
+      "total_tokens": 159996,
+      "cached_input_tokens": 1024,
+      "reasoning_tokens": 0,
+      "p50_ms": 985,
+      "p95_ms": 3900,
+      "by_accounting": {
+        "provider_receipt": 128
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "grader": {
+      "requests": 206,
+      "settled": 206,
+      "pending": 0,
+      "request_questions": 94,
+      "settled_usd_or_teacher_ceiling": 0.016571,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 92599,
+      "output_tokens": 7684,
+      "total_tokens": 100283,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "p50_ms": 669,
+      "p95_ms": 1962,
+      "by_accounting": {
+        "provider_receipt": 206
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    }
+  },
+  "dense_resources": {
+    "reader": {
+      "requests": 128,
+      "settled": 128,
+      "pending": 0,
+      "request_questions": 128,
+      "settled_usd_or_teacher_ceiling": 0.02613,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 148164,
+      "output_tokens": 11584,
+      "total_tokens": 159748,
+      "cached_input_tokens": 512,
+      "reasoning_tokens": 0,
+      "p50_ms": 995,
+      "p95_ms": 2899,
+      "by_accounting": {
+        "provider_receipt": 128
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "grader": {
+      "requests": 207,
+      "settled": 207,
+      "pending": 0,
+      "request_questions": 95,
+      "settled_usd_or_teacher_ceiling": 0.018933,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 101528,
+      "output_tokens": 8662,
+      "total_tokens": 110190,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "p50_ms": 714,
+      "p95_ms": 1860,
+      "by_accounting": {
+        "provider_receipt": 207
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    }
+  },
+  "retrieval_cpu_and_wall": {
+    "cases": 128,
+    "lexical_index_and_queries_s": 3.5832966000016313,
+    "dense_shortlist_embedding_and_rerank_s": 38.05635079999047,
+    "miniLM_embedding_s": 37.99871919999714,
+    "dense_nonencoder_setup_and_query_dot_products_s": 0.057631599993328564,
+    "packet_pack_s": 0.007089199993060902,
+    "batch_wall_s": 41.64712160000636,
+    "batch_process_cpu_s": 155.140625,
+    "unique_query_and_source_texts_encoded": 3966,
+    "shortlist_slots": 7210
+  },
+  "comparison": {
+    "tasks": [
+      {
+        "dataset": "beam_128k",
+        "task": "abstention",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "contradiction_resolution",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 2,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": -0.08333333333333333,
+        "group_macro_delta": -0.0625,
+        "full_roster_pooled_delta_bounds": [
+          -0.08333333333333333,
+          -0.08333333333333333
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "event_ordering",
+        "metric": "tau_norm",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 4,
+        "paired": 4,
+        "wins": 1,
+        "ties": 2,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 4
+        },
+        "candidate_status": {
+          "scored": 4
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.01928571428571428,
+        "group_macro_delta": 0.01928571428571428,
+        "full_roster_pooled_delta_bounds": [
+          0.01928571428571428,
+          0.01928571428571428
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "information_extraction",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 1,
+        "ties": 2,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.11111111111111112,
+        "group_macro_delta": 0.08333333333333334,
+        "full_roster_pooled_delta_bounds": [
+          0.11111111111111112,
+          0.11111111111111112
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "instruction_following",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "knowledge_update",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "multi_session_reasoning",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 2,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": -0.1111111111111111,
+        "group_macro_delta": -0.16666666666666666,
+        "full_roster_pooled_delta_bounds": [
+          -0.1111111111111111,
+          -0.1111111111111111
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "preference_following",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 2,
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 1,
+        "baseline_status": {
+          "scored": 2,
+          "reader_failed": 1
+        },
+        "candidate_status": {
+          "scored": 2,
+          "reader_failed": 1
+        },
+        "planned_groups": 2,
+        "paired_groups": 1,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          -0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "summarization",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 2,
+        "wins": 1,
+        "ties": 1,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 1,
+        "neither": 0,
+        "baseline_status": {
+          "reader_failed": 1,
+          "scored": 2
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.3125,
+        "group_macro_delta": 0.3125,
+        "full_roster_pooled_delta_bounds": [
+          -0.125,
+          0.20833333333333334
+        ]
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "temporal_reasoning",
+        "metric": "llm_judge_score",
+        "protocol": "beam-native/b2da22eac88bb0874c64665f13457eb99835774a/100K/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 4,
+        "paired": 4,
+        "wins": 2,
+        "ties": 2,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 4
+        },
+        "candidate_status": {
+          "scored": 4
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.4375,
+        "group_macro_delta": 0.4375,
+        "full_roster_pooled_delta_bounds": [
+          0.4375,
+          0.4375
+        ]
+      },
+      {
+        "dataset": "locomo",
+        "task": "multi-hop",
+        "metric": "semantic_judge_accuracy",
+        "protocol": "locomo-semantic-binary-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 8,
+        "paired": 8,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 8
+        },
+        "candidate_status": {
+          "scored": 8
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "locomo",
+        "task": "open-ended",
+        "metric": "semantic_judge_accuracy",
+        "protocol": "locomo-semantic-binary-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 8,
+        "paired": 8,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 8
+        },
+        "candidate_status": {
+          "scored": 8
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.125,
+        "group_macro_delta": 0.125,
+        "full_roster_pooled_delta_bounds": [
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "dataset": "locomo",
+        "task": "single-hop",
+        "metric": "semantic_judge_accuracy",
+        "protocol": "locomo-semantic-binary-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 8,
+        "paired": 8,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 8
+        },
+        "candidate_status": {
+          "scored": 8
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "locomo",
+        "task": "temporal",
+        "metric": "semantic_judge_accuracy",
+        "protocol": "locomo-semantic-binary-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 8,
+        "paired": 8,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 8
+        },
+        "candidate_status": {
+          "scored": 8
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.125,
+        "group_macro_delta": 0.125,
+        "full_roster_pooled_delta_bounds": [
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "abstention",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 2,
+        "paired": 2,
+        "wins": 0,
+        "ties": 2,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 2
+        },
+        "candidate_status": {
+          "scored": 2
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "knowledge-update",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 7,
+        "paired": 7,
+        "wins": 0,
+        "ties": 7,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 7
+        },
+        "candidate_status": {
+          "scored": 7
+        },
+        "planned_groups": 7,
+        "paired_groups": 7,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "multi-session",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 6,
+        "paired": 6,
+        "wins": 0,
+        "ties": 5,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 6
+        },
+        "candidate_status": {
+          "scored": 6
+        },
+        "planned_groups": 6,
+        "paired_groups": 6,
+        "pooled_delta": -0.16666666666666666,
+        "group_macro_delta": -0.16666666666666666,
+        "full_roster_pooled_delta_bounds": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-assistant",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 3,
+        "paired": 3,
+        "wins": 0,
+        "ties": 3,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 3
+        },
+        "candidate_status": {
+          "scored": 3
+        },
+        "planned_groups": 3,
+        "paired_groups": 3,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-preference",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 2,
+        "paired": 2,
+        "wins": 0,
+        "ties": 1,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 2
+        },
+        "candidate_status": {
+          "scored": 2
+        },
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "pooled_delta": -0.5,
+        "group_macro_delta": -0.5,
+        "full_roster_pooled_delta_bounds": [
+          -0.5,
+          -0.5
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-user",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 6,
+        "paired": 6,
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 6
+        },
+        "candidate_status": {
+          "scored": 6
+        },
+        "planned_groups": 6,
+        "paired_groups": 6,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "metric": "llm_judge_accuracy",
+        "protocol": "longmemeval-pinned-rubric-strict-v1/deepseek/deepseek-v4.1-flash-1017",
+        "planned": 6,
+        "paired": 6,
+        "wins": 1,
+        "ties": 3,
+        "losses": 2,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 6
+        },
+        "candidate_status": {
+          "scored": 6
+        },
+        "planned_groups": 6,
+        "paired_groups": 6,
+        "pooled_delta": -0.16666666666666666,
+        "group_macro_delta": -0.16666666666666666,
+        "full_roster_pooled_delta_bounds": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ]
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "detective_qa",
+        "metric": "exact_match",
+        "protocol": "mab-native/538026089d1a8a8eff05121d0db89b388f360eba",
+        "planned": 16,
+        "paired": 16,
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 16
+        },
+        "candidate_status": {
+          "scored": 16
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_banking77_5900shot_balance",
+        "metric": "exact_match",
+        "protocol": "mab-native/538026089d1a8a8eff05121d0db89b388f360eba",
+        "planned": 16,
+        "paired": 16,
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0,
+        "baseline_status": {
+          "scored": 16
+        },
+        "candidate_status": {
+          "scored": 16
+        },
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "pooled_delta": 0.0,
+        "group_macro_delta": 0.0,
+        "full_roster_pooled_delta_bounds": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "datasets": {
+      "beam_128k": {
+        "planned": 32,
+        "paired": 30,
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "planned_tasks": 10,
+        "paired_tasks": 10,
+        "pooled_normalized_delta": 0.07340476190476192,
+        "task_group_macro_delta": 0.0623452380952381,
+        "working_objective_delta": 0.046720238095238065,
+        "wins": 5,
+        "ties": 22,
+        "losses": 3,
+        "baseline_only": 0,
+        "candidate_only": 1,
+        "neither": 1
+      },
+      "locomo": {
+        "planned": 32,
+        "paired": 32,
+        "planned_groups": 1,
+        "paired_groups": 1,
+        "planned_tasks": 4,
+        "paired_tasks": 4,
+        "pooled_normalized_delta": 0.0625,
+        "task_group_macro_delta": 0.0625,
+        "working_objective_delta": 0.0625,
+        "wins": 3,
+        "ties": 28,
+        "losses": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0
+      },
+      "longmemeval_s_disjoint": {
+        "planned": 32,
+        "paired": 32,
+        "planned_groups": 31,
+        "paired_groups": 31,
+        "planned_tasks": 7,
+        "paired_tasks": 7,
+        "pooled_normalized_delta": -0.09375,
+        "task_group_macro_delta": -0.11904761904761904,
+        "working_objective_delta": -0.11904761904761907,
+        "wins": 1,
+        "ties": 27,
+        "losses": 4,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0
+      },
+      "memoryagentbench": {
+        "planned": 32,
+        "paired": 32,
+        "planned_groups": 2,
+        "paired_groups": 2,
+        "planned_tasks": 2,
+        "paired_tasks": 2,
+        "pooled_normalized_delta": 0.0,
+        "task_group_macro_delta": 0.0,
+        "working_objective_delta": 0.0,
+        "wins": 0,
+        "ties": 32,
+        "losses": 0,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0
+      }
+    },
+    "overall": {
+      "planned": 128,
+      "paired": 126,
+      "planned_datasets": 4,
+      "paired_datasets": 4,
+      "pooled_normalized_delta": 0.009540816326530614,
+      "benchmark_task_group_macro_delta": 0.0014494047619047646,
+      "working_objective_baseline": 0.45358449231283005,
+      "working_objective_candidate": 0.4511276470747348,
+      "working_objective_delta": -0.002456845238095251
+    },
+    "leave_one_benchmark_out": {
+      "scope": "Descriptive sensitivity on the same scored predictions; no retraining",
+      "benchmark_task_group_macro_delta": {
+        "beam_128k": -0.018849206349206348,
+        "locomo": -0.018900793650793647,
+        "longmemeval_s_disjoint": 0.04161507936507936,
+        "memoryagentbench": 0.001932539682539686
+      }
+    },
+    "resources": {
+      "bytes": {
+        "paired": 128,
+        "baseline_mean": 4019.9765625,
+        "candidate_mean": 4022.21875,
+        "mean_delta": 2.2421875
+      },
+      "ask_ms": {
+        "paired": 128,
+        "baseline_mean": 1326.609375,
+        "candidate_mean": 1263.5859375,
+        "mean_delta": -63.0234375
+      },
+      "judge_calls": {
+        "paired": 128,
+        "baseline_mean": 1.609375,
+        "candidate_mean": 1.6171875,
+        "mean_delta": 0.0078125
+      }
+    },
+    "uncertainty": {
+      "population_interval": null,
+      "interval_scope": "Per-task pooled bounds vary missing utilities over [0, 1]. They are identification bounds, without a sampling confidence level.",
+      "limitation": "Questions share histories, and histories within a benchmark may still share source material or generation procedures. Observed groups are not verified independent users. A one-group benchmark slice estimates no between-history variation. Public development panels do not support population or power claims.",
+      "single_group_datasets": [
+        "locomo"
+      ]
+    },
+    "robust_objective": {
+      "baseline": 0.36286759385026407,
+      "candidate": 0.36090211765978786,
+      "delta": -0.001965476190476212
+    },
+    "objective_missing_bounds": {
+      "benchmark_task_group_macro": [
+        -0.02120684523809524,
+        0.01004315476190476
+      ],
+      "datasets": {
+        "beam_128k": [
+          -0.02827976190476189,
+          0.09672023809523811
+        ],
+        "locomo": [
+          0.0625,
+          0.0625
+        ],
+        "longmemeval_s_disjoint": [
+          -0.11904761904761907,
+          -0.11904761904761907
+        ],
+        "memoryagentbench": [
+          0.0,
+          0.0
+        ]
+      },
+      "robust_objective": [
+        -0.01696547619047617,
+        0.008034523809523797
+      ]
+    },
+    "leave_one_group_out": {
+      "scope": "Descriptive benchmark/task/group macro sensitivity on the frozen predictions; missing grades score zero here. Exclusions that remove a complete task are skipped.",
+      "source_groups": 36,
+      "tested_exclusions": 33,
+      "skipped_exclusions": 3,
+      "min_delta": -0.0203139880952381,
+      "max_delta": 0.015400297619047598
+    },
+    "reader_growth": {
+      "settled_usd_or_teacher_ceiling": 0.16164310482795408,
+      "total_tokens": -0.0015500387509688185
+    },
+    "gates": {
+      "native_macro_at_least_base": true,
+      "missing_outcomes_cannot_reverse_macro": false,
+      "robust_objective_at_least_base": false,
+      "missing_outcomes_cannot_reverse_robustness": false,
+      "no_family_drops_over_5pp": false,
+      "reader_ledger_complete": true,
+      "reader_spend_growth_at_most_10pct": false,
+      "reader_token_growth_at_most_10pct": true
+    },
+    "passes_comparison": false
+  },
+  "predeclared_confirmation_gate": {
+    "pass": false,
+    "complete_pairs": 126,
+    "macro_delta": 0.0014494047619048045,
+    "worst_family_delta": 0.0,
+    "family_deltas": {
+      "beam_128k": 0.062345238095238176,
+      "locomo": 0.0625,
+      "longmemeval_s_disjoint": -0.11904761904761907,
+      "memoryagentbench": 0.0
+    },
+    "gates": {
+      "macro_nondecrease_or_worst_family_gain": true,
+      "no_family_drop_above_7_5pp": false
+    }
+  }
+}

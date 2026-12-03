@@ -1,0 +1,1202 @@
+{
+  "gepa_version": "0.1.4",
+  "metric_calls": 130,
+  "gepa_admitted_prompts": [
+    "Use the supplied memory to answer the request accurately. Respect the requested response format."
+  ],
+  "proposals": [
+    {
+      "parent": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+      "attempt": 1,
+      "status": "accepted_for_discovery",
+      "prompt": "Read the supplied records alongside the request, identifying relevant facts, preferences, examples, and their sources. Connect evidence across records when needed, but do not invent missing links. Track event dates separately from when they were reported; resolve updates and contradictions using chronology, context, and specificity, without assuming the latest statement always applies. If evidence is insufficient, state the uncertainty or provide only supported parts. For classification, follow the demonstrated label scheme; for recommendations, use stated likes and dislikes; for summaries, preserve key developments and distinctions. Answer directly in the requested format."
+    },
+    {
+      "parent": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+      "attempt": 2,
+      "status": "accepted_for_discovery",
+      "prompt": "First determine what the request asks and what form the answer requires. Search the supplied records for relevant facts, preferences, constraints, and examples; connect details across entries only when the relationship is supported. For chronology, distinguish event dates from reporting dates and order only what the evidence establishes. Reconcile conflicting statements by checking their time, scope, and whether one explicitly updates another; flag unresolved conflicts. When examples define categories, apply their distinctions and exact labels to the new input. Tailor suggestions to stated tastes and exclusions. Preserve important developments in summaries, and acknowledge missing evidence rather than inventing it."
+    }
+  ],
+  "scored": [
+    {
+      "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+      "robust": 0.45392380952380956,
+      "objective": {
+        "configuration": {
+          "reader": "seed",
+          "retrieval": "gepa"
+        },
+        "fitness": 0.5215714285714286,
+        "datasets": {
+          "beam_128k": 0.6846428571428571,
+          "locomo": 0.6041666666666666,
+          "longmemeval_s_disjoint": 0.9523809523809524,
+          "memoryagentbench": 0.18333333333333332
+        },
+        "pooled_question_mean": 0.5889508928571429,
+        "worst_dataset": 0.18333333333333332,
+        "strata": [
+          {
+            "dataset": "beam_128k",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "contradiction_resolution",
+            "fitness": 0.375,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "event_ordering",
+            "fitness": 0.22142857142857142,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 2,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "information_extraction",
+            "fitness": 0.8333333333333333,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "instruction_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "knowledge_update",
+            "fitness": 0.5,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "multi_session_reasoning",
+            "fitness": 0.625,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "preference_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "summarization",
+            "fitness": 0.29166666666666663,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "temporal_reasoning",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "multi-hop",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 3,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "open-ended",
+            "fitness": 0.75,
+            "count": 4,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "single-hop",
+            "fitness": 0.6666666666666666,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "temporal",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 4,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "knowledge-update",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "multi-session",
+            "fitness": 1.0,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-assistant",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-preference",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-user",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "temporal-reasoning",
+            "fitness": 0.6666666666666666,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_clinic150_7050shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_coarse_6600shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_fine_6400shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "recsys_redial_full",
+            "fitness": 0.25,
+            "count": 4,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "ruler_qa1_197K",
+            "fitness": 0.6666666666666666,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          }
+        ],
+        "missing": 0,
+        "macro_fitness": 0.6061309523809524,
+        "arm": "outcome.discovery.18",
+        "grade_statuses": {
+          "scored": 64
+        }
+      }
+    },
+    {
+      "instructions": "Read the supplied records alongside the request, identifying relevant facts, preferences, examples, and their sources. Connect evidence across records when needed, but do not invent missing links. Track event dates separately from when they were reported; resolve updates and contradictions using chronology, context, and specificity, without assuming the latest statement always applies. If evidence is insufficient, state the uncertainty or provide only supported parts. For classification, follow the demonstrated label scheme; for recommendations, use stated likes and dislikes; for summaries, preserve key developments and distinctions. Answer directly in the requested format.",
+      "robust": 0.5010694792931862,
+      "objective": {
+        "fitness": 0.5930035157831495,
+        "datasets": {
+          "beam_128k": 0.7297521583706933,
+          "locomo": 0.6041666666666666,
+          "longmemeval_s_disjoint": 0.9047619047619048,
+          "memoryagentbench": 0.13333333333333333
+        },
+        "pooled_question_mean": 0.5717975494908416,
+        "worst_dataset": 0.13333333333333333,
+        "strata": [
+          {
+            "dataset": "beam_128k",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "contradiction_resolution",
+            "fitness": 0.75,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "event_ordering",
+            "fitness": 0.2975215837069328,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 2,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "information_extraction",
+            "fitness": 0.6666666666666666,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "instruction_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "knowledge_update",
+            "fitness": 0.5,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "multi_session_reasoning",
+            "fitness": 0.75,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "preference_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "summarization",
+            "fitness": 0.33333333333333337,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "temporal_reasoning",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "multi-hop",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 3,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "open-ended",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "single-hop",
+            "fitness": 0.6666666666666666,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "temporal",
+            "fitness": 0.75,
+            "count": 4,
+            "groups": 4,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "knowledge-update",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "multi-session",
+            "fitness": 1.0,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-assistant",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-preference",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-user",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "temporal-reasoning",
+            "fitness": 0.3333333333333333,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_clinic150_7050shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_coarse_6600shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_fine_6400shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "recsys_redial_full",
+            "fitness": 0.0,
+            "count": 4,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "ruler_qa1_197K",
+            "fitness": 0.6666666666666666,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          }
+        ],
+        "missing": 0
+      }
+    },
+    {
+      "instructions": "First determine what the request asks and what form the answer requires. Search the supplied records for relevant facts, preferences, constraints, and examples; connect details across entries only when the relationship is supported. For chronology, distinguish event dates from reporting dates and order only what the evidence establishes. Reconcile conflicting statements by checking their time, scope, and whether one explicitly updates another; flag unresolved conflicts. When examples define categories, apply their distinctions and exact labels to the new input. Tailor suggestions to stated tastes and exclusions. Preserve important developments in summaries, and acknowledge missing evidence rather than inventing it.",
+      "robust": 0.4808700383296195,
+      "objective": {
+        "fitness": 0.567754214578691,
+        "datasets": {
+          "beam_128k": 0.6853025726004784,
+          "locomo": 0.5,
+          "longmemeval_s_disjoint": 0.9523809523809524,
+          "memoryagentbench": 0.13333333333333333
+        },
+        "pooled_question_mean": 0.5500945539376495,
+        "worst_dataset": 0.13333333333333333,
+        "strata": [
+          {
+            "dataset": "beam_128k",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "contradiction_resolution",
+            "fitness": 0.875,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "event_ordering",
+            "fitness": 0.26969239267145084,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 2,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "information_extraction",
+            "fitness": 0.6666666666666666,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "instruction_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "knowledge_update",
+            "fitness": 0.5,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "multi_session_reasoning",
+            "fitness": 0.75,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "preference_following",
+            "fitness": 1.0,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "summarization",
+            "fitness": 0.29166666666666663,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "beam_128k",
+            "task": "temporal_reasoning",
+            "fitness": 0.5,
+            "count": 1,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "multi-hop",
+            "fitness": 0.3333333333333333,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 3,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "open-ended",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "single-hop",
+            "fitness": 0.6666666666666666,
+            "count": 4,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "locomo",
+            "task": "temporal",
+            "fitness": 0.5,
+            "count": 4,
+            "groups": 4,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 1
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "abstention",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "knowledge-update",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "multi-session",
+            "fitness": 1.0,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-assistant",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-preference",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "single-session-user",
+            "fitness": 1.0,
+            "count": 2,
+            "groups": 2,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "longmemeval_s_disjoint",
+            "task": "temporal-reasoning",
+            "fitness": 0.6666666666666666,
+            "count": 3,
+            "groups": 3,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 1,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_clinic150_7050shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_coarse_6600shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "icl_trec_fine_6400shot_balance",
+            "fitness": 0.0,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "recsys_redial_full",
+            "fitness": 0.0,
+            "count": 4,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          },
+          {
+            "dataset": "memoryagentbench",
+            "task": "ruler_qa1_197K",
+            "fitness": 0.6666666666666666,
+            "count": 3,
+            "groups": 1,
+            "missing": 0,
+            "failures": {
+              "ungraded": 0,
+              "empty_packet": 0,
+              "incomplete_annotated_evidence": 0,
+              "failed_with_all_annotated_evidence": 0
+            }
+          }
+        ],
+        "missing": 0
+      }
+    }
+  ],
+  "winner": "Read the supplied records alongside the request, identifying relevant facts, preferences, examples, and their sources. Connect evidence across records when needed, but do not invent missing links. Track event dates separately from when they were reported; resolve updates and contradictions using chronology, context, and specificity, without assuming the latest statement always applies. If evidence is insufficient, state the uncertainty or provide only supported parts. For classification, follow the demonstrated label scheme; for recommendations, use stated likes and dislikes; for summaries, preserve key developments and distinctions. Answer directly in the requested format.",
+  "winner_robust": 0.5010694792931862,
+  "cached_controls": {
+    "strongest": {
+      "robust": 0.5215714285714286,
+      "macro": 0.6061309523809524,
+      "arm": "outcome.discovery.18",
+      "configuration": {
+        "reader": "seed",
+        "retrieval": "gepa"
+      },
+      "marginal_usd": 0
+    },
+    "matched_random": {
+      "robust": 0.4920377260799176,
+      "macro": 0.5817138242665636,
+      "arm": "outcome.discovery.01",
+      "configuration": {
+        "reader": "resolve",
+        "retrieval": "gepa"
+      },
+      "marginal_usd": 0
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "strict_combined_cap_usd": 1.55,
+  "reflection_settled_ceiling_usd": 0.168728,
+  "reflection_held_ceiling_usd": 0.944149,
+  "by_run_and_role": {
+    "dec03-scaled-reader-reflection-v1": {
+      "teacher": {
+        "requests": 9,
+        "settled": 8,
+        "pending": 1,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.090108,
+        "pending_usd_ceiling": 0.313159,
+        "teacher_usd_standard_estimate": 0.014407,
+        "input_tokens": 14320,
+        "output_tokens": 1375,
+        "total_tokens": 15695,
+        "cached_input_tokens": 7148,
+        "reasoning_tokens": 412,
+        "p50_ms": 6651,
+        "p95_ms": 8181,
+        "by_accounting": {
+          "rate_ceiling": 8
+        },
+        "served_skus": [
+          "gpt-6.1-terra"
+        ]
+      },
+      "reader": {
+        "requests": 0,
+        "settled": 0,
+        "pending": 0,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.0,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "by_accounting": {},
+        "served_skus": []
+      },
+      "grader": {
+        "requests": 0,
+        "settled": 0,
+        "pending": 0,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.0,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "by_accounting": {},
+        "served_skus": []
+      }
+    },
+    "dec03-scaled-reader-reflection-recovery-v1": {
+      "teacher": {
+        "requests": 2,
+        "settled": 2,
+        "pending": 0,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.023389,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": 0.003861,
+        "input_tokens": 3693,
+        "output_tokens": 373,
+        "total_tokens": 4066,
+        "cached_input_tokens": 1787,
+        "reasoning_tokens": 130,
+        "p50_ms": 6307,
+        "p95_ms": 7014,
+        "by_accounting": {
+          "rate_ceiling": 2
+        },
+        "served_skus": [
+          "gpt-6.1-terra"
+        ]
+      },
+      "reader": {
+        "requests": 165,
+        "settled": 163,
+        "pending": 2,
+        "request_questions": 101,
+        "settled_usd_or_teacher_ceiling": 0.034959,
+        "pending_usd_ceiling": 0.63099,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 209598,
+        "output_tokens": 20744,
+        "total_tokens": 230342,
+        "cached_input_tokens": 154,
+        "reasoning_tokens": 0,
+        "p50_ms": 1228,
+        "p95_ms": 3252,
+        "by_accounting": {
+          "provider_receipt": 163
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      },
+      "grader": {
+        "requests": 298,
+        "settled": 298,
+        "pending": 0,
+        "request_questions": 83,
+        "settled_usd_or_teacher_ceiling": 0.020272,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 138401,
+        "output_tokens": 10391,
+        "total_tokens": 148792,
+        "cached_input_tokens": 256,
+        "reasoning_tokens": 0,
+        "p50_ms": 603,
+        "p95_ms": 1934,
+        "by_accounting": {
+          "provider_receipt": 298
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      }
+    }
+  },
+  "all_campaign_unique_question_audit": {
+    "question_key": "dataset and example ID, deduplicated across policies, stages and runs",
+    "limit": 640,
+    "unique_dispatched": 406,
+    "unique_settled": 405,
+    "unique_positive_charge": 405,
+    "unique_with_ambiguous_pending": 5,
+    "bounds_unique_paid_including_pending": [
+      405,
+      406
+    ],
+    "unique_dispatched_by_run": {
+      "dec03-scaled-dense-v1": 128,
+      "dec03-scaled-outcomes-v1": 406,
+      "dec03-scaled-reader-reflection-recovery-v1": 101
+    },
+    "unique_dispatched_by_split": {
+      "dev": 65,
+      "sealed": 64,
+      "train": 277
+    },
+    "unscoped_requests": {
+      "teacher": 25
+    },
+    "pass": true
+  }
+}

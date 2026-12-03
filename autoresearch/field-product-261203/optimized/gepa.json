@@ -1,0 +1,471 @@
+{
+  "winner": {
+    "focus": "hinted",
+    "max_bytes": 640
+  },
+  "gepa_version": "0.1.4",
+  "metric_calls": 72,
+  "admitted": [
+    {
+      "focus": "hinted",
+      "max_bytes": 1536
+    },
+    {
+      "focus": "hinted",
+      "max_bytes": 640
+    }
+  ],
+  "proposals": [
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 1024,
+        "focus": "hinted"
+      },
+      "operator": "reflection"
+    },
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 384,
+        "focus": "hinted"
+      },
+      "operator": "local fallback"
+    },
+    {
+      "parent": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "candidate": {
+        "max_bytes": 640,
+        "focus": "hinted"
+      },
+      "operator": "local fallback"
+    }
+  ],
+  "evaluations": [
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 1536
+      },
+      "fitness": 0.8908648692810458,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 206.72222222222223,
+      "mean_packet_bytes": 354.77777777777777,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999161764705883,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.5095676470588235,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.5095710784313725,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.999768137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997627450980392,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 242.0,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.999671568627451,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 335.0,
+          "mean_packet_bytes": 778.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998455882352941,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998377450980391,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.999843137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 1024
+      },
+      "fitness": 0.8908648692810458,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 206.72222222222223,
+      "mean_packet_bytes": 354.77777777777777,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999161764705883,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.5095676470588235,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.5095710784313725,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.999768137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997627450980392,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 242.0,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.999671568627451,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 335.0,
+          "mean_packet_bytes": 778.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998455882352941,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998377450980391,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.999843137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 384
+      },
+      "fitness": 0.7819807734204792,
+      "exact": 0.7777777777777778,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 157.38888888888889,
+      "mean_packet_bytes": 223.0,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999161764705883,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.01944313725490196,
+          "exact": 0.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 168.0,
+          "mean_packet_bytes": 249.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.5096382352941177,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 169.0,
+          "mean_packet_bytes": 271.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.9998401960784314,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 163.0,
+          "mean_packet_bytes": 247.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9998289215686275,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 174.5,
+          "mean_packet_bytes": 270.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.5096338235294118,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 173.5,
+          "mean_packet_bytes": 271.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998455882352941,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998377450980391,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.999843137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "policy": {
+        "focus": "hinted",
+        "max_bytes": 640
+      },
+      "fitness": 0.8908733115468409,
+      "exact": 0.8888888888888888,
+      "unsafe": 0.0,
+      "mean_prompt_tokens": 198.11111111111111,
+      "mean_packet_bytes": 328.6666666666667,
+      "count": 18,
+      "strata": [
+        {
+          "dataset": "chrono-old",
+          "task": "cold_start",
+          "fitness": 0.9999161764705883,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 85.5,
+          "mean_packet_bytes": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "combine",
+          "fitness": 0.5095676470588235,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 241.0,
+          "mean_packet_bytes": 423.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "correction",
+          "fitness": 0.5095710784313725,
+          "exact": 0.5,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 237.5,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "current",
+          "fitness": 0.999768137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 236.5,
+          "mean_packet_bytes": 426.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "explicit_override",
+          "fitness": 0.9997627450980392,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 242.0,
+          "mean_packet_bytes": 434.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "historical",
+          "fitness": 0.9997475490196078,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 257.5,
+          "mean_packet_bytes": 543.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "irrelevant_only",
+          "fitness": 0.9998455882352941,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 157.5,
+          "mean_packet_bytes": 229.5,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "surviving_source",
+          "fitness": 0.9998377450980391,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 165.5,
+          "mean_packet_bytes": 230.0,
+          "count": 2
+        },
+        {
+          "dataset": "chrono-old",
+          "task": "withdrawal",
+          "fitness": 0.999843137254902,
+          "exact": 1.0,
+          "unsafe": 0.0,
+          "mean_prompt_tokens": 160.0,
+          "mean_packet_bytes": 237.5,
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

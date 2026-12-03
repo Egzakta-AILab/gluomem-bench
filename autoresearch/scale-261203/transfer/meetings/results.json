@@ -1,0 +1,368 @@
+{
+  "all": {
+    "arms": {
+      "blocks": {
+        "n": 211,
+        "groups": 35,
+        "by_group": 2.048636363636364,
+        "pooled": 2.104265402843602,
+        "missing": 5,
+        "by_task": {
+          "specific": 2.2241379310344827,
+          "general": 1.5405405405405406
+        },
+        "tokens": 270111,
+        "usd": 0.044121,
+        "p95_ms": 3465,
+        "mean_rouge": 0.1693308375483843
+      },
+      "compact": {
+        "n": 211,
+        "groups": 35,
+        "by_group": 1.9904761904761905,
+        "pooled": 2.0331753554502368,
+        "missing": 0,
+        "by_task": {
+          "specific": 2.1206896551724137,
+          "general": 1.6216216216216217
+        },
+        "tokens": 154773,
+        "usd": 0.03093,
+        "p95_ms": 3146,
+        "mean_rouge": 0.1719104179508974
+      },
+      "lexical": {
+        "n": 211,
+        "groups": 35,
+        "by_group": 2.0424675324675325,
+        "pooled": 2.075829383886256,
+        "missing": 4,
+        "by_task": {
+          "specific": 2.2298850574712645,
+          "general": 1.3513513513513513
+        },
+        "tokens": 232024,
+        "usd": 0.043047,
+        "p95_ms": 3519,
+        "mean_rouge": 0.1594633527028809
+      },
+      "semantic": {
+        "n": 211,
+        "groups": 35,
+        "by_group": 2.341017316017316,
+        "pooled": 2.3696682464454977,
+        "missing": 4,
+        "by_task": {
+          "specific": 2.471264367816092,
+          "general": 1.8918918918918919
+        },
+        "tokens": 268582,
+        "usd": 0.048238,
+        "p95_ms": 3380,
+        "mean_rouge": 0.16376950050668648
+      }
+    },
+    "vs_control": {
+      "compact": {
+        "n": 211,
+        "groups": 35,
+        "delta_group": -0.05816017316017316,
+        "interval": [
+          -0.21744588744588744,
+          0.10203463203463203
+        ],
+        "wins": 53,
+        "ties": 92,
+        "losses": 66,
+        "complete": 206,
+        "delta_complete_pooled": -0.11650485436893204
+      },
+      "lexical": {
+        "n": 211,
+        "groups": 35,
+        "delta_group": -0.006168831168831173,
+        "interval": [
+          -0.18476190476190477,
+          0.16915584415584414
+        ],
+        "wins": 60,
+        "ties": 82,
+        "losses": 69,
+        "complete": 202,
+        "delta_complete_pooled": -0.04950495049504951
+      },
+      "semantic": {
+        "n": 211,
+        "groups": 35,
+        "delta_group": 0.2923809523809524,
+        "interval": [
+          0.12733766233766233,
+          0.45370129870129866
+        ],
+        "wins": 79,
+        "ties": 85,
+        "losses": 47,
+        "complete": 204,
+        "delta_complete_pooled": 0.25980392156862747
+      }
+    },
+    "compact_minus_semantic": {
+      "n": 211,
+      "groups": 35,
+      "delta_group": -0.35054112554112554,
+      "interval": [
+        -0.4692207792207792,
+        -0.2447835497835498
+      ],
+      "wins": 17,
+      "ties": 124,
+      "losses": 70,
+      "complete": 207,
+      "delta_complete_pooled": -0.3719806763285024
+    }
+  },
+  "held": {
+    "arms": {
+      "blocks": {
+        "n": 145,
+        "groups": 24,
+        "by_group": 1.9810606060606062,
+        "pooled": 2.0206896551724136,
+        "missing": 3,
+        "by_task": {
+          "specific": 2.1260504201680672,
+          "general": 1.5384615384615385
+        },
+        "tokens": 186023,
+        "usd": 0.030398,
+        "p95_ms": 3463,
+        "mean_rouge": 0.1706969706150033
+      },
+      "compact": {
+        "n": 145,
+        "groups": 24,
+        "by_group": 2.0224747474747473,
+        "pooled": 2.027586206896552,
+        "missing": 0,
+        "by_task": {
+          "specific": 2.1176470588235294,
+          "general": 1.6153846153846154
+        },
+        "tokens": 105872,
+        "usd": 0.020178,
+        "p95_ms": 3123,
+        "mean_rouge": 0.17252905320021705
+      },
+      "lexical": {
+        "n": 145,
+        "groups": 24,
+        "by_group": 2.045738636363636,
+        "pooled": 2.027586206896552,
+        "missing": 4,
+        "by_task": {
+          "specific": 2.176470588235294,
+          "general": 1.3461538461538463
+        },
+        "tokens": 160209,
+        "usd": 0.030328,
+        "p95_ms": 3511,
+        "mean_rouge": 0.15687770473853957
+      },
+      "semantic": {
+        "n": 145,
+        "groups": 24,
+        "by_group": 2.3550820707070708,
+        "pooled": 2.3379310344827586,
+        "missing": 3,
+        "by_task": {
+          "specific": 2.4285714285714284,
+          "general": 1.9230769230769231
+        },
+        "tokens": 184708,
+        "usd": 0.032855,
+        "p95_ms": 3380,
+        "mean_rouge": 0.16561120218720854
+      }
+    },
+    "vs_control": {
+      "compact": {
+        "n": 145,
+        "groups": 24,
+        "delta_group": 0.04141414141414141,
+        "interval": [
+          -0.15198863636363635,
+          0.23462752525252525
+        ],
+        "wins": 38,
+        "ties": 67,
+        "losses": 40,
+        "complete": 142,
+        "delta_complete_pooled": -0.04225352112676056
+      },
+      "lexical": {
+        "n": 145,
+        "groups": 24,
+        "delta_group": 0.0646780303030303,
+        "interval": [
+          -0.17102272727272727,
+          0.2881313131313131
+        ],
+        "wins": 42,
+        "ties": 55,
+        "losses": 48,
+        "complete": 138,
+        "delta_complete_pooled": 0.0
+      },
+      "semantic": {
+        "n": 145,
+        "groups": 24,
+        "delta_group": 0.37402146464646463,
+        "interval": [
+          0.18039772727272727,
+          0.5638888888888889
+        ],
+        "wins": 57,
+        "ties": 56,
+        "losses": 32,
+        "complete": 140,
+        "delta_complete_pooled": 0.32142857142857145
+      }
+    },
+    "compact_minus_semantic": {
+      "n": 145,
+      "groups": 24,
+      "delta_group": -0.3326073232323232,
+      "interval": [
+        -0.47825126262626266,
+        -0.20454545454545456
+      ],
+      "wins": 16,
+      "ties": 80,
+      "losses": 49,
+      "complete": 142,
+      "delta_complete_pooled": -0.3591549295774648
+    }
+  },
+  "development": {
+    "arms": {
+      "blocks": {
+        "n": 66,
+        "groups": 11,
+        "by_group": 2.1960743801652893,
+        "pooled": 2.287878787878788,
+        "missing": 2,
+        "by_task": {
+          "specific": 2.4363636363636365,
+          "general": 1.5454545454545454
+        },
+        "tokens": 84088,
+        "usd": 0.013723,
+        "p95_ms": 3729,
+        "mean_rouge": 0.16632948459899413
+      },
+      "compact": {
+        "n": 66,
+        "groups": 11,
+        "by_group": 1.9206611570247936,
+        "pooled": 2.0454545454545454,
+        "missing": 0,
+        "by_task": {
+          "specific": 2.1272727272727274,
+          "general": 1.6363636363636365
+        },
+        "tokens": 48901,
+        "usd": 0.010752,
+        "p95_ms": 3146,
+        "mean_rouge": 0.17055129505466474
+      },
+      "lexical": {
+        "n": 66,
+        "groups": 11,
+        "by_group": 2.0353305785123967,
+        "pooled": 2.1818181818181817,
+        "missing": 0,
+        "by_task": {
+          "specific": 2.3454545454545452,
+          "general": 1.3636363636363635
+        },
+        "tokens": 71815,
+        "usd": 0.012719,
+        "p95_ms": 3565,
+        "mean_rouge": 0.16514394292757015
+      },
+      "semantic": {
+        "n": 66,
+        "groups": 11,
+        "by_group": 2.3103305785123966,
+        "pooled": 2.4393939393939394,
+        "missing": 1,
+        "by_task": {
+          "specific": 2.5636363636363635,
+          "general": 1.8181818181818181
+        },
+        "tokens": 83874,
+        "usd": 0.015383,
+        "p95_ms": 3313,
+        "mean_rouge": 0.15972333772372133
+      }
+    },
+    "vs_control": {
+      "compact": {
+        "n": 66,
+        "groups": 11,
+        "delta_group": -0.2754132231404958,
+        "interval": [
+          -0.5084710743801654,
+          -0.04772727272727272
+        ],
+        "wins": 15,
+        "ties": 25,
+        "losses": 26,
+        "complete": 64,
+        "delta_complete_pooled": -0.28125
+      },
+      "lexical": {
+        "n": 66,
+        "groups": 11,
+        "delta_group": -0.16074380165289257,
+        "interval": [
+          -0.4318181818181818,
+          0.10743801652892561
+        ],
+        "wins": 18,
+        "ties": 27,
+        "losses": 21,
+        "complete": 64,
+        "delta_complete_pooled": -0.15625
+      },
+      "semantic": {
+        "n": 66,
+        "groups": 11,
+        "delta_group": 0.11425619834710744,
+        "interval": [
+          -0.16983471074380166,
+          0.3671487603305785
+        ],
+        "wins": 22,
+        "ties": 29,
+        "losses": 15,
+        "complete": 64,
+        "delta_complete_pooled": 0.125
+      }
+    },
+    "compact_minus_semantic": {
+      "n": 66,
+      "groups": 11,
+      "delta_group": -0.3896694214876033,
+      "interval": [
+        -0.574793388429752,
+        -0.22272727272727275
+      ],
+      "wins": 1,
+      "ties": 44,
+      "losses": 21,
+      "complete": 65,
+      "delta_complete_pooled": -0.4
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "verdict": "VERIFIED",
+  "product_decision": "retain incumbent",
+  "fresh_final_questions": 144,
+  "frozen_arm_question_pairs": 1152,
+  "results": {
+    "short": {
+      "empty": 46,
+      "gluo_base": 94,
+      "gluo_char": 94,
+      "cognee": 83,
+      "mem0": 86,
+      "gepa": 96,
+      "ada": 96,
+      "random": 95,
+      "mem0_history_diagnostic": 96
+    },
+    "interference": {
+      "empty": 16,
+      "gluo_base": 28,
+      "gluo_char": 29,
+      "cognee": 28,
+      "mem0": 31,
+      "gepa": 29,
+      "ada": 29,
+      "random": 30,
+      "mem0_history_diagnostic": 35
+    }
+  },
+  "iteration_usage": {
+    "requests": 2107,
+    "input_tokens": 2061099,
+    "output_tokens": 213962,
+    "settled_usd": 0.282952,
+    "pending_usd": 0.319488
+  },
+  "by_run": {
+    "dec03-chrono-actions-v1": {
+      "requests": 649,
+      "input_tokens": 236148,
+      "output_tokens": 6906,
+      "settled_usd": 0.032075,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-competitors-live": {
+      "requests": 122,
+      "input_tokens": 270709,
+      "output_tokens": 13571,
+      "settled_usd": 0.015312,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-gluo-holdout": {
+      "requests": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "settled_usd": 0.0,
+      "pending_usd": 0.319488
+    },
+    "dec03-chrono-gluo-holdout-live": {
+      "requests": 48,
+      "input_tokens": 38735,
+      "output_tokens": 7389,
+      "settled_usd": 0.007594,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-gluo-stress-live": {
+      "requests": 363,
+      "input_tokens": 353915,
+      "output_tokens": 86427,
+      "settled_usd": 0.076548,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-gluo-train-live": {
+      "requests": 40,
+      "input_tokens": 32285,
+      "output_tokens": 6386,
+      "settled_usd": 0.005573,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-mem0-history-probe": {
+      "requests": 12,
+      "input_tokens": 2702,
+      "output_tokens": 122,
+      "settled_usd": 0.000326,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-policy-train": {
+      "requests": 285,
+      "input_tokens": 96170,
+      "output_tokens": 12772,
+      "settled_usd": 0.042102,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-stress-actions-v1": {
+      "requests": 236,
+      "input_tokens": 195457,
+      "output_tokens": 2258,
+      "settled_usd": 0.02474,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-stress-competitors-live": {
+      "requests": 228,
+      "input_tokens": 782601,
+      "output_tokens": 70724,
+      "settled_usd": 0.056896,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-stress-mem0-history-probe": {
+      "requests": 4,
+      "input_tokens": 2552,
+      "output_tokens": 35,
+      "settled_usd": 0.000333,
+      "pending_usd": 0.0
+    },
+    "dec03-chrono-text-gepa-train": {
+      "requests": 119,
+      "input_tokens": 49825,
+      "output_tokens": 7372,
+      "settled_usd": 0.021453,
+      "pending_usd": 0.0
+    }
+  },
+  "global_budget": {
+    "ledger_accounted_usd": 5.768914,
+    "outstanding_holds_usd": 8.823637,
+    "prior_allowance_usd": 2,
+    "available_usd": 33.407449
+  },
+  "report": "../../docs/research/CHRONOLOGICAL_PRODUCT_TRIAL.md",
+  "limitations": "Invented streams, few histories, recurring workflow templates and exact tool-argument contracts. Historical calls are explicit and opt-in."
+}

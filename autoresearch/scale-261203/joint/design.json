@@ -1,0 +1,45 @@
+{
+  "policies": {
+    "signal": [
+      "query_terms",
+      "query_bytes",
+      "coverage",
+      "small_bytes",
+      "small_lines"
+    ],
+    "cutoff": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "sense": [
+      "low",
+      "high"
+    ],
+    "sufficiency": [
+      "always",
+      "coverage50",
+      "coverage80",
+      "brief",
+      "full",
+      "fragmented"
+    ]
+  },
+  "seeds": [
+    31,
+    89,
+    187
+  ],
+  "attempts": 24,
+  "budget_options": [
+    2048,
+    4096
+  ],
+  "baseline": "always 4096",
+  "objectives": "Equal-family native task utility. Target 10% fewer reader tokens, <=1pp macro loss, <=4pp worst family or abstention-task loss, no added recorded unsafe fills, stale outputs, false abstentions, or missing grades.",
+  "search": "On discovery only, GEPA/AdaEvolve/random 24 seeds-and-mutations per run. Send the six highest-fitness distinct training choices (sorted settings tie break) and each search winner to validation. Pick highest saving eligible; if none, retain large and measure highest validation fitness challenger.",
+  "split": "Prior five-family fixed discovery/validation/confirmation. For each new family, sort development groups by salted hash then use every third for validation, remaining for training. All other groups are confirmation. No family/task/grade features in serving."
+}

@@ -1,0 +1,3778 @@
+{
+  "method": "gepa",
+  "gepa_version": "0.1.4",
+  "seed": 187,
+  "winner": {
+    "density": 50,
+    "expansion": "always",
+    "parent_weight": 25,
+    "per_turn": 3
+  },
+  "winner_fitness": 0.46748633868873696,
+  "distinct_evaluations": 16,
+  "metric_calls": 1012,
+  "train_strata_frontier": [
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 25,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "always",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "always",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 90,
+          "per_turn": 3
+        },
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 60,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "none",
+          "parent_weight": 60,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "candidates": [
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_banking77_5900shot_balance",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "none",
+          "parent_weight": 60,
+          "per_turn": 3
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "recsys_redial_full",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "linked",
+          "parent_weight": 60,
+          "per_turn": 1
+        },
+        {
+          "density": 50,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 1
+        },
+        {
+          "density": 50,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        },
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 90,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 90,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 25,
+          "per_turn": 3
+        },
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 25,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 60,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "always",
+          "parent_weight": 25,
+          "per_turn": 1
+        },
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 60,
+          "per_turn": 3
+        },
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 90,
+          "per_turn": 1
+        },
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        },
+        {
+          "density": 50,
+          "expansion": "none",
+          "parent_weight": 60,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 25,
+          "per_turn": 1
+        },
+        {
+          "density": 0,
+          "expansion": "none",
+          "parent_weight": 25,
+          "per_turn": 1
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "candidates": [
+        {
+          "density": 50,
+          "expansion": "always",
+          "parent_weight": 25,
+          "per_turn": 3
+        },
+        {
+          "density": 0,
+          "expansion": "linked",
+          "parent_weight": 90,
+          "per_turn": 3
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 60,
+        "per_turn": 1
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "linked",
+        "per_turn": 1
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "linked",
+        "per_turn": 1
+      },
+      "fitness": 0.3475555262929206,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 1
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "fitness": 0.44597291472467065,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [
+        "expansion",
+        "parent_weight",
+        "per_turn",
+        "density"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "fitness": 0.4198097957923318,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "fitness": 0.43797666123352486,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "fitness": 0.4253152548121894,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [
+        "parent_weight",
+        "density",
+        "expansion",
+        "per_turn"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "fitness": 0.46748633868873696,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 60,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 60,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "fitness": 0.43114159418630843,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "always",
+        "per_turn": 1
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "always",
+        "per_turn": 1
+      },
+      "fitness": 0.4383293304425957,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 60,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [
+        "per_turn",
+        "density",
+        "expansion",
+        "parent_weight"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "parent_weight": 60,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 3
+      },
+      "fitness": 0.44149277917424107,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 1
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 50,
+        "expansion": "always",
+        "per_turn": 1
+      },
+      "fitness": 0.35259837739676864,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 90,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 90,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "fitness": 0.4507192665398774,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 60,
+        "density": 50,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [
+        "parent_weight",
+        "per_turn",
+        "density",
+        "expansion"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "parent_weight": 60,
+        "density": 50,
+        "expansion": "none",
+        "per_turn": 3
+      },
+      "fitness": 0.41061142253743077,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 3
+      },
+      "fitness": 0.4276227910371769,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 1
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "linked",
+        "per_turn": 1
+      },
+      "fitness": 0.3846813479458649,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 25,
+        "per_turn": 1
+      },
+      "local_proposal": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 1
+      },
+      "source": "local",
+      "preferred_axes": [
+        "expansion",
+        "density",
+        "per_turn",
+        "parent_weight"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "parent_weight": 25,
+        "density": 0,
+        "expansion": "none",
+        "per_turn": 1
+      },
+      "fitness": 0.35830731642377234,
+      "admitted": true
+    }
+  ],
+  "training_candidates": [
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 60,
+        "per_turn": 1
+      },
+      "fitness": 0.3372787336186922,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.49020259745842887,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.26160170792954174,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6509551107915201,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.13062076812076812,
+          "n": 5,
+          "miss_at_20": 0.8,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.42568132056881625,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.24933231670604705,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.24496628476733817,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.16068018950131574,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.3594347033685269,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.26812372952394903,
+          "n": 11,
+          "miss_at_20": 0.7272727272727273,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.49912280701754386,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.44932526327820466,
+          "n": 33,
+          "miss_at_20": 0.42424242424242425,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.47553871664182085,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.6784071390130422,
+          "n": 7,
+          "miss_at_20": 0.2857142857142857,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5330659917892531,
+          "n": 18,
+          "miss_at_20": 0.2777777777777778,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.12298175553989509,
+          "n": 3,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.3280401167459991,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.6076514603228313,
+          "n": 10,
+          "miss_at_20": 0.3,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5421559406990172,
+          "n": 12,
+          "miss_at_20": 0.16666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.2857142857142857,
+          "n": 14,
+          "miss_at_20": 0.7142857142857143,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.09523809523809523,
+          "n": 14,
+          "miss_at_20": 0.8571428571428571,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 1
+      },
+      "fitness": 0.3475555262929206,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.49705904608506385,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.26004674168074715,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6509551107915201,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.1531207681207681,
+          "n": 5,
+          "miss_at_20": 0.6,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.43000168661392096,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.24795919422558052,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.24496628476733817,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.16190541446130652,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.3677680367018602,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.2941972972517978,
+          "n": 11,
+          "miss_at_20": 0.6363636363636364,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5587719298245615,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.46496198890590035,
+          "n": 33,
+          "miss_at_20": 0.36363636363636365,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.49454054814365234,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.7126229196379842,
+          "n": 7,
+          "miss_at_20": 0.2857142857142857,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5281899498636435,
+          "n": 18,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.1203977762117297,
+          "n": 3,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.3399533016003604,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.5594455723487981,
+          "n": 10,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.49568441907044974,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.2857142857142857,
+          "n": 14,
+          "miss_at_20": 0.7142857142857143,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.14285714285714285,
+          "n": 14,
+          "miss_at_20": 0.8571428571428571,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "fitness": 0.44597291472467065,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.3926449216444506,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.19802860611480091,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.5189524075849579,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.1394844044844045,
+          "n": 5,
+          "miss_at_20": 0.6,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.448908806632343,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.21271852156225057,
+          "n": 8,
+          "miss_at_20": 0.375,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.21302093823349644,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.1504477888663618,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.2857068789054083,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.4009417728175367,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.618421052631579,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6126478105823026,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.6537042502951593,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8681006493506495,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.4246699342188154,
+          "n": 18,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.5073447654843003,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.17512090523855228,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.9098484848484848,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5402268925519685,
+          "n": 12,
+          "miss_at_20": 0.4166666666666667,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.9285714285714286,
+          "n": 14,
+          "miss_at_20": 0.07142857142857142,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.14285714285714285,
+          "n": 14,
+          "miss_at_20": 0.8571428571428571,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "fitness": 0.4198097957923318,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.3590322480847727,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.2189494061346412,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.5186095131564931,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.1590402652902653,
+          "n": 5,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.4094484396102335,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.2124586137005532,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.11719744874789065,
+          "n": 5,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.18924508218491182,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.3036727671837966,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.39773683248392616,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.6447368421052632,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6492948127306416,
+          "n": 33,
+          "miss_at_20": 0.2727272727272727,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.6448343323343323,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8050899673163497,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.3775965320714658,
+          "n": 18,
+          "miss_at_20": 0.3888888888888889,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.5176767676767676,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.14827617480558658,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8332702020202021,
+          "n": 10,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.4682806076772124,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.6428571428571429,
+          "n": 14,
+          "miss_at_20": 0.35714285714285715,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.2380952380952381,
+          "n": 14,
+          "miss_at_20": 0.7142857142857143,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "fitness": 0.43797666123352486,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.4586849742892483,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.2105572187775047,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6637936774262277,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.17514083139083142,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.3821744628406551,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.24422574009607537,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.29912128266010535,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.1565801838361592,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.4982627666451196,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3809349069582824,
+          "n": 11,
+          "miss_at_20": 0.5454545454545454,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.631578947368421,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5699516194662673,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.7311321162208081,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.9152727959870817,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.4774189669117866,
+          "n": 18,
+          "miss_at_20": 0.5555555555555556,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.7189022002975491,
+          "n": 3,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.3640058242411184,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8635014459107202,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.6429148259277212,
+          "n": 12,
+          "miss_at_20": 0.16666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.14285714285714285,
+          "n": 14,
+          "miss_at_20": 0.8571428571428571,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.35714285714285715,
+          "n": 14,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "fitness": 0.4253152548121894,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5345959464239599,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.28099328732322887,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6491250848037319,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.21134143634143632,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.40584321137198665,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.288339643604147,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.30949591396333487,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.17300052141544245,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.6175604216045393,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3968249140711452,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.631578947368421,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5513526175428447,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.6972450683093698,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.844341302258929,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.4031467714634953,
+          "n": 18,
+          "miss_at_20": 0.6111111111111112,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.7163182209693838,
+          "n": 3,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.38510571128218185,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8265803584856004,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.588755404575033,
+          "n": 12,
+          "miss_at_20": 0.16666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.35714285714285715,
+          "n": 14,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "fitness": 0.46748633868873696,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.45131155384093313,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.21977303075555155,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6358844012996697,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.1264553502053502,
+          "n": 5,
+          "miss_at_20": 0.8,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.3693424102193793,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.1804156504611643,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.15382681263737447,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.18341246896310057,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.33730764741794156,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3527445318076519,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.631578947368421,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.581083743063709,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.7336640632095178,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8826143913903131,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.46423913631130415,
+          "n": 18,
+          "miss_at_20": 0.4444444444444444,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.5326638477801269,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.2649168870345341,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8689175407925408,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5573224179418469,
+          "n": 12,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.7857142857142857,
+          "n": 14,
+          "miss_at_20": 0.21428571428571427,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.42857142857142855,
+          "n": 14,
+          "miss_at_20": 0.42857142857142855,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 60,
+        "per_turn": 3
+      },
+      "fitness": 0.43114159418630843,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.48525585175505614,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.24028862147550037,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6579361750292958,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.2186033411033411,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.3940226299499244,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.265340477255604,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.3034691087470619,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.15838880909052236,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.5069448933419521,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3911284457061026,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.631578947368421,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5769834333831079,
+          "n": 33,
+          "miss_at_20": 0.30303030303030304,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.7162788800261084,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8966716055108913,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.4180271691235724,
+          "n": 18,
+          "miss_at_20": 0.6666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.7139065069297628,
+          "n": 3,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.35246834864481924,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8542939475399154,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.6274333273551354,
+          "n": 12,
+          "miss_at_20": 0.16666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.07142857142857142,
+          "n": 14,
+          "miss_at_20": 0.9285714285714286,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.35714285714285715,
+          "n": 14,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "always",
+        "parent_weight": 25,
+        "per_turn": 1
+      },
+      "fitness": 0.4383293304425957,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5161447628994573,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.2959976905436136,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.659329391711942,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.23562229437229437,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.4505842411747354,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.3096487325726777,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.3170120049011196,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.18635909976888543,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.5997719600660777,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3820151708390607,
+          "n": 11,
+          "miss_at_20": 0.5454545454545454,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.525438596491228,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5363745131773936,
+          "n": 33,
+          "miss_at_20": 0.2727272727272727,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.6905694453366293,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.833451887941344,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.45877245579244286,
+          "n": 18,
+          "miss_at_20": 0.6111111111111112,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.35845665961945034,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.36013323278029163,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.783521944005815,
+          "n": 10,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5484196144711876,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.5714285714285714,
+          "n": 14,
+          "miss_at_20": 0.42857142857142855,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.2261904761904762,
+          "n": 14,
+          "miss_at_20": 0.6428571428571429,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 60,
+        "per_turn": 3
+      },
+      "fitness": 0.44149277917424107,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.3642886867683214,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.2189494061346412,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.5240475524661766,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.1590402652902653,
+          "n": 5,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.4135938477734989,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.2111214110147674,
+          "n": 8,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.15596556468991962,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.1868553567012659,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.3036727671837966,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3883896344029749,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.6447368421052632,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6143396933058252,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.660526973026973,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.831458719851577,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.38238314867985007,
+          "n": 18,
+          "miss_at_20": 0.3888888888888889,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.5176767676767676,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.15032135185076362,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.819760101010101,
+          "n": 10,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5024517534074979,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.7857142857142857,
+          "n": 14,
+          "miss_at_20": 0.21428571428571427,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.33333333333333337,
+          "n": 14,
+          "miss_at_20": 0.6428571428571429,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "always",
+        "parent_weight": 90,
+        "per_turn": 1
+      },
+      "fitness": 0.35259837739676864,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5158472951364708,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.2615704473141355,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.511208985831469,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.17083777333777334,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.44015644973207424,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.2249601535899733,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.25474866755196984,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.18693000250662323,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.3055617278962867,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.26482010228428954,
+          "n": 11,
+          "miss_at_20": 0.6363636363636364,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5385964912280702,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.48950163932790375,
+          "n": 33,
+          "miss_at_20": 0.36363636363636365,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.5202722074673294,
+          "n": 11,
+          "miss_at_20": 0.18181818181818182,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.6610884194122774,
+          "n": 7,
+          "miss_at_20": 0.2857142857142857,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.43133971534313614,
+          "n": 18,
+          "miss_at_20": 0.3888888888888889,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.12427374520397776,
+          "n": 3,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.17157479122185004,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.5941636432563853,
+          "n": 10,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.4646350330732003,
+          "n": 12,
+          "miss_at_20": 0.4166666666666667,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.42857142857142855,
+          "n": 14,
+          "miss_at_20": 0.5714285714285714,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.2619047619047619,
+          "n": 14,
+          "miss_at_20": 0.6428571428571429,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 90,
+        "per_turn": 3
+      },
+      "fitness": 0.4507192665398774,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.41894507016349747,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.22561190412517435,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.652078672632364,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.15094710844710843,
+          "n": 5,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.3770291548850312,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.21932509726316682,
+          "n": 8,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.2526259499266088,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.164595898535349,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.4888381634705164,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.400163354029066,
+          "n": 11,
+          "miss_at_20": 0.5454545454545454,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.631578947368421,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6225563309854754,
+          "n": 33,
+          "miss_at_20": 0.30303030303030304,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.7485733963006691,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8921356421356421,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.43863058481079004,
+          "n": 18,
+          "miss_at_20": 0.6111111111111112,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.7611776681544123,
+          "n": 3,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.32179215555686147,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8789457070707071,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.6678936308563664,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.21428571428571427,
+          "n": 14,
+          "miss_at_20": 0.7857142857142857,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.42857142857142855,
+          "n": 14,
+          "miss_at_20": 0.42857142857142855,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 50,
+        "expansion": "none",
+        "parent_weight": 60,
+        "per_turn": 3
+      },
+      "fitness": 0.41061142253743077,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.39099707000879774,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.10416899358291049,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.43715824446462914,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.09577145077145077,
+          "n": 5,
+          "miss_at_20": 0.8,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.23802911007666983,
+          "n": 5,
+          "miss_at_20": 0.6,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.09512466344127002,
+          "n": 8,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.042782530257427676,
+          "n": 5,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.06621093732197798,
+          "n": 10,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.1519881670616965,
+          "n": 4,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.303906802219823,
+          "n": 11,
+          "miss_at_20": 0.5454545454545454,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.6052631578947368,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5477243316997638,
+          "n": 33,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.030303030303030304
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.673794165922769,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8799524153095583,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5819011833405718,
+          "n": 18,
+          "miss_at_20": 0.2222222222222222,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.09687181896484222,
+          "n": 3,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.15922312328194682,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8575518287715868,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5730822113948782,
+          "n": 12,
+          "miss_at_20": 0.16666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 1.0,
+          "n": 14,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.21428571428571427,
+          "n": 14,
+          "miss_at_20": 0.7142857142857143,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 25,
+        "per_turn": 3
+      },
+      "fitness": 0.4276227910371769,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.49503203855362626,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.3271640117387351,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6476143869180782,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.2386763236763237,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.41763718031384284,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.30138502309897297,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.28694094938176845,
+          "n": 5,
+          "miss_at_20": 0.4,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.16167377179825096,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.5955595058536235,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.39795056811265717,
+          "n": 11,
+          "miss_at_20": 0.45454545454545453,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.618421052631579,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.587406237522102,
+          "n": 33,
+          "miss_at_20": 0.30303030303030304,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.7095575802615713,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.8097182863859131,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.41513977770876415,
+          "n": 18,
+          "miss_at_20": 0.6666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.750845665961945,
+          "n": 3,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.3234016310486899,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.8558674132766875,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.6092298775438526,
+          "n": 12,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.35714285714285715,
+          "n": 14,
+          "miss_at_20": 0.5,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "linked",
+        "parent_weight": 25,
+        "per_turn": 1
+      },
+      "fitness": 0.3846813479458649,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5067036854739306,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.3100182064580377,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.652078672632364,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.22492965367965367,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.42283028565773095,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.28725215949964167,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.32794033662686506,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.17924659133557072,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.6052933994110464,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.42161123596244054,
+          "n": 11,
+          "miss_at_20": 0.36363636363636365,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.6017543859649123,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.5219714339370671,
+          "n": 33,
+          "miss_at_20": 0.30303030303030304,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.6264846664791233,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.7587527145422607,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.42719419457273516,
+          "n": 18,
+          "miss_at_20": 0.6666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.36103672382742147,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.34102067866773755,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.7264979588064265,
+          "n": 10,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5635412172046821,
+          "n": 12,
+          "miss_at_20": 0.25,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.2261904761904762,
+          "n": 14,
+          "miss_at_20": 0.6428571428571429,
+          "packing_drops": 0.0
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "density": 0,
+        "expansion": "none",
+        "parent_weight": 25,
+        "per_turn": 1
+      },
+      "fitness": 0.35830731642377234,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5027160731303401,
+          "n": 7,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.3050222048433374,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.6421440205659563,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.20838147963147965,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.4020620629429509,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.2970515206324241,
+          "n": 8,
+          "miss_at_20": 0.125,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 0.31297698592735285,
+          "n": 5,
+          "miss_at_20": 0.2,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.18767619973224806,
+          "n": 10,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.6273515495941966,
+          "n": 4,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.4100312944964482,
+          "n": 11,
+          "miss_at_20": 0.36363636363636365,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5684210526315789,
+          "n": 1,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.4636854646335459,
+          "n": 33,
+          "miss_at_20": 0.36363636363636365,
+          "packing_drops": 0.030303030303030304
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.5830647087576134,
+          "n": 11,
+          "miss_at_20": 0.09090909090909091,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.7106392581080769,
+          "n": 7,
+          "miss_at_20": 0.14285714285714285,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.3673483522705235,
+          "n": 18,
+          "miss_at_20": 0.6666666666666666,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 0.3266815441234046,
+          "n": 3,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.3926296513943573,
+          "n": 5,
+          "miss_at_20": 0.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 0.7301466510639898,
+          "n": 10,
+          "miss_at_20": 0.1,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.4486335298597848,
+          "n": 12,
+          "miss_at_20": 0.3333333333333333,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_banking77_5900shot_balance",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "n": 14,
+          "miss_at_20": 1.0,
+          "packing_drops": 0.0
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa2_421K",
+          "fitness": 0.13095238095238096,
+          "n": 14,
+          "miss_at_20": 0.7857142857142857,
+          "packing_drops": 0.0
+        }
+      ]
+    }
+  ]
+}

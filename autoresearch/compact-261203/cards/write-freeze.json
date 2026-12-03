@@ -1,0 +1,45 @@
+{
+  "source_hash": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "histories": {
+    "conv-44": {
+      "turns": 675,
+      "sha": "5cd9a654a1acb694b3c78c75d93ff47a0f8dac3591c52ed3ad75ac8a9c6b196d"
+    },
+    "conv-47": {
+      "turns": 689,
+      "sha": "330b4e274974164ab553267343b04c3c79dedc3e984429e07ff6b855b290412a"
+    }
+  },
+  "write_policy": "lfm",
+  "model": "LFM2.5-8B-A1B-UD-Q8_K_XL.gguf",
+  "model_revision": "37563684c4a625e9958906fd924e15095cf9c896",
+  "runtime_flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18745",
+    "-ngl",
+    "99",
+    "-c",
+    "3072",
+    "-np",
+    "1",
+    "--no-webui",
+    "--reasoning-budget",
+    "0",
+    "-b",
+    "256",
+    "-ub",
+    "128"
+  ],
+  "prompt_sha": "279e17755d3b12992833b45792ac16a3895874cbcd398fbfd54d13df29271705",
+  "max_generation_tokens": 420,
+  "temperature": 0,
+  "qualification": "Exact contiguous source quote, 5-18 words, verified turn in batch.",
+  "read_budget": {
+    "local_LFM_tokenizer": 768,
+    "card_token_subcap": 384,
+    "utf8_bytes": 4096
+  },
+  "retirement": "A card is served only if its exact source turn and qualifying literal quote are still eligible in the current source map."
+}

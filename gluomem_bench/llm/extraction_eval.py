@@ -28,11 +28,13 @@ import json
 import re
 import unicodedata
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from functools import cache
 from pathlib import Path
 from typing import Any, Literal
+
+from gluomem.write.source_binding import validate_quote_alignment
 
 EVALUATOR_VERSION = 1
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "extraction_v1.json"
@@ -47,6 +49,9 @@ Purpose = Literal["optimize", "report"]
 
 ERROR_CAPABILITY: dict[str, str] = {
     "unsupported": "support",
+    "missing_span": "support",
+    "unsupported_span": "support",
+    "unrelated_span": "support",
     "wrong_subject": "subject",
     "missing_subject": "subject",
     "negation_lost": "negation",
@@ -203,6 +208,7 @@ _SECRET = re.compile(
     r"\s*[=:]\s*\S+|[a-f0-9]{32,}|[a-z0-9+/]{40,}={0,2})"
 )
 _MAX_QUOTE = 160
+_SPAN_ERRORS = frozenset({"missing_span", "unsupported_span", "unrelated_span"})
 
 
 class FixtureError(ValueError):
@@ -515,7 +521,7 @@ def load_fixture(path: Path = FIXTURE_PATH, *, expected_sha256: str | None = Non
 
 
 def evaluator_fingerprint(fixture: Fixture | None = None) -> str:
-    """Identity of the frozen evaluator: version, fixture bytes and cue lexicons."""
+    """Identity of the frozen score_case campaign evaluator and its fixture."""
     fixture = fixture or load_fixture()
     return _digest(
         {
@@ -689,6 +695,18 @@ def _rate(num: int, den: int) -> float | None:
     return None if den == 0 else round(num / den, 4)
 
 
+def _span_error(source: str, support: str, quote: str) -> str | None:
+    if not quote:
+        return "missing_span"
+    if not validate_quote_alignment(source, quote):
+        return "unsupported_span"
+    # Require the authored passage's complete wording. A literal fragment can
+    # omit a qualifier even when it contains all the claim's matching anchors.
+    if not validate_quote_alignment(quote, support.rstrip(".!?")):
+        return "unrelated_span"
+    return None
+
+
 def _quote(text: str) -> str:
     redacted = _SECRET.sub("[redacted]", " ".join(text.split()))
     return redacted if len(redacted) <= _MAX_QUOTE else redacted[: _MAX_QUOTE - 1] + "…"
@@ -696,6 +714,11 @@ def _quote(text: str) -> str:
 
 _ADVICE = {
     "unsupported": "is not stated anywhere in the source; extract only what the text says",
+    "missing_span": "has no citation; copy the exact passage that supports this claim",
+    "unsupported_span": (
+        "cites text that does not appear verbatim on word boundaries; copy it exactly"
+    ),
+    "unrelated_span": "cites source text that does not cover the supporting passage for this claim",
     "wrong_subject": "attributes to {named} what the source says about {subject}",
     "missing_subject": "does not name {subject}; each fact must stand alone without pronouns",
     "negation_lost": "drops the negation in the source; keep 'not'/'never' when it negates",
@@ -751,6 +774,16 @@ def score_case(case: Case, raw_items: Any, *, purpose: Purpose = "optimize") -> 
     scores them but withholds feedback text, so a sealed result can be
     recorded once without describing the gold.
     """
+    return _score_case(case, raw_items, purpose=purpose)
+
+
+def _score_case(
+    case: Case,
+    raw_items: Any,
+    *,
+    purpose: Purpose,
+    spans: Sequence[str] | None = None,
+) -> CaseScore:
     if purpose not in ("optimize", "report"):
         raise ValueError(f"purpose must be 'optimize' or 'report', not {purpose!r}")
     sealed = case.split == SEALED_SPLIT
@@ -795,14 +828,19 @@ def score_case(case: Case, raw_items: Any, *, purpose: Purpose = "optimize") -> 
     results: list[ItemResult] = []
     faithful_claims: set[str] = set()
     anchored_claims: set[str] = set()
-    for item in items:
+    for index, item in enumerate(items):
         tokens = normalize(item.text)
         cues = Cues.read(tokens)
-        matches = [
-            (m, i)
-            for i, claim in enumerate(case.claims)
-            if (m := _check(case, claim, item, tokens, cues)) is not None
-        ]
+        matches: list[tuple[Match, int]] = []
+        for claim_index, claim in enumerate(case.claims):
+            match = _check(case, claim, item, tokens, cues)
+            if match is None:
+                continue
+            if spans is not None:
+                error = _span_error(case.source, claim.support, spans[index])
+                if error is not None:
+                    match = replace(match, errors=(*match.errors, error))
+            matches.append((match, claim_index))
         anchored_claims.update(m.claim_id for m, _ in matches)
         faithful_claims.update(m.claim_id for m, _ in matches if not m.errors)
         best = min(matches, key=lambda mi: _rank(*mi))[0] if matches else None
@@ -871,6 +909,14 @@ def score_case(case: Case, raw_items: Any, *, purpose: Purpose = "optimize") -> 
             (1.0 if n_items == 0 else 0.0) if not case.claims else (0.0 if n_items == 0 else None)
         ),
     }
+    if spans is not None:
+        components["span_fidelity"] = _rate(
+            sum(
+                result.best is not None and _SPAN_ERRORS.isdisjoint(result.errors)
+                for result in results
+            ),
+            n_items,
+        )
     feedback = "" if sealed else _feedback(case, results, missed, score)
     return CaseScore(
         case_id=case.case_id,
@@ -1145,41 +1191,15 @@ def score_event_claims_case(
     if specs is None:
         return score_case(resolved_case, None, purpose=purpose)
 
-    source_tokens = normalize(resolved_case.source)
-    span_supported = 0
-    for spec in specs:
-        if not spec.verbatim_span:
-            span_supported += 1
-        elif spec.verbatim_span in resolved_case.source or (
-            (span_tokens := tuple(normalize(spec.verbatim_span)))
-            and _find(span_tokens, source_tokens) >= 0
-        ):
-            span_supported += 1
-
     raw_items = [
         {"text": spec.text, "confidence": spec.confidence, "event_date": spec.event_date}
         for spec in specs
     ]
-    base = score_case(resolved_case, raw_items, purpose=purpose)
-    span_fidelity = _rate(span_supported, len(specs))
-    components = {**base.components, "span_fidelity": span_fidelity}
-    errors = dict(base.errors)
-    unsupported_spans = len(specs) - span_supported
-    if unsupported_spans > 0:
-        errors["unsupported_span"] = unsupported_spans
-    return CaseScore(
-        case_id=base.case_id,
-        split=base.split,
-        language=base.language,
-        score=base.score,
-        components=components,
-        errors=dict(sorted(errors.items())),
-        covered=base.covered,
-        missed=base.missed,
-        items=base.items,
-        capability_counts=base.capability_counts,
-        feedback=base.feedback,
-        no_fact=base.no_fact,
+    return _score_case(
+        resolved_case,
+        raw_items,
+        purpose=purpose,
+        spans=[spec.verbatim_span for spec in specs],
     )
 
 

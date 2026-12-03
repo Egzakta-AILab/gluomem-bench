@@ -1,0 +1,1353 @@
+{
+  "scope": "Single-request CPU retrieval including index construction versus packet selection with history and ranks precomputed for the exact query. No inference or network.",
+  "cases": 32,
+  "group_count": 13,
+  "precompute_all_queries_ms": 1064.677299989853,
+  "results": {
+    "manual": {
+      "cold": {
+        "p50_ms": 41.364,
+        "p95_ms": 105.738
+      },
+      "precomputed": {
+        "p50_ms": 0.093,
+        "p95_ms": 0.115
+      },
+      "equal_packets": 32,
+      "cases": [
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:0",
+          "turns": 680,
+          "cold_ms": 18.435399993904866,
+          "precomputed_ms": 0.10960000508930534,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:17",
+          "turns": 200,
+          "cold_ms": 36.160100004053675,
+          "precomputed_ms": 0.07999999797903001,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-103:qa:4",
+          "turns": 641,
+          "cold_ms": 108.50729999947362,
+          "precomputed_ms": 0.09729999874252826,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:58",
+          "turns": 680,
+          "cold_ms": 17.678899996099062,
+          "precomputed_ms": 0.09670000872574747,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:2",
+          "turns": 534,
+          "cold_ms": 93.21110000018962,
+          "precomputed_ms": 0.10390000534243882,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "2e6d26dc",
+          "turns": 394,
+          "cold_ms": 52.754900010768324,
+          "precomputed_ms": 0.1002000062726438,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:78",
+          "turns": 529,
+          "cold_ms": 28.345500002615154,
+          "precomputed_ms": 0.08109999180305749,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:17",
+          "turns": 680,
+          "cold_ms": 19.591599993873388,
+          "precomputed_ms": 0.18190000264439732,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-105:qa:9",
+          "turns": 587,
+          "cold_ms": 97.06989998812787,
+          "precomputed_ms": 0.11470000026747584,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "c2ac3c61",
+          "turns": 419,
+          "cold_ms": 47.771300000022165,
+          "precomputed_ms": 0.10859999747481197,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "0ddfec37_abs",
+          "turns": 309,
+          "cold_ms": 40.115800002240576,
+          "precomputed_ms": 0.09280000813305378,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:0",
+          "turns": 270,
+          "cold_ms": 56.30280000332277,
+          "precomputed_ms": 0.0855999969644472,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:26",
+          "turns": 529,
+          "cold_ms": 45.19670001172926,
+          "precomputed_ms": 0.0847000046633184,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:7",
+          "turns": 270,
+          "cold_ms": 44.84539999975823,
+          "precomputed_ms": 0.0796000094851479,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "gpt4_2487a7cb",
+          "turns": 408,
+          "cold_ms": 46.60280000825878,
+          "precomputed_ms": 0.09880001016426831,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:43",
+          "turns": 680,
+          "cold_ms": 17.452100000809878,
+          "precomputed_ms": 0.10879999899771065,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:67",
+          "turns": 680,
+          "cold_ms": 18.786999993608333,
+          "precomputed_ms": 0.10200000542681664,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:4",
+          "turns": 200,
+          "cold_ms": 35.577000002376735,
+          "precomputed_ms": 0.07789999654050916,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:3",
+          "turns": 200,
+          "cold_ms": 31.552700005704537,
+          "precomputed_ms": 0.08209999941755086,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:3",
+          "turns": 534,
+          "cold_ms": 105.7377999968594,
+          "precomputed_ms": 0.0906000059330836,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "9ea5eabc",
+          "turns": 433,
+          "cold_ms": 48.071600002003834,
+          "precomputed_ms": 0.09479999425821006,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "66f24dbb",
+          "turns": 434,
+          "cold_ms": 46.02999999769963,
+          "precomputed_ms": 0.0926000066101551,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:28",
+          "turns": 680,
+          "cold_ms": 17.87039999908302,
+          "precomputed_ms": 0.09279999358113855,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "10e09553",
+          "turns": 332,
+          "cold_ms": 55.02090000663884,
+          "precomputed_ms": 0.09329999738838524,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:9",
+          "turns": 529,
+          "cold_ms": 45.19140000047628,
+          "precomputed_ms": 0.08450000314041972,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "51c32626",
+          "turns": 423,
+          "cold_ms": 43.6115000047721,
+          "precomputed_ms": 0.09979998867493123,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:58",
+          "turns": 529,
+          "cold_ms": 30.20519998972304,
+          "precomputed_ms": 0.08630000229459256,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:19",
+          "turns": 200,
+          "cold_ms": 31.367899995530024,
+          "precomputed_ms": 0.07280000136233866,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:2",
+          "turns": 680,
+          "cold_ms": 16.450800001621246,
+          "precomputed_ms": 0.10170000314246863,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:10",
+          "turns": 680,
+          "cold_ms": 16.266300008282997,
+          "precomputed_ms": 0.0875000114319846,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:2",
+          "turns": 270,
+          "cold_ms": 37.08860000187997,
+          "precomputed_ms": 0.08190001244656742,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:16",
+          "turns": 270,
+          "cold_ms": 42.61220000626054,
+          "precomputed_ms": 0.07699998968746513,
+          "same_packet": true
+        }
+      ]
+    },
+    "ada": {
+      "cold": {
+        "p50_ms": 54.854,
+        "p95_ms": 137.84
+      },
+      "precomputed": {
+        "p50_ms": 0.364,
+        "p95_ms": 0.409
+      },
+      "equal_packets": 32,
+      "cases": [
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "51c32626",
+          "turns": 423,
+          "cold_ms": 64.70079999417067,
+          "precomputed_ms": 0.3741999971680343,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "0ddfec37_abs",
+          "turns": 309,
+          "cold_ms": 60.890399996424094,
+          "precomputed_ms": 0.2690999972401187,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "gpt4_2487a7cb",
+          "turns": 408,
+          "cold_ms": 65.9528000105638,
+          "precomputed_ms": 0.3532000118866563,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:0",
+          "turns": 270,
+          "cold_ms": 59.13009999494534,
+          "precomputed_ms": 0.20739999308716506,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:43",
+          "turns": 680,
+          "cold_ms": 23.932399999466725,
+          "precomputed_ms": 0.37900000461377203,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:17",
+          "turns": 200,
+          "cold_ms": 51.64869999862276,
+          "precomputed_ms": 0.16619999951217324,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:28",
+          "turns": 680,
+          "cold_ms": 41.72969999490306,
+          "precomputed_ms": 0.38050000148359686,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:0",
+          "turns": 680,
+          "cold_ms": 28.62890000687912,
+          "precomputed_ms": 0.43059999006800354,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:58",
+          "turns": 680,
+          "cold_ms": 24.16790000279434,
+          "precomputed_ms": 0.3654000029200688,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "66f24dbb",
+          "turns": 434,
+          "cold_ms": 60.94909999228548,
+          "precomputed_ms": 0.367900007404387,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:26",
+          "turns": 529,
+          "cold_ms": 53.00470000656787,
+          "precomputed_ms": 0.3656000044429675,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:2",
+          "turns": 680,
+          "cold_ms": 24.673199994140305,
+          "precomputed_ms": 0.3828999906545505,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:19",
+          "turns": 200,
+          "cold_ms": 50.72680000739638,
+          "precomputed_ms": 0.18059999274555594,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-105:qa:9",
+          "turns": 587,
+          "cold_ms": 124.55890000273939,
+          "precomputed_ms": 0.39909999759402126,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:16",
+          "turns": 270,
+          "cold_ms": 65.25710001005791,
+          "precomputed_ms": 0.21330000890884548,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:4",
+          "turns": 200,
+          "cold_ms": 51.733900007093325,
+          "precomputed_ms": 0.16479998885188252,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:3",
+          "turns": 534,
+          "cold_ms": 137.83950000652112,
+          "precomputed_ms": 0.39059999107848853,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "10e09553",
+          "turns": 332,
+          "cold_ms": 55.70640000223648,
+          "precomputed_ms": 0.2607999922474846,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:2",
+          "turns": 534,
+          "cold_ms": 142.04550000431482,
+          "precomputed_ms": 0.39229998947121203,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "2e6d26dc",
+          "turns": 394,
+          "cold_ms": 54.00190000364091,
+          "precomputed_ms": 0.32310000096913427,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:2",
+          "turns": 270,
+          "cold_ms": 58.463499997742474,
+          "precomputed_ms": 0.20929999300278723,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "9ea5eabc",
+          "turns": 433,
+          "cold_ms": 60.56489999173209,
+          "precomputed_ms": 0.334700001985766,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:58",
+          "turns": 529,
+          "cold_ms": 50.022099996567704,
+          "precomputed_ms": 0.3882000019075349,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:3",
+          "turns": 200,
+          "cold_ms": 47.58229998697061,
+          "precomputed_ms": 0.16170000890269876,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:17",
+          "turns": 680,
+          "cold_ms": 24.200900006690063,
+          "precomputed_ms": 0.3634000022429973,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:67",
+          "turns": 680,
+          "cold_ms": 26.626900013070554,
+          "precomputed_ms": 0.40860001172404736,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:78",
+          "turns": 529,
+          "cold_ms": 49.17050000221934,
+          "precomputed_ms": 0.3189999988535419,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:7",
+          "turns": 270,
+          "cold_ms": 77.19729999371339,
+          "precomputed_ms": 0.20929999300278723,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "c2ac3c61",
+          "turns": 419,
+          "cold_ms": 61.58059999870602,
+          "precomputed_ms": 0.3288000007160008,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:9",
+          "turns": 529,
+          "cold_ms": 56.11740000313148,
+          "precomputed_ms": 0.38810000114608556,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:10",
+          "turns": 680,
+          "cold_ms": 26.328700012527406,
+          "precomputed_ms": 0.38010001298971474,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-103:qa:4",
+          "turns": 641,
+          "cold_ms": 130.99150000198279,
+          "precomputed_ms": 0.3899000003002584,
+          "same_packet": true
+        }
+      ]
+    },
+    "random": {
+      "cold": {
+        "p50_ms": 56.418,
+        "p95_ms": 140.132
+      },
+      "precomputed": {
+        "p50_ms": 0.173,
+        "p95_ms": 0.219
+      },
+      "equal_packets": 32,
+      "cases": [
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:67",
+          "turns": 680,
+          "cold_ms": 28.304899999056943,
+          "precomputed_ms": 0.18360000103712082,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:0",
+          "turns": 270,
+          "cold_ms": 60.08999999903608,
+          "precomputed_ms": 0.14540000120177865,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:43",
+          "turns": 680,
+          "cold_ms": 24.20620000339113,
+          "precomputed_ms": 0.17469999147579074,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:3",
+          "turns": 534,
+          "cold_ms": 131.104600004619,
+          "precomputed_ms": 0.18429999181535095,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:2",
+          "turns": 680,
+          "cold_ms": 22.986800002399832,
+          "precomputed_ms": 0.17090000619646162,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:19",
+          "turns": 200,
+          "cold_ms": 47.67270000593271,
+          "precomputed_ms": 0.14649999502580613,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:58",
+          "turns": 680,
+          "cold_ms": 24.490900003002025,
+          "precomputed_ms": 0.17309999384451658,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:26",
+          "turns": 529,
+          "cold_ms": 70.84179999947082,
+          "precomputed_ms": 0.19099999917671084,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:4",
+          "turns": 200,
+          "cold_ms": 52.64100000204053,
+          "precomputed_ms": 0.14779999037273228,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:9",
+          "turns": 529,
+          "cold_ms": 51.54660000698641,
+          "precomputed_ms": 0.18229999113827944,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "2e6d26dc",
+          "turns": 394,
+          "cold_ms": 54.08750000060536,
+          "precomputed_ms": 0.17020000086631626,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "gpt4_2487a7cb",
+          "turns": 408,
+          "cold_ms": 66.36860000435263,
+          "precomputed_ms": 0.1733999961288646,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:2",
+          "turns": 270,
+          "cold_ms": 57.14139998599421,
+          "precomputed_ms": 0.14709999959450215,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "0ddfec37_abs",
+          "turns": 309,
+          "cold_ms": 57.91029999090824,
+          "precomputed_ms": 0.22960000205785036,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:78",
+          "turns": 529,
+          "cold_ms": 47.48339999059681,
+          "precomputed_ms": 0.16969999705906957,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "66f24dbb",
+          "turns": 434,
+          "cold_ms": 70.7737999910023,
+          "precomputed_ms": 0.16110000433400273,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "9ea5eabc",
+          "turns": 433,
+          "cold_ms": 61.5811999887228,
+          "precomputed_ms": 0.17470000602770597,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:28",
+          "turns": 680,
+          "cold_ms": 26.871699999901466,
+          "precomputed_ms": 0.1762000028975308,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "c2ac3c61",
+          "turns": 419,
+          "cold_ms": 59.15939999977127,
+          "precomputed_ms": 0.17279999156016856,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:7",
+          "turns": 270,
+          "cold_ms": 64.53299999702722,
+          "precomputed_ms": 0.14570000348612666,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-105:qa:9",
+          "turns": 587,
+          "cold_ms": 116.56670000229497,
+          "precomputed_ms": 0.21890000789426267,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:17",
+          "turns": 680,
+          "cold_ms": 25.152900008833967,
+          "precomputed_ms": 0.17949999892152846,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:17",
+          "turns": 200,
+          "cold_ms": 66.2568999978248,
+          "precomputed_ms": 0.14209999062586576,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:58",
+          "turns": 529,
+          "cold_ms": 49.8719000024721,
+          "precomputed_ms": 0.18960000306833535,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-103:qa:4",
+          "turns": 641,
+          "cold_ms": 140.13230000273325,
+          "precomputed_ms": 0.1807999942684546,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "51c32626",
+          "turns": 423,
+          "cold_ms": 59.970999995130114,
+          "precomputed_ms": 0.1652000064495951,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "10e09553",
+          "turns": 332,
+          "cold_ms": 55.693699992843904,
+          "precomputed_ms": 0.17159999697469175,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:2",
+          "turns": 534,
+          "cold_ms": 148.94210000056773,
+          "precomputed_ms": 0.20009999570902437,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:16",
+          "turns": 270,
+          "cold_ms": 84.13449999352451,
+          "precomputed_ms": 0.1576000067871064,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:3",
+          "turns": 200,
+          "cold_ms": 48.52660000324249,
+          "precomputed_ms": 0.1446999958716333,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:10",
+          "turns": 680,
+          "cold_ms": 24.39409999351483,
+          "precomputed_ms": 0.1733999961288646,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:0",
+          "turns": 680,
+          "cold_ms": 25.511600004392676,
+          "precomputed_ms": 0.16580001101829112,
+          "same_packet": true
+        }
+      ]
+    },
+    "gepa": {
+      "cold": {
+        "p50_ms": 38.331,
+        "p95_ms": 98.53
+      },
+      "precomputed": {
+        "p50_ms": 0.14,
+        "p95_ms": 0.201
+      },
+      "equal_packets": 32,
+      "cases": [
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:26",
+          "turns": 529,
+          "cold_ms": 35.247300009359606,
+          "precomputed_ms": 0.14439999358728528,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:78",
+          "turns": 529,
+          "cold_ms": 30.776600004173815,
+          "precomputed_ms": 0.13639999087899923,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:0",
+          "turns": 270,
+          "cold_ms": 39.77419999137055,
+          "precomputed_ms": 0.08110000635497272,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:7",
+          "turns": 270,
+          "cold_ms": 44.31569999724161,
+          "precomputed_ms": 0.08669999078847468,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:3",
+          "turns": 534,
+          "cold_ms": 115.04229999263771,
+          "precomputed_ms": 0.13580000086221844,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:19",
+          "turns": 200,
+          "cold_ms": 32.31490000325721,
+          "precomputed_ms": 0.06570000550709665,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:43",
+          "turns": 680,
+          "cold_ms": 16.301299998303875,
+          "precomputed_ms": 0.19979999342467636,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:67",
+          "turns": 680,
+          "cold_ms": 17.03280000947416,
+          "precomputed_ms": 0.1947999990079552,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:0",
+          "turns": 680,
+          "cold_ms": 17.037199999322183,
+          "precomputed_ms": 0.2007000002777204,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-103:qa:4",
+          "turns": 641,
+          "cold_ms": 95.06819999660365,
+          "precomputed_ms": 0.15400000847876072,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "9ea5eabc",
+          "turns": 433,
+          "cold_ms": 44.76689999864902,
+          "precomputed_ms": 0.13810000382363796,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:17",
+          "turns": 680,
+          "cold_ms": 16.78449999599252,
+          "precomputed_ms": 0.19379999139346182,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:17",
+          "turns": 200,
+          "cold_ms": 33.566700003575534,
+          "precomputed_ms": 0.06579999171663076,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:58",
+          "turns": 529,
+          "cold_ms": 32.25630000815727,
+          "precomputed_ms": 0.1314999972237274,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "51c32626",
+          "turns": 423,
+          "cold_ms": 44.9981999990996,
+          "precomputed_ms": 0.16110000433400273,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:9",
+          "turns": 529,
+          "cold_ms": 31.341700014309026,
+          "precomputed_ms": 0.6225000106496736,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "c2ac3c61",
+          "turns": 419,
+          "cold_ms": 45.90040000039153,
+          "precomputed_ms": 0.1407999952789396,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "2e6d26dc",
+          "turns": 394,
+          "cold_ms": 40.072899995720945,
+          "precomputed_ms": 0.12280000373721123,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "66f24dbb",
+          "turns": 434,
+          "cold_ms": 43.40819999924861,
+          "precomputed_ms": 0.14080000983085483,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:2",
+          "turns": 680,
+          "cold_ms": 15.704700010246597,
+          "precomputed_ms": 0.19379999139346182,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:58",
+          "turns": 680,
+          "cold_ms": 16.575100002228282,
+          "precomputed_ms": 0.19269999756943434,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:10",
+          "turns": 680,
+          "cold_ms": 15.877300000283867,
+          "precomputed_ms": 0.1875000016298145,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "gpt4_2487a7cb",
+          "turns": 408,
+          "cold_ms": 45.623799989698455,
+          "precomputed_ms": 0.13890000991523266,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "0ddfec37_abs",
+          "turns": 309,
+          "cold_ms": 39.990899997064844,
+          "precomputed_ms": 0.09840000711847097,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:4",
+          "turns": 200,
+          "cold_ms": 37.759999991976656,
+          "precomputed_ms": 0.06760000542271882,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:28",
+          "turns": 680,
+          "cold_ms": 17.52649999980349,
+          "precomputed_ms": 0.19410000822972506,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:2",
+          "turns": 534,
+          "cold_ms": 87.93610001157504,
+          "precomputed_ms": 0.14010000450070947,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-105:qa:9",
+          "turns": 587,
+          "cold_ms": 98.53010000369977,
+          "precomputed_ms": 0.18829999316949397,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:3",
+          "turns": 200,
+          "cold_ms": 33.63089999766089,
+          "precomputed_ms": 0.07280000136233866,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:16",
+          "turns": 270,
+          "cold_ms": 42.5422999978764,
+          "precomputed_ms": 0.08699999307282269,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "10e09553",
+          "turns": 332,
+          "cold_ms": 41.18589998688549,
+          "precomputed_ms": 0.10640000982675701,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:2",
+          "turns": 270,
+          "cold_ms": 38.901599997188896,
+          "precomputed_ms": 0.08350001007784158,
+          "same_packet": true
+        }
+      ]
+    },
+    "base": {
+      "cold": {
+        "p50_ms": 18.423,
+        "p95_ms": 30.71
+      },
+      "precomputed": {
+        "p50_ms": 0.022,
+        "p95_ms": 0.06
+      },
+      "equal_packets": 32,
+      "cases": [
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "51c32626",
+          "turns": 423,
+          "cold_ms": 19.59989999886602,
+          "precomputed_ms": 0.0219999928958714,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:4",
+          "turns": 200,
+          "cold_ms": 16.020600000047125,
+          "precomputed_ms": 0.031400006264448166,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:26",
+          "turns": 529,
+          "cold_ms": 19.253799997386523,
+          "precomputed_ms": 0.018699996871873736,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:3",
+          "turns": 534,
+          "cold_ms": 22.101399998064153,
+          "precomputed_ms": 0.021799991372972727,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:19",
+          "turns": 200,
+          "cold_ms": 17.384200007654727,
+          "precomputed_ms": 0.02239999594166875,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-105:qa:9",
+          "turns": 587,
+          "cold_ms": 24.76399998704437,
+          "precomputed_ms": 0.06050000956747681,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:17",
+          "turns": 680,
+          "cold_ms": 8.41710000531748,
+          "precomputed_ms": 0.028700000257231295,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:58",
+          "turns": 680,
+          "cold_ms": 7.775699996273033,
+          "precomputed_ms": 0.022599997464567423,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:78",
+          "turns": 529,
+          "cold_ms": 19.24769999459386,
+          "precomputed_ms": 0.021400002879090607,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:2",
+          "turns": 270,
+          "cold_ms": 19.794899999396876,
+          "precomputed_ms": 0.031400006264448166,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "10e09553",
+          "turns": 332,
+          "cold_ms": 15.194099993095733,
+          "precomputed_ms": 0.0185999961104244,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:0",
+          "turns": 680,
+          "cold_ms": 8.321000001160428,
+          "precomputed_ms": 0.030499999411404133,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-103:qa:4",
+          "turns": 641,
+          "cold_ms": 26.905000006081536,
+          "precomputed_ms": 0.023600005079060793,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "2e6d26dc",
+          "turns": 394,
+          "cold_ms": 30.710299994098023,
+          "precomputed_ms": 0.054800009820610285,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "0ddfec37_abs",
+          "turns": 309,
+          "cold_ms": 14.923099995939992,
+          "precomputed_ms": 0.018300008377991617,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:58",
+          "turns": 529,
+          "cold_ms": 19.463200005702674,
+          "precomputed_ms": 0.01750000228639692,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "66f24dbb",
+          "turns": 434,
+          "cold_ms": 18.04130000527948,
+          "precomputed_ms": 0.018499995348975062,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:3",
+          "turns": 200,
+          "cold_ms": 15.897300007054582,
+          "precomputed_ms": 0.029999995604157448,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Test_Time_Learning-row-1:qa:9",
+          "turns": 529,
+          "cold_ms": 18.80469999741763,
+          "precomputed_ms": 0.015500001609325409,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "c2ac3c61",
+          "turns": 419,
+          "cold_ms": 30.078799987677485,
+          "precomputed_ms": 0.03609999839682132,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "gpt4_2487a7cb",
+          "turns": 408,
+          "cold_ms": 17.3715999990236,
+          "precomputed_ms": 0.04699999408330768,
+          "same_packet": true
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "example": "9ea5eabc",
+          "turns": 433,
+          "cold_ms": 17.993900008150376,
+          "precomputed_ms": 0.022200008970685303,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-2:qa:17",
+          "turns": 200,
+          "cold_ms": 16.423199995188043,
+          "precomputed_ms": 0.01790000533219427,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:0",
+          "turns": 270,
+          "cold_ms": 20.371599995996803,
+          "precomputed_ms": 0.0202999945031479,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:16",
+          "turns": 270,
+          "cold_ms": 19.990100001450628,
+          "precomputed_ms": 0.018300008377991617,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:28",
+          "turns": 680,
+          "cold_ms": 7.578699995065108,
+          "precomputed_ms": 0.06010000652167946,
+          "same_packet": true
+        },
+        {
+          "dataset": "memoryagentbench",
+          "example": "mab-Long_Range_Understanding-row-101:qa:2",
+          "turns": 534,
+          "cold_ms": 20.970800003851764,
+          "precomputed_ms": 0.01820000761654228,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:67",
+          "turns": 680,
+          "cold_ms": 22.4447000073269,
+          "precomputed_ms": 0.030499999411404133,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:43",
+          "turns": 680,
+          "cold_ms": 7.539400001405738,
+          "precomputed_ms": 0.04189999890513718,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:10",
+          "turns": 680,
+          "cold_ms": 8.179299999028444,
+          "precomputed_ms": 0.026699999580159783,
+          "same_packet": true
+        },
+        {
+          "dataset": "beam_128k",
+          "example": "beam-100K-9:qa:7",
+          "turns": 270,
+          "cold_ms": 34.33480000239797,
+          "precomputed_ms": 0.019099999917671084,
+          "same_packet": true
+        },
+        {
+          "dataset": "locomo",
+          "example": "conv-43:qa:2",
+          "turns": 680,
+          "cold_ms": 7.279899989953265,
+          "precomputed_ms": 0.024100008886307478,
+          "same_packet": true
+        }
+      ]
+    }
+  }
+}

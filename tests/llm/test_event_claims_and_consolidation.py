@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -59,7 +60,10 @@ def test_score_event_claims_case_against_fixture_and_inline_cases() -> None:
         "case_id": "ec-inline-1",
         "split": "train",
         "language": "en",
-        "source_text": "[m1] user: We switched our primary queue to RabbitMQ on 2026-03-15.",
+        "source_text": (
+            "[m1] user: We switched our primary queue to RabbitMQ on 2026-03-15.\n"
+            "[m2] user: The backup queue is NATS."
+        ),
         "reference_date": "2026-03-15T00:00:00Z",
         "claims": [
             {
@@ -92,24 +96,34 @@ def test_score_event_claims_case_against_fixture_and_inline_cases() -> None:
     assert res.components["span_fidelity"] == 1.0
     assert "unsupported_span" not in res.errors
 
-    # Fabricated verbatim span is flagged in errors and span_fidelity
-    bad_span_pred = [
-        ExtractedClaimSpec(
-            text="We switched our primary queue to RabbitMQ on 2026-03-15.",
-            kind="decision",
-            confidence=0.95,
-            event_date=datetime(2026, 3, 15, tzinfo=UTC),
-            verbatim_span="completely fabricated quote not in source",
+    for span, error, advice in (
+        ("", "missing_span", "has no citation"),
+        ("completely fabricated quote", "unsupported_span", "copy it exactly"),
+        ("the backup queue is NATS", "unsupported_span", "copy it exactly"),
+        ("Rabbit", "unsupported_span", "word boundaries"),
+        ("The backup queue is NATS.", "unrelated_span", "does not cover"),
+        ("RabbitMQ", "unrelated_span", "does not cover"),
+    ):
+        result = score_event_claims_case(
+            inline_case, [good_pred[0].model_copy(update={"verbatim_span": span})]
         )
-    ]
-    res_bad_span = score_event_claims_case(inline_case, bad_span_pred)
-    assert res_bad_span.components["span_fidelity"] == 0.0
-    assert res_bad_span.errors.get("unsupported_span") == 1
+        assert result.score == 0.0
+        assert result.components["span_fidelity"] == 0.0
+        assert result.errors == {error: 1}
+        assert advice in result.feedback
+        assert result.covered == () and result.missed == ("c1",)
 
     # Sealed split is refused for optimization
     sealed_case = fx.select(splits=(SEALED_SPLIT,))[0]
     with pytest.raises(SealedSplitError):
         score_event_claims_case(sealed_case, [], purpose="optimize")
+    sealed_result = score_event_claims_case(
+        {**inline_case, "split": SEALED_SPLIT},
+        [good_pred[0].model_copy(update={"verbatim_span": ""})],
+        purpose="report",
+    )
+    assert sealed_result.score == 0.0 and sealed_result.feedback == ""
+    assert score_event_claims_case(replace(case, claims=()), []).score == 1.0
 
 
 def test_score_consolidation_case_actions_and_targets() -> None:

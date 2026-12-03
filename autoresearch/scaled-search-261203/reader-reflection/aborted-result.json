@@ -1,0 +1,54 @@
+{
+  "status": "aborted_provider_receipt_bug",
+  "run": "dec03-scaled-reader-reflection-v1",
+  "reason": "The reservation proxy lacked the run identifier required during canonical post-settlement model verification. GEPA retried before the attempt was journaled. The runner was manually stopped.",
+  "deviations": {
+    "preregistered_max_teacher_attempts": 2,
+    "actual_teacher_attempts": 9,
+    "proposal_responses_available_for_selection": 0,
+    "reader_trials": 0
+  },
+  "teacher_usage": {
+    "requests": 9,
+    "settled": 8,
+    "pending": 1,
+    "request_questions": 0,
+    "settled_usd_or_teacher_ceiling": 0.090108,
+    "pending_usd_ceiling": 0.313159,
+    "teacher_usd_standard_estimate": 0.014407,
+    "input_tokens": 14320,
+    "output_tokens": 1375,
+    "total_tokens": 15695,
+    "cached_input_tokens": 7148,
+    "reasoning_tokens": 412,
+    "p50_ms": 6651,
+    "p95_ms": 8181,
+    "by_accounting": {
+      "rate_ceiling": 8
+    },
+    "served_skus": [
+      "gpt-6.1-terra"
+    ]
+  },
+  "unique_question_audit": {
+    "question_key": "dataset and example ID, deduplicated across policies, stages and runs",
+    "limit": 640,
+    "unique_dispatched": 0,
+    "unique_settled": 0,
+    "unique_positive_charge": 0,
+    "unique_with_ambiguous_pending": 0,
+    "bounds_unique_paid_including_pending": [
+      0,
+      0
+    ],
+    "unique_dispatched_by_run": {},
+    "unique_dispatched_by_split": {},
+    "unscoped_requests": {
+      "teacher": 9
+    },
+    "pass": true
+  },
+  "combined_cap_micros": 1550000,
+  "accounted_micros": 403267,
+  "maximum_remaining_recovery_micros": 1146733
+}

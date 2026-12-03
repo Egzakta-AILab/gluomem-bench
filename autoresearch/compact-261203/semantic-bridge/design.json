@@ -1,0 +1,32 @@
+{
+  "implementation_sha": "7ddce2c7d08c3cea3c0f970a21d3a0ecf7c2ce0578efdf706624527c1959eed3",
+  "encoder_selection_sha": "aa9ed6982f80cc68c2a7362c7b2e00fa1c2346802fa63e586882e68e671a38b6",
+  "encoder_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+  "pinned_source_sha": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "scope_proof_sha": "c21e40bfec2228e3da871c6b081ad47694b7c6c7289330bb628f18285906e78b",
+  "questions": {
+    "conv-44": 48,
+    "conv-47": 150
+  },
+  "policies": {
+    "gemma_hybrid_2048": {
+      "bytes": 2048,
+      "dense": 0.9,
+      "sparse": 0.1,
+      "adjacent": 0.4
+    },
+    "gemma_hybrid_4096": {
+      "bytes": 4096,
+      "dense": 0.65,
+      "sparse": 0.35,
+      "adjacent": 0.4
+    }
+  },
+  "read_contract": "original reader_question, common DeepSeek 512 reader and 256 strict judge",
+  "source_contract": "explicit active public turn admission with speaker/date; conv47 is an alternate reconstruction",
+  "packing": "whole verified turns, max-normalized BM25 plus nonnegative cosine, adjacent same-session spread, source order",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "collection": "deny",
+  "cap_micros": 800000,
+  "scope": "previously scored two histories, no policy fitting or answer-dependent retrieval"
+}

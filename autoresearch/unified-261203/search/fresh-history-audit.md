@@ -1,0 +1,29 @@
+# Availability of independent source histories
+
+The pinned public inputs cannot supply another fresh five-family confirmation. LoCoMo and BEAM have no untouched source histories in the indexed archive. LongMemEval-S has prior completed question exposure for all 500 sample IDs. MemoryAgentBench has no untouched independent non-LongMemEval component. The 12 independently authored everyday histories were already used in this iteration.
+
+| Pinned benchmark | Independent units audited | Unused after archived 640, native 25, and historical conv-47 | Eligible after expanded local audit |
+|---|---:|---:|---:|
+| LoCoMo | 10 conversations | 2 | 0 |
+| BEAM 128K, stored as 100K | 20 history components | 2 | 0 |
+| LongMemEval-S adapted disjoint | 453 target-session and question components over 500 cases | 296 by target component | 0 |
+| MemoryAgentBench | 10 independent non-LongMemEval components, plus 1 embedded LongMemEval component | 0 independent | 0 independent |
+
+The minimum exclusion used the [archived 640 reader roster](../../scaled-search-261203/live/outcomes-manifest.json), the [native public sample](../public/freeze.json), and historical conv-47. The expanded exclusion checked the [952-case retrieval-proxy roster](../../scaled-search-261203/panels.json), other local study and pilot manifests, the positive settled benchmark-call metadata, and older October campaign job manifests or protocols with execution artifacts. The audit used identifiers, source composition and call/completion metadata. It did not grade or inspect scores and made no provider calls.
+
+## What the archives establish
+
+- **LoCoMo.** The two conversations outside the minimum exclusion were conv-26 and conv-42. The indexed settled-call records include each of those conversations and span all ten. Sampling another question in any of the ten would reuse the conversation.
+- **BEAM.** Histories 4 and 7 were outside the minimum exclusion. Both are in settled-call records and the older executed BEAM job archive. All 20 history components appear in settled-call records. History components account for repeated substantial message content and identical probe text, so a higher context tier or a different released ID requires a content cross-check before admission.
+- **LongMemEval-S.** The controlled adapter groups answerable/abstention aliases, identical question wording, and target sessions linked by source ID or ordered conversation text. The minimum exclusion covers 157 components, and adding the retrieval proxy covers 364. Later local trace manifests initially left 34 components, but the older completed no-memory manifests under the October LongMemEval jobs alone identify all 500 original sample IDs. The older GluoMem call-bearing protocols also span all 500 IDs. There are 26 sealed complete GluoMem IDs in those audited roots, so the latter count proves an execution footprint and does not prove full successful ingestion for every source. Among the 34 temporarily unmatched components, even before excluding all older question IDs, no unchanged adapted context was fully disjoint in exact ordered session content from the earlier indexed context union. Replacing reused distractors would still reuse the questions.
+- **MemoryAgentBench.** I joined questions to the underlying row context, compared context SHA-256 identities, and excluded the pinned adapter's larger content components. The row inventory has 136 distinct full-context digests and ten digest groups shared by multiple row IDs. Question-linked archives cover 49 row IDs after exact-context aliases, but every eligible component has prior use. The component rule links base-source and size variants, substantial repeated paragraphs, and identical questions. For example, all eight fact-consolidation variants form one component, so a fresh question in another size tier does not create an independent fact pool. The sole component absent from the minimum reader roster is 300 questions across five embedded LongMemEval rows. It is ineligible as an independent fifth source.
+- **Everyday.** The 10 generated training histories, 12 generated validation histories, and 12 independently authored confirmation histories have been used. Another question written against any of them is history reuse. New independently authored interaction histories remain feasible.
+
+A missing identity in a single roster means only that it is new relative to that roster. Archive coverage outside the inspected paths remains unknown. A nonmatching exact hash also cannot certify the absence of paraphrased or translated reuse. Neither limitation creates eligible room inside this pinned release once the positive matches above are applied.
+
+## Next prospective sample
+
+1. Keep these four public releases as regression panels with an explicit reused-source designation. Build prospective analogues for the same task families from additional permitted sources. For BEAM-like and MAB-like sources, admit whole new conversations or fact pools with new underlying content. For LongMemEval-like sources, use new questions and answer-bearing sessions with new background sessions.
+2. Build an exclusion registry before scoring. Bind ordered session and context digests to stable source IDs. Link exact cross-task row aliases, normalized question aliases, and substantial shared excerpts. Check uncertain near-duplicates locally and report unresolved provenance separately.
+3. Sample whole components with a fixed seed. Start with 12 independent histories per family, including a newly authored everyday cohort. Balance task types across several histories, predeclare the evidence and switch budgets, and keep reference labels sealed until one policy and its controls are frozen. If a family cannot provide the planned eligible coverage, mark the panel partial rather than filling it with new questions from reused sources.
+

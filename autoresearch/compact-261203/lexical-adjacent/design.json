@@ -1,0 +1,22 @@
+{
+  "role": "answer-level encoder ablation after the earlier two-history evaluation",
+  "implementation": "d0dcbeeeeeb038cd33a7080f9e566361dd4f835cb366fb9129c547f25208b2ae",
+  "product_ranker": "880aad1e263e39194a45bd656becb08799b26e9cc18240cc1da4f09e6bb72dcc",
+  "frozen_product_source": "e4957bcde6588a85037267463e730b6877d581dcdd13a92e9e4bfd55e7522083",
+  "frozen_product_outcomes": "89b833f5c88a6c4ae588ceb1a96c617fbccbfc8318349f554e5fbb00ea5087a2",
+  "frozen_bridge_outcomes": "f450e67bf2ed28dd21944bcf7ed2a4285424791c76d2d5c0aa8fa2b48a0947d9",
+  "approved_roster": {
+    "conv-44": 48,
+    "conv-47": 150
+  },
+  "ranking": "only max-normalized word BM25 with 0.4 adjacent boost inside verified date segment",
+  "pack": "stable source order, UTF-8 whole-unit caps, no embeddings or tuning",
+  "arms": {
+    "lexical_adjacent_2048": 2048,
+    "lexical_adjacent_4096": 4096
+  },
+  "reader": "deepseek/deepseek-v4.1-flash-1017",
+  "collection": "deny",
+  "cap": 250000,
+  "scope": "same two fixed source-first histories, prior outcomes known"
+}

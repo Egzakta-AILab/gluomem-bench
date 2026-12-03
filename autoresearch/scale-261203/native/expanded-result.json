@@ -1,0 +1,142 @@
+{
+  "results": {
+    "locomo/mem0": {
+      "requests": 48,
+      "scored": 48,
+      "utility": 32.0
+    },
+    "memoryagentbench/gluo": {
+      "requests": 8,
+      "scored": 8,
+      "utility": 3.0
+    },
+    "beam_128k/gluo": {
+      "requests": 6,
+      "scored": 6,
+      "utility": 2.6
+    },
+    "locomo/cognee": {
+      "requests": 48,
+      "scored": 48,
+      "utility": 19.0
+    },
+    "locomo/gluo": {
+      "requests": 48,
+      "scored": 48,
+      "utility": 14.0
+    },
+    "memoryagentbench/cognee": {
+      "requests": 8,
+      "scored": 8,
+      "utility": 4.0
+    },
+    "memoryagentbench/mem0": {
+      "requests": 8,
+      "scored": 8,
+      "utility": 6.0
+    },
+    "beam_128k/mem0": {
+      "requests": 6,
+      "scored": 6,
+      "utility": 2.6
+    },
+    "beam_128k/cognee": {
+      "requests": 6,
+      "scored": 6,
+      "utility": 3.4
+    }
+  },
+  "systems": {
+    "gluo": {
+      "reader_p95_ms": 2543,
+      "reader_input_tokens": 52419,
+      "reader_output_tokens": 3289,
+      "retrieval_p95_ms": 8.045499998843297,
+      "cost_microusd": 10214
+    },
+    "mem0": {
+      "reader_p95_ms": 2063,
+      "reader_input_tokens": 25613,
+      "reader_output_tokens": 3606,
+      "retrieval_p95_ms": 32.85560000222176,
+      "cost_microusd": 6605
+    },
+    "cognee": {
+      "reader_p95_ms": 2467,
+      "reader_input_tokens": 72623,
+      "reader_output_tokens": 3489,
+      "retrieval_p95_ms": 294.5525999966776,
+      "cost_microusd": 12273
+    }
+  },
+  "paired": {
+    "beam_128k/gluo/mem0": {
+      "paired": 6,
+      "first_wins": 0,
+      "second_wins": 0,
+      "ties": 6,
+      "mean_delta": 0.0
+    },
+    "beam_128k/gluo/cognee": {
+      "paired": 6,
+      "first_wins": 1,
+      "second_wins": 1,
+      "ties": 4,
+      "mean_delta": -0.13333333333333333
+    },
+    "beam_128k/mem0/cognee": {
+      "paired": 6,
+      "first_wins": 1,
+      "second_wins": 1,
+      "ties": 4,
+      "mean_delta": -0.13333333333333333
+    },
+    "locomo/gluo/mem0": {
+      "paired": 48,
+      "first_wins": 3,
+      "second_wins": 21,
+      "ties": 24,
+      "mean_delta": -0.375
+    },
+    "locomo/gluo/cognee": {
+      "paired": 48,
+      "first_wins": 3,
+      "second_wins": 8,
+      "ties": 37,
+      "mean_delta": -0.10416666666666667
+    },
+    "locomo/mem0/cognee": {
+      "paired": 48,
+      "first_wins": 18,
+      "second_wins": 5,
+      "ties": 25,
+      "mean_delta": 0.2708333333333333
+    },
+    "memoryagentbench/gluo/mem0": {
+      "paired": 8,
+      "first_wins": 0,
+      "second_wins": 3,
+      "ties": 5,
+      "mean_delta": -0.375
+    },
+    "memoryagentbench/gluo/cognee": {
+      "paired": 8,
+      "first_wins": 1,
+      "second_wins": 2,
+      "ties": 5,
+      "mean_delta": -0.125
+    },
+    "memoryagentbench/mem0/cognee": {
+      "paired": 8,
+      "first_wins": 2,
+      "second_wins": 0,
+      "ties": 6,
+      "mean_delta": 0.25
+    }
+  },
+  "usage": {
+    "spend_microusd": 29092,
+    "pending_microusd": 0,
+    "receipts": 360
+  }
+}

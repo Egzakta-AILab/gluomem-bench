@@ -1,0 +1,68 @@
+{
+  "run": "dec03-unified-public-cognee",
+  "cap_usd": 3.75,
+  "cost_usd": 0.333367,
+  "unsettled_holds_usd": 0.65,
+  "calls": 1310,
+  "settled": 1308,
+  "input_tokens": 1449332,
+  "output_tokens": 519852,
+  "usage_by_operation": {
+    "write": {
+      "calls": 1310,
+      "settled": 1308,
+      "cost_usd": 0.333367,
+      "input_tokens": 1449332,
+      "output_tokens": 519852
+    }
+  },
+  "packet_status": {
+    "ok": 25
+  },
+  "search_latency": {
+    "n": 25,
+    "p50_ms": 175.46820000279695,
+    "p95_ms": 6683.957699991879
+  },
+  "planned_writes": {
+    "write": 297
+  },
+  "write_timing_unit": "native batch",
+  "write_status": {
+    "write": {
+      "ok": 1
+    },
+    "correct": {},
+    "withdraw": {}
+  },
+  "write_latency": {
+    "write": {
+      "n": 1,
+      "p50_ms": 1051889.1351000057,
+      "p95_ms": 1051889.1351000057
+    },
+    "correct": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    },
+    "withdraw": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "completed_native_stores": 4,
+  "native_store_bytes": 3418650739,
+  "native_history": "no source version-history path exposed by the pinned graph adapter",
+  "native_verified_pages": 297,
+  "first_attempt_status": {
+    "completed": 1,
+    "failed": 3
+  },
+  "final_status": {
+    "completed": 1,
+    "recovered": 3
+  },
+  "write_latency_scope": "Only admitted batch RPCs have exact batched write timings. Reviewed readbacks have separate attempt wall times in family measurements."
+}

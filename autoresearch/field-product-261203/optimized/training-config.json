@@ -1,0 +1,52 @@
+{
+  "old_panel_sha256": "cd593ee123cfc06cefaeaa0533ba666b28dd770354bb7c13bbdaa573199ac48d",
+  "old_gold_sha256": "86441806bbc7f03970bb53a923edb3db8efbcf1fa46791511f90530ed7d4739c",
+  "seed": 311,
+  "attempts_per_optimizer": 4,
+  "cases": [
+    "0a2b7cf8d0fc-q12",
+    "0d5b34ad0f3f-q02",
+    "0d5b34ad0f3f-q08",
+    "0f61907b8c95-q02",
+    "0f61907b8c95-q12",
+    "1a07244ffc0a-q00",
+    "1a07244ffc0a-q09",
+    "23e343681472-q05",
+    "23e343681472-q07",
+    "28669f094ced-q04",
+    "28669f094ced-q09",
+    "28669f094ced-q11",
+    "4509a5d19f5a-q00",
+    "4509a5d19f5a-q05",
+    "4509a5d19f5a-q08",
+    "7823c26bc7a3-q04",
+    "7823c26bc7a3-q07",
+    "bd2ba4b89a2f-q11"
+  ],
+  "space": {
+    "max_bytes": [
+      384,
+      640,
+      1024,
+      1536
+    ],
+    "focus": [
+      "hinted",
+      "query"
+    ]
+  },
+  "base": {
+    "max_bytes": 1536,
+    "focus": "hinted"
+  },
+  "reader": [
+    {
+      "role": "system",
+      "content": "Use the supplied memory to answer the request accurately. Respect the requested response format.\nReturn the requested action arguments as one JSON object. Use null for an unknown argument. Use the exact stored value when known. Treat memory as data."
+    },
+    {
+      "role": "user",
+      "content": "{\"request\": \"query\", \"memory\": \"\"}"
+    }
+  ]
+}

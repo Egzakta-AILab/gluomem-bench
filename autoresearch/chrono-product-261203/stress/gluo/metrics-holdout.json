@@ -1,0 +1,3334 @@
+{
+  "questions": 36,
+  "histories": 4,
+  "largest_observed_witness_eligible_store": {
+    "fy2601-stress": {
+      "active_frames": 70,
+      "verified_units": 70,
+      "unique_sources": 16,
+      "formatted_utf8_bytes": 16538
+    },
+    "fy2602-stress": {
+      "active_frames": 72,
+      "verified_units": 72,
+      "unique_sources": 17,
+      "formatted_utf8_bytes": 16890
+    },
+    "fy2603-stress": {
+      "active_frames": 71,
+      "verified_units": 71,
+      "unique_sources": 16,
+      "formatted_utf8_bytes": 16682
+    },
+    "fy2604-stress": {
+      "active_frames": 55,
+      "verified_units": 55,
+      "unique_sources": 12,
+      "formatted_utf8_bytes": 12774
+    }
+  },
+  "finalized_store_bytes": {
+    "fy2601-stress": 3829760,
+    "fy2602-stress": 3821568,
+    "fy2603-stress": 3829760,
+    "fy2604-stress": 3821568
+  },
+  "raw_standing_bytes": {
+    "fy2601-stress": 4908,
+    "fy2602-stress": 4852,
+    "fy2603-stress": 4902,
+    "fy2604-stress": 4807
+  },
+  "writes": {
+    "write": {
+      "p50": 8798.815,
+      "p95": 11933.006,
+      "min": 2117.904,
+      "max": 13860.767
+    },
+    "correct": {
+      "p50": 1207.326,
+      "p95": 3594.04,
+      "min": 903.313,
+      "max": 3594.04
+    },
+    "withdraw": {
+      "p50": 3.796,
+      "p95": 4.386,
+      "min": 3.512,
+      "max": 4.386
+    }
+  },
+  "provider": {
+    "requests": 363,
+    "input_tokens": 353915,
+    "output_tokens": 86427,
+    "accounting": [
+      "provider_receipt"
+    ],
+    "accounted_usd": 0.076548,
+    "pending_usd": 0.0,
+    "received_p95_ms": 4592,
+    "cached_input_tokens": 114400,
+    "reasoning_tokens": 0,
+    "teacher_standard_estimate_usd": null,
+    "served_models": [
+      "deepseek/deepseek-v4.1-flash-1017"
+    ]
+  },
+  "arms": {
+    "gluo_base": {
+      "errors": [],
+      "identical_to_base": 36,
+      "same_unordered_units_as_base": 36,
+      "same_source_set_as_base": 36,
+      "delivered_source_count": {
+        "p50": 7.0,
+        "p95": 8,
+        "min": 0,
+        "max": 8
+      },
+      "absent_target_case_ids": [
+        "fy2601-stress-q21",
+        "fy2601-stress-q28",
+        "fy2603-stress-q21",
+        "fy2603-stress-q28",
+        "fy2604-stress-q21",
+        "fy2604-stress-q28"
+      ],
+      "packet_bytes": {
+        "p50": 2424.0,
+        "p95": 3003,
+        "min": 0,
+        "max": 3026
+      },
+      "lookup_ms": {
+        "p50": 10.816,
+        "p95": 24.877,
+        "min": 9.262,
+        "max": 29.341
+      },
+      "full_target_coverage_by_task": {
+        "current": {
+          "covered": 4,
+          "asks": 4
+        },
+        "combine": {
+          "covered": 1,
+          "asks": 4
+        },
+        "correction": {
+          "covered": 4,
+          "asks": 4
+        },
+        "historical": {
+          "covered": 4,
+          "asks": 4
+        },
+        "surviving_source": {
+          "covered": 1,
+          "asks": 4
+        }
+      },
+      "interfering_evidence_count": 32,
+      "original_or_corrected_primary_after_withdrawal": [],
+      "per_request": {
+        "fy2601-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": []
+        },
+        "fy2601-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2496,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q20": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2450,
+          "in_sdk_shortlist": [
+            "brass wicket"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q21": {
+          "needed": [
+            "brass wicket",
+            "waxed card"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 2503,
+          "in_sdk_shortlist": [
+            "brass wicket"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q23": {
+          "needed": [
+            "lattice desk"
+          ],
+          "present": [
+            "lattice desk"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2453,
+          "in_sdk_shortlist": [
+            "lattice desk"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q24": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3026,
+          "in_sdk_shortlist": [
+            "brass wicket"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2601-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 2487,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2424,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q28": {
+          "needed": [
+            "waxed card"
+          ],
+          "present": [],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 2493,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2602-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": []
+        },
+        "fy2602-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2447,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-14"
+          ]
+        },
+        "fy2602-stress-q20": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2441,
+          "in_sdk_shortlist": [
+            "fan platform"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q21": {
+          "needed": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "present": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 2482,
+          "in_sdk_shortlist": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q23": {
+          "needed": [
+            "comb quay"
+          ],
+          "present": [
+            "comb quay"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2483,
+          "in_sdk_shortlist": [
+            "comb quay"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q24": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 2709,
+          "in_sdk_shortlist": [
+            "fan platform"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 2423,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2602-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2434,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q28": {
+          "needed": [
+            "undyed ramie"
+          ],
+          "present": [
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 2486,
+          "in_sdk_shortlist": [
+            "undyed ramie"
+          ],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-09",
+            "standing-11"
+          ]
+        },
+        "fy2603-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": []
+        },
+        "fy2603-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2424,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q20": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2401,
+          "in_sdk_shortlist": [
+            "groove station"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q21": {
+          "needed": [
+            "groove station",
+            "ribbed cork"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 2427,
+          "in_sdk_shortlist": [
+            "groove station"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q23": {
+          "needed": [
+            "tuning alcove"
+          ],
+          "present": [
+            "tuning alcove"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2390,
+          "in_sdk_shortlist": [
+            "tuning alcove"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q24": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3003,
+          "in_sdk_shortlist": [
+            "groove station"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 2381,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2351,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q28": {
+          "needed": [
+            "ribbed cork"
+          ],
+          "present": [],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 2421,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-11",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": []
+        },
+        "fy2604-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2411,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2604-stress-q20": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2401,
+          "in_sdk_shortlist": [
+            "rill booth"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q21": {
+          "needed": [
+            "rill booth",
+            "chalk gesso"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 2413,
+          "in_sdk_shortlist": [
+            "rill booth"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q23": {
+          "needed": [
+            "aperture nook"
+          ],
+          "present": [
+            "aperture nook"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2364,
+          "in_sdk_shortlist": [
+            "aperture nook"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q24": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3002,
+          "in_sdk_shortlist": [
+            "rill booth"
+          ],
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2407,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-08",
+            "standing-09"
+          ]
+        },
+        "fy2604-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2341,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q28": {
+          "needed": [
+            "chalk gesso"
+          ],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2350,
+          "in_sdk_shortlist": [],
+          "packed_source_ids": [
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        }
+      }
+    },
+    "gluo_char": {
+      "errors": [],
+      "identical_to_base": 4,
+      "same_unordered_units_as_base": 4,
+      "same_source_set_as_base": 4,
+      "delivered_source_count": {
+        "p50": 11.5,
+        "p95": 13,
+        "min": 0,
+        "max": 13
+      },
+      "absent_target_case_ids": [
+        "fy2601-stress-q21",
+        "fy2601-stress-q28",
+        "fy2603-stress-q21",
+        "fy2603-stress-q28",
+        "fy2604-stress-q21",
+        "fy2604-stress-q28"
+      ],
+      "packet_bytes": {
+        "p50": 3739.5,
+        "p95": 3879,
+        "min": 0,
+        "max": 3887
+      },
+      "lookup_ms": {
+        "p50": 4.094,
+        "p95": 8.33,
+        "min": 0.114,
+        "max": 9.216
+      },
+      "full_target_coverage_by_task": {
+        "current": {
+          "covered": 4,
+          "asks": 4
+        },
+        "combine": {
+          "covered": 1,
+          "asks": 4
+        },
+        "correction": {
+          "covered": 4,
+          "asks": 4
+        },
+        "historical": {
+          "covered": 4,
+          "asks": 4
+        },
+        "surviving_source": {
+          "covered": 1,
+          "asks": 4
+        }
+      },
+      "interfering_evidence_count": 32,
+      "original_or_corrected_primary_after_withdrawal": [],
+      "per_request": {
+        "fy2601-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2601-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3734,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q20": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3793,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q21": {
+          "needed": [
+            "brass wicket",
+            "waxed card"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 3724,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q23": {
+          "needed": [
+            "lattice desk"
+          ],
+          "present": [
+            "lattice desk"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3772,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-15",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q24": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3828,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-13",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3731,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-15",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3767,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q28": {
+          "needed": [
+            "waxed card"
+          ],
+          "present": [],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 3756,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2602-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3713,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q20": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3691,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q21": {
+          "needed": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "present": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 3728,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q23": {
+          "needed": [
+            "comb quay"
+          ],
+          "present": [
+            "comb quay"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3706,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q24": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 3745,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 3720,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3693,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q28": {
+          "needed": [
+            "undyed ramie"
+          ],
+          "present": [
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 3762,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2603-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3731,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q20": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3794,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q21": {
+          "needed": [
+            "groove station",
+            "ribbed cork"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 3783,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q23": {
+          "needed": [
+            "tuning alcove"
+          ],
+          "present": [
+            "tuning alcove"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3815,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q24": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3835,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3787,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3788,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q28": {
+          "needed": [
+            "ribbed cork"
+          ],
+          "present": [],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 3773,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2604-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3709,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q20": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3879,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q21": {
+          "needed": [
+            "rill booth",
+            "chalk gesso"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 3887,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q23": {
+          "needed": [
+            "aperture nook"
+          ],
+          "present": [
+            "aperture nook"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3720,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q24": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3790,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3713,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3877,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-06",
+            "standing-07",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q28": {
+          "needed": [
+            "chalk gesso"
+          ],
+          "present": [],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 3697,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        }
+      }
+    },
+    "gluo_word": {
+      "errors": [],
+      "identical_to_base": 4,
+      "same_unordered_units_as_base": 4,
+      "same_source_set_as_base": 4,
+      "delivered_source_count": {
+        "p50": 12.0,
+        "p95": 13,
+        "min": 0,
+        "max": 13
+      },
+      "absent_target_case_ids": [
+        "fy2601-stress-q21",
+        "fy2601-stress-q28",
+        "fy2603-stress-q21",
+        "fy2603-stress-q28",
+        "fy2604-stress-q21",
+        "fy2604-stress-q28"
+      ],
+      "packet_bytes": {
+        "p50": 3767.0,
+        "p95": 3888,
+        "min": 0,
+        "max": 3888
+      },
+      "lookup_ms": {
+        "p50": 3.172,
+        "p95": 3.627,
+        "min": 0.059,
+        "max": 3.844
+      },
+      "full_target_coverage_by_task": {
+        "current": {
+          "covered": 4,
+          "asks": 4
+        },
+        "combine": {
+          "covered": 1,
+          "asks": 4
+        },
+        "correction": {
+          "covered": 4,
+          "asks": 4
+        },
+        "historical": {
+          "covered": 4,
+          "asks": 4
+        },
+        "surviving_source": {
+          "covered": 1,
+          "asks": 4
+        }
+      },
+      "interfering_evidence_count": 32,
+      "original_or_corrected_primary_after_withdrawal": [],
+      "per_request": {
+        "fy2601-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2601-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3780,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q20": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3760,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q21": {
+          "needed": [
+            "brass wicket",
+            "waxed card"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 3735,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q23": {
+          "needed": [
+            "lattice desk"
+          ],
+          "present": [
+            "lattice desk"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3859,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-15",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q24": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3825,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3882,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 3734,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2601-stress-q28": {
+          "needed": [
+            "waxed card"
+          ],
+          "present": [],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 3794,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2602-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3757,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q20": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3886,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q21": {
+          "needed": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "present": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 3733,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q23": {
+          "needed": [
+            "comb quay"
+          ],
+          "present": [
+            "comb quay"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3768,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q24": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 3770,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 3888,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 3883,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2602-stress-q28": {
+          "needed": [
+            "undyed ramie"
+          ],
+          "present": [
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 3771,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-15",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2603-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3761,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-04",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q20": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3735,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q21": {
+          "needed": [
+            "groove station",
+            "ribbed cork"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 3750,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q23": {
+          "needed": [
+            "tuning alcove"
+          ],
+          "present": [
+            "tuning alcove"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3779,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-04",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q24": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3859,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3701,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 3714,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2603-stress-q28": {
+          "needed": [
+            "ribbed cork"
+          ],
+          "present": [],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 3772,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2604-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3766,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q20": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3699,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q21": {
+          "needed": [
+            "rill booth",
+            "chalk gesso"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 3698,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q23": {
+          "needed": [
+            "aperture nook"
+          ],
+          "present": [
+            "aperture nook"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3772,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-14",
+            "standing-15",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q24": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3794,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3866,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-11",
+            "standing-12",
+            "standing-14",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3888,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-11",
+            "standing-12",
+            "standing-16"
+          ]
+        },
+        "fy2604-stress-q28": {
+          "needed": [
+            "chalk gesso"
+          ],
+          "present": [],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 3719,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-10",
+            "standing-12",
+            "standing-15",
+            "standing-16"
+          ]
+        }
+      }
+    },
+    "gluo_hybrid_char": {
+      "errors": [],
+      "identical_to_base": 36,
+      "same_unordered_units_as_base": 36,
+      "same_source_set_as_base": 36,
+      "delivered_source_count": {
+        "p50": 7.0,
+        "p95": 8,
+        "min": 0,
+        "max": 8
+      },
+      "absent_target_case_ids": [
+        "fy2601-stress-q21",
+        "fy2601-stress-q28",
+        "fy2603-stress-q21",
+        "fy2603-stress-q28",
+        "fy2604-stress-q21",
+        "fy2604-stress-q28"
+      ],
+      "packet_bytes": {
+        "p50": 2424.0,
+        "p95": 3003,
+        "min": 0,
+        "max": 3026
+      },
+      "lookup_ms": {
+        "p50": 11.029,
+        "p95": 12.602,
+        "min": 8.428,
+        "max": 12.67
+      },
+      "full_target_coverage_by_task": {
+        "current": {
+          "covered": 4,
+          "asks": 4
+        },
+        "combine": {
+          "covered": 1,
+          "asks": 4
+        },
+        "correction": {
+          "covered": 4,
+          "asks": 4
+        },
+        "historical": {
+          "covered": 4,
+          "asks": 4
+        },
+        "surviving_source": {
+          "covered": 1,
+          "asks": 4
+        }
+      },
+      "interfering_evidence_count": 32,
+      "original_or_corrected_primary_after_withdrawal": [],
+      "per_request": {
+        "fy2601-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2601-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2496,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q20": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2450,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q21": {
+          "needed": [
+            "brass wicket",
+            "waxed card"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 2503,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q23": {
+          "needed": [
+            "lattice desk"
+          ],
+          "present": [
+            "lattice desk"
+          ],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2453,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q24": {
+          "needed": [
+            "brass wicket"
+          ],
+          "present": [
+            "brass wicket"
+          ],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 3026,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2601-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "lattice desk",
+            "cobalt stall"
+          ],
+          "packet_bytes": 2487,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "cobalt stall"
+          ],
+          "packet_bytes": 2424,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2601-stress-q28": {
+          "needed": [
+            "waxed card"
+          ],
+          "present": [],
+          "interfering": [
+            "cobalt stall",
+            "linen register"
+          ],
+          "packet_bytes": 2493,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-12"
+          ]
+        },
+        "fy2602-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2602-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2447,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-14"
+          ]
+        },
+        "fy2602-stress-q20": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2441,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q21": {
+          "needed": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "present": [
+            "fan platform",
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 2482,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q23": {
+          "needed": [
+            "comb quay"
+          ],
+          "present": [
+            "comb quay"
+          ],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2483,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q24": {
+          "needed": [
+            "fan platform"
+          ],
+          "present": [
+            "fan platform"
+          ],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 2709,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "comb quay",
+            "flute deck"
+          ],
+          "packet_bytes": 2423,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2602-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "flute deck"
+          ],
+          "packet_bytes": 2434,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-06",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2602-stress-q28": {
+          "needed": [
+            "undyed ramie"
+          ],
+          "present": [
+            "undyed ramie"
+          ],
+          "interfering": [
+            "flute deck",
+            "fawn canvas"
+          ],
+          "packet_bytes": 2486,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-06",
+            "standing-09",
+            "standing-11"
+          ]
+        },
+        "fy2603-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2603-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2424,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q20": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2401,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q21": {
+          "needed": [
+            "groove station",
+            "ribbed cork"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 2427,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q23": {
+          "needed": [
+            "tuning alcove"
+          ],
+          "present": [
+            "tuning alcove"
+          ],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2390,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q24": {
+          "needed": [
+            "groove station"
+          ],
+          "present": [
+            "groove station"
+          ],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 3003,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "tuning alcove",
+            "vault wicket"
+          ],
+          "packet_bytes": 2381,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-03",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "vault wicket"
+          ],
+          "packet_bytes": 2351,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-04",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2603-stress-q28": {
+          "needed": [
+            "ribbed cork"
+          ],
+          "present": [],
+          "interfering": [
+            "vault wicket",
+            "slate felt"
+          ],
+          "packet_bytes": 2421,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-02",
+            "standing-03",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-11",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q00": {
+          "needed": [],
+          "present": [],
+          "interfering": [],
+          "packet_bytes": 0,
+          "packed_source_ids": []
+        },
+        "fy2604-stress-q18": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2411,
+          "packed_source_ids": [
+            "secondary",
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-09"
+          ]
+        },
+        "fy2604-stress-q20": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2401,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q21": {
+          "needed": [
+            "rill booth",
+            "chalk gesso"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "dusk kiosk",
+            "plaster gauze"
+          ],
+          "packet_bytes": 2413,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-02",
+            "standing-05",
+            "standing-07",
+            "standing-08",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q23": {
+          "needed": [
+            "aperture nook"
+          ],
+          "present": [
+            "aperture nook"
+          ],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2364,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q24": {
+          "needed": [
+            "rill booth"
+          ],
+          "present": [
+            "rill booth"
+          ],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 3002,
+          "packed_source_ids": [
+            "primary",
+            "secondary",
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q25": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "aperture nook",
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2407,
+          "packed_source_ids": [
+            "primary",
+            "standing-01",
+            "standing-07",
+            "standing-08",
+            "standing-09"
+          ]
+        },
+        "fy2604-stress-q27": {
+          "needed": [],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2341,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        },
+        "fy2604-stress-q28": {
+          "needed": [
+            "chalk gesso"
+          ],
+          "present": [],
+          "interfering": [
+            "dusk kiosk"
+          ],
+          "packet_bytes": 2350,
+          "packed_source_ids": [
+            "standing-01",
+            "standing-05",
+            "standing-07",
+            "standing-09",
+            "standing-14"
+          ]
+        }
+      }
+    }
+  },
+  "active_verified_standing_verbatim_at_admission_bytes": {
+    "fy2601-stress": 4778,
+    "fy2602-stress": 4709,
+    "fy2603-stress": 4754,
+    "fy2604-stress": 4674
+  }
+}

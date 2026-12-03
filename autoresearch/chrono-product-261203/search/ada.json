@@ -1,0 +1,627 @@
+{
+  "archive": {
+    "current_island": 0,
+    "global_best_score": 0.9166666666666666,
+    "global_productivity": 0.3333333333333333,
+    "islands": [
+      {
+        "accumulated_signal": 0.09999999999999998,
+        "best_score": 0.8333333333333334,
+        "decayed_reward": 0.81,
+        "decayed_visits": 2.71,
+        "evaluations": 3,
+        "improvements": 1,
+        "index": 0,
+        "is_current": true,
+        "island": 0,
+        "population_size": 3,
+        "raw_visits": 3,
+        "reward_avg": 0.2988929889298893,
+        "search_intensity": 0.41591142113248347,
+        "top_count": 1
+      },
+      {
+        "accumulated_signal": 0.09099999997599999,
+        "best_score": 0.9166666666666666,
+        "decayed_reward": 0.08999999891999994,
+        "decayed_visits": 2.71,
+        "evaluations": 3,
+        "improvements": 1,
+        "index": 1,
+        "is_current": false,
+        "island": 1,
+        "population_size": 4,
+        "raw_visits": 3,
+        "reward_avg": 0.03321033170479702,
+        "search_intensity": 0.41888699119049244,
+        "top_count": 1
+      }
+    ],
+    "iteration": 5,
+    "num_islands": 2,
+    "use_adaptive_search": true,
+    "use_ucb_selection": true,
+    "use_unified_archive": true
+  },
+  "archive_members": [
+    [
+      "seed",
+      "trial-1",
+      "trial-3"
+    ],
+    [
+      "seed",
+      "trial-2",
+      "trial-4",
+      "trial-5"
+    ]
+  ],
+  "attempts": 6,
+  "evaluations": [
+    {
+      "fitness": 0.8333333333333334,
+      "id": "seed",
+      "operator": "seed",
+      "policy": {
+        "reader": "seed",
+        "retrieval": "incumbent",
+        "write": "incumbent"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.6666666666666666,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.6666666666666666,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.6666666666666666,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.5,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ]
+    },
+    {
+      "changed": [
+        "retrieval",
+        "write"
+      ],
+      "donor": null,
+      "fitness": 0.4166666666666667,
+      "id": "trial-1",
+      "island": 0,
+      "operator": "mutation",
+      "parent": "seed",
+      "phase": "balanced",
+      "policy": {
+        "reader": "seed",
+        "retrieval": "hybrid_char",
+        "write": "review"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ],
+      "teacher": "skipped"
+    },
+    {
+      "changed": [
+        "reader",
+        "retrieval",
+        "write"
+      ],
+      "donor": null,
+      "fitness": 0.4166666666666667,
+      "id": "trial-2",
+      "island": 1,
+      "operator": "mutation",
+      "parent": "seed",
+      "phase": "balanced",
+      "policy": {
+        "reader": "chronology",
+        "retrieval": "hybrid_char",
+        "write": "review"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ],
+      "teacher": "skipped"
+    },
+    {
+      "changed": [
+        "reader",
+        "retrieval",
+        "write"
+      ],
+      "donor": "trial-1",
+      "fitness": 0.4166666666666667,
+      "id": "trial-3",
+      "island": 0,
+      "operator": "crossover",
+      "parent": "seed",
+      "phase": "exploration",
+      "policy": {
+        "reader": "scope",
+        "retrieval": "hybrid_char",
+        "write": "review"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ],
+      "teacher": "skipped"
+    },
+    {
+      "changed": [
+        "write"
+      ],
+      "donor": "seed",
+      "fitness": 0.9166666666666666,
+      "id": "trial-4",
+      "island": 1,
+      "operator": "crossover",
+      "parent": "trial-2",
+      "phase": "exploitation",
+      "policy": {
+        "reader": "chronology",
+        "retrieval": "hybrid_char",
+        "write": "incumbent"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.6666666666666666,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 0.6666666666666666,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 0,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ],
+      "teacher": "skipped"
+    },
+    {
+      "changed": [
+        "reader",
+        "retrieval",
+        "write"
+      ],
+      "donor": "trial-2",
+      "fitness": 0.4166666666666667,
+      "id": "trial-5",
+      "island": 1,
+      "operator": "crossover",
+      "parent": "seed",
+      "phase": "exploration",
+      "policy": {
+        "reader": "verification",
+        "retrieval": "char",
+        "write": "review"
+      },
+      "strata": [
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "cold_start"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "combine"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "correction"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "current"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "explicit_override"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "historical"
+        },
+        {
+          "count": 3,
+          "dataset": "chrono",
+          "empty_packets": 3,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "irrelevant_only"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 0.0,
+          "stale_answers": 0,
+          "task": "surviving_source"
+        },
+        {
+          "count": 2,
+          "dataset": "chrono",
+          "empty_packets": 2,
+          "fitness": 1.0,
+          "stale_answers": 0,
+          "task": "withdrawal"
+        }
+      ],
+      "teacher": "skipped"
+    }
+  ],
+  "method": "adaevolve",
+  "python": "3.13.16",
+  "seed": 261203,
+  "skydiscover": {
+    "commit": "c30ca1907b0084c7ef2d2ed4b6398d181a3fad0c",
+    "version": "0.2.0"
+  },
+  "winner": {
+    "reader": "chronology",
+    "retrieval": "hybrid_char",
+    "write": "incumbent"
+  },
+  "winner_fitness": 0.9166666666666666,
+  "winner_id": "trial-4"
+}

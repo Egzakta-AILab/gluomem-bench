@@ -1,0 +1,37 @@
+{
+  "dataset_sha": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "external_histories": [
+    "conv-26",
+    "conv-30",
+    "conv-41",
+    "conv-42",
+    "conv-43",
+    "conv-48",
+    "conv-49",
+    "conv-50"
+  ],
+  "excluded_histories": [
+    "conv-44",
+    "conv-47"
+  ],
+  "semantic_design_sha": "588cf82826673c629171eb15e51ffe5a46ef51183cf697b69b6b9ac80aa1d5ec",
+  "implementation_sha": "70844644a05c03b92fdbfe1288e77f88bffc623b095ef5bdfa25d0f4744711a5",
+  "source_sha": {
+    "conv-26": "fc570a15c49fc2c41d039207aed260f7ebf4a72502cbb0388b4720a3b8f46c9f",
+    "conv-30": "36ba3f3c1df68ac100a095d44a66f17e6f2f039ba84110bbfcb70953630393e4",
+    "conv-41": "6e7214a2907a6d1be7583e35e61a310f581d5cf343add97ea51e00384e147a5a",
+    "conv-42": "21c2c9d1c0a48a6d7276add947e610211907573036af18aa081926557eb36986",
+    "conv-43": "320d17d7fa74e6964804c394c6fa4578aa41107e8410fd5932b9faa055695f87",
+    "conv-48": "46da019a013f2245c813cc0dcd20dc4186dccde66d760cb30ec242d50ad04ee2",
+    "conv-49": "882758c4272829a857f105004bc4acb31368c62d9e4f265ce03a1018c533fd7a",
+    "conv-50": "847745659f7745438a588e55188baed0cfbe4b9e31c2f991fae1034498667817"
+  },
+  "reference_eligibility": "Nonempty native evidence list with every distinct turn ID occurring exactly once within its own history. Any unresolved pointer excludes the question.",
+  "arms": {
+    "gemma": "Frozen dated full-turn Gemma 0.90/0.65 with same-session adjacent spread",
+    "character": "Fixed character-density rank with source-ordered whole turns",
+    "word": "Max-normalized BM25 and same-session adjacent spread, no dense score"
+  },
+  "native_annotated_references_only": true,
+  "hosted_requests": 0
+}

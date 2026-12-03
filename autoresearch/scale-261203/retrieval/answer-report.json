@@ -1,0 +1,452 @@
+{
+  "questions": 192,
+  "unique_graded": 576,
+  "usage": {
+    "actual_microusd": 177234,
+    "outstanding_microusd": 0,
+    "calls": 1616
+  },
+  "arm_usage_including_shared_receipts": {
+    "candidate": {
+      "evidence_bytes": 764613,
+      "answer_usd_micros": 34951,
+      "answer_tokens": 233354,
+      "answer_calls": 192,
+      "grade_usd_micros": 27347,
+      "grade_tokens": 187327,
+      "grade_calls": 343
+    },
+    "char_density": {
+      "evidence_bytes": 773154,
+      "answer_usd_micros": 35138,
+      "answer_tokens": 237231,
+      "answer_calls": 192,
+      "grade_usd_micros": 26150,
+      "grade_tokens": 187836,
+      "grade_calls": 332
+    },
+    "best_turns": {
+      "evidence_bytes": 756806,
+      "answer_usd_micros": 28102,
+      "answer_tokens": 220354,
+      "answer_calls": 192,
+      "grade_usd_micros": 25546,
+      "grade_tokens": 179501,
+      "grade_calls": 365
+    }
+  },
+  "statuses": {
+    "candidate": {
+      "scored": 191,
+      "unjudged": 1
+    },
+    "char_density": {
+      "scored": 192
+    },
+    "best_turns": {
+      "scored": 192
+    }
+  },
+  "comparisons": {
+    "char_density": {
+      "missing_zero": {
+        "families": {
+          "beam_128k": {
+            "delta": -0.018274925782278722,
+            "ci95": [
+              -0.0558291630064356,
+              0.013609622230815197
+            ],
+            "groups": 4,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              8,
+              30,
+              10
+            ],
+            "abstention": {
+              "n": 5,
+              "delta": 0.0
+            }
+          },
+          "locomo": {
+            "delta": -0.11789772727272727,
+            "ci95": [
+              -0.22207213863834446,
+              -0.013806955688471272
+            ],
+            "groups": 2,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              6,
+              37,
+              5
+            ],
+            "abstention": null
+          },
+          "longmemeval_s_disjoint": {
+            "delta": -0.08730158730158728,
+            "ci95": [
+              -0.17959351668288662,
+              0.007903014585002503
+            ],
+            "groups": 46,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              2,
+              40,
+              6
+            ],
+            "abstention": {
+              "n": 9,
+              "delta": 0.1111111111111111
+            }
+          },
+          "memoryagentbench": {
+            "delta": -0.020833333333333332,
+            "ci95": [
+              -0.020833333333333336,
+              -0.02083333333333333
+            ],
+            "groups": 6,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              1,
+              45,
+              2
+            ],
+            "abstention": null
+          }
+        },
+        "macro_delta": -0.061076893422481654,
+        "ci95": [
+          -0.10106897193205833,
+          -0.022992002273815683
+        ]
+      },
+      "complete_pairs": {
+        "families": {
+          "beam_128k": {
+            "delta": -0.018274925782278722,
+            "ci95": [
+              -0.0558291630064356,
+              0.013609622230815197
+            ],
+            "groups": 4,
+            "degenerate_groups": false,
+            "n": 47,
+            "wins_ties_losses": [
+              8,
+              29,
+              10
+            ],
+            "abstention": {
+              "n": 5,
+              "delta": 0.0
+            }
+          },
+          "locomo": {
+            "delta": -0.11789772727272727,
+            "ci95": [
+              -0.22207213863834446,
+              -0.013806955688471272
+            ],
+            "groups": 2,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              6,
+              37,
+              5
+            ],
+            "abstention": null
+          },
+          "longmemeval_s_disjoint": {
+            "delta": -0.08730158730158728,
+            "ci95": [
+              -0.17959351668288662,
+              0.007903014585002503
+            ],
+            "groups": 46,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              2,
+              40,
+              6
+            ],
+            "abstention": {
+              "n": 9,
+              "delta": 0.1111111111111111
+            }
+          },
+          "memoryagentbench": {
+            "delta": -0.020833333333333332,
+            "ci95": [
+              -0.020833333333333336,
+              -0.02083333333333333
+            ],
+            "groups": 6,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              1,
+              45,
+              2
+            ],
+            "abstention": null
+          }
+        },
+        "macro_delta": -0.061076893422481654,
+        "ci95": [
+          -0.10106897193205833,
+          -0.022992002273815683
+        ]
+      }
+    },
+    "best_turns": {
+      "missing_zero": {
+        "families": {
+          "beam_128k": {
+            "delta": 0.1818556241976989,
+            "ci95": [
+              0.10401200731913167,
+              0.25122451232781357
+            ],
+            "groups": 4,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              19,
+              24,
+              5
+            ],
+            "abstention": {
+              "n": 5,
+              "delta": 0.2
+            }
+          },
+          "locomo": {
+            "delta": -0.15625,
+            "ci95": [
+              -0.24554235259910043,
+              -0.06702933864206628
+            ],
+            "groups": 2,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              0,
+              46,
+              2
+            ],
+            "abstention": null
+          },
+          "longmemeval_s_disjoint": {
+            "delta": -0.10416666666666667,
+            "ci95": [
+              -0.22661943866947687,
+              0.013316219527412748
+            ],
+            "groups": 46,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              4,
+              36,
+              8
+            ],
+            "abstention": {
+              "n": 9,
+              "delta": 0.1111111111111111
+            }
+          },
+          "memoryagentbench": {
+            "delta": -0.041666666666666664,
+            "ci95": [
+              -0.04166666666666667,
+              -0.04166666666666666
+            ],
+            "groups": 6,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              1,
+              44,
+              3
+            ],
+            "abstention": null
+          }
+        },
+        "macro_delta": -0.03005692728390861,
+        "ci95": [
+          -0.07511585332404593,
+          0.012162890102879291
+        ]
+      },
+      "complete_pairs": {
+        "families": {
+          "beam_128k": {
+            "delta": 0.1818556241976989,
+            "ci95": [
+              0.10401200731913167,
+              0.25122451232781357
+            ],
+            "groups": 4,
+            "degenerate_groups": false,
+            "n": 47,
+            "wins_ties_losses": [
+              19,
+              23,
+              5
+            ],
+            "abstention": {
+              "n": 5,
+              "delta": 0.2
+            }
+          },
+          "locomo": {
+            "delta": -0.15625,
+            "ci95": [
+              -0.24554235259910043,
+              -0.06702933864206628
+            ],
+            "groups": 2,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              0,
+              46,
+              2
+            ],
+            "abstention": null
+          },
+          "longmemeval_s_disjoint": {
+            "delta": -0.10416666666666667,
+            "ci95": [
+              -0.22661943866947687,
+              0.013316219527412748
+            ],
+            "groups": 46,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              4,
+              36,
+              8
+            ],
+            "abstention": {
+              "n": 9,
+              "delta": 0.1111111111111111
+            }
+          },
+          "memoryagentbench": {
+            "delta": -0.041666666666666664,
+            "ci95": [
+              -0.04166666666666667,
+              -0.04166666666666666
+            ],
+            "groups": 6,
+            "degenerate_groups": false,
+            "n": 48,
+            "wins_ties_losses": [
+              1,
+              44,
+              3
+            ],
+            "abstention": null
+          }
+        },
+        "macro_delta": -0.03005692728390861,
+        "ci95": [
+          -0.07511585332404593,
+          0.012162890102879291
+        ]
+      }
+    }
+  },
+  "absolute_utilities_missing_zero": {
+    "candidate": {
+      "families": {
+        "locomo": 0.5639204545454546,
+        "beam_128k": 0.6359470899470899,
+        "longmemeval_s_disjoint": 0.6921296296296297,
+        "memoryagentbench": 0.4375
+      },
+      "macro": 0.5823742935305436
+    },
+    "char_density": {
+      "families": {
+        "locomo": 0.6818181818181819,
+        "beam_128k": 0.6542220157293687,
+        "longmemeval_s_disjoint": 0.7794312169312169,
+        "memoryagentbench": 0.4583333333333333
+      },
+      "macro": 0.6434511869530252
+    },
+    "best_turns": {
+      "families": {
+        "locomo": 0.7201704545454546,
+        "beam_128k": 0.45409146574939097,
+        "longmemeval_s_disjoint": 0.7962962962962963,
+        "memoryagentbench": 0.47916666666666663
+      },
+      "macro": 0.6124312208144521
+    }
+  },
+  "freshness_subgroups_missing_zero": {
+    "unseen_history": {
+      "char_density": {
+        "longmemeval_s_disjoint": {
+          "questions": 43,
+          "delta_question_mean": -0.09302325581395349
+        },
+        "memoryagentbench": {
+          "questions": 3,
+          "delta_question_mean": 0.0
+        }
+      },
+      "best_turns": {
+        "longmemeval_s_disjoint": {
+          "questions": 43,
+          "delta_question_mean": -0.11627906976744186
+        },
+        "memoryagentbench": {
+          "questions": 3,
+          "delta_question_mean": 0.0
+        }
+      }
+    },
+    "strictly_unseen_local_id": {
+      "char_density": {
+        "beam_128k": {
+          "questions": 18,
+          "delta_question_mean": -0.02447089947089947
+        },
+        "memoryagentbench": {
+          "questions": 48,
+          "delta_question_mean": -0.020833333333333332
+        }
+      },
+      "best_turns": {
+        "beam_128k": {
+          "questions": 18,
+          "delta_question_mean": 0.1787037037037037
+        },
+        "memoryagentbench": {
+          "questions": 48,
+          "delta_question_mean": -0.041666666666666664
+        }
+      }
+    }
+  },
+  "reader_p95_ms": {
+    "candidate": 3186.35,
+    "char_density": 4680.0,
+    "best_turns": 3171.5
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "preflight": {
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "original_store_sha256": "89289aca76ed55b69536125ddfb87fc5086aba619655e33fe87a2d76b8df2ef7",
+    "identical_baseline": 150,
+    "changed_baseline_ids": [],
+    "ranking_differences": [],
+    "source_packets": 150,
+    "packets_sha256": "e13a639d8fc8a534095d222db8f154e2a2518ab24e5a614042c38467bf46ec23"
+  },
+  "pairs": {
+    "neither": 85,
+    "both": 57,
+    "lost": 5,
+    "gained": 3
+  },
+  "categories": {
+    "open-ended": {
+      "neither": 10,
+      "both": 3
+    },
+    "temporal": {
+      "neither": 27,
+      "both": 2,
+      "lost": 4,
+      "gained": 1
+    },
+    "multi-hop": {
+      "neither": 15,
+      "both": 4,
+      "gained": 1
+    },
+    "single-hop": {
+      "neither": 33,
+      "both": 48,
+      "lost": 1,
+      "gained": 1
+    }
+  },
+  "gained_ids": [
+    "conv-47:qa:23",
+    "conv-47:qa:40",
+    "conv-47:qa:93"
+  ],
+  "lost_ids": [
+    "conv-47:qa:15",
+    "conv-47:qa:39",
+    "conv-47:qa:43",
+    "conv-47:qa:52",
+    "conv-47:qa:92"
+  ],
+  "failures": {},
+  "baseline": {
+    "status": "complete",
+    "write_s": 1024.625933700001,
+    "total_s": 1242.3011621000005,
+    "sessions_verified": 31,
+    "planned": 150,
+    "scored": 150,
+    "correct": 62,
+    "usage": {
+      "attempts": 894,
+      "receipts": 894,
+      "usd": "0.13838200590",
+      "input": 827252,
+      "output": 134065
+    },
+    "phases": {
+      "write": {
+        "attempts": 594,
+        "receipts": 594,
+        "usd": "0.12803523120",
+        "input": 755209,
+        "output": 130607
+      },
+      "reader": {
+        "attempts": 150,
+        "receipts": 150,
+        "usd": "0.00879575450",
+        "input": 59735,
+        "output": 3158
+      },
+      "judge": {
+        "attempts": 150,
+        "receipts": 150,
+        "usd": "0.0015510202",
+        "input": 12308,
+        "output": 300
+      }
+    },
+    "categories": {
+      "multi-hop": {
+        "correct": 4,
+        "planned": 20,
+        "scored": 20
+      },
+      "open-ended": {
+        "correct": 3,
+        "planned": 13,
+        "scored": 13
+      },
+      "single-hop": {
+        "correct": 49,
+        "planned": 83,
+        "scored": 83
+      },
+      "temporal": {
+        "correct": 6,
+        "planned": 34,
+        "scored": 34
+      }
+    },
+    "median_qa_s": 0.713889749998998,
+    "p95_qa_s": 1.641968399999314,
+    "median_search_s": 0.04041330000109156,
+    "empty_visible": 0,
+    "clipped": 0,
+    "reason": null,
+    "native": null
+  },
+  "ask_s": {
+    "median": 0.7698199999995268,
+    "p95": 1.5314481999994314
+  },
+  "search_s": {
+    "median": 0.034449499999027466,
+    "p95": 0.03848250000010012
+  },
+  "judge_s": {
+    "median": 0.5179398499985837,
+    "p95": 0.9548581000017293
+  },
+  "stages": {
+    "reader": {
+      "attempts": 150,
+      "receipts": 150,
+      "prompt": 131203,
+      "completion": 3392,
+      "usd": "0.01745144290"
+    },
+    "judge": {
+      "attempts": 150,
+      "receipts": 150,
+      "prompt": 12549,
+      "completion": 300,
+      "usd": "0.0015814864"
+    }
+  },
+  "ledger_job_microusd": 19178,
+  "pending_microusd": 0,
+  "source_lines": 1247,
+  "lost_fallback_dates": 239,
+  "packets_with_lost_fallback_dates": 104,
+  "packets_clipped": 0
+}

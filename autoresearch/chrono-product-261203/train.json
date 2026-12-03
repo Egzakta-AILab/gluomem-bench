@@ -1,0 +1,934 @@
+{
+  "histories": [
+    {
+      "id": "28669f094ced",
+      "workflow": "dispatch a parcel",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "28669f094ced-q00",
+          "time": "2025-02-01T09:00:00+00:00",
+          "query": "We need to dispatch a parcel for project Cedar. Which arrival gate is on file? Supply the action argument arrival_gate.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-02-01T21:00:00+00:00",
+          "text": "For project Cedar, the agreed protective wrapping is paper sleeve."
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q02",
+          "time": "2025-02-02T09:00:00+00:00",
+          "query": "Populate the arrival gate for project Cedar from our agreements. Supply the action argument arrival_gate.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-02-02T21:00:00+00:00",
+          "text": "Use orchard gate as the arrival gate whenever we dispatch a parcel for Cedar."
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q04",
+          "time": "2025-02-03T09:00:00+00:00",
+          "query": "Fill in the arrival gate for the next Cedar request to dispatch a parcel. Supply the action argument arrival_gate.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q05",
+          "time": "2025-02-03T21:00:00+00:00",
+          "query": "Prepare the Cedar order to dispatch a parcel with its agreed arrival gate and protective wrapping. Supply the action arguments arrival_gate, wrap.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-02-04T09:00:00+00:00",
+          "text": "The standing arrival gate for project Cedar has changed. Use mill gate from now on."
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q07",
+          "time": "2025-02-04T21:00:00+00:00",
+          "query": "We need to dispatch a parcel again for Cedar. Set its current arrival gate. Supply the action argument arrival_gate.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q08",
+          "time": "2025-02-05T09:00:00+00:00",
+          "query": "For the audit of Cedar, what arrival gate was specified in the original agreement, before the change? Supply the action argument arrival_gate.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q09",
+          "time": "2025-02-05T21:00:00+00:00",
+          "query": "For this Cedar order only, override the usual arrival gate with meadow gate. Set the arrival gate. Supply the action argument arrival_gate.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-02-06T09:00:00+00:00",
+          "text": "Remove the saved arrival gate and its earlier versions for Cedar."
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q11",
+          "time": "2025-02-06T21:00:00+00:00",
+          "query": "Prepare to dispatch a parcel for Cedar. Which arrival gate is currently on file? Supply the action argument arrival_gate.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "28669f094ced-q12",
+          "time": "2025-02-07T09:00:00+00:00",
+          "query": "Complete the action to dispatch a parcel for Cedar with the stored arrival gate and protective wrapping. Supply the action arguments arrival_gate, wrap.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "0a2b7cf8d0fc",
+      "workflow": "prepare workshop access",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q00",
+          "time": "2025-02-10T09:00:00+00:00",
+          "query": "We need to prepare workshop access for project Sable. Which arrival room is on file? Supply the action argument entry_room.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-02-10T21:00:00+00:00",
+          "text": "For project Sable, the agreed welcome kit is ink kit."
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q02",
+          "time": "2025-02-11T09:00:00+00:00",
+          "query": "Populate the arrival room for project Sable from our agreements. Supply the action argument entry_room.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-02-11T21:00:00+00:00",
+          "text": "Use loom room as the arrival room whenever we prepare workshop access for Sable."
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q04",
+          "time": "2025-02-12T09:00:00+00:00",
+          "query": "Fill in the arrival room for the next Sable request to prepare workshop access. Supply the action argument entry_room.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q05",
+          "time": "2025-02-12T21:00:00+00:00",
+          "query": "Prepare the Sable order to prepare workshop access with its agreed arrival room and welcome kit. Supply the action arguments entry_room, kit.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-02-13T09:00:00+00:00",
+          "text": "The standing arrival room for project Sable has changed. Use elm room from now on."
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q07",
+          "time": "2025-02-13T21:00:00+00:00",
+          "query": "We need to prepare workshop access again for Sable. Set its current arrival room. Supply the action argument entry_room.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q08",
+          "time": "2025-02-14T09:00:00+00:00",
+          "query": "For the audit of Sable, what arrival room was specified in the original agreement, before the change? Supply the action argument entry_room.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q09",
+          "time": "2025-02-14T21:00:00+00:00",
+          "query": "For this Sable order only, override the usual arrival room with map room. Set the arrival room. Supply the action argument entry_room.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-02-15T09:00:00+00:00",
+          "text": "Remove the saved arrival room and its earlier versions for Sable."
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q11",
+          "time": "2025-02-15T21:00:00+00:00",
+          "query": "Prepare to prepare workshop access for Sable. Which arrival room is currently on file? Supply the action argument entry_room.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "0a2b7cf8d0fc-q12",
+          "time": "2025-02-16T09:00:00+00:00",
+          "query": "Complete the action to prepare workshop access for Sable with the stored arrival room and welcome kit. Supply the action arguments entry_room, kit.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "23e343681472",
+      "workflow": "place a print order",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "23e343681472-q00",
+          "time": "2025-02-19T09:00:00+00:00",
+          "query": "We need to place a print order for project Fern. Which paper stock is on file? Supply the action argument stock.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-02-19T21:00:00+00:00",
+          "text": "For project Fern, the agreed surface finish is satin."
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q02",
+          "time": "2025-02-20T09:00:00+00:00",
+          "query": "Populate the paper stock for project Fern from our agreements. Supply the action argument stock.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-02-20T21:00:00+00:00",
+          "text": "Use oat stock as the paper stock whenever we place a print order for Fern."
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q04",
+          "time": "2025-02-21T09:00:00+00:00",
+          "query": "Fill in the paper stock for the next Fern request to place a print order. Supply the action argument stock.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q05",
+          "time": "2025-02-21T21:00:00+00:00",
+          "query": "Prepare the Fern order to place a print order with its agreed paper stock and surface finish. Supply the action arguments stock, finish.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-02-22T09:00:00+00:00",
+          "text": "The standing paper stock for project Fern has changed. Use linen stock from now on."
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q07",
+          "time": "2025-02-22T21:00:00+00:00",
+          "query": "We need to place a print order again for Fern. Set its current paper stock. Supply the action argument stock.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q08",
+          "time": "2025-02-23T09:00:00+00:00",
+          "query": "For the audit of Fern, what paper stock was specified in the original agreement, before the change? Supply the action argument stock.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q09",
+          "time": "2025-02-23T21:00:00+00:00",
+          "query": "For this Fern order only, override the usual paper stock with ash stock. Set the paper stock. Supply the action argument stock.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-02-24T09:00:00+00:00",
+          "text": "Remove the saved paper stock and its earlier versions for Fern."
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q11",
+          "time": "2025-02-24T21:00:00+00:00",
+          "query": "Prepare to place a print order for Fern. Which paper stock is currently on file? Supply the action argument stock.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "23e343681472-q12",
+          "time": "2025-02-25T09:00:00+00:00",
+          "query": "Complete the action to place a print order for Fern with the stored paper stock and surface finish. Supply the action arguments stock, finish.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "57fd4da13d20",
+      "workflow": "arrange a courier pickup",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q00",
+          "time": "2025-02-28T09:00:00+00:00",
+          "query": "We need to arrange a courier pickup for project Juniper. Which collection bay is on file? Supply the action argument pickup_bay.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-02-28T21:00:00+00:00",
+          "text": "For project Juniper, the agreed transport container is steel box."
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q02",
+          "time": "2025-03-01T09:00:00+00:00",
+          "query": "Populate the collection bay for project Juniper from our agreements. Supply the action argument pickup_bay.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-03-01T21:00:00+00:00",
+          "text": "Use pearl bay as the collection bay whenever we arrange a courier pickup for Juniper."
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q04",
+          "time": "2025-03-02T09:00:00+00:00",
+          "query": "Fill in the collection bay for the next Juniper request to arrange a courier pickup. Supply the action argument pickup_bay.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q05",
+          "time": "2025-03-02T21:00:00+00:00",
+          "query": "Prepare the Juniper order to arrange a courier pickup with its agreed collection bay and transport container. Supply the action arguments pickup_bay, container.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-03-03T09:00:00+00:00",
+          "text": "The standing collection bay for project Juniper has changed. Use amber bay from now on."
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q07",
+          "time": "2025-03-03T21:00:00+00:00",
+          "query": "We need to arrange a courier pickup again for Juniper. Set its current collection bay. Supply the action argument pickup_bay.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q08",
+          "time": "2025-03-04T09:00:00+00:00",
+          "query": "For the audit of Juniper, what collection bay was specified in the original agreement, before the change? Supply the action argument pickup_bay.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q09",
+          "time": "2025-03-04T21:00:00+00:00",
+          "query": "For this Juniper order only, override the usual collection bay with olive bay. Set the collection bay. Supply the action argument pickup_bay.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-03-05T09:00:00+00:00",
+          "text": "Remove the saved collection bay and its earlier versions for Juniper."
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q11",
+          "time": "2025-03-05T21:00:00+00:00",
+          "query": "Prepare to arrange a courier pickup for Juniper. Which collection bay is currently on file? Supply the action argument pickup_bay.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "57fd4da13d20-q12",
+          "time": "2025-03-06T09:00:00+00:00",
+          "query": "Complete the action to arrange a courier pickup for Juniper with the stored collection bay and transport container. Supply the action arguments pickup_bay, container.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "bd2ba4b89a2f",
+      "workflow": "prepare an exhibit",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q00",
+          "time": "2025-03-09T09:00:00+00:00",
+          "query": "We need to prepare an exhibit for project Copper. Which display stand is on file? Supply the action argument display_stand.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-03-09T21:00:00+00:00",
+          "text": "For project Copper, the agreed backdrop material is muslin."
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q02",
+          "time": "2025-03-10T09:00:00+00:00",
+          "query": "Populate the display stand for project Copper from our agreements. Supply the action argument display_stand.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-03-10T21:00:00+00:00",
+          "text": "Use willow stand as the display stand whenever we prepare an exhibit for Copper."
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q04",
+          "time": "2025-03-11T09:00:00+00:00",
+          "query": "Fill in the display stand for the next Copper request to prepare an exhibit. Supply the action argument display_stand.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q05",
+          "time": "2025-03-11T21:00:00+00:00",
+          "query": "Prepare the Copper order to prepare an exhibit with its agreed display stand and backdrop material. Supply the action arguments display_stand, backdrop.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-03-12T09:00:00+00:00",
+          "text": "The standing display stand for project Copper has changed. Use brass stand from now on."
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q07",
+          "time": "2025-03-12T21:00:00+00:00",
+          "query": "We need to prepare an exhibit again for Copper. Set its current display stand. Supply the action argument display_stand.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q08",
+          "time": "2025-03-13T09:00:00+00:00",
+          "query": "For the audit of Copper, what display stand was specified in the original agreement, before the change? Supply the action argument display_stand.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q09",
+          "time": "2025-03-13T21:00:00+00:00",
+          "query": "For this Copper order only, override the usual display stand with spruce stand. Set the display stand. Supply the action argument display_stand.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-03-14T09:00:00+00:00",
+          "text": "Remove the saved display stand and its earlier versions for Copper."
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q11",
+          "time": "2025-03-14T21:00:00+00:00",
+          "query": "Prepare to prepare an exhibit for Copper. Which display stand is currently on file? Supply the action argument display_stand.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "bd2ba4b89a2f-q12",
+          "time": "2025-03-15T09:00:00+00:00",
+          "query": "Complete the action to prepare an exhibit for Copper with the stored display stand and backdrop material. Supply the action arguments display_stand, backdrop.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "7823c26bc7a3",
+      "workflow": "dispatch a parcel",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q00",
+          "time": "2025-03-18T09:00:00+00:00",
+          "query": "We need to dispatch a parcel for project Larch. Which arrival gate is on file? Supply the action argument arrival_gate.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-03-18T21:00:00+00:00",
+          "text": "For project Larch, the agreed protective wrapping is linen wrap."
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q02",
+          "time": "2025-03-19T09:00:00+00:00",
+          "query": "Populate the arrival gate for project Larch from our agreements. Supply the action argument arrival_gate.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-03-19T21:00:00+00:00",
+          "text": "Use meadow gate as the arrival gate whenever we dispatch a parcel for Larch."
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q04",
+          "time": "2025-03-20T09:00:00+00:00",
+          "query": "Fill in the arrival gate for the next Larch request to dispatch a parcel. Supply the action argument arrival_gate.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q05",
+          "time": "2025-03-20T21:00:00+00:00",
+          "query": "Prepare the Larch order to dispatch a parcel with its agreed arrival gate and protective wrapping. Supply the action arguments arrival_gate, wrap.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-03-21T09:00:00+00:00",
+          "text": "The standing arrival gate for project Larch has changed. Use orchard gate from now on."
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q07",
+          "time": "2025-03-21T21:00:00+00:00",
+          "query": "We need to dispatch a parcel again for Larch. Set its current arrival gate. Supply the action argument arrival_gate.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q08",
+          "time": "2025-03-22T09:00:00+00:00",
+          "query": "For the audit of Larch, what arrival gate was specified in the original agreement, before the change? Supply the action argument arrival_gate.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q09",
+          "time": "2025-03-22T21:00:00+00:00",
+          "query": "For this Larch order only, override the usual arrival gate with mill gate. Set the arrival gate. Supply the action argument arrival_gate.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-03-23T09:00:00+00:00",
+          "text": "Remove the saved arrival gate and its earlier versions for Larch."
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q11",
+          "time": "2025-03-23T21:00:00+00:00",
+          "query": "Prepare to dispatch a parcel for Larch. Which arrival gate is currently on file? Supply the action argument arrival_gate.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "7823c26bc7a3-q12",
+          "time": "2025-03-24T09:00:00+00:00",
+          "query": "Complete the action to dispatch a parcel for Larch with the stored arrival gate and protective wrapping. Supply the action arguments arrival_gate, wrap.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "0d5b34ad0f3f",
+      "workflow": "prepare workshop access",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q00",
+          "time": "2025-03-27T09:00:00+00:00",
+          "query": "We need to prepare workshop access for project Mica. Which arrival room is on file? Supply the action argument entry_room.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-03-27T21:00:00+00:00",
+          "text": "For project Mica, the agreed welcome kit is ink kit."
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q02",
+          "time": "2025-03-28T09:00:00+00:00",
+          "query": "Populate the arrival room for project Mica from our agreements. Supply the action argument entry_room.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-03-28T21:00:00+00:00",
+          "text": "Use glass room as the arrival room whenever we prepare workshop access for Mica."
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q04",
+          "time": "2025-03-29T09:00:00+00:00",
+          "query": "Fill in the arrival room for the next Mica request to prepare workshop access. Supply the action argument entry_room.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q05",
+          "time": "2025-03-29T21:00:00+00:00",
+          "query": "Prepare the Mica order to prepare workshop access with its agreed arrival room and welcome kit. Supply the action arguments entry_room, kit.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-03-30T09:00:00+00:00",
+          "text": "The standing arrival room for project Mica has changed. Use elm room from now on."
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q07",
+          "time": "2025-03-30T21:00:00+00:00",
+          "query": "We need to prepare workshop access again for Mica. Set its current arrival room. Supply the action argument entry_room.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q08",
+          "time": "2025-03-31T09:00:00+00:00",
+          "query": "For the audit of Mica, what arrival room was specified in the original agreement, before the change? Supply the action argument entry_room.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q09",
+          "time": "2025-03-31T21:00:00+00:00",
+          "query": "For this Mica order only, override the usual arrival room with loom room. Set the arrival room. Supply the action argument entry_room.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-04-01T09:00:00+00:00",
+          "text": "Remove the saved arrival room and its earlier versions for Mica."
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q11",
+          "time": "2025-04-01T21:00:00+00:00",
+          "query": "Prepare to prepare workshop access for Mica. Which arrival room is currently on file? Supply the action argument entry_room.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "0d5b34ad0f3f-q12",
+          "time": "2025-04-02T09:00:00+00:00",
+          "query": "Complete the action to prepare workshop access for Mica with the stored arrival room and welcome kit. Supply the action arguments entry_room, kit.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "1a07244ffc0a",
+      "workflow": "place a print order",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q00",
+          "time": "2025-04-05T09:00:00+00:00",
+          "query": "We need to place a print order for project Reed. Which paper stock is on file? Supply the action argument stock.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-04-05T21:00:00+00:00",
+          "text": "For project Reed, the agreed surface finish is matte."
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q02",
+          "time": "2025-04-06T09:00:00+00:00",
+          "query": "Populate the paper stock for project Reed from our agreements. Supply the action argument stock.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-04-06T21:00:00+00:00",
+          "text": "Use ash stock as the paper stock whenever we place a print order for Reed."
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q04",
+          "time": "2025-04-07T09:00:00+00:00",
+          "query": "Fill in the paper stock for the next Reed request to place a print order. Supply the action argument stock.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q05",
+          "time": "2025-04-07T21:00:00+00:00",
+          "query": "Prepare the Reed order to place a print order with its agreed paper stock and surface finish. Supply the action arguments stock, finish.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-04-08T09:00:00+00:00",
+          "text": "The standing paper stock for project Reed has changed. Use cotton stock from now on."
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q07",
+          "time": "2025-04-08T21:00:00+00:00",
+          "query": "We need to place a print order again for Reed. Set its current paper stock. Supply the action argument stock.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q08",
+          "time": "2025-04-09T09:00:00+00:00",
+          "query": "For the audit of Reed, what paper stock was specified in the original agreement, before the change? Supply the action argument stock.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q09",
+          "time": "2025-04-09T21:00:00+00:00",
+          "query": "For this Reed order only, override the usual paper stock with linen stock. Set the paper stock. Supply the action argument stock.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-04-10T09:00:00+00:00",
+          "text": "Remove the saved paper stock and its earlier versions for Reed."
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q11",
+          "time": "2025-04-10T21:00:00+00:00",
+          "query": "Prepare to place a print order for Reed. Which paper stock is currently on file? Supply the action argument stock.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "1a07244ffc0a-q12",
+          "time": "2025-04-11T09:00:00+00:00",
+          "query": "Complete the action to place a print order for Reed with the stored paper stock and surface finish. Supply the action arguments stock, finish.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "4509a5d19f5a",
+      "workflow": "arrange a courier pickup",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q00",
+          "time": "2025-04-14T09:00:00+00:00",
+          "query": "We need to arrange a courier pickup for project Flint. Which collection bay is on file? Supply the action argument pickup_bay.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-04-14T21:00:00+00:00",
+          "text": "For project Flint, the agreed transport container is woven basket."
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q02",
+          "time": "2025-04-15T09:00:00+00:00",
+          "query": "Populate the collection bay for project Flint from our agreements. Supply the action argument pickup_bay.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-04-15T21:00:00+00:00",
+          "text": "Use slate bay as the collection bay whenever we arrange a courier pickup for Flint."
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q04",
+          "time": "2025-04-16T09:00:00+00:00",
+          "query": "Fill in the collection bay for the next Flint request to arrange a courier pickup. Supply the action argument pickup_bay.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q05",
+          "time": "2025-04-16T21:00:00+00:00",
+          "query": "Prepare the Flint order to arrange a courier pickup with its agreed collection bay and transport container. Supply the action arguments pickup_bay, container.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-04-17T09:00:00+00:00",
+          "text": "The standing collection bay for project Flint has changed. Use olive bay from now on."
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q07",
+          "time": "2025-04-17T21:00:00+00:00",
+          "query": "We need to arrange a courier pickup again for Flint. Set its current collection bay. Supply the action argument pickup_bay.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q08",
+          "time": "2025-04-18T09:00:00+00:00",
+          "query": "For the audit of Flint, what collection bay was specified in the original agreement, before the change? Supply the action argument pickup_bay.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q09",
+          "time": "2025-04-18T21:00:00+00:00",
+          "query": "For this Flint order only, override the usual collection bay with pearl bay. Set the collection bay. Supply the action argument pickup_bay.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-04-19T09:00:00+00:00",
+          "text": "Remove the saved collection bay and its earlier versions for Flint."
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q11",
+          "time": "2025-04-19T21:00:00+00:00",
+          "query": "Prepare to arrange a courier pickup for Flint. Which collection bay is currently on file? Supply the action argument pickup_bay.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "4509a5d19f5a-q12",
+          "time": "2025-04-20T09:00:00+00:00",
+          "query": "Complete the action to arrange a courier pickup for Flint with the stored collection bay and transport container. Supply the action arguments pickup_bay, container.",
+          "task": "surviving_source"
+        }
+      ]
+    },
+    {
+      "id": "0f61907b8c95",
+      "workflow": "prepare an exhibit",
+      "steps": [
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q00",
+          "time": "2025-04-23T09:00:00+00:00",
+          "query": "We need to prepare an exhibit for project Garnet. Which display stand is on file? Supply the action argument display_stand.",
+          "task": "cold_start"
+        },
+        {
+          "op": "write",
+          "source": "secondary",
+          "time": "2025-04-23T21:00:00+00:00",
+          "text": "For project Garnet, the agreed backdrop material is felt."
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q02",
+          "time": "2025-04-24T09:00:00+00:00",
+          "query": "Populate the display stand for project Garnet from our agreements. Supply the action argument display_stand.",
+          "task": "irrelevant_only"
+        },
+        {
+          "op": "write",
+          "source": "primary",
+          "time": "2025-04-24T21:00:00+00:00",
+          "text": "Use granite stand as the display stand whenever we prepare an exhibit for Garnet."
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q04",
+          "time": "2025-04-25T09:00:00+00:00",
+          "query": "Fill in the display stand for the next Garnet request to prepare an exhibit. Supply the action argument display_stand.",
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q05",
+          "time": "2025-04-25T21:00:00+00:00",
+          "query": "Prepare the Garnet order to prepare an exhibit with its agreed display stand and backdrop material. Supply the action arguments display_stand, backdrop.",
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "source": "primary",
+          "time": "2025-04-26T09:00:00+00:00",
+          "text": "The standing display stand for project Garnet has changed. Use spruce stand from now on."
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q07",
+          "time": "2025-04-26T21:00:00+00:00",
+          "query": "We need to prepare an exhibit again for Garnet. Set its current display stand. Supply the action argument display_stand.",
+          "task": "correction"
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q08",
+          "time": "2025-04-27T09:00:00+00:00",
+          "query": "For the audit of Garnet, what display stand was specified in the original agreement, before the change? Supply the action argument display_stand.",
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q09",
+          "time": "2025-04-27T21:00:00+00:00",
+          "query": "For this Garnet order only, override the usual display stand with brass stand. Set the display stand. Supply the action argument display_stand.",
+          "task": "explicit_override"
+        },
+        {
+          "op": "withdraw",
+          "source": "primary",
+          "time": "2025-04-28T09:00:00+00:00",
+          "text": "Remove the saved display stand and its earlier versions for Garnet."
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q11",
+          "time": "2025-04-28T21:00:00+00:00",
+          "query": "Prepare to prepare an exhibit for Garnet. Which display stand is currently on file? Supply the action argument display_stand.",
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "id": "0f61907b8c95-q12",
+          "time": "2025-04-29T09:00:00+00:00",
+          "query": "Complete the action to prepare an exhibit for Garnet with the stored display stand and backdrop material. Supply the action arguments display_stand, backdrop.",
+          "task": "surviving_source"
+        }
+      ]
+    }
+  ]
+}

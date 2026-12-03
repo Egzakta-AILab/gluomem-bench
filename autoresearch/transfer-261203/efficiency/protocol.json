@@ -1,0 +1,51 @@
+{
+  "run": "dec03-transfer-efficiency-v1",
+  "cap_microusd": 1600000,
+  "short_instruction": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+  "candidate_budgets": [
+    2048,
+    4096
+  ],
+  "optimizer_seeds": [
+    42,
+    187
+  ],
+  "evaluations_per_method_seed": 12,
+  "space": {
+    "signal": [
+      "query_terms",
+      "query_bytes",
+      "coverage",
+      "small_bytes",
+      "small_lines"
+    ],
+    "direction": [
+      "at_least",
+      "below"
+    ],
+    "cutoff": [
+      25,
+      40,
+      55,
+      70,
+      85,
+      95
+    ]
+  },
+  "seed": {
+    "signal": "coverage",
+    "direction": "at_least",
+    "cutoff": 70
+  },
+  "gates": {
+    "token_savings": 0.15,
+    "macro_loss": 0.02,
+    "family_loss": 0.05,
+    "abstention_task_loss": 0.05,
+    "added_unsafe_fills_stale_outputs_false_abstentions_missing": 0
+  },
+  "predeclared_selection": "Maximize measured token savings among qualifying mixed routes. If no mixed route qualifies on discovery, freeze the closest route by aggregate target violations and evaluate that unchanged candidate on both held-out panels.",
+  "source_sha": "24f102a00a89dfce2707bde8d7730c5c9052728d7201cc6ee94af4ff00705d61",
+  "collection": "deny",
+  "reader_model": "deepseek/deepseek-v4.1-flash-1017"
+}

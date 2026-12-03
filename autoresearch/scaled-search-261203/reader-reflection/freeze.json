@@ -1,0 +1,50 @@
+{
+  "frozen_at_utc": "2026-12-03T10:59:40.059923+00:00",
+  "run": "dec03-scaled-reader-reflection-v1",
+  "budget_usd": 1.55,
+  "max_workers": 3,
+  "new_prompts_limit": 2,
+  "method": "Installed GEPA with two sequential free-text Terra proposal opportunities using discovery-only aggregate grade and failure metrics.",
+  "input_hashes": {
+    "panels.json": "cafb350a4ca7442aaa4eed96653fc78da106ff722d3df737a0dc84638e6289d8",
+    "live/outcomes-manifest.json": "8ff17203226004f2ab40cd99ffc95e6face63e04a858aba181e4de0bb8453468",
+    "live/discovery-results.json": "006a402ce3e517eda2e70703eb49386bce3ff072d9941bc82ce4ee9969852b5a",
+    "live/validation-manifest.json": "4d017246963f6aa0913cdcee2d007c86111e72f7933ed48e60e8dd8774b1c310"
+  },
+  "retrieval_policy": {
+    "depth": 0,
+    "fusion": "rrf60",
+    "neighbors": 0,
+    "pack": "density",
+    "ranker": "char"
+  },
+  "reader_model": "deepseek/deepseek-v4.1-flash-1017",
+  "grader_model": "deepseek/deepseek-v4.1-flash-1017",
+  "packet_bytes": 4096,
+  "seed_control": {
+    "configuration": {
+      "reader": "seed",
+      "retrieval": "gepa"
+    },
+    "discovery_arm": "outcome.discovery.18",
+    "discovery_robust": 0.5215714285714286,
+    "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "primary_finalist_alias": "ada"
+  },
+  "cached_random_control": {
+    "configuration": {
+      "retrieval": "gepa",
+      "reader": "resolve"
+    },
+    "primary_finalist_alias": "random"
+  },
+  "proposal_privacy": "Only aggregate task-grade/failure counts and scores, retrieved context settings and reader instructions reach Terra. No examples, texts, IDs, golds, answers or evidence.",
+  "stages": {
+    "discovery": 64,
+    "validation": 128,
+    "confirmation": 448
+  },
+  "discovery_selection": "Strictly greater robust score than seed; select highest robust discovery score among admissible mutations, break exact ties by earlier proposal. Otherwise stop.",
+  "validation_gate": "On complete native pairs for the frozen matching control, both robust and equal-family task/group macro strictly improve, and no family delta is less than -0.05; missing tasks make the gate undefined. No retuning.",
+  "comparison": "Same fixed retrieval, same reader/grade provider, reusing paired nonconcurrent primary receipts by finalist alias."
+}

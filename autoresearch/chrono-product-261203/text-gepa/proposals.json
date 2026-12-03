@@ -1,0 +1,12 @@
+[
+  {
+    "extraction": "Extract each action, condition, scope, effective date, correction, and withdrawal as a separate self-contained claim; retain independent facts and their original support.",
+    "conflict": "SUPERSEDE only claims explicitly corrected, withdrawn, or replaced in the same scope. ADD compatible rules for different scopes; retain unaffected facts. Use CANDIDATE when the relationship is unclear.",
+    "reader": "For the requested time and scope, combine all applicable independent claims into exact actions. Use corrected claims for current answers and prior claims for historical questions; do not infer missing details."
+  },
+  {
+    "extraction": "Extract atomic, self-contained claims for each action, condition, scope, effective period, correction, and withdrawal. Preserve exact action details, independent facts, and their original support; record whether a change is retroactive when stated.",
+    "conflict": "SUPERSEDE only what a correction, withdrawal, or replacement affects, even if it changes the stated scope. ADD compatible rules with distinct scopes; retain unaffected facts and prior versions. Use CANDIDATE for unresolved overlap.",
+    "reader": "For the requested time and scope, combine all applicable independent actions, conditions, and exceptions. Select versions by their effective periods, including retroactive corrections; preserve historical context and do not guess missing details."
+  }
+]

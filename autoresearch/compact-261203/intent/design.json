@@ -1,0 +1,35 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "cap": 500000,
+  "unique_requests": 385,
+  "manifest": "333cebb6fdbfb00b712c450e0103b6168c1bf1e5edad02ab692916b8a3c9beb6",
+  "prompt": "Form two short searches of someone's previous conversations to help answer their current request. The first searches for a previous related activity or decision. The second searches for a preference, constraint, or style the user may have stated, using words a user would have used. Target specific dimensions that would change the response. Do not invent names, dates or actual preferences. No answer or commentary. Return a JSON array of two search strings.",
+  "configs": [
+    [
+      0.3,
+      0
+    ],
+    [
+      0.3,
+      0.4
+    ],
+    [
+      0.55,
+      0
+    ],
+    [
+      0.55,
+      0.4
+    ],
+    [
+      0.8,
+      0
+    ],
+    [
+      0.8,
+      0.4
+    ]
+  ],
+  "objective": "Choose maximum persona-macro annotated source byte F1 at 2 KiB on the original 27 development personas. Test on the original 55 held personas. Include one probe call in every end-to-end cost, token and serial latency estimate.",
+  "policy": "Average two probe embeddings via maximum passage similarity. Mix the original query cosine with the expanded cosine, then use 35% original BM25 and 65% semantic relevance, boost user-authored turns by 30%, pack 2 or 4 KiB."
+}

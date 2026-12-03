@@ -1,0 +1,428 @@
+{
+  "arm": "reflect.discovery.mutation-2",
+  "objective": {
+    "fitness": 0.567754214578691,
+    "datasets": {
+      "beam_128k": 0.6853025726004784,
+      "locomo": 0.5,
+      "longmemeval_s_disjoint": 0.9523809523809524,
+      "memoryagentbench": 0.13333333333333333
+    },
+    "pooled_question_mean": 0.5500945539376495,
+    "worst_dataset": 0.13333333333333333,
+    "strata": [
+      {
+        "dataset": "beam_128k",
+        "task": "abstention",
+        "fitness": 1.0,
+        "count": 1,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "contradiction_resolution",
+        "fitness": 0.875,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "event_ordering",
+        "fitness": 0.26969239267145084,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 2,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "information_extraction",
+        "fitness": 0.6666666666666666,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "instruction_following",
+        "fitness": 1.0,
+        "count": 1,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "knowledge_update",
+        "fitness": 0.5,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 1
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "multi_session_reasoning",
+        "fitness": 0.75,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "preference_following",
+        "fitness": 1.0,
+        "count": 1,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "summarization",
+        "fitness": 0.29166666666666663,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "temporal_reasoning",
+        "fitness": 0.5,
+        "count": 1,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "locomo",
+        "task": "multi-hop",
+        "fitness": 0.3333333333333333,
+        "count": 4,
+        "groups": 3,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 3,
+          "failed_with_all_annotated_evidence": 1
+        }
+      },
+      {
+        "dataset": "locomo",
+        "task": "open-ended",
+        "fitness": 0.5,
+        "count": 4,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 1
+        }
+      },
+      {
+        "dataset": "locomo",
+        "task": "single-hop",
+        "fitness": 0.6666666666666666,
+        "count": 4,
+        "groups": 3,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "locomo",
+        "task": "temporal",
+        "fitness": 0.5,
+        "count": 4,
+        "groups": 4,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 1
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "abstention",
+        "fitness": 1.0,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "knowledge-update",
+        "fitness": 1.0,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "multi-session",
+        "fitness": 1.0,
+        "count": 3,
+        "groups": 3,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-assistant",
+        "fitness": 1.0,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-preference",
+        "fitness": 1.0,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-user",
+        "fitness": 1.0,
+        "count": 2,
+        "groups": 2,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "fitness": 0.6666666666666666,
+        "count": 3,
+        "groups": 3,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 1,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_clinic150_7050shot_balance",
+        "fitness": 0.0,
+        "count": 3,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_trec_coarse_6600shot_balance",
+        "fitness": 0.0,
+        "count": 3,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_trec_fine_6400shot_balance",
+        "fitness": 0.0,
+        "count": 3,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "recsys_redial_full",
+        "fitness": 0.0,
+        "count": 4,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "ruler_qa1_197K",
+        "fitness": 0.6666666666666666,
+        "count": 3,
+        "groups": 1,
+        "missing": 0,
+        "failures": {
+          "ungraded": 0,
+          "empty_packet": 0,
+          "incomplete_annotated_evidence": 0,
+          "failed_with_all_annotated_evidence": 0
+        }
+      }
+    ],
+    "missing": 0
+  },
+  "robust": 0.4808700383296195,
+  "resources": {
+    "reader": {
+      "requests": 64,
+      "settled": 64,
+      "pending": 0,
+      "request_questions": 64,
+      "settled_usd_or_teacher_ceiling": 0.014578,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 82427,
+      "output_tokens": 9009,
+      "total_tokens": 91436,
+      "cached_input_tokens": 14,
+      "reasoning_tokens": 0,
+      "p50_ms": 1308,
+      "p95_ms": 3252,
+      "by_accounting": {
+        "provider_receipt": 64
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "grader": {
+      "requests": 132,
+      "settled": 132,
+      "pending": 0,
+      "request_questions": 48,
+      "settled_usd_or_teacher_ceiling": 0.009964,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 65439,
+      "output_tokens": 5048,
+      "total_tokens": 70487,
+      "cached_input_tokens": 128,
+      "reasoning_tokens": 0,
+      "p50_ms": 624,
+      "p95_ms": 1606,
+      "by_accounting": {
+        "provider_receipt": 132
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    }
+  }
+}

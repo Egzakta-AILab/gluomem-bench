@@ -1,0 +1,93 @@
+{
+  "campaign_questions": {
+    "question_key": "dataset and example ID, deduplicated across policies, stages and runs",
+    "limit": 640,
+    "unique_dispatched": 192,
+    "unique_settled": 192,
+    "unique_positive_charge": 192,
+    "unique_with_ambiguous_pending": 6,
+    "bounds_unique_paid_including_pending": [
+      192,
+      192
+    ],
+    "unique_dispatched_by_run": {
+      "dec03-scaled-dense-v1": 128,
+      "dec03-scaled-outcomes-v1": 192
+    },
+    "unique_dispatched_by_split": {
+      "sealed": 10,
+      "train": 182
+    },
+    "unscoped_requests": {
+      "teacher": 14
+    },
+    "pass": true
+  },
+  "dense_questions": {
+    "question_key": "dataset and example ID, deduplicated across policies, stages and runs",
+    "limit": 640,
+    "unique_dispatched": 128,
+    "unique_settled": 128,
+    "unique_positive_charge": 128,
+    "unique_with_ambiguous_pending": 0,
+    "bounds_unique_paid_including_pending": [
+      128,
+      128
+    ],
+    "unique_dispatched_by_run": {
+      "dec03-scaled-dense-v1": 128
+    },
+    "unique_dispatched_by_split": {
+      "train": 128
+    },
+    "unscoped_requests": {},
+    "pass": true
+  },
+  "dense_requests": {
+    "reader": {
+      "requests": 128,
+      "settled": 128,
+      "pending": 0,
+      "request_questions": 128,
+      "settled_usd_or_teacher_ceiling": 0.02613,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 148164,
+      "output_tokens": 11584,
+      "total_tokens": 159748,
+      "cached_input_tokens": 512,
+      "reasoning_tokens": 0,
+      "p50_ms": 995,
+      "p95_ms": 2899,
+      "by_accounting": {
+        "provider_receipt": 128
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "grader": {
+      "requests": 207,
+      "settled": 207,
+      "pending": 0,
+      "request_questions": 95,
+      "settled_usd_or_teacher_ceiling": 0.018933,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 101528,
+      "output_tokens": 8662,
+      "total_tokens": 110190,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "p50_ms": 714,
+      "p95_ms": 1860,
+      "by_accounting": {
+        "provider_receipt": 207
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    }
+  },
+  "additional_unique_questions_vs_frozen_core": 0
+}

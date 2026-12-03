@@ -1,0 +1,20 @@
+# Native action and prior-version transfer
+
+The compact reader raised exact actions from 63 to 65 out of 71 on the old panel and fell from 55 to 52 out of 60 on independently authored histories. The combined candidate reached 66 on the old panel and 52 on the fresh panel. Keep the incumbent reader. The historical lookup's only evidence change in these two panels was on the old Saturday shuttle request.
+
+| Panel | Exact outcomes | Incumbent | Prior lookup | Compact reader | Both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Old synthetic | Tool actions (71) | 63 | 63 | 65 | 66 |
+| Old synthetic | Ordinary answers (13) | 5 | 5 | 5 | 5 |
+| Fresh synthetic | Tool actions (60) | 55 | 55 | 52 | 52 |
+| Fresh synthetic | Ordinary answers (24) | 16 | 16 | 16 | 16 |
+
+The action-only paired comparison resampled the 12 histories on each panel. For both changes together, the 95% interval was −4.6 to +12.5 percentage points on the old panel and −10.0 to 0.0 on the fresh panel. The three fresh losses with compact instructions were a location returned with an extra preposition, a numeric amount returned without its currency format, and an `"unknown"` string where the caller required JSON null. The last loss counted as one unsupported fill. All 336 arm-question results per panel contained valid JSON objects with the exact key roster and any declared enum constraints. [Paired action analysis](audit.json) · [Old results](old/summary.json) · [Fresh results](fresh/summary.json)
+
+The opt-in lookup adds up to 2 KiB of verified historical passages for a recognized prior-state request with a caller-supplied subject. It uses the native evidence API's expiry and retraction checks in the supplied embedded client's default scope. Use a client bound to the intended scope. Active and historical evidence together stay within 4 KiB. On the old Saturday shuttle request the new packet added the expected older stop. The incumbent reader kept answering with the current stop. The compact reader succeeded with the new packet. The fresh panel's three historical asks already had their older passages with incumbent retrieval, and both retrieval arms produced identical fresh packets. Across the old and fresh panels, the audit checked 19 post-withdrawal ask/source pairs and found zero full withdrawn passages in either arm. [Frozen candidate](freeze.json) · [Evidence and withdrawal audit](audit.json)
+
+Each arm used the same local MiniLM encoder, source-first ingest and isolated synthetic histories. Tools and actions were simulated. Ordinary requests used the same reader in all arms. The incumbent uses the prior comparison's published instructions and packet representation. Nine old incumbent packets contained different runtime-generated correction IDs. All 84 packets matched the archive after normalizing those IDs. The label files stayed outside provider payloads. The grader checks decoded keys and values, with whitespace and case normalization for string values and exact strings for declared enums. [Archive audit](old/archive-comparison.json) · [Old request manifest](old/phase.json) · [Fresh request manifest](fresh/phase.json)
+
+The provider evaluated 301 distinct prompts, with duplicate prompts shared across ablation arms, for $0.016027 in settled charges. Every returned SKU matched DeepSeek V4.1 Flash. The original direct sandbox attempt failed resolving the provider hostname, leaving $0.629454 in reservations. The network-enabled recovery kept those reservations and used a separately bounded cap. Hosted requests used the no-collection policy. The frozen candidate was chosen before inspecting fresh outcomes and compared in a fixed two-by-two ablation. [Usage](usage.json) · [Recovery manifest](recovery.json)
+
+The separately authored temporal stress panel found zero correct historical actions across 16 alternate phrasings in either retrieval arm. Explicit native history recovered ten prior witnesses by subject and all 16 by record lineage, with zero withdrawn witnesses in either view. [Temporal stress results](stress/README.md)

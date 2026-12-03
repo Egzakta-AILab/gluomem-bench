@@ -1,0 +1,1278 @@
+{
+  "fixture": "sr_en_kvark_v1",
+  "fixture_sha256": "46898f31fcbb798478188ebb59f32397cb8f18d880fac86e7589b8c2a90cbbe4",
+  "offline_socket_connect_blocked": true,
+  "runs": {
+    "mock_fixture": {
+      "receipt_sha256": "c25b1199b533e8a78f9283940b1131d3ae1e01af6982ae246e20eef296a5dbb4",
+      "embedder": {
+        "implementation": "gluomem.mock",
+        "model": "sha256-pcg64",
+        "revision": null,
+        "dim": 384,
+        "preprocessing": "utf-8;normalize=False",
+        "index_schema": "sqlite-vec/float32/frame+chunk/v1"
+      },
+      "ks": [
+        1,
+        3,
+        5
+      ],
+      "denominators": {
+        "histories": 2,
+        "probes": 6,
+        "by_competency": {
+          "accurate_retrieval": 1,
+          "conflict_resolution": 2,
+          "cross_script_multilingual": 3
+        },
+        "abstained": 0,
+        "empty_retrieval": 0,
+        "not_applicable": {
+          "current_over_stale@1": 4,
+          "current_over_stale@3": 4,
+          "current_over_stale@5": 4
+        },
+        "quarantined_events": 0
+      },
+      "scores": {
+        "competency:accurate_retrieval/context_substring_match@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/context_substring_match@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@3": {
+          "value": 0.5,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@5": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@5": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@5": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@5": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:conflict_resolution/current_over_stale@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "overall/current_over_stale@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@3": {
+          "value": 0.0,
+          "n": 2
+        },
+        "overall/current_over_stale@3": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:accurate_retrieval/evidence_hit@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/evidence_hit@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@3": {
+          "value": 0.5,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@5": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@5": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@5": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@5": {
+          "value": 0.6666666666666666,
+          "n": 6
+        }
+      },
+      "probes": {
+        "bg:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e1",
+            "beograd_infrastruktura:d21",
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d16",
+            "beograd_infrastruktura:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d23",
+            "bg:e2",
+            "beograd_infrastruktura:d1",
+            "beograd_infrastruktura:d5",
+            "beograd_infrastruktura:d11"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p3": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d13",
+            "beograd_infrastruktura:d1",
+            "beograd_infrastruktura:d7",
+            "beograd_infrastruktura:d6",
+            "beograd_infrastruktura:d19"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 0.0
+          }
+        },
+        "bg:p4": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e2",
+            "beograd_infrastruktura:d17",
+            "bg:e4",
+            "beograd_infrastruktura:d7",
+            "beograd_infrastruktura:d2"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "current_over_stale@5": 0.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "ns:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d1",
+            "novi_sad_nabavka:d22",
+            "novi_sad_nabavka:d16",
+            "novi_sad_nabavka:d10",
+            "novi_sad_nabavka:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 0.0
+          }
+        },
+        "ns:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d18",
+            "novi_sad_nabavka:d24",
+            "novi_sad_nabavka:d5",
+            "ns:e3",
+            "novi_sad_nabavka:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "current_over_stale@5": 1.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 1.0
+          }
+        }
+      }
+    },
+    "mock_fixture_repeat": {
+      "receipt_sha256": "c25b1199b533e8a78f9283940b1131d3ae1e01af6982ae246e20eef296a5dbb4",
+      "embedder": {
+        "implementation": "gluomem.mock",
+        "model": "sha256-pcg64",
+        "revision": null,
+        "dim": 384,
+        "preprocessing": "utf-8;normalize=False",
+        "index_schema": "sqlite-vec/float32/frame+chunk/v1"
+      },
+      "ks": [
+        1,
+        3,
+        5
+      ],
+      "denominators": {
+        "histories": 2,
+        "probes": 6,
+        "by_competency": {
+          "accurate_retrieval": 1,
+          "conflict_resolution": 2,
+          "cross_script_multilingual": 3
+        },
+        "abstained": 0,
+        "empty_retrieval": 0,
+        "not_applicable": {
+          "current_over_stale@1": 4,
+          "current_over_stale@3": 4,
+          "current_over_stale@5": 4
+        },
+        "quarantined_events": 0
+      },
+      "scores": {
+        "competency:accurate_retrieval/context_substring_match@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/context_substring_match@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@3": {
+          "value": 0.5,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@5": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@5": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@5": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@5": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:conflict_resolution/current_over_stale@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "overall/current_over_stale@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@3": {
+          "value": 0.0,
+          "n": 2
+        },
+        "overall/current_over_stale@3": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:accurate_retrieval/evidence_hit@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@1": {
+          "value": 0.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/evidence_hit@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@3": {
+          "value": 0.5,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@5": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@5": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@5": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@5": {
+          "value": 0.6666666666666666,
+          "n": 6
+        }
+      },
+      "probes": {
+        "bg:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e1",
+            "beograd_infrastruktura:d21",
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d16",
+            "beograd_infrastruktura:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d23",
+            "bg:e2",
+            "beograd_infrastruktura:d1",
+            "beograd_infrastruktura:d5",
+            "beograd_infrastruktura:d11"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p3": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d13",
+            "beograd_infrastruktura:d1",
+            "beograd_infrastruktura:d7",
+            "beograd_infrastruktura:d6",
+            "beograd_infrastruktura:d19"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 0.0
+          }
+        },
+        "bg:p4": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e2",
+            "beograd_infrastruktura:d17",
+            "bg:e4",
+            "beograd_infrastruktura:d7",
+            "beograd_infrastruktura:d2"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "current_over_stale@5": 0.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "ns:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d1",
+            "novi_sad_nabavka:d22",
+            "novi_sad_nabavka:d16",
+            "novi_sad_nabavka:d10",
+            "novi_sad_nabavka:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 0.0
+          }
+        },
+        "ns:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d18",
+            "novi_sad_nabavka:d24",
+            "novi_sad_nabavka:d5",
+            "ns:e3",
+            "novi_sad_nabavka:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "current_over_stale@5": 1.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 1.0
+          }
+        }
+      }
+    },
+    "mock_margin_real": {
+      "receipt_sha256": "07bda1dff88de2533133ebee4bdad3185433ccfd5adfad29b05de51c96944be7",
+      "embedder": {
+        "implementation": "gluomem.mock",
+        "model": "sha256-pcg64",
+        "revision": null,
+        "dim": 384,
+        "preprocessing": "utf-8;normalize=False",
+        "index_schema": "sqlite-vec/float32/frame+chunk/v1"
+      },
+      "ks": [
+        1,
+        3
+      ],
+      "denominators": {
+        "histories": 2,
+        "probes": 6,
+        "by_competency": {
+          "accurate_retrieval": 1,
+          "conflict_resolution": 2,
+          "cross_script_multilingual": 3
+        },
+        "abstained": 0,
+        "empty_retrieval": 0,
+        "not_applicable": {
+          "current_over_stale@1": 4,
+          "current_over_stale@3": 4
+        },
+        "quarantined_events": 0
+      },
+      "scores": {
+        "competency:accurate_retrieval/context_substring_match@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/context_substring_match@1": {
+          "value": 0.3333333333333333,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@3": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@3": {
+          "value": 1.0,
+          "n": 3
+        },
+        "overall/context_substring_match@3": {
+          "value": 0.8333333333333334,
+          "n": 6
+        },
+        "competency:conflict_resolution/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:accurate_retrieval/evidence_hit@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@1": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/evidence_hit@1": {
+          "value": 0.3333333333333333,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@3": {
+          "value": 1.0,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@3": {
+          "value": 1.0,
+          "n": 3
+        },
+        "overall/evidence_hit@3": {
+          "value": 0.8333333333333334,
+          "n": 6
+        }
+      },
+      "probes": {
+        "bg:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e1",
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d4"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "bg:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d23",
+            "bg:e2",
+            "beograd_infrastruktura:d1"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "bg:p3": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d13",
+            "beograd_infrastruktura:d1",
+            "bg:e1"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0
+          }
+        },
+        "bg:p4": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e2",
+            "bg:e4",
+            "beograd_infrastruktura:d7"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "ns:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d14",
+            "ns:e1",
+            "novi_sad_nabavka:d1"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "ns:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "ns:e3",
+            "novi_sad_nabavka:d4",
+            "novi_sad_nabavka:d20"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": 1.0,
+            "current_over_stale@3": 1.0,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0
+          }
+        }
+      }
+    },
+    "mock_margin_gibberish": {
+      "receipt_sha256": "e1d3356340528e55e4b07d79cde2820c2d25918d500afee9a731fc659d0ebd03",
+      "embedder": {
+        "implementation": "gluomem.mock",
+        "model": "sha256-pcg64",
+        "revision": null,
+        "dim": 384,
+        "preprocessing": "utf-8;normalize=False",
+        "index_schema": "sqlite-vec/float32/frame+chunk/v1"
+      },
+      "ks": [
+        1,
+        3
+      ],
+      "denominators": {
+        "histories": 2,
+        "probes": 6,
+        "by_competency": {
+          "accurate_retrieval": 1,
+          "conflict_resolution": 2,
+          "cross_script_multilingual": 3
+        },
+        "abstained": 0,
+        "empty_retrieval": 0,
+        "not_applicable": {
+          "current_over_stale@1": 4,
+          "current_over_stale@3": 4
+        },
+        "quarantined_events": 0
+      },
+      "scores": {
+        "competency:accurate_retrieval/context_substring_match@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@1": {
+          "value": 0.0,
+          "n": 3
+        },
+        "overall/context_substring_match@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@3": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/context_substring_match@3": {
+          "value": 0.3333333333333333,
+          "n": 6
+        },
+        "competency:conflict_resolution/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:accurate_retrieval/evidence_hit@1": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@1": {
+          "value": 0.0,
+          "n": 3
+        },
+        "overall/evidence_hit@1": {
+          "value": 0.16666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@3": {
+          "value": 0.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@3": {
+          "value": 0.3333333333333333,
+          "n": 3
+        },
+        "overall/evidence_hit@3": {
+          "value": 0.3333333333333333,
+          "n": 6
+        }
+      },
+      "probes": {
+        "bg:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d19",
+            "bg:e2"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0
+          }
+        },
+        "bg:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d19",
+            "bg:e2"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "bg:p3": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d19",
+            "bg:e2"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0
+          }
+        },
+        "bg:p4": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e4",
+            "beograd_infrastruktura:d3",
+            "beograd_infrastruktura:d19"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "current_over_stale@1": 1.0,
+            "current_over_stale@3": 1.0,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0
+          }
+        },
+        "ns:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d8",
+            "novi_sad_nabavka:d10",
+            "novi_sad_nabavka:d11"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0
+          }
+        },
+        "ns:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d8",
+            "novi_sad_nabavka:d10",
+            "novi_sad_nabavka:d11"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0
+          }
+        }
+      }
+    },
+    "cached_minilm_fixture": {
+      "receipt_sha256": "2e077b6fba42be358df0226a3cb7906b8dd725e33d2f5ae7004b24ed862a6112",
+      "embedder": {
+        "implementation": "sentence-transformers",
+        "model": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "revision": null,
+        "dim": 384,
+        "preprocessing": "encode;normalize_embeddings=False",
+        "index_schema": "sqlite-vec/float32/frame+chunk/v1"
+      },
+      "ks": [
+        1,
+        3,
+        5
+      ],
+      "denominators": {
+        "histories": 2,
+        "probes": 6,
+        "by_competency": {
+          "accurate_retrieval": 1,
+          "conflict_resolution": 2,
+          "cross_script_multilingual": 3
+        },
+        "abstained": 0,
+        "empty_retrieval": 0,
+        "not_applicable": {
+          "current_over_stale@1": 4,
+          "current_over_stale@3": 4,
+          "current_over_stale@5": 4
+        },
+        "quarantined_events": 0
+      },
+      "scores": {
+        "competency:accurate_retrieval/context_substring_match@1": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@1": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@1": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@3": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/context_substring_match@3": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/context_substring_match@5": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/context_substring_match@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/context_substring_match@5": {
+          "value": 1.0,
+          "n": 3
+        },
+        "overall/context_substring_match@5": {
+          "value": 0.8333333333333334,
+          "n": 6
+        },
+        "competency:conflict_resolution/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:conflict_resolution/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "overall/current_over_stale@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:accurate_retrieval/evidence_hit@1": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@1": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@1": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@1": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@3": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@3": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@3": {
+          "value": 0.6666666666666666,
+          "n": 3
+        },
+        "overall/evidence_hit@3": {
+          "value": 0.6666666666666666,
+          "n": 6
+        },
+        "competency:accurate_retrieval/evidence_hit@5": {
+          "value": 1.0,
+          "n": 1
+        },
+        "competency:conflict_resolution/evidence_hit@5": {
+          "value": 0.5,
+          "n": 2
+        },
+        "competency:cross_script_multilingual/evidence_hit@5": {
+          "value": 1.0,
+          "n": 3
+        },
+        "overall/evidence_hit@5": {
+          "value": 0.8333333333333334,
+          "n": 6
+        }
+      },
+      "probes": {
+        "bg:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "beograd_infrastruktura:d16",
+            "beograd_infrastruktura:d4",
+            "beograd_infrastruktura:d10",
+            "bg:e1",
+            "beograd_infrastruktura:d22"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e2",
+            "beograd_infrastruktura:d5",
+            "beograd_infrastruktura:d11",
+            "beograd_infrastruktura:d17",
+            "beograd_infrastruktura:d23"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p3": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e3",
+            "beograd_infrastruktura:d1",
+            "beograd_infrastruktura:d2",
+            "beograd_infrastruktura:d7",
+            "beograd_infrastruktura:d8"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "bg:p4": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "bg:e4",
+            "bg:e2",
+            "beograd_infrastruktura:d5",
+            "beograd_infrastruktura:d11",
+            "beograd_infrastruktura:d23"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": 1.0,
+            "current_over_stale@3": 1.0,
+            "current_over_stale@5": 1.0,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "ns:p1": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "ns:e1",
+            "novi_sad_nabavka:d1",
+            "novi_sad_nabavka:d19",
+            "novi_sad_nabavka:d13",
+            "novi_sad_nabavka:d7"
+          ],
+          "scores": {
+            "context_substring_match@1": 1.0,
+            "context_substring_match@3": 1.0,
+            "context_substring_match@5": 1.0,
+            "current_over_stale@1": null,
+            "current_over_stale@3": null,
+            "current_over_stale@5": null,
+            "evidence_hit@1": 1.0,
+            "evidence_hit@3": 1.0,
+            "evidence_hit@5": 1.0
+          }
+        },
+        "ns:p2": {
+          "abstained": false,
+          "retrieved_event_ids": [
+            "novi_sad_nabavka:d6",
+            "novi_sad_nabavka:d12",
+            "novi_sad_nabavka:d17",
+            "novi_sad_nabavka:d5",
+            "novi_sad_nabavka:d23"
+          ],
+          "scores": {
+            "context_substring_match@1": 0.0,
+            "context_substring_match@3": 0.0,
+            "context_substring_match@5": 0.0,
+            "current_over_stale@1": 0.0,
+            "current_over_stale@3": 0.0,
+            "current_over_stale@5": 0.0,
+            "evidence_hit@1": 0.0,
+            "evidence_hit@3": 0.0,
+            "evidence_hit@5": 0.0
+          }
+        }
+      }
+    }
+  }
+}

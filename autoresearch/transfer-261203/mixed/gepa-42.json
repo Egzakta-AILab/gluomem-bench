@@ -1,0 +1,2211 @@
+{
+  "method": "gepa",
+  "gepa_version": "0.1.4",
+  "seed": 42,
+  "winner": {
+    "bytes": 4096,
+    "reader": "scope",
+    "window": "anchor"
+  },
+  "winner_fitness": 0.5026973987649052,
+  "distinct_evaluations": 5,
+  "metric_calls": 455,
+  "train_strata_frontier": [
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "cold_start",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "combine",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "correction",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "current",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "explicit_override",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "historical",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "irrelevant_only",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "surviving_source",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "everyday",
+      "task": "withdrawal",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_clinic150_7050shot_balance",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_trec_coarse_6600shot_balance",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_trec_fine_6400shot_balance",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "recsys_redial_full",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa1_197K",
+      "candidates": [
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "scope",
+          "window": "neighbor"
+        },
+        {
+          "bytes": 2048,
+          "reader": "scope",
+          "window": "anchor"
+        },
+        {
+          "bytes": 4096,
+          "reader": "short",
+          "window": "neighbor"
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "parent": {
+        "bytes": 4096,
+        "reader": "short",
+        "window": "anchor"
+      },
+      "local_proposal": {
+        "window": "anchor",
+        "bytes": 4096,
+        "reader": "scope"
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "window": "anchor",
+        "bytes": 4096,
+        "reader": "scope"
+      },
+      "fitness": 0.5026973987649052,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "bytes": 4096,
+        "reader": "scope",
+        "window": "anchor"
+      },
+      "local_proposal": {
+        "window": "neighbor",
+        "bytes": 4096,
+        "reader": "scope"
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "window": "neighbor",
+        "bytes": 4096,
+        "reader": "scope"
+      },
+      "fitness": 0.48869739876490514,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "bytes": 4096,
+        "reader": "scope",
+        "window": "anchor"
+      },
+      "local_proposal": {
+        "window": "anchor",
+        "bytes": 2048,
+        "reader": "scope"
+      },
+      "source": "local",
+      "preferred_axes": [
+        "reader",
+        "window",
+        "bytes"
+      ],
+      "explores_underused_choices": true,
+      "candidate": {
+        "window": "anchor",
+        "bytes": 2048,
+        "reader": "scope"
+      },
+      "fitness": 0.47170370370370374,
+      "admitted": true
+    },
+    {
+      "parent": {
+        "bytes": 4096,
+        "reader": "scope",
+        "window": "anchor"
+      },
+      "local_proposal": {
+        "window": "neighbor",
+        "bytes": 4096,
+        "reader": "short"
+      },
+      "source": "local",
+      "preferred_axes": [],
+      "explores_underused_choices": false,
+      "candidate": {
+        "window": "neighbor",
+        "bytes": 4096,
+        "reader": "short"
+      },
+      "fitness": 0.49200846560846556,
+      "admitted": true
+    }
+  ],
+  "training_candidates": [
+    {
+      "candidate": {
+        "bytes": 4096,
+        "reader": "short",
+        "window": "anchor"
+      },
+      "fitness": 0.4944846560846561,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.75,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.23333333333333334,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "everyday",
+          "task": "cold_start",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "combine",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "correction",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "current",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "explicit_override",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "historical",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "irrelevant_only",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "surviving_source",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "withdrawal",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_clinic150_7050shot_balance",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_coarse_6600shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_fine_6400shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa1_197K",
+          "fitness": 1.0,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "bytes": 4096,
+        "reader": "scope",
+        "window": "anchor"
+      },
+      "fitness": 0.5026973987649052,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.75,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.15139165561080187,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "everyday",
+          "task": "cold_start",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "combine",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "correction",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "current",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "explicit_override",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "historical",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "irrelevant_only",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "surviving_source",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "withdrawal",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_clinic150_7050shot_balance",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_coarse_6600shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_fine_6400shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa1_197K",
+          "fitness": 1.0,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "bytes": 4096,
+        "reader": "scope",
+        "window": "neighbor"
+      },
+      "fitness": 0.48869739876490514,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.375,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.15139165561080187,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "everyday",
+          "task": "cold_start",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "combine",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "correction",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "current",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "explicit_override",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "historical",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "irrelevant_only",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "surviving_source",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "withdrawal",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_clinic150_7050shot_balance",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_coarse_6600shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_fine_6400shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa1_197K",
+          "fitness": 1.0,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "bytes": 2048,
+        "reader": "scope",
+        "window": "anchor"
+      },
+      "fitness": 0.47170370370370374,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.14285714285714285,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.25,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "everyday",
+          "task": "cold_start",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "combine",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "correction",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "current",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "explicit_override",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "historical",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "irrelevant_only",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "surviving_source",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "withdrawal",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_clinic150_7050shot_balance",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_coarse_6600shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_fine_6400shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa1_197K",
+          "fitness": 1.0,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "bytes": 4096,
+        "reader": "short",
+        "window": "neighbor"
+      },
+      "fitness": 0.49200846560846556,
+      "strata": [
+        {
+          "dataset": "beam_128k",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "contradiction_resolution",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "event_ordering",
+          "fitness": 0.23333333333333334,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "information_extraction",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "instruction_following",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "knowledge_update",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "multi_session_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "preference_following",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "summarization",
+          "fitness": 0.0,
+          "count": 1
+        },
+        {
+          "dataset": "beam_128k",
+          "task": "temporal_reasoning",
+          "fitness": 0.5,
+          "count": 1
+        },
+        {
+          "dataset": "everyday",
+          "task": "cold_start",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "combine",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "correction",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "current",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "explicit_override",
+          "fitness": 1.0,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "historical",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "irrelevant_only",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "everyday",
+          "task": "surviving_source",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "everyday",
+          "task": "withdrawal",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "locomo",
+          "task": "multi-hop",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "open-ended",
+          "fitness": 0.5,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "single-hop",
+          "fitness": 0.6666666666666666,
+          "count": 3
+        },
+        {
+          "dataset": "locomo",
+          "task": "temporal",
+          "fitness": 0.3333333333333333,
+          "count": 3
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "abstention",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "knowledge-update",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "multi-session",
+          "fitness": 0.5,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-assistant",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-preference",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "single-session-user",
+          "fitness": 1.0,
+          "count": 1
+        },
+        {
+          "dataset": "longmemeval_s_disjoint",
+          "task": "temporal-reasoning",
+          "fitness": 1.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_clinic150_7050shot_balance",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_coarse_6600shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "icl_trec_fine_6400shot_balance",
+          "fitness": 0.0,
+          "count": 2
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "recsys_redial_full",
+          "fitness": 0.0,
+          "count": 3
+        },
+        {
+          "dataset": "memoryagentbench",
+          "task": "ruler_qa1_197K",
+          "fitness": 1.0,
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

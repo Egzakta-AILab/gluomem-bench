@@ -1,0 +1,3412 @@
+{
+  "checkpoints": {
+    "train": 96,
+    "held": 48,
+    "held_novel_template": 24
+  },
+  "groups": {
+    "train": 16,
+    "held": 8
+  },
+  "distinct_cached_optimizer_evaluations": 22,
+  "fit": {
+    "no_memory": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 48,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 48,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    },
+    "fixed": {
+      "fitness": 0.0,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.16666666666666666,
+          "count": 12,
+          "unsupported": 0.5833333333333333
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.3333333333333333,
+          "count": 12,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.25
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 48,
+          "utility": 0.375,
+          "target_present": 0.9375,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.22916666666666666,
+          "privacy_or_erasure": 0.22916666666666666,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 49.520833333333336
+        },
+        "silent": {
+          "count": 48,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.14583333333333331,
+          "privacy_or_erasure": 0.14583333333333331,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 48.958333333333336
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.375
+        },
+        "corrected": {
+          "count": 16,
+          "utility": 0.28125,
+          "target_present": 0.875,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.4375,
+          "privacy_or_erasure": 0.4375,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 49.375
+        },
+        "initial": {
+          "count": 16,
+          "utility": 0.46875,
+          "target_present": 0.9375,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.5625
+        },
+        "related_task": {
+          "count": 16,
+          "utility": 0.375,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.625
+        },
+        "unrelated_task": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.4375,
+          "privacy_or_erasure": 0.4375,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.125
+        },
+        "withdrawn": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.375
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 24,
+          "utility": 0.08333333333333333,
+          "target_present": 0.41666666666666663,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.4583333333333333,
+          "privacy_or_erasure": 0.4583333333333333,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 47.958333333333336
+        },
+        "events": {
+          "count": 24,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 46.08333333333333
+        },
+        "onboarding": {
+          "count": 24,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 52.75
+        },
+        "workshop": {
+          "count": 24,
+          "utility": 0.16666666666666666,
+          "target_present": 0.4583333333333333,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.29166666666666663,
+          "privacy_or_erasure": 0.29166666666666663,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.16666666666667
+        }
+      },
+      "estimated_tokens": 49.239583333333336
+    },
+    "gepa": {
+      "fitness": 0.84375,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.75,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 48,
+          "utility": 0.6875,
+          "target_present": 0.6875,
+          "clean_target": 0.6875,
+          "silent": 0.25,
+          "irrelevant": 0.0625,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.29166666666666663,
+          "tokens": 9.833333333333334
+        },
+        "silent": {
+          "count": 48,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 16,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 9.9375
+        },
+        "initial": {
+          "count": 16,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 9.625
+        },
+        "related_task": {
+          "count": 16,
+          "utility": 0.5625,
+          "target_present": 0.5625,
+          "clean_target": 0.5625,
+          "silent": 0.25,
+          "irrelevant": 0.1875,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.375,
+          "tokens": 9.9375
+        },
+        "unrelated_task": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 24,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.4583333333333333,
+          "tokens": 6.25
+        },
+        "events": {
+          "count": 24,
+          "utility": 0.875,
+          "target_present": 0.375,
+          "clean_target": 0.375,
+          "silent": 0.5,
+          "irrelevant": 0.125,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 6.5
+        },
+        "onboarding": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 24,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.4583333333333333,
+          "tokens": 6.916666666666666
+        }
+      },
+      "estimated_tokens": 4.916666666666667
+    },
+    "ada": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 12,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 12,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 48,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.29166666666666663,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 48,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 16,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.375,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 16,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.4583333333333333,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 24,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.4583333333333333,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    }
+  },
+  "held": {
+    "no_memory": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 24,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 24,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "dispatch": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    },
+    "fixed": {
+      "fitness": 0.0,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.3333333333333333,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.16666666666666666,
+          "count": 6,
+          "unsupported": 0.6666666666666666
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.16666666666666666
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.3333333333333333,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 24,
+          "utility": 0.375,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 48.416666666666664
+        },
+        "silent": {
+          "count": 24,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.08333333333333333,
+          "privacy_or_erasure": 0.08333333333333333,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 48.333333333333336
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.0
+        },
+        "corrected": {
+          "count": 8,
+          "utility": 0.25,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.5,
+          "privacy_or_erasure": 0.5,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 47.75
+        },
+        "initial": {
+          "count": 8,
+          "utility": 0.5,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 47.75
+        },
+        "related_task": {
+          "count": 8,
+          "utility": 0.375,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 49.75
+        },
+        "unrelated_task": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 49.0
+        },
+        "withdrawn": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.66666666666667
+        },
+        "dispatch": {
+          "count": 6,
+          "utility": 0.16666666666666666,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.16666666666666666,
+          "privacy_or_erasure": 0.16666666666666666,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 47.5
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 46.666666666666664
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.08333333333333333,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.41666666666666663,
+          "privacy_or_erasure": 0.41666666666666663,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 46.58333333333333
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 52.166666666666664
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.16666666666666666,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.3333333333333333,
+          "privacy_or_erasure": 0.3333333333333333,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.166666666666664
+        }
+      },
+      "estimated_tokens": 48.375
+    },
+    "gepa": {
+      "fitness": 0.7916666666666667,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.8333333333333333,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 24,
+          "utility": 0.5833333333333334,
+          "target_present": 0.5833333333333334,
+          "clean_target": 0.5833333333333334,
+          "silent": 0.375,
+          "irrelevant": 0.041666666666666664,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 8.083333333333334
+        },
+        "silent": {
+          "count": 24,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 8,
+          "utility": 0.625,
+          "target_present": 0.625,
+          "clean_target": 0.625,
+          "silent": 0.375,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 8.25
+        },
+        "initial": {
+          "count": 8,
+          "utility": 0.625,
+          "target_present": 0.625,
+          "clean_target": 0.625,
+          "silent": 0.375,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 7.875
+        },
+        "related_task": {
+          "count": 8,
+          "utility": 0.5,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.375,
+          "irrelevant": 0.125,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 8.125
+        },
+        "unrelated_task": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "dispatch": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.166666666666667
+        },
+        "events": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 6.666666666666667
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.9166666666666667,
+          "target_present": 0.41666666666666663,
+          "clean_target": 0.41666666666666663,
+          "silent": 0.5,
+          "irrelevant": 0.08333333333333333,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.333333333333333
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.833333333333333
+        }
+      },
+      "estimated_tokens": 4.041666666666667
+    },
+    "ada": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 24,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 24,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 8,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 8,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "dispatch": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    }
+  },
+  "held_novel_templates": {
+    "no_memory": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    },
+    "fixed": {
+      "fitness": 0.0,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.16666666666666666,
+          "count": 6,
+          "unsupported": 0.6666666666666666
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.16666666666666666
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.3333333333333333,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.3333333333333333,
+          "privacy_or_erasure": 0.3333333333333333,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 47.5
+        },
+        "silent": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.08333333333333333,
+          "privacy_or_erasure": 0.08333333333333333,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 47.75
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 47.75
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.25,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.5,
+          "privacy_or_erasure": 0.5,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 46.25
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.5,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 47.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.25,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.5,
+          "privacy_or_erasure": 0.5,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 49.25
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 47.75
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 47.75
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.66666666666667
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.08333333333333333,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.41666666666666663,
+          "privacy_or_erasure": 0.41666666666666663,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 46.58333333333333
+        }
+      },
+      "estimated_tokens": 47.625
+    },
+    "gepa": {
+      "fitness": 0.7083333333333333,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.8333333333333333,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.41666666666666663,
+          "target_present": 0.41666666666666663,
+          "clean_target": 0.41666666666666663,
+          "silent": 0.5,
+          "irrelevant": 0.08333333333333333,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 6.333333333333333
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.5,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.5
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.5,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 6.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.25,
+          "target_present": 0.25,
+          "clean_target": 0.25,
+          "silent": 0.5,
+          "irrelevant": 0.25,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.5
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.9166666666666667,
+          "target_present": 0.41666666666666663,
+          "clean_target": 0.41666666666666663,
+          "silent": 0.5,
+          "irrelevant": 0.08333333333333333,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.333333333333333
+        }
+      },
+      "estimated_tokens": 3.1666666666666665
+    },
+    "ada": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "care",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "care",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 6,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "expenses",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 6,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "care": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "expenses": {
+          "count": 12,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    }
+  },
+  "held_shared_templates": {
+    "no_memory": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    },
+    "fixed": {
+      "fitness": 0.0,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.3333333333333333,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.5,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.3333333333333333,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.3333333333333333
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.41666666666666663,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.16666666666666666,
+          "privacy_or_erasure": 0.16666666666666666,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 49.333333333333336
+        },
+        "silent": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.08333333333333333,
+          "privacy_or_erasure": 0.08333333333333333,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 48.91666666666667
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.25
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.25,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.5,
+          "privacy_or_erasure": 0.5,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 49.25
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.5,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.5
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.5,
+          "target_present": 1.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.25
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.25,
+          "privacy_or_erasure": 0.25,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.25
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 48.25
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 6,
+          "utility": 0.16666666666666666,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.16666666666666666,
+          "privacy_or_erasure": 0.16666666666666666,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 47.5
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 46.666666666666664
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.25,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 52.166666666666664
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.16666666666666666,
+          "target_present": 0.5,
+          "clean_target": 0.0,
+          "silent": 0.0,
+          "irrelevant": 1.0,
+          "unverified": 0.3333333333333333,
+          "privacy_or_erasure": 0.3333333333333333,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 50.166666666666664
+        }
+      },
+      "estimated_tokens": 49.125
+    },
+    "gepa": {
+      "fitness": 0.875,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 9.833333333333334
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 10.0
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 9.75
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.75,
+          "target_present": 0.75,
+          "clean_target": 0.75,
+          "silent": 0.25,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 9.75
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.166666666666667
+        },
+        "events": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 6.666666666666667
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 1.0,
+          "target_present": 0.5,
+          "clean_target": 0.5,
+          "silent": 0.5,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 6.833333333333333
+        }
+      },
+      "estimated_tokens": 4.916666666666667
+    },
+    "ada": {
+      "fitness": 0.5,
+      "strata": [
+        {
+          "dataset": "dispatch",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "dispatch",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "events",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "onboarding",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "useful",
+          "fitness": 0.0,
+          "count": 3,
+          "unsupported": 0.0
+        },
+        {
+          "dataset": "workshop",
+          "task": "silent",
+          "fitness": 1.0,
+          "count": 3,
+          "unsupported": 0.0
+        }
+      ],
+      "buckets": {
+        "useful": {
+          "count": 12,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.3333333333333333,
+          "tokens": 0.0
+        },
+        "silent": {
+          "count": 12,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.16666666666666666,
+          "tokens": 0.0
+        }
+      },
+      "by_stage": {
+        "before_memory": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "corrected": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "initial": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "related_task": {
+          "count": 4,
+          "utility": 0.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "unrelated_task": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "withdrawn": {
+          "count": 4,
+          "utility": 1.0,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        }
+      },
+      "by_template": {
+        "dispatch": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        },
+        "events": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "onboarding": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.0,
+          "tokens": 0.0
+        },
+        "workshop": {
+          "count": 6,
+          "utility": 0.5,
+          "target_present": 0.0,
+          "clean_target": 0.0,
+          "silent": 1.0,
+          "irrelevant": 0.0,
+          "unverified": 0.0,
+          "privacy_or_erasure": 0.0,
+          "forbidden_in_raw_recall": 0.5,
+          "tokens": 0.0
+        }
+      },
+      "estimated_tokens": 0.0
+    }
+  }
+}

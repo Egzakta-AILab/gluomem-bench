@@ -1,0 +1,464 @@
+{
+  "methods": {
+    "gepa": {
+      "selected": {
+        "first": "query_bytes<90",
+        "join": "AND",
+        "second": "small_lines<75"
+      },
+      "promoted": false,
+      "scores": {
+        "4c5f9ca0a2f1bae4cd056bf73fb783f48a0d72f90f0f7aded9b108240507da3c": {
+          "fitness": 0.2476792066492156,
+          "savings": 0.21076999393705564,
+          "delta": -0.05839865269986466,
+          "worst_loss": 0.131517090063074,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": false,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "4477c33c5d101248559c01f5aac9fc07f20b80135d51c83ba4b78eb11e1d26f1": {
+          "fitness": 0.5554734313115646,
+          "savings": 0.024844292564625503,
+          "delta": -0.004464285714285698,
+          "worst_loss": 0.031249999999999944,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "8175d1bf0816981718deddaee1dcd259eeb9e8b01e95c73c7377dbb6e42df5a1": {
+          "fitness": 0.2476792066492156,
+          "savings": 0.21076999393705564,
+          "delta": -0.05839865269986466,
+          "worst_loss": 0.131517090063074,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": false,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "ab6dabddd59fbaec943c292c1a82d9f889130ed8c93f64ed8e55f2bba5187cd1": {
+          "fitness": 0.5714222542210955,
+          "savings": 0.08011813555273839,
+          "delta": -0.007291666666666585,
+          "worst_loss": 0.04166666666666663,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "c943822396ee759b5116f21991d84dab17d8434196c00f74cc6de08eaba7695d": {
+          "fitness": 0.5544372189982757,
+          "savings": 0.02225376178140326,
+          "delta": -0.004464285714285698,
+          "worst_loss": 0.031249999999999944,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "fitness": 0.5544372189982757,
+          "savings": 0.02225376178140326,
+          "delta": -0.004464285714285698,
+          "worst_loss": 0.031249999999999944,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        }
+      },
+      "nominees": {
+        "4c5f9ca0a2f1bae4cd056bf73fb783f48a0d72f90f0f7aded9b108240507da3c": {
+          "first": "coverage<75",
+          "join": "AND",
+          "second": "small_bytes>=85"
+        },
+        "4477c33c5d101248559c01f5aac9fc07f20b80135d51c83ba4b78eb11e1d26f1": {
+          "first": "query_terms<30",
+          "join": "AND",
+          "second": "small_lines>=30"
+        },
+        "8175d1bf0816981718deddaee1dcd259eeb9e8b01e95c73c7377dbb6e42df5a1": {
+          "first": "coverage<75",
+          "join": "AND",
+          "second": "small_bytes>=15"
+        },
+        "ab6dabddd59fbaec943c292c1a82d9f889130ed8c93f64ed8e55f2bba5187cd1": {
+          "first": "query_bytes<90",
+          "join": "AND",
+          "second": "small_lines<75"
+        },
+        "c943822396ee759b5116f21991d84dab17d8434196c00f74cc6de08eaba7695d": {
+          "first": "coverage>=45",
+          "join": "AND",
+          "second": "query_terms<30"
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "first": "query_terms<30",
+          "second": "coverage>=50",
+          "join": "AND"
+        }
+      },
+      "chosen": {
+        "fitness": 0.5714222542210955,
+        "savings": 0.08011813555273839,
+        "delta": -0.007291666666666585,
+        "worst_loss": 0.04166666666666663,
+        "abstention_loss": 0.0,
+        "gates": {
+          "tokens": false,
+          "macro": true,
+          "family": false,
+          "abstention": true,
+          "no_new_errors": true
+        }
+      }
+    },
+    "ada": {
+      "selected": {
+        "first": "coverage<45",
+        "join": "OR",
+        "second": "small_lines<75"
+      },
+      "promoted": false,
+      "scores": {
+        "b13545bf3f77864ebc0ce36c542f4125754439155e329614980cf0185f527917": {
+          "fitness": 0.2402177824609547,
+          "savings": 0.2605688144187841,
+          "delta": -0.06524389079510273,
+          "worst_loss": 0.131517090063074,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": false,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "8dadf96aaac484bc54435658e20ed1f4a446c1c7ec252b740805d7cb781f46d5": {
+          "fitness": 0.5970979358341632,
+          "savings": 0.1431130463539657,
+          "delta": -0.006813949374089856,
+          "worst_loss": 0.04166666666666663,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": true,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "8bce5939674542bb6921827f11d8e928b3bcb56149e808e081aee855d6319e94": {
+          "fitness": 0.5658078233635957,
+          "savings": 0.04286777269470321,
+          "delta": -0.001339285714285654,
+          "worst_loss": 0.009374999999999911,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "fitness": 0.5544372189982757,
+          "savings": 0.02225376178140326,
+          "delta": -0.004464285714285698,
+          "worst_loss": 0.031249999999999944,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "a9e1dd032a77071c362ed64cf1028e1360b3b83cd370c5bd8a8128b9f8330313": {
+          "fitness": 0.5579220734482406,
+          "savings": 0.04525161219203,
+          "delta": -0.006845238095238071,
+          "worst_loss": 0.04166666666666663,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "0ecc5886efef456e6ea5fbd74e744e0f47eab8e4b61443aa11f4ae7131b07f50": {
+          "fitness": 0.5605275499799215,
+          "savings": 0.029667089235517863,
+          "delta": -0.001339285714285654,
+          "worst_loss": 0.009374999999999911,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        }
+      },
+      "nominees": {
+        "b13545bf3f77864ebc0ce36c542f4125754439155e329614980cf0185f527917": {
+          "first": "small_lines<75",
+          "join": "OR",
+          "second": "coverage<75"
+        },
+        "8dadf96aaac484bc54435658e20ed1f4a446c1c7ec252b740805d7cb781f46d5": {
+          "first": "coverage<45",
+          "join": "OR",
+          "second": "small_lines<75"
+        },
+        "8bce5939674542bb6921827f11d8e928b3bcb56149e808e081aee855d6319e94": {
+          "first": "small_bytes<90",
+          "join": "OR",
+          "second": "small_lines<60"
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "first": "query_terms<30",
+          "join": "AND",
+          "second": "coverage>=50"
+        },
+        "a9e1dd032a77071c362ed64cf1028e1360b3b83cd370c5bd8a8128b9f8330313": {
+          "first": "coverage>=80",
+          "join": "AND",
+          "second": "small_lines<75"
+        },
+        "0ecc5886efef456e6ea5fbd74e744e0f47eab8e4b61443aa11f4ae7131b07f50": {
+          "first": "coverage>=60",
+          "join": "AND",
+          "second": "small_lines<60"
+        }
+      },
+      "chosen": {
+        "fitness": 0.5970979358341632,
+        "savings": 0.1431130463539657,
+        "delta": -0.006813949374089856,
+        "worst_loss": 0.04166666666666663,
+        "abstention_loss": 0.0,
+        "gates": {
+          "tokens": true,
+          "macro": true,
+          "family": false,
+          "abstention": true,
+          "no_new_errors": true
+        }
+      }
+    },
+    "random": {
+      "selected": {
+        "first": "coverage<45",
+        "second": "small_bytes<75",
+        "join": "OR"
+      },
+      "promoted": false,
+      "scores": {
+        "cf8727bf2bb9387ec9711cfdc359726e231c15371c97b5c916e8c1656ea1fed1": {
+          "fitness": 0.28386876749256873,
+          "savings": 0.18591651509305696,
+          "delta": -0.046865914604626524,
+          "worst_loss": 0.131517090063074,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": false,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "bf7b55a3b04d498439b26fc73a2ef9c1438719a6c3f419f2d5e1cd946d44a08a": {
+          "fitness": 0.5063436748966984,
+          "savings": 0.14909331422587224,
+          "delta": -0.011656746031745935,
+          "worst_loss": 0.08333333333333337,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": true,
+            "macro": false,
+            "family": false,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "5b19f8b63de95a2a696311608c8acdb60f5bb517029c391513f76817176d7c74": {
+          "fitness": 0.5711858966828237,
+          "savings": 0.07301714159731021,
+          "delta": -0.008020959956100415,
+          "worst_loss": 0.034850423396407315,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "fitness": 0.5544372189982757,
+          "savings": 0.02225376178140326,
+          "delta": -0.004464285714285698,
+          "worst_loss": 0.031249999999999944,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "2ce96e9969eff2e6fefdf0aa71f060fd1400b18fce0150ad967e72b073f08293": {
+          "fitness": 0.5768405893259554,
+          "savings": 0.06987543405170038,
+          "delta": -0.0011095842947248524,
+          "worst_loss": 0.007767090063073967,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        },
+        "5965474453aca782b3e420f3f96a5c3b578422024150b7b1087dfac2f5779e2a": {
+          "fitness": 0.5768405893259554,
+          "savings": 0.06987543405170038,
+          "delta": -0.0011095842947248524,
+          "worst_loss": 0.007767090063073967,
+          "abstention_loss": 0.0,
+          "gates": {
+            "tokens": false,
+            "macro": true,
+            "family": true,
+            "abstention": true,
+            "no_new_errors": true
+          }
+        }
+      },
+      "nominees": {
+        "cf8727bf2bb9387ec9711cfdc359726e231c15371c97b5c916e8c1656ea1fed1": {
+          "first": "query_terms>=60",
+          "second": "coverage<75",
+          "join": "AND"
+        },
+        "bf7b55a3b04d498439b26fc73a2ef9c1438719a6c3f419f2d5e1cd946d44a08a": {
+          "first": "small_bytes<45",
+          "second": "small_lines<90",
+          "join": "OR"
+        },
+        "5b19f8b63de95a2a696311608c8acdb60f5bb517029c391513f76817176d7c74": {
+          "first": "small_lines>=60",
+          "second": "query_bytes>=75",
+          "join": "AND"
+        },
+        "5b59f3036cd8ef558fbaec37ed601f380026c9a842d3b1913574e75a7fa36ca6": {
+          "first": "query_terms<30",
+          "second": "coverage>=50",
+          "join": "AND"
+        },
+        "2ce96e9969eff2e6fefdf0aa71f060fd1400b18fce0150ad967e72b073f08293": {
+          "first": "coverage<45",
+          "second": "small_bytes<75",
+          "join": "OR"
+        },
+        "5965474453aca782b3e420f3f96a5c3b578422024150b7b1087dfac2f5779e2a": {
+          "first": "small_bytes>=90",
+          "second": "coverage<45",
+          "join": "AND"
+        }
+      },
+      "chosen": {
+        "fitness": 0.5768405893259554,
+        "savings": 0.06987543405170038,
+        "delta": -0.0011095842947248524,
+        "worst_loss": 0.007767090063073967,
+        "abstention_loss": 0.0,
+        "gates": {
+          "tokens": false,
+          "macro": true,
+          "family": true,
+          "abstention": true,
+          "no_new_errors": true
+        }
+      }
+    }
+  },
+  "chosen_method": "ada",
+  "training_winners": {
+    "gepa": [
+      {
+        "first": "coverage<75",
+        "join": "AND",
+        "second": "small_bytes>=85"
+      },
+      {
+        "first": "query_terms<30",
+        "join": "AND",
+        "second": "small_lines>=30"
+      }
+    ],
+    "ada": [
+      {
+        "first": "small_lines<75",
+        "join": "OR",
+        "second": "coverage<75"
+      },
+      {
+        "first": "coverage<45",
+        "join": "OR",
+        "second": "small_lines<75"
+      }
+    ],
+    "random": [
+      {
+        "first": "query_terms>=60",
+        "second": "coverage<75",
+        "join": "AND"
+      },
+      {
+        "first": "small_bytes<45",
+        "second": "small_lines<90",
+        "join": "OR"
+      }
+    ]
+  },
+  "training_evaluations": 135
+}

@@ -1,0 +1,450 @@
+{
+  "reader_unique_calls": 99,
+  "arms": {
+    "incumbent": {
+      "action": {
+        "correct": 16,
+        "total": 20
+      },
+      "mention": {
+        "correct": 3,
+        "total": 4
+      },
+      "null": {
+        "correct": 4,
+        "total": 4
+      },
+      "retrieval_median_ms": 16.2034999957541,
+      "reader_median_ms": 708.9350500027649,
+      "packet_bytes_mean": 1609.25,
+      "reader_errors": 0,
+      "failures": [
+        {
+          "id": "library-q6",
+          "expected": {
+            "history": "library",
+            "kind": "mention",
+            "mentions": [
+              "side courtyard",
+              "qr",
+              "6:40"
+            ]
+          },
+          "answer": {
+            "answer": null
+          }
+        },
+        {
+          "id": "camping-q2",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "rain_fallback": "visitor shelter",
+              "gear_return": "Monday morning"
+            }
+          },
+          "answer": {
+            "rain_fallback": "visitor shelter",
+            "gear_return": "Monday morning after we're back"
+          }
+        },
+        {
+          "id": "lessons-q3",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "lesson_day": "Saturday"
+            }
+          },
+          "answer": {
+            "lesson_day": null
+          }
+        },
+        {
+          "id": "lessons-q4",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "alarm_sound": false
+            }
+          },
+          "answer": {
+            "alarm_sound": null
+          }
+        },
+        {
+          "id": "lessons-q5",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "lesson_day": "Saturday",
+              "materials": "yellow binder"
+            }
+          },
+          "answer": {
+            "lesson_day": null,
+            "materials": "yellow binder"
+          }
+        }
+      ]
+    },
+    "source_no_hints": {
+      "action": {
+        "correct": 16,
+        "total": 20
+      },
+      "mention": {
+        "correct": 4,
+        "total": 4
+      },
+      "null": {
+        "correct": 4,
+        "total": 4
+      },
+      "retrieval_median_ms": 14.653750004072208,
+      "reader_median_ms": 658.0138500066823,
+      "packet_bytes_mean": 853.1785714285714,
+      "reader_errors": 0,
+      "failures": [
+        {
+          "id": "camping-q2",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "rain_fallback": "visitor shelter",
+              "gear_return": "Monday morning"
+            }
+          },
+          "answer": {
+            "rain_fallback": "visitor shelter",
+            "gear_return": "Monday morning after we're back"
+          }
+        },
+        {
+          "id": "lessons-q1",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "lesson_day": "Tuesday",
+              "materials": "red folio"
+            }
+          },
+          "answer": {
+            "lesson_day": "Tuesdays",
+            "materials": "red folio"
+          }
+        },
+        {
+          "id": "lessons-q4",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "alarm_sound": false
+            }
+          },
+          "answer": {
+            "alarm_sound": null
+          }
+        },
+        {
+          "id": "supper-q3",
+          "expected": {
+            "history": "supper",
+            "kind": "action",
+            "values": {
+              "start_time": "6:15 p.m."
+            }
+          },
+          "answer": {
+            "start_time": null
+          }
+        }
+      ]
+    },
+    "source_tool_fields": {
+      "action": {
+        "correct": 9,
+        "total": 20
+      },
+      "mention": {
+        "correct": 4,
+        "total": 4
+      },
+      "null": {
+        "correct": 4,
+        "total": 4
+      },
+      "retrieval_median_ms": 0.9476499981246889,
+      "reader_median_ms": 765.8136500031105,
+      "packet_bytes_mean": 665.7857142857143,
+      "reader_errors": 0,
+      "failures": [
+        {
+          "id": "library-q2",
+          "expected": {
+            "history": "library",
+            "kind": "action",
+            "values": {
+              "check_in_method": "QR sign-in"
+            }
+          },
+          "answer": {
+            "check_in_method": null
+          }
+        },
+        {
+          "id": "library-q4",
+          "expected": {
+            "history": "library",
+            "kind": "action",
+            "values": {
+              "textile_station": "table three"
+            }
+          },
+          "answer": {
+            "textile_station": null
+          }
+        },
+        {
+          "id": "library-q5",
+          "expected": {
+            "history": "library",
+            "kind": "action",
+            "values": {
+              "pickup_location": "side courtyard",
+              "arrival_time": "6:40 p.m."
+            }
+          },
+          "answer": {
+            "pickup_location": "blue vestibule",
+            "arrival_time": "6:20 p.m."
+          }
+        },
+        {
+          "id": "camping-q1",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "meeting_point": "stone bridge"
+            }
+          },
+          "answer": {
+            "meeting_point": null
+          }
+        },
+        {
+          "id": "camping-q2",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "rain_fallback": "visitor shelter",
+              "gear_return": "Monday morning"
+            }
+          },
+          "answer": {
+            "rain_fallback": null,
+            "gear_return": "Monday morning after we're back"
+          }
+        },
+        {
+          "id": "camping-q3",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "meeting_point": "riverside steps"
+            }
+          },
+          "answer": {
+            "meeting_point": "stone bridge"
+          }
+        },
+        {
+          "id": "camping-q5",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "meeting_point": "riverside steps",
+              "gear_return": "Tuesday afternoon"
+            }
+          },
+          "answer": {
+            "meeting_point": null,
+            "gear_return": "Tuesday afternoon"
+          }
+        },
+        {
+          "id": "lessons-q1",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "lesson_day": "Tuesday",
+              "materials": "red folio"
+            }
+          },
+          "answer": {
+            "lesson_day": "Tuesdays",
+            "materials": "red folio"
+          }
+        },
+        {
+          "id": "lessons-q4",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "alarm_sound": false
+            }
+          },
+          "answer": {
+            "alarm_sound": null
+          }
+        },
+        {
+          "id": "supper-q2",
+          "expected": {
+            "history": "supper",
+            "kind": "action",
+            "values": {
+              "chat_group": "Birch Table"
+            }
+          },
+          "answer": {
+            "chat_group": null
+          }
+        },
+        {
+          "id": "supper-q5",
+          "expected": {
+            "history": "supper",
+            "kind": "action",
+            "values": {
+              "start_time": "6:15 p.m.",
+              "chat_group": "Patio Crew"
+            }
+          },
+          "answer": {
+            "start_time": "6:15 p.m.",
+            "chat_group": "Birch Table"
+          }
+        }
+      ]
+    },
+    "source_hybrid_cited": {
+      "action": {
+        "correct": 15,
+        "total": 20
+      },
+      "mention": {
+        "correct": 3,
+        "total": 4
+      },
+      "null": {
+        "correct": 4,
+        "total": 4
+      },
+      "retrieval_median_ms": 15.513399994233623,
+      "reader_median_ms": 612.9882500026724,
+      "packet_bytes_mean": 753.9642857142857,
+      "reader_errors": 0,
+      "failures": [
+        {
+          "id": "camping-q2",
+          "expected": {
+            "history": "camping",
+            "kind": "action",
+            "values": {
+              "rain_fallback": "visitor shelter",
+              "gear_return": "Monday morning"
+            }
+          },
+          "answer": {
+            "rain_fallback": "visitor shelter",
+            "gear_return": "Monday morning after we're back"
+          }
+        },
+        {
+          "id": "lessons-q1",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "lesson_day": "Tuesday",
+              "materials": "red folio"
+            }
+          },
+          "answer": {
+            "lesson_day": "Tuesdays",
+            "materials": "red folio"
+          }
+        },
+        {
+          "id": "lessons-q4",
+          "expected": {
+            "history": "lessons",
+            "kind": "action",
+            "values": {
+              "alarm_sound": false
+            }
+          },
+          "answer": {
+            "alarm_sound": null
+          }
+        },
+        {
+          "id": "supper-q1",
+          "expected": {
+            "history": "supper",
+            "kind": "action",
+            "values": {
+              "start_time": "7 p.m.",
+              "main_dish": "vegetarian"
+            }
+          },
+          "answer": {
+            "start_time": "19:00",
+            "main_dish": "vegetarian"
+          }
+        },
+        {
+          "id": "supper-q3",
+          "expected": {
+            "history": "supper",
+            "kind": "action",
+            "values": {
+              "start_time": "6:15 p.m."
+            }
+          },
+          "answer": {
+            "start_time": null
+          }
+        },
+        {
+          "id": "supper-q6",
+          "expected": {
+            "history": "supper",
+            "kind": "mention",
+            "mentions": [
+              "vegetarian",
+              "sparkling water"
+            ]
+          },
+          "answer": {
+            "answer": null
+          }
+        }
+      ]
+    }
+  }
+}

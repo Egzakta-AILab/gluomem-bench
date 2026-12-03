@@ -1,0 +1,88 @@
+{
+  "method": "training-only selection",
+  "winners": {
+    "gepa": {
+      "formula": {
+        "agreement": 0,
+        "char": 0,
+        "pack_repetition": 0,
+        "pack_size": -1,
+        "phrase": 1,
+        "window1": 1,
+        "window2": 1,
+        "word": 1
+      },
+      "training_fitness": 0.4649100746093945
+    },
+    "adaevolve": {
+      "formula": {
+        "agreement": 0,
+        "char": 0,
+        "pack_repetition": 0,
+        "pack_size": 0,
+        "phrase": 0,
+        "window1": 0,
+        "window2": 1,
+        "word": 1
+      },
+      "training_fitness": 0.4610050155526258
+    },
+    "random": {
+      "formula": {
+        "word": 1,
+        "char": -1,
+        "phrase": 1,
+        "window1": 1,
+        "window2": 1,
+        "agreement": 1,
+        "pack_size": 0,
+        "pack_repetition": 0
+      },
+      "training_fitness": 0.46045011832539123
+    }
+  },
+  "controls": {
+    "base": {
+      "ranker": "word",
+      "fusion": "rrf60",
+      "depth": 0,
+      "pack": "rank",
+      "neighbors": 0
+    },
+    "manual": {
+      "ranker": "word_char",
+      "fusion": "rrf60",
+      "depth": 160,
+      "pack": "rank",
+      "neighbors": 0
+    },
+    "random": {
+      "depth": 160,
+      "fusion": "rrf10",
+      "neighbors": 0,
+      "pack": "density",
+      "ranker": "all"
+    },
+    "gepa": {
+      "depth": 0,
+      "fusion": "rrf60",
+      "neighbors": 0,
+      "pack": "density",
+      "ranker": "char"
+    },
+    "ada": {
+      "depth": 400,
+      "fusion": "max",
+      "neighbors": 0,
+      "pack": "density",
+      "ranker": "all"
+    }
+  },
+  "training_roster_sha256": "d9cfc1dbca9f69c12683eee6845beb500ae7948e13042979eacf1d0b2256ecd0",
+  "validation_full_roster_sha256": "144d557e51ed7a1e9fc89f10c38d887c8151bc03950d64c0541c682becbd91cf",
+  "audit_sha256": "fe928686bbf5d6510160b39ead4a878e374ebb52fa844176c8ba6331aa7be86d",
+  "primary_retrieval_summary_sha256": "b2fccdbbc953efb9a9efc6240e6b502cfa66644bcfebc98f276dcca3f6037fcc",
+  "preregistration_sha256": "526b6a66d96b2e4483f2d7b64f239005eee08c0c0b6fa26cbe70c2b7f92905b6",
+  "evaluations_per_method": 32,
+  "seed": 42
+}

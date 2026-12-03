@@ -1,0 +1,2741 @@
+{
+  "seed": 42,
+  "attempts_per_optimizer": 12,
+  "space": {
+    "depth": [
+      3,
+      6,
+      10
+    ],
+    "verified": [
+      "required",
+      "allow_frame"
+    ],
+    "relevance": [
+      "all",
+      "partial",
+      "strong",
+      "exact"
+    ],
+    "source_budget": [
+      20,
+      40,
+      80,
+      140
+    ],
+    "max_sources": [
+      1,
+      2,
+      4
+    ]
+  },
+  "policies": {
+    "no_memory": null,
+    "fixed": {
+      "depth": 10,
+      "verified": "allow_frame",
+      "relevance": "all",
+      "source_budget": 140,
+      "max_sources": 4
+    },
+    "gepa": {
+      "depth": 6,
+      "max_sources": 4,
+      "relevance": "strong",
+      "source_budget": 20,
+      "verified": "required"
+    },
+    "ada": {
+      "depth": 6,
+      "max_sources": 2,
+      "relevance": "exact",
+      "source_budget": 80,
+      "verified": "required"
+    }
+  },
+  "train_plan": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      15,
+      3
+    ]
+  ],
+  "held_plan": [
+    [
+      16,
+      0
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      18,
+      2
+    ],
+    [
+      19,
+      3
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      22,
+      4
+    ],
+    [
+      23,
+      5
+    ]
+  ],
+  "template_order": [
+    "dispatch",
+    "onboarding",
+    "workshop",
+    "events",
+    "expenses",
+    "care"
+  ],
+  "gepa": {
+    "method": "gepa",
+    "gepa_version": "0.1.4",
+    "seed": 42,
+    "winner": {
+      "depth": 6,
+      "max_sources": 4,
+      "relevance": "strong",
+      "source_budget": 20,
+      "verified": "required"
+    },
+    "winner_fitness": 0.84375,
+    "distinct_evaluations": 12,
+    "metric_calls": 272,
+    "train_strata_frontier": [
+      {
+        "dataset": "dispatch",
+        "task": "silent",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 40,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "dispatch",
+        "task": "useful",
+        "candidates": [
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "events",
+        "task": "silent",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 40,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "events",
+        "task": "useful",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 40,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "onboarding",
+        "task": "silent",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 40,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "onboarding",
+        "task": "useful",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "all",
+            "source_budget": 140,
+            "verified": "allow_frame"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "all",
+            "source_budget": 140,
+            "verified": "allow_frame"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "all",
+            "source_budget": 140,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "workshop",
+        "task": "silent",
+        "candidates": [
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 140,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 80,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 40,
+            "verified": "required"
+          },
+          {
+            "depth": 3,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      },
+      {
+        "dataset": "workshop",
+        "task": "useful",
+        "candidates": [
+          {
+            "depth": 6,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          },
+          {
+            "depth": 10,
+            "max_sources": 4,
+            "relevance": "strong",
+            "source_budget": 20,
+            "verified": "required"
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "parent": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "local_proposal": {
+          "depth": 6,
+          "verified": "allow_frame",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 6,
+          "verified": "allow_frame",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "fitness": 0.0,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "local_proposal": {
+          "depth": 3,
+          "verified": "allow_frame",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 3,
+          "verified": "allow_frame",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "fitness": 0.0,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "local_proposal": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "verified",
+          "source_budget",
+          "depth",
+          "relevance",
+          "max_sources"
+        ],
+        "explores_underused_choices": true,
+        "candidate": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "all",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "fitness": 0.234375,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "fitness": 0.8125,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 140,
+          "max_sources": 4
+        },
+        "fitness": 0.7708333333333333,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 80,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth",
+          "source_budget",
+          "verified",
+          "relevance",
+          "max_sources"
+        ],
+        "explores_underused_choices": true,
+        "candidate": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 80,
+          "max_sources": 4
+        },
+        "fitness": 0.8125,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 80,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 80,
+          "max_sources": 4
+        },
+        "fitness": 0.7708333333333333,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "fitness": 0.84375,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 40,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "source_budget",
+          "max_sources",
+          "depth",
+          "relevance",
+          "verified"
+        ],
+        "explores_underused_choices": true,
+        "candidate": {
+          "depth": 6,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 40,
+          "max_sources": 4
+        },
+        "fitness": 0.8125,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 3,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "fitness": 0.78125,
+        "admitted": true
+      },
+      {
+        "parent": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "local_proposal": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "source": "local",
+        "preferred_axes": [
+          "depth"
+        ],
+        "explores_underused_choices": false,
+        "candidate": {
+          "depth": 10,
+          "verified": "required",
+          "relevance": "strong",
+          "source_budget": 20,
+          "max_sources": 4
+        },
+        "fitness": 0.84375,
+        "admitted": true
+      }
+    ],
+    "training_candidates": [
+      {
+        "candidate": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "fitness": 0.0,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.3333333333333333
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.16666666666666666,
+            "count": 12,
+            "unsupported": 0.5833333333333333
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.25
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.3333333333333333,
+            "count": 12,
+            "unsupported": 0.3333333333333333
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "fitness": 0.0,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.3333333333333333
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.16666666666666666,
+            "count": 12,
+            "unsupported": 0.5833333333333333
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.25
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.3333333333333333,
+            "count": 12,
+            "unsupported": 0.3333333333333333
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 3,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "fitness": 0.0,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.16666666666666666
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.16666666666666666,
+            "count": 12,
+            "unsupported": 0.5833333333333333
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.4583333333333333,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.41666666666666663,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.25
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.25,
+            "count": 12,
+            "unsupported": 0.3333333333333333
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "fitness": 0.234375,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.41666666666666663,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.5,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.4583333333333333,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "fitness": 0.8125,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 3,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "fitness": 0.7708333333333333,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.7083333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.625,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "fitness": 0.8125,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 3,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "fitness": 0.7708333333333333,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.7083333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.625,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "fitness": 0.84375,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.75,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 40,
+          "verified": "required"
+        },
+        "fitness": 0.8125,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.8333333333333334,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 3,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "fitness": 0.78125,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 0.8333333333333333,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.75,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 0.6666666666666666,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "strong",
+          "source_budget": 20,
+          "verified": "required"
+        },
+        "fitness": 0.84375,
+        "strata": [
+          {
+            "dataset": "dispatch",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "dispatch",
+            "task": "useful",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "events",
+            "task": "useful",
+            "fitness": 0.75,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "onboarding",
+            "task": "useful",
+            "fitness": 0.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "silent",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          },
+          {
+            "dataset": "workshop",
+            "task": "useful",
+            "fitness": 1.0,
+            "count": 12,
+            "unsupported": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "ada": {
+    "archive": {
+      "current_island": 0,
+      "global_best_score": 0.5,
+      "global_productivity": 0.2857142857142857,
+      "islands": [
+        {
+          "accumulated_signal": 0.2709999920000004,
+          "best_score": 0.5,
+          "decayed_reward": 1.121931,
+          "decayed_visits": 5.217031,
+          "evaluations": 7,
+          "improvements": 2,
+          "index": 0,
+          "is_current": true,
+          "island": 0,
+          "population_size": 9,
+          "raw_visits": 7,
+          "reward_avg": 0.21505162610687956,
+          "search_intensity": 0.38017584170169416,
+          "top_count": 1
+        },
+        {
+          "accumulated_signal": 0.2709999999999999,
+          "best_score": 0.5,
+          "decayed_reward": 0.9337122987711081,
+          "decayed_visits": 5.217031,
+          "evaluations": 7,
+          "improvements": 2,
+          "index": 1,
+          "is_current": false,
+          "island": 1,
+          "population_size": 8,
+          "raw_visits": 7,
+          "reward_avg": 0.17897388356923852,
+          "search_intensity": 0.38017584053856823,
+          "top_count": 1
+        }
+      ],
+      "iteration": 11,
+      "num_islands": 2,
+      "use_adaptive_search": true,
+      "use_ucb_selection": true,
+      "use_unified_archive": true
+    },
+    "archive_members": [
+      [
+        "seed",
+        "trial-1",
+        "trial-3",
+        "trial-6",
+        "trial-8",
+        "trial-4",
+        "trial-5",
+        "trial-10",
+        "trial-11"
+      ],
+      [
+        "seed",
+        "trial-2",
+        "trial-4",
+        "trial-5",
+        "trial-7",
+        "trial-1",
+        "trial-3",
+        "trial-9"
+      ]
+    ],
+    "attempts": 12,
+    "evaluations": [
+      {
+        "fitness": 0.0,
+        "id": "seed",
+        "operator": "seed",
+        "policy": {
+          "depth": 10,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "allow_frame"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.3333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.16666666666666666,
+            "task": "useful",
+            "unsupported": 0.5833333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.25
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.3333333333333333,
+            "task": "useful",
+            "unsupported": 0.3333333333333333
+          }
+        ]
+      },
+      {
+        "changed": [
+          "depth",
+          "relevance",
+          "verified"
+        ],
+        "donor": null,
+        "fitness": 0.25,
+        "id": "trial-1",
+        "island": 0,
+        "operator": "mutation",
+        "parent": "seed",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "partial",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "max_sources",
+          "source_budget",
+          "verified"
+        ],
+        "donor": "trial-1",
+        "fitness": 0.16145833333333331,
+        "id": "trial-2",
+        "island": 1,
+        "operator": "crossover",
+        "parent": "seed",
+        "phase": "exploration",
+        "policy": {
+          "depth": 6,
+          "max_sources": 2,
+          "relevance": "all",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.41666666666666663,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.25,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.29166666666666663,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.3333333333333333,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "relevance"
+        ],
+        "donor": "seed",
+        "fitness": 0.234375,
+        "id": "trial-3",
+        "island": 0,
+        "operator": "crossover",
+        "parent": "trial-1",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "all",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.41666666666666663,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.4583333333333333,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "max_sources",
+          "relevance",
+          "source_budget",
+          "verified"
+        ],
+        "donor": "trial-2",
+        "fitness": 0.5,
+        "id": "trial-4",
+        "island": 1,
+        "operator": "crossover",
+        "parent": "seed",
+        "phase": "exploration",
+        "policy": {
+          "depth": 6,
+          "max_sources": 2,
+          "relevance": "exact",
+          "source_budget": 80,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "relevance",
+          "source_budget"
+        ],
+        "donor": "trial-4",
+        "fitness": 0.5,
+        "id": "trial-5",
+        "island": 1,
+        "operator": "crossover",
+        "parent": "trial-2",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 6,
+          "max_sources": 2,
+          "relevance": "exact",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "max_sources",
+          "relevance",
+          "source_budget",
+          "verified"
+        ],
+        "donor": null,
+        "fitness": 0.0,
+        "id": "trial-6",
+        "island": 0,
+        "operator": "mutation",
+        "parent": "trial-1",
+        "phase": "exploration",
+        "policy": {
+          "depth": 3,
+          "max_sources": 2,
+          "relevance": "all",
+          "source_budget": 20,
+          "verified": "allow_frame"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.08333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.5833333333333333,
+            "task": "useful",
+            "unsupported": 0.25
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.3333333333333333,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.25,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.08333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.41666666666666663,
+            "task": "useful",
+            "unsupported": 0.08333333333333333
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "relevance",
+          "source_budget"
+        ],
+        "donor": "trial-5",
+        "fitness": 0.5,
+        "id": "trial-7",
+        "island": 1,
+        "operator": "crossover",
+        "parent": "trial-2",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 3,
+          "max_sources": 2,
+          "relevance": "exact",
+          "source_budget": 140,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "source_budget"
+        ],
+        "donor": null,
+        "fitness": 0.0,
+        "id": "trial-8",
+        "island": 0,
+        "operator": "mutation",
+        "parent": "trial-6",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 3,
+          "max_sources": 2,
+          "relevance": "all",
+          "source_budget": 80,
+          "verified": "allow_frame"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.08333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.29166666666666663,
+            "task": "useful",
+            "unsupported": 0.3333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.25,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.29166666666666663,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.08333333333333333
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.29166666666666663,
+            "task": "useful",
+            "unsupported": 0.25
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "max_sources",
+          "relevance",
+          "source_budget",
+          "verified"
+        ],
+        "donor": "trial-4",
+        "fitness": 0.5,
+        "id": "trial-9",
+        "island": 1,
+        "operator": "crossover",
+        "parent": "trial-1",
+        "phase": "exploration",
+        "policy": {
+          "depth": 10,
+          "max_sources": 2,
+          "relevance": "exact",
+          "source_budget": 40,
+          "verified": "allow_frame"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "max_sources",
+          "relevance",
+          "source_budget"
+        ],
+        "donor": "trial-1",
+        "fitness": 0.25,
+        "id": "trial-10",
+        "island": 0,
+        "operator": "crossover",
+        "parent": "trial-5",
+        "phase": "exploitation",
+        "policy": {
+          "depth": 6,
+          "max_sources": 4,
+          "relevance": "partial",
+          "source_budget": 40,
+          "verified": "required"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.5,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      },
+      {
+        "changed": [
+          "depth",
+          "max_sources",
+          "relevance",
+          "source_budget",
+          "verified"
+        ],
+        "donor": null,
+        "fitness": 0.5,
+        "id": "trial-11",
+        "island": 0,
+        "operator": "mutation",
+        "parent": "trial-10",
+        "phase": "exploration",
+        "policy": {
+          "depth": 10,
+          "max_sources": 2,
+          "relevance": "exact",
+          "source_budget": 80,
+          "verified": "allow_frame"
+        },
+        "strata": [
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "dispatch",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "events",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "onboarding",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 1.0,
+            "task": "silent",
+            "unsupported": 0.0
+          },
+          {
+            "count": 12,
+            "dataset": "workshop",
+            "fitness": 0.0,
+            "task": "useful",
+            "unsupported": 0.0
+          }
+        ],
+        "teacher": "skipped"
+      }
+    ],
+    "method": "adaevolve",
+    "python": "3.13.16",
+    "seed": 42,
+    "skydiscover": {
+      "commit": "c30ca1907b0084c7ef2d2ed4b6398d181a3fad0c",
+      "version": "0.2.0"
+    },
+    "winner": {
+      "depth": 6,
+      "max_sources": 2,
+      "relevance": "exact",
+      "source_budget": 80,
+      "verified": "required"
+    },
+    "winner_fitness": 0.5,
+    "winner_id": "trial-4"
+  }
+}

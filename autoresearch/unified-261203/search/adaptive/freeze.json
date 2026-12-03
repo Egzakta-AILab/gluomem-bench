@@ -1,0 +1,116 @@
+{
+  "selected": "baseline",
+  "top_unconstrained": "gepa_42",
+  "nominees": {
+    "baseline": null,
+    "random_42": {
+      "signal": "disagreement",
+      "direction": "high",
+      "cutoff": 25,
+      "extra_evidence_bytes": 32,
+      "alternative": "char_seed"
+    },
+    "gepa_42": {
+      "alternative": "char_seed",
+      "cutoff": 50,
+      "direction": "high",
+      "extra_evidence_bytes": 4096,
+      "signal": "word_uncertainty"
+    },
+    "ada_42": {
+      "alternative": "char_seed",
+      "cutoff": 10,
+      "direction": "high",
+      "extra_evidence_bytes": 384,
+      "signal": "disagreement"
+    },
+    "random_187": {
+      "signal": "disagreement",
+      "direction": "high",
+      "cutoff": 25,
+      "extra_evidence_bytes": 32,
+      "alternative": "char_seed"
+    },
+    "gepa_187": {
+      "alternative": "char_seed",
+      "cutoff": 50,
+      "direction": "low",
+      "extra_evidence_bytes": 128,
+      "signal": "coverage_gap"
+    },
+    "ada_187": {
+      "alternative": "char_seed",
+      "cutoff": 50,
+      "direction": "low",
+      "extra_evidence_bytes": 4096,
+      "signal": "coverage_gap"
+    },
+    "random_10943": {
+      "signal": "coverage_gap",
+      "direction": "low",
+      "cutoff": 25,
+      "extra_evidence_bytes": 128,
+      "alternative": "char_seed"
+    },
+    "gepa_10943": {
+      "alternative": "char_seed",
+      "cutoff": 50,
+      "direction": "high",
+      "extra_evidence_bytes": 128,
+      "signal": "word_uncertainty"
+    },
+    "ada_10943": {
+      "alternative": "char_seed",
+      "cutoff": 50,
+      "direction": "high",
+      "extra_evidence_bytes": 32,
+      "signal": "word_uncertainty"
+    }
+  },
+  "space": {
+    "signal": [
+      "disagreement",
+      "coverage_gap",
+      "word_uncertainty"
+    ],
+    "direction": [
+      "high",
+      "low"
+    ],
+    "cutoff": [
+      10,
+      25,
+      50,
+      70,
+      85,
+      95
+    ],
+    "extra_evidence_bytes": [
+      0,
+      32,
+      128,
+      384,
+      4096
+    ],
+    "alternative": [
+      "char_seed"
+    ]
+  },
+  "switch_ceiling": 0.6,
+  "seed": {
+    "signal": "disagreement",
+    "direction": "high",
+    "cutoff": 50,
+    "extra_evidence_bytes": 128,
+    "alternative": "char_seed"
+  },
+  "seeds": [
+    42,
+    187,
+    10943
+  ],
+  "public_archive_manifest": "8ff17203226004f2ab40cd99ffc95e6face63e04a858aba181e4de0bb8453468",
+  "training_features": "e23321e404acfb25d44313931cd887c51b1921ce5f21e2f5d856440b308fcc46",
+  "validation_features": "06251ec7b13e45b421a14b47d26f53b8faa515014152422fa2c9f34f10e9f327",
+  "protocol": "de1f587ead5c17c058e259467d4e9de5f8539f04d5ec2dd5dbfa3c0945ba9a53"
+}

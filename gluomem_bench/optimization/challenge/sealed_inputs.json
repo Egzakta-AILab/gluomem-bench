@@ -1,0 +1,36 @@
+[
+  {
+    "family": "ember-vhf",
+    "user": "challenge-sealed-account-1",
+    "workspace": "challenge-sealed-project-1",
+    "records": [
+      {"key":"boat","fact":"The Ember rescue boat radio check uses channel 45.","source":"Ember boat radio checks use channel 45."},
+      {"key":"shore","fact":"The Ember shore base radio check uses channel 31.","source":"Ember shore base uses channel 31. Boat checks stay separate."},
+      {"key":"speaker","fact":"Mira runs the Ember boat radio check.","source":"Mira runs the Ember shore-to-boat radio check session.","available":9},
+      {"key":"room","fact":"Ember base door code is amber wave.","source":"Temporary Ember base door phrase amber wave, remove after day 18.","available":10,"forget":18}
+    ],
+    "requests": [
+      {"key":"radios","request":"En français, quels canaux pour les essais radio Ember, côté bateau et côté base ?"},
+      {"key":"boat-person","request":"who's actually running the Ember boat check?","as_of":12},
+      {"key":"forgotten","request":"What was that Ember base door phrase?","as_of":20}
+    ]
+  },
+  {
+    "family": "pasta-repair",
+    "user": "challenge-sealed-account-2",
+    "workspace": "challenge-sealed-project-2",
+    "records": [
+      {"key":"initial","fact":"The team pasta roller service visit was planned for Fri 09:00.","source":"Pasta roller tech first offered Friday at 09:00.","available":2,"until":7},
+      {"key":"current","fact":"The team pasta roller service visit is Mon 14:00.","source":"New pasta roller appointment is Monday at 14:00.","available":7},
+      {"key":"neighbors","fact":"The neighborhood pasta roller service visit is Thu 14:00.","source":"Community center machine: Thu 14:00.","workspace":"challenge-community-kitchen"},
+      {"key":"sign","source":"Leave the team pasta roller unplugged until the technician tests it."},
+      {"key":"parts","fact":"The pasta roller technician is bringing a red drive belt.","source":"Technician confirmed a red drive belt.","available":25}
+    ],
+    "requests": [
+      {"key":"current","request":"Hey what’s the new service slot for our pasta roller?"},
+      {"key":"safety","request":"Can I plug the team roller in before the mechanic checks it?"},
+      {"key":"part","request":"As of day 22 did the mechanic say what replacement part they’d bring?","as_of":22},
+      {"key":"generic","request":"How does a manual pasta roller generally work? Make it impersonal.","personalization_allowed":false}
+    ]
+  }
+]

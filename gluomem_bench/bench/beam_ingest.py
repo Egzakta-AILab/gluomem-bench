@@ -28,7 +28,19 @@ if TYPE_CHECKING:
     from gluomem.llm.outputs import Extractors
 
     from gluomem_bench.config import AppConfig
-    from gluomem_bench.ingest import Conversation
+    from gluomem_bench.ingest import Conversation, Turn
+
+
+def _source_message(turn: Turn, *, timestamp: str, index: int) -> SourceEventMessage:
+    role = turn.speaker.strip().casefold()
+    named_participant = role not in {"user", "assistant", "system", "tool"}
+    return SourceEventMessage(
+        message_id=str(turn.dia_id) if turn.dia_id is not None else f"turn-{index}",
+        role="user" if named_participant else role,
+        **({"participant_id": turn.speaker} if named_participant else {}),
+        content=turn.text,
+        timestamp=timestamp,
+    )
 
 
 def _events(conv: Conversation) -> list[SourceEvent]:
@@ -40,13 +52,8 @@ def _events(conv: Conversation) -> list[SourceEvent]:
             event_time=session.date_time.isoformat(),
             created_at=session.date_time.isoformat(),
             messages=[
-                SourceEventMessage(
-                    message_id=str(turn.dia_id),
-                    role=turn.speaker,
-                    content=turn.text,
-                    timestamp=session.date_time.isoformat(),
-                )
-                for turn in session.turns
+                _source_message(turn, timestamp=session.date_time.isoformat(), index=i)
+                for i, turn in enumerate(session.turns)
             ],
         )
         for session in conv.sessions
@@ -54,9 +61,10 @@ def _events(conv: Conversation) -> list[SourceEvent]:
 
 
 def _config_sha(cfg: AppConfig) -> str:
-    return hashlib.sha256(
-        json.dumps(cfg.model_dump(mode="json"), sort_keys=True).encode()
-    ).hexdigest()
+    # Source rendering is a read option. It must not invalidate a written store.
+    settings = cfg.model_dump(mode="json")
+    settings["benchmark"]["answer"].pop("include_sources", None)
+    return hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
 
 
 COVERAGE_PROTOCOL = "beam:committed-input-receipts@v2"
@@ -107,9 +115,29 @@ def _validate_rows(rows: list[dict], events: list[SourceEvent]) -> tuple[list[di
             from gluomem.write.events import _canonical_event_payload
 
             encoded, _ = _canonical_event_payload(event.model_copy(update={"scope": DEFAULT_SCOPE}))
-            if payload != json.loads(encoded):
+            original = json.loads(encoded)
+            if "_redacted" in payload:
+                digest = payload.pop("_redacted")
+                projection = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
+                if hashlib.sha256(projection).hexdigest() != digest:
+                    raise ValueError("incompatible redacted source-event digest")
+                # Compare every retained byte with the independent input, allowing
+                # only the empty bodies written by a selective source withdrawal.
+                actual_messages = payload.get("messages")
+                if not isinstance(actual_messages, list) or len(actual_messages) != len(
+                    event.messages
+                ):
+                    raise ValueError("incompatible redacted source-event messages")
+                for actual, expected_message in zip(
+                    actual_messages, original["messages"], strict=True
+                ):
+                    if isinstance(actual, dict) and actual.get("content") == "":
+                        expected_message["content"] = ""
+                original["content"] = None
+                redacted += 1
+            if payload != original:
                 raise ValueError("incompatible source-event payload")
-            retained += len(event.messages)
+            retained += sum(bool(msg["content"].strip()) for msg in payload["messages"])
         receipts.append({"row_id": row["id"], **expected})
     return receipts, {"retained_plaintext_messages": retained, "redacted_events": redacted}
 
@@ -343,8 +371,10 @@ def _ingest_conversation(
             payloads = [json.loads(r["payload_json"]) for r in rows]
             failure.update(
                 persisted_event_rows=len(rows),
-                retained_plaintext_messages=sum(len(v.get("messages", [])) for v in payloads),
-                redacted_events=sum(v == {} for v in payloads),
+                retained_plaintext_messages=sum(
+                    bool(m["content"].strip()) for v in payloads for m in v.get("messages", [])
+                ),
+                redacted_events=sum(v == {} or "_redacted" in v for v in payloads),
             )
         except Exception as diagnostic_exc:
             failure["readback_error"] = "source_event_readback_failed"

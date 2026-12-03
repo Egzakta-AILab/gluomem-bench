@@ -1,0 +1,923 @@
+{
+  "run": "dec03-chrono-stress-competitors-live",
+  "packet_count": 72,
+  "retried": [],
+  "native_versions": {
+    "mem0ai": "2.2.1",
+    "cognee": "1.6.5"
+  },
+  "replay": {
+    "mem0": "Native inference on each add, local Qdrant search, update and delete by native memory IDs found via source metadata.",
+    "cognee": "Native add and cognify, incremental update and dataset source deletion, scoped graph context ordered by native ranking.",
+    "embeddings": "Shared local pinned MiniLM, 384 dimensions.",
+    "generation": "deepseek/deepseek-v4.1-flash-1017, temperature zero, OpenRouter data collection denied.",
+    "cold_start": "Cognee returns empty evidence before the first dataset creation. Mem0 searches its empty local collection.",
+    "store_bytes": "Mem0 Qdrant and history SQLite. Cognee native system databases and source data. Excludes application logs and shared embedding weights."
+  },
+  "total_actual_micros": 56896,
+  "total_unsettled_micros": 0,
+  "cost_by_stage": {
+    "correct": {
+      "requests": 8,
+      "actual_micros": 1127,
+      "unsettled_micros": 0,
+      "prompt_tokens": 7764,
+      "completion_tokens": 1469
+    },
+    "write": {
+      "requests": 220,
+      "actual_micros": 55769,
+      "unsettled_micros": 0,
+      "prompt_tokens": 774837,
+      "completion_tokens": 69255
+    }
+  },
+  "arms": {
+    "mem0": {
+      "ask_status": {
+        "ok": 36
+      },
+      "median_lookup_ms": 41.233700001612306,
+      "histories": {
+        "fy2601-stress": {
+          "native_store_bytes": 787576,
+          "elapsed_s": 31.63723230001051,
+          "accepted_attempt_provider_requests": 18,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1641.4895999914734
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1847.2580999950878
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1991.8520000064746
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1069.5225999952527
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 738.5212999943178
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1159.8153999948408
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1306.6531000076793
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 709.3734000081895
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1320.2777999977116
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 754.3754999933299
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1008.0617999919923
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 569.3383999896469
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2309.6013000031235
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1700.0170999963302
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1783.4579000045778
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1474.5014999934938
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1410.3461999911815
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1630.036900009145
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 59.55540000286419
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 15.248499999870546
+            }
+          ]
+        },
+        "fy2602-stress": {
+          "native_store_bytes": 873592,
+          "elapsed_s": 24.465111099998467,
+          "accepted_attempt_provider_requests": 18,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1589.4780000089668
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1090.4959000035888
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1454.0903999877628
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2000.41739999142
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 599.5241999917198
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 584.9078000028385
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 944.7486999997636
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1021.6029000002891
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1578.4145999932662
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 632.5324999925215
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1502.8368000057526
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2880.897399998503
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 866.7966999928467
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2268.70250000502
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1446.0498999978881
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 789.4894000055501
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1515.0923000037437
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 776.3896000105888
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 87.2016000066651
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 17.428400009521283
+            }
+          ]
+        },
+        "fy2603-stress": {
+          "native_store_bytes": 824440,
+          "elapsed_s": 23.44732930000464,
+          "accepted_attempt_provider_requests": 18,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 713.2686999975704
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1282.4275000020862
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2163.939099991694
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 915.1010000059614
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 962.9240000067512
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1089.1380999964895
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1116.071299999021
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1274.386000004597
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 859.1120000055525
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1742.1545000106562
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2054.330300001311
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 653.8756000081776
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2922.413400010555
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1614.6674000046914
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 910.0138999929186
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 934.4307999999728
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 544.9040999956196
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1131.2109999998938
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 49.448000005213544
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 14.644199996837415
+            }
+          ]
+        },
+        "fy2604-stress": {
+          "native_store_bytes": 808056,
+          "elapsed_s": 27.389241700002458,
+          "accepted_attempt_provider_requests": 18,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1529.338699998334
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1205.8997000131058
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2246.0717000067234
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 905.1751000079094
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1129.3352999928175
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1410.3296000103
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1157.2879000013927
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1668.4604000038235
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1274.9855000001844
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1735.981300007552
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 874.1253000043798
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2727.7605999988737
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 2576.8970000062836
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1171.84460000135
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 610.3835999965668
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1781.3029999961145
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1179.1760000051
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 1519.540599998436
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 63.978700010920875
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 15.372599998954684
+            }
+          ]
+        }
+      },
+      "accepted_attempt_provider_requests": 72,
+      "total_native_store_bytes": 3293664,
+      "mutation_status": {
+        "write:ok": 72,
+        "correct:ok": 4,
+        "withdraw:ok": 4
+      }
+    },
+    "cognee": {
+      "ask_status": {
+        "ok": 36
+      },
+      "median_lookup_ms": 107.69230000005336,
+      "histories": {
+        "fy2601-stress": {
+          "native_store_bytes": 24666984,
+          "elapsed_s": 144.49874680000357,
+          "accepted_attempt_provider_requests": 39,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 14258.87839999632
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8085.302799998317
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6759.249199996702
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7723.313899987261
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8913.183600001503
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7496.339099991019
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8723.906299986993
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8502.80849999399
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 4720.235300002969
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9253.076900000451
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7016.041000009864
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8157.936000003247
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8107.497600009083
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 10198.807699998724
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6099.125099994126
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6970.0932999985525
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 4271.116000003531
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 4818.521799999871
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 2648.815199994715
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 227.23540000151843
+            }
+          ]
+        },
+        "fy2602-stress": {
+          "native_store_bytes": 25261880,
+          "elapsed_s": 148.9636157000059,
+          "accepted_attempt_provider_requests": 39,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 17305.093800008763
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5527.459399992949
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8234.358299989253
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6587.6719999942
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6326.484800010803
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9210.273799995775
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9199.6472000028
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 10939.11439999647
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8098.597599993809
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6384.531200004858
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7504.494599997997
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6498.15969998599
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8445.022900006734
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7655.757500004256
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8473.066699996707
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5742.183900001692
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 3470.0800999999046
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6838.061700007529
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 4673.354500002461
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 242.72599999676459
+            }
+          ]
+        },
+        "fy2603-stress": {
+          "native_store_bytes": 25031414,
+          "elapsed_s": 146.51352100000076,
+          "accepted_attempt_provider_requests": 39,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 16348.688400001265
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7446.333900006721
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6960.818999999901
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9372.264200006612
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8465.53970000241
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8337.522100002388
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7232.705400005216
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6948.1030000024475
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5458.186099989689
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8243.3030000102
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6266.767799999798
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9764.54800000647
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9345.753100002185
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 10975.938599993242
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5975.378199989791
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5833.225199996377
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 4097.526400000788
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 3917.015099999844
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 3805.5139999923995
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 236.38699999719393
+            }
+          ]
+        },
+        "fy2604-stress": {
+          "native_store_bytes": 24587705,
+          "elapsed_s": 144.3501791000017,
+          "accepted_attempt_provider_requests": 39,
+          "mutations": [
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 17809.28220000351
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5850.632100002258
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8177.215600007912
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8836.097699997481
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8585.662899989984
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6453.146600004402
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7703.714100003708
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9676.52170000656
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6820.419900002889
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 8537.665700001526
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 9169.669299997622
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 7474.394599994412
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6881.927199996426
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6363.395899999887
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 6171.801600008621
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5185.0091999949655
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 5156.191800007946
+            },
+            {
+              "op": "write",
+              "status": "ok",
+              "latency_ms": 3950.0988999934634
+            },
+            {
+              "op": "correct",
+              "status": "ok",
+              "latency_ms": 3855.2978999941843
+            },
+            {
+              "op": "withdraw",
+              "status": "ok",
+              "latency_ms": 227.92959999060258
+            }
+          ]
+        }
+      },
+      "accepted_attempt_provider_requests": 156,
+      "total_native_store_bytes": 99547983,
+      "mutation_status": {
+        "write:ok": 72,
+        "correct:ok": 4,
+        "withdraw:ok": 4
+      }
+    }
+  }
+}

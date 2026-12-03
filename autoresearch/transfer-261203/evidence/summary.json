@@ -1,0 +1,285 @@
+{
+  "plan_sha256": "a306c74d66c1728180c313c07330fc82c24916e0ecd91123f16bebc822ea907b",
+  "grade_file_sha256": "166ae3d678dd6346e1335d6dadb988b408c83e4f35d328024d1500bc1e172f02",
+  "arm": "anchor-4096-short",
+  "family": {
+    "locomo": {
+      "cases": 112,
+      "turn_annotated": 112,
+      "all_annotated_turns_eligible": 112,
+      "session_only_annotations": 0,
+      "no_turn_or_session_annotation": 0,
+      "unscored_or_missing": 0,
+      "grade_status": {
+        "scored": 112
+      },
+      "scored_metrics": {
+        "semantic_judge_accuracy": 112
+      },
+      "retrieval": {
+        "turn": {
+          "measurable_cases": 112,
+          "any_support": 79,
+          "all_eligible_units_touched": 57,
+          "mean_support_ngram_recall": 0.602577254741336
+        },
+        "word": {
+          "measurable_cases": 112,
+          "any_support": 75,
+          "all_eligible_units_touched": 53,
+          "mean_support_ngram_recall": 0.5645088039637643
+        },
+        "char_density": {
+          "measurable_cases": 112,
+          "any_support": 76,
+          "all_eligible_units_touched": 58,
+          "mean_support_ngram_recall": 0.5923543906690314
+        }
+      },
+      "grades_by_turn_witness": {
+        "no_hit": {
+          "cases": 33,
+          "scored": 33,
+          "zero": 25,
+          "positive_below_full": 0,
+          "full": 8,
+          "mean": 0.24242424242424243
+        },
+        "all_eligible_touched": {
+          "cases": 57,
+          "scored": 57,
+          "zero": 2,
+          "positive_below_full": 0,
+          "full": 55,
+          "mean": 0.9649122807017544
+        },
+        "partial": {
+          "cases": 22,
+          "scored": 22,
+          "zero": 13,
+          "positive_below_full": 0,
+          "full": 9,
+          "mean": 0.4090909090909091
+        }
+      },
+      "all_turns_touched_at_least_80pct_support_ngrams": {
+        "cases": 57,
+        "scored": 57,
+        "zero": 2,
+        "below_full": 2,
+        "mean": 0.9649122807017544
+      },
+      "high_coverage_with_literal_reference": {
+        "applies": true,
+        "cases": 18,
+        "scored": 18,
+        "zero": 0
+      }
+    },
+    "beam_128k": {
+      "cases": 112,
+      "turn_annotated": 100,
+      "all_annotated_turns_eligible": 100,
+      "session_only_annotations": 0,
+      "no_turn_or_session_annotation": 12,
+      "unscored_or_missing": 5,
+      "grade_status": {
+        "scored": 107,
+        "reader_failed": 3,
+        "unjudged": 2
+      },
+      "scored_metrics": {
+        "llm_judge_score": 96,
+        "tau_norm": 11
+      },
+      "retrieval": {
+        "turn": {
+          "measurable_cases": 100,
+          "any_support": 56,
+          "all_eligible_units_touched": 27,
+          "mean_support_ngram_recall": 0.3639153553700761
+        },
+        "word": {
+          "measurable_cases": 100,
+          "any_support": 52,
+          "all_eligible_units_touched": 25,
+          "mean_support_ngram_recall": 0.34511551336627583
+        },
+        "char_density": {
+          "measurable_cases": 100,
+          "any_support": 76,
+          "all_eligible_units_touched": 51,
+          "mean_support_ngram_recall": 0.581508722497897
+        }
+      },
+      "grades_by_turn_witness": {
+        "partial": {
+          "cases": 29,
+          "scored": 28,
+          "zero": 10,
+          "positive_below_full": 11,
+          "full": 7,
+          "mean": 0.4642857142857143
+        },
+        "no_hit": {
+          "cases": 44,
+          "scored": 40,
+          "zero": 8,
+          "positive_below_full": 19,
+          "full": 13,
+          "mean": 0.4413579685879719
+        },
+        "all_eligible_touched": {
+          "cases": 27,
+          "scored": 27,
+          "zero": 3,
+          "positive_below_full": 7,
+          "full": 17,
+          "mean": 0.7314814814814815
+        },
+        "unmeasurable": {
+          "cases": 12,
+          "scored": 12,
+          "zero": 2,
+          "positive_below_full": 0,
+          "full": 10,
+          "mean": 0.8333333333333334
+        }
+      },
+      "all_turns_touched_at_least_80pct_support_ngrams": {
+        "cases": 25,
+        "scored": 25,
+        "zero": 3,
+        "below_full": 10,
+        "mean": 0.71
+      },
+      "high_coverage_with_literal_reference": {
+        "applies": false,
+        "cases": 0,
+        "scored": 0,
+        "zero": 0
+      }
+    },
+    "longmemeval_s_disjoint": {
+      "cases": 112,
+      "turn_annotated": 106,
+      "all_annotated_turns_eligible": 106,
+      "session_only_annotations": 6,
+      "no_turn_or_session_annotation": 0,
+      "unscored_or_missing": 0,
+      "grade_status": {
+        "scored": 112
+      },
+      "scored_metrics": {
+        "llm_judge_accuracy": 112
+      },
+      "retrieval": {
+        "turn": {
+          "measurable_cases": 106,
+          "any_support": 96,
+          "all_eligible_units_touched": 83,
+          "mean_support_ngram_recall": 0.7982982935138289
+        },
+        "word": {
+          "measurable_cases": 106,
+          "any_support": 98,
+          "all_eligible_units_touched": 81,
+          "mean_support_ngram_recall": 0.8110202488760222
+        },
+        "char_density": {
+          "measurable_cases": 106,
+          "any_support": 102,
+          "all_eligible_units_touched": 93,
+          "mean_support_ngram_recall": 0.9031990171270546
+        }
+      },
+      "grades_by_turn_witness": {
+        "all_eligible_touched": {
+          "cases": 83,
+          "scored": 83,
+          "zero": 5,
+          "positive_below_full": 0,
+          "full": 78,
+          "mean": 0.9397590361445783
+        },
+        "unmeasurable": {
+          "cases": 6,
+          "scored": 6,
+          "zero": 0,
+          "positive_below_full": 0,
+          "full": 6,
+          "mean": 1.0
+        },
+        "partial": {
+          "cases": 13,
+          "scored": 13,
+          "zero": 10,
+          "positive_below_full": 0,
+          "full": 3,
+          "mean": 0.23076923076923078
+        },
+        "no_hit": {
+          "cases": 10,
+          "scored": 10,
+          "zero": 8,
+          "positive_below_full": 0,
+          "full": 2,
+          "mean": 0.2
+        }
+      },
+      "all_turns_touched_at_least_80pct_support_ngrams": {
+        "cases": 78,
+        "scored": 78,
+        "zero": 5,
+        "below_full": 5,
+        "mean": 0.9358974358974359
+      },
+      "high_coverage_with_literal_reference": {
+        "applies": true,
+        "cases": 22,
+        "scored": 22,
+        "zero": 1
+      }
+    },
+    "memoryagentbench": {
+      "cases": 112,
+      "turn_annotated": 0,
+      "all_annotated_turns_eligible": 0,
+      "session_only_annotations": 0,
+      "no_turn_or_session_annotation": 112,
+      "unscored_or_missing": 3,
+      "grade_status": {
+        "scored": 109,
+        "reader_failed": 3
+      },
+      "scored_metrics": {
+        "substring_exact_match": 100,
+        "exact_match": 9
+      },
+      "retrieval": {},
+      "grades_by_turn_witness": {
+        "unmeasurable": {
+          "cases": 112,
+          "scored": 109,
+          "zero": 52,
+          "positive_below_full": 0,
+          "full": 57,
+          "mean": 0.5229357798165137
+        }
+      },
+      "all_turns_touched_at_least_80pct_support_ngrams": {
+        "cases": 0,
+        "scored": 0,
+        "zero": 0,
+        "below_full": 0,
+        "mean": null
+      },
+      "high_coverage_with_literal_reference": {
+        "applies": false,
+        "cases": 0,
+        "scored": 0,
+        "zero": 0
+      }
+    }
+  }
+}

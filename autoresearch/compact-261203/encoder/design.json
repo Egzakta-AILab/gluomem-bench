@@ -1,0 +1,168 @@
+{
+  "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+  "model": "google/embeddinggemma-2",
+  "compare": "all-MiniLM-L6-v2",
+  "controls": "Same corpus, 768-byte chunks, same option order and same DeepSeek readers.",
+  "roles": {
+    "document": "title: none | text: ",
+    "query": "task: search result | query: "
+  },
+  "pooling": "Attention-masked mean with prompt tokens; normalize L2; BF16 text transformer.",
+  "configurations": [
+    [
+      0.5,
+      0.4,
+      0,
+      0
+    ],
+    [
+      0.5,
+      0.4,
+      0,
+      0.25
+    ],
+    [
+      0.5,
+      0.4,
+      0.4,
+      0
+    ],
+    [
+      0.5,
+      0.4,
+      0.4,
+      0.25
+    ],
+    [
+      0.5,
+      0.65,
+      0,
+      0
+    ],
+    [
+      0.5,
+      0.65,
+      0,
+      0.25
+    ],
+    [
+      0.5,
+      0.65,
+      0.4,
+      0
+    ],
+    [
+      0.5,
+      0.65,
+      0.4,
+      0.25
+    ],
+    [
+      0.5,
+      0.9,
+      0,
+      0
+    ],
+    [
+      0.5,
+      0.9,
+      0,
+      0.25
+    ],
+    [
+      0.5,
+      0.9,
+      0.4,
+      0
+    ],
+    [
+      0.5,
+      0.9,
+      0.4,
+      0.25
+    ],
+    [
+      1.0,
+      0.4,
+      0,
+      0
+    ],
+    [
+      1.0,
+      0.4,
+      0,
+      0.25
+    ],
+    [
+      1.0,
+      0.4,
+      0.4,
+      0
+    ],
+    [
+      1.0,
+      0.4,
+      0.4,
+      0.25
+    ],
+    [
+      1.0,
+      0.65,
+      0,
+      0
+    ],
+    [
+      1.0,
+      0.65,
+      0,
+      0.25
+    ],
+    [
+      1.0,
+      0.65,
+      0.4,
+      0
+    ],
+    [
+      1.0,
+      0.65,
+      0.4,
+      0.25
+    ],
+    [
+      1.0,
+      0.9,
+      0,
+      0
+    ],
+    [
+      1.0,
+      0.9,
+      0,
+      0.25
+    ],
+    [
+      1.0,
+      0.9,
+      0.4,
+      0
+    ],
+    [
+      1.0,
+      0.9,
+      0.4,
+      0.25
+    ]
+  ],
+  "search": "Maximize equal-domain/equal-group annotated source F1 at 2 KiB on old development groups only; stable first-setting tie break. Generic signals only.",
+  "arms": [
+    "mini4",
+    "mini2",
+    "gemma4",
+    "gemma2",
+    "mix2"
+  ],
+  "decision": "At held group level improve score at same or fewer measured reader tokens, or save at least 20% at <=2pp loss on 0..1 score per domain. Compare also with same-budget reader. Held groups are reused regression data.",
+  "subgroup": "Persona choice accuracy, QMSum blinded reference rubric (0..4). Count missing as zero.",
+  "grades": "QMSum reads all arms under the same blinded shuffled joint grader, including cached control reader outputs. Persona uses publisher correct option."
+}

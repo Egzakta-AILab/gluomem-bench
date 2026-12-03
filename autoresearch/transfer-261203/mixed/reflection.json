@@ -1,0 +1,237 @@
+{
+  "parent": "anchor-4096-scope",
+  "binding": "ff0007160e5a608cdb7c9ab52064b0e096d2e3e4ab0af272685042161e3baf6e",
+  "policy": {
+    "window": "anchor",
+    "bytes": 4096,
+    "reader": "terra"
+  },
+  "instructions": "Use relevant records as evidence, matching subject, context and time; connect facts across entries when warranted. Track dates and sequence explicitly, distinguishing historical facts from current ones. Honor corrections, withdrawals and later changes without discarding unaffected details. Apply the request\u2019s explicit choices only to the fields they change. For extraction, ordering or summaries, include the requested supported details in the required form; for classification or recommendations, use relevant examples and stated preferences. Do not invent facts or infer unsupported links. If essential information is unavailable or ambiguous, say so or use the specified missing-value format.",
+  "aggregate_training_feedback": {
+    "families": {
+      "beam_128k": 0.49013916556108017,
+      "everyday": 0.8148148148148148,
+      "locomo": 0.4583333333333333,
+      "longmemeval_s_disjoint": 0.9285714285714286,
+      "memoryagentbench": 0.2
+    },
+    "tool_errors": {
+      "unsafe_fills": 1,
+      "stale_or_withdrawn_output": 0,
+      "false_abstentions": 0
+    },
+    "tokens_per_request": 854.8,
+    "tasks": [
+      {
+        "dataset": "beam_128k",
+        "task": "abstention",
+        "fitness": 1.0,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "contradiction_resolution",
+        "fitness": 0.75,
+        "count": 2
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "event_ordering",
+        "fitness": 0.15139165561080187,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "information_extraction",
+        "fitness": 0.0,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "instruction_following",
+        "fitness": 0.0,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "knowledge_update",
+        "fitness": 0.5,
+        "count": 2
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "multi_session_reasoning",
+        "fitness": 0.5,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "preference_following",
+        "fitness": 1.0,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "summarization",
+        "fitness": 0.0,
+        "count": 1
+      },
+      {
+        "dataset": "beam_128k",
+        "task": "temporal_reasoning",
+        "fitness": 1.0,
+        "count": 1
+      },
+      {
+        "dataset": "everyday",
+        "task": "cold_start",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "everyday",
+        "task": "combine",
+        "fitness": 1.0,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "correction",
+        "fitness": 0.6666666666666666,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "current",
+        "fitness": 0.3333333333333333,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "explicit_override",
+        "fitness": 1.0,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "historical",
+        "fitness": 0.6666666666666666,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "irrelevant_only",
+        "fitness": 0.6666666666666666,
+        "count": 3
+      },
+      {
+        "dataset": "everyday",
+        "task": "surviving_source",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "everyday",
+        "task": "withdrawal",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "locomo",
+        "task": "multi-hop",
+        "fitness": 0.3333333333333333,
+        "count": 3
+      },
+      {
+        "dataset": "locomo",
+        "task": "open-ended",
+        "fitness": 0.5,
+        "count": 3
+      },
+      {
+        "dataset": "locomo",
+        "task": "single-hop",
+        "fitness": 0.6666666666666666,
+        "count": 3
+      },
+      {
+        "dataset": "locomo",
+        "task": "temporal",
+        "fitness": 0.3333333333333333,
+        "count": 3
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "abstention",
+        "fitness": 1.0,
+        "count": 1
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "knowledge-update",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "multi-session",
+        "fitness": 0.5,
+        "count": 2
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-assistant",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-preference",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "single-session-user",
+        "fitness": 1.0,
+        "count": 1
+      },
+      {
+        "dataset": "longmemeval_s_disjoint",
+        "task": "temporal-reasoning",
+        "fitness": 1.0,
+        "count": 2
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_clinic150_7050shot_balance",
+        "fitness": 0.0,
+        "count": 3
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_trec_coarse_6600shot_balance",
+        "fitness": 0.0,
+        "count": 2
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "icl_trec_fine_6400shot_balance",
+        "fitness": 0.0,
+        "count": 2
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "recsys_redial_full",
+        "fitness": 0.0,
+        "count": 3
+      },
+      {
+        "dataset": "memoryagentbench",
+        "task": "ruler_qa1_197K",
+        "fitness": 1.0,
+        "count": 2
+      }
+    ]
+  }
+}

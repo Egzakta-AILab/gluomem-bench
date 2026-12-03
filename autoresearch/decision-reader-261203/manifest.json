@@ -1,0 +1,24 @@
+{
+  "student": "deepseek/deepseek-v4.1-flash-1017",
+  "teacher": "gpt-6.1-terra",
+  "cap_micros": 3600000,
+  "seed": 689147,
+  "attempts": 5,
+  "space": {
+    "authority": {
+      "incumbent": "",
+      "scope": "Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown.",
+      "generic": "Read the request first. For each requested item, use the request\u2019s explicit choices and the evidence that applies to the named entity, occasion, and time. Apply a later change only to the part it changes. Keep independently supported details. Distinguish decisions and observations from suggestions and examples. If the applicable evidence is missing or the ambiguity cannot be resolved, use the requested unknown response. Follow the requested output format."
+    },
+    "temporal": {
+      "incumbent": "",
+      "changes": "Use timestamps and the content of the records to identify the applicable state. A later change supersedes only the choices it changes and only within its scope. A request for an older state uses evidence from that state. Never restore a withdrawn choice.",
+      "exceptions": "A specific applicable exception wins over a general rule for its stated occasion. Resolve references across turns. Preserve eligible independent facts when one detail changes or becomes unknown."
+    },
+    "presentation": {
+      "native": "Unchanged JSON string with records in native retrieval order.",
+      "lines": "Lossless JSON list of the original evidence lines, in native order."
+    }
+  },
+  "max_output": 128
+}

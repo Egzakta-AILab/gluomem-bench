@@ -1,0 +1,97 @@
+{
+  "source_run": "dec03-multitask-joint-v1",
+  "alternative": "Character word-boundary 3-5 gram TF-IDF cosine with sublinear TF",
+  "selection": {
+    "description": "First eligible rows in manifest TRAIN order, native turn support only",
+    "max_rows_per_family": 6,
+    "max_chronological_turns": 1800,
+    "max_characters_per_turn": 1000,
+    "rrf_offset": 60,
+    "rrf_inputs_depth": 100,
+    "training_roster_sha256": "a271c6737893244b19ec267c0e914bc2cb23f3d473aa28447b7f5d87539c4e4b"
+  },
+  "by_family": {
+    "locomo": {
+      "rows": 6,
+      "support_outside_turn_cap": 0,
+      "all_support_hits": {
+        "bm25": {
+          "20": 1,
+          "100": 2
+        },
+        "char_tfidf": {
+          "20": 2,
+          "100": 4
+        },
+        "rrf": {
+          "20": 2,
+          "100": 3
+        }
+      }
+    },
+    "beam_128k": {
+      "rows": 6,
+      "support_outside_turn_cap": 0,
+      "all_support_hits": {
+        "bm25": {
+          "20": 1,
+          "100": 5
+        },
+        "char_tfidf": {
+          "20": 1,
+          "100": 5
+        },
+        "rrf": {
+          "20": 1,
+          "100": 5
+        }
+      }
+    },
+    "longmemeval_s_disjoint": {
+      "rows": 6,
+      "support_outside_turn_cap": 0,
+      "all_support_hits": {
+        "bm25": {
+          "20": 3,
+          "100": 6
+        },
+        "char_tfidf": {
+          "20": 4,
+          "100": 6
+        },
+        "rrf": {
+          "20": 4,
+          "100": 6
+        }
+      }
+    },
+    "memoryagentbench": {
+      "rows": 0,
+      "support_outside_turn_cap": 0,
+      "all_support_hits": {
+        "bm25": {
+          "20": 0,
+          "100": 0
+        },
+        "char_tfidf": {
+          "20": 0,
+          "100": 0
+        },
+        "rrf": {
+          "20": 0,
+          "100": 0
+        }
+      }
+    }
+  },
+  "timing": {
+    "corpus_load_seconds": 5.339198499990744,
+    "total_seconds_excluding_imports": 6.549290700000711,
+    "unique_histories_indexed": 10,
+    "bm25_index_seconds": 0.08668010002293158,
+    "char_tfidf_index_seconds": 1.098073800021666,
+    "bm25_query_seconds": 0.005237100005615503,
+    "char_tfidf_query_seconds": 0.01700440002605319,
+    "rrf_seconds": 0.0008684000640641898
+  }
+}

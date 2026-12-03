@@ -1,0 +1,132 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.8",
+  "sqlite": "3.50.4",
+  "local_only": true,
+  "repeats": 5,
+  "sizes": [
+    {
+      "admitted_events": 49997,
+      "units": 99994,
+      "source_bytes": 27062662,
+      "ingest_ms": 141555.285800001,
+      "baseline_db_bytes": 354246656,
+      "indexed_db_bytes": 384651264,
+      "marginal_index_bytes": 30404608,
+      "build_ms": 17671.194100010325,
+      "verified_reference_load_ms": 12637.195100003737,
+      "prebuilt_reference_build_ms": 1960.6252999947174,
+      "queries": {
+        "rare-head": {
+          "reopen_ms": {
+            "median": 2.143999998224899,
+            "p95": 3.8438999908976257
+          },
+          "warm_ms": {
+            "median": 0.09070000669453293,
+            "p95": 0.10180000390391797
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.01170000177808106,
+            "p95": 0.015199999324977398
+          },
+          "full_scan_reference_ms": 827.8164999937871,
+          "exact_checks": 15,
+          "packet_bytes": 448
+        },
+        "rare-tail": {
+          "reopen_ms": {
+            "median": 2.4161000037565827,
+            "p95": 2.7230999985476956
+          },
+          "warm_ms": {
+            "median": 0.10259999544359744,
+            "p95": 0.10820000898092985
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.011299998732283711,
+            "p95": 0.041099992813542485
+          },
+          "full_scan_reference_ms": 828.2529999996768,
+          "exact_checks": 15,
+          "packet_bytes": 447
+        },
+        "common": {
+          "reopen_ms": {
+            "median": 762.70459999796,
+            "p95": 769.3831000069622
+          },
+          "warm_ms": {
+            "median": 760.4836999962572,
+            "p95": 770.9987999987788
+          },
+          "prebuilt_reference_ms": {
+            "median": 46.15870000270661,
+            "p95": 53.029000002425164
+          },
+          "full_scan_reference_ms": 882.6439999975264,
+          "exact_checks": 15,
+          "packet_bytes": 4091
+        },
+        "medium": {
+          "reopen_ms": {
+            "median": 491.0650999954669,
+            "p95": 569.750099995872
+          },
+          "warm_ms": {
+            "median": 480.5516000051284,
+            "p95": 496.80389999412
+          },
+          "prebuilt_reference_ms": {
+            "median": 3.0915999959688634,
+            "p95": 3.5977000079583377
+          },
+          "full_scan_reference_ms": 831.1325999966357,
+          "exact_checks": 15,
+          "packet_bytes": 4049
+        },
+        "unicode": {
+          "reopen_ms": {
+            "median": 595.824400006677,
+            "p95": 601.4455999975326
+          },
+          "warm_ms": {
+            "median": 499.6353000024101,
+            "p95": 586.3974000094458
+          },
+          "prebuilt_reference_ms": {
+            "median": 14.250199994421564,
+            "p95": 19.365000000107102
+          },
+          "full_scan_reference_ms": 841.4317000133451,
+          "exact_checks": 15,
+          "packet_bytes": 1022
+        },
+        "miss": {
+          "reopen_ms": {
+            "median": 1.8383999995421618,
+            "p95": 2.3976000084076077
+          },
+          "warm_ms": {
+            "median": 0.033500007702969015,
+            "p95": 0.03409999771974981
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.010899995686486363,
+            "p95": 0.02130000211764127
+          },
+          "full_scan_reference_ms": 821.0766999982297,
+          "exact_checks": 15,
+          "packet_bytes": 0
+        }
+      },
+      "revision_and_withdrawal_ms": 139.4094999996014,
+      "after_mutation_read_ms": {
+        "median": 0.5041499971412122,
+        "p95": 745.602199996938
+      },
+      "mutation_exact_checks": 5,
+      "rebuild_ms": 18419.020799992722
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "frozen_arms": {
+    "base": {
+      "retrieval": "base",
+      "reader": "seed"
+    },
+    "random": {
+      "retrieval": "gepa",
+      "reader": "resolve"
+    },
+    "gepa": {
+      "reader": "check",
+      "retrieval": "gepa"
+    },
+    "ada": {
+      "reader": "seed",
+      "retrieval": "gepa"
+    }
+  },
+  "validation_selection": {
+    "selected": "random",
+    "top_challenger": "random",
+    "noninferiority_margin": 0.05,
+    "screen": {
+      "base": {
+        "family_deltas": {
+          "beam_128k": 0.0,
+          "locomo": 0.0,
+          "longmemeval_s_disjoint": 0.0,
+          "memoryagentbench": 0.0
+        },
+        "passes": true
+      },
+      "manual": {
+        "family_deltas": {
+          "beam_128k": 0.017963104213418735,
+          "locomo": 0.03125,
+          "longmemeval_s_disjoint": -0.027210884353741527,
+          "memoryagentbench": 0.0
+        },
+        "passes": true
+      },
+      "random": {
+        "family_deltas": {
+          "beam_128k": 0.12245284707521042,
+          "locomo": 0.09375,
+          "longmemeval_s_disjoint": 0.020408163265306034,
+          "memoryagentbench": 0.0
+        },
+        "passes": true
+      },
+      "gepa": {
+        "family_deltas": {
+          "beam_128k": 0.04984075216825046,
+          "locomo": 0.03125,
+          "longmemeval_s_disjoint": -0.027210884353741527,
+          "memoryagentbench": 0.0
+        },
+        "passes": true
+      },
+      "ada": {
+        "family_deltas": {
+          "beam_128k": 0.1127028470752105,
+          "locomo": 0.03125,
+          "longmemeval_s_disjoint": -0.003401360544217691,
+          "memoryagentbench": 0.0
+        },
+        "passes": true
+      }
+    }
+  }
+}

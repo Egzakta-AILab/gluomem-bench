@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "successes": 22,
+    "total": 27,
+    "stale_ids": [],
+    "cost_micros": 2204,
+    "pending_micros": 0,
+    "writer_prompt_hits": {
+      "extraction": 0,
+      "conflict": 0
+    }
+  },
+  "candidates": [
+    {
+      "additions": {
+        "conflict": "SUPERSEDE only claims explicitly corrected, withdrawn, or replaced in the same scope. ADD compatible rules for different scopes; retain unaffected facts. Use CANDIDATE when the relationship is unclear.",
+        "extraction": "Extract each action, condition, scope, effective date, correction, and withdrawal as a separate self-contained claim; retain independent facts and their original support.",
+        "reader": "For the requested time and scope, combine all applicable independent claims into exact actions. Use corrected claims for current answers and prior claims for historical questions; do not infer missing details."
+      },
+      "successes": 23,
+      "total": 27,
+      "stale_ids": [],
+      "cost_micros": 3107,
+      "pending_micros": 0,
+      "writer_prompt_hits": {
+        "extraction": 6,
+        "conflict": 3
+      },
+      "gate": {
+        "more_exact_actions": true,
+        "no_new_stale": true,
+        "cost_within_ten_percent": false,
+        "both_writer_instructions_observed": true
+      },
+      "eligible": false
+    },
+    {
+      "additions": {
+        "conflict": "SUPERSEDE only what a correction, withdrawal, or replacement affects, even if it changes the stated scope. ADD compatible rules with distinct scopes; retain unaffected facts and prior versions. Use CANDIDATE for unresolved overlap.",
+        "extraction": "Extract atomic, self-contained claims for each action, condition, scope, effective period, correction, and withdrawal. Preserve exact action details, independent facts, and their original support; record whether a change is retroactive when stated.",
+        "reader": "For the requested time and scope, combine all applicable independent actions, conditions, and exceptions. Select versions by their effective periods, including retroactive corrections; preserve historical context and do not guess missing details."
+      },
+      "successes": 21,
+      "total": 27,
+      "stale_ids": [],
+      "cost_micros": 2366,
+      "pending_micros": 0,
+      "writer_prompt_hits": {
+        "extraction": 6,
+        "conflict": 3
+      },
+      "gate": {
+        "more_exact_actions": false,
+        "no_new_stale": true,
+        "cost_within_ten_percent": true,
+        "both_writer_instructions_observed": true
+      },
+      "eligible": false
+    }
+  ],
+  "winner": null,
+  "gepa_version": "0.1.4",
+  "optimizer_metric_calls": 54,
+  "optimizer_admitted": [
+    {
+      "extraction": "",
+      "conflict": "",
+      "reader": ""
+    },
+    {
+      "extraction": "Extract each action, condition, scope, effective date, correction, and withdrawal as a separate self-contained claim; retain independent facts and their original support.",
+      "conflict": "SUPERSEDE only claims explicitly corrected, withdrawn, or replaced in the same scope. ADD compatible rules for different scopes; retain unaffected facts. Use CANDIDATE when the relationship is unclear.",
+      "reader": "For the requested time and scope, combine all applicable independent claims into exact actions. Use corrected claims for current answers and prior claims for historical questions; do not infer missing details."
+    }
+  ],
+  "meter": {
+    "ledger_accounted_usd": 5.738455,
+    "outstanding_holds_usd": 9.143125,
+    "prior_allowance_usd": 2,
+    "available_usd": 33.11842,
+    "run": {
+      "student": {
+        "requests": 117,
+        "input_tokens": 48399,
+        "output_tokens": 6653,
+        "accounting": [
+          "provider_receipt"
+        ],
+        "accounted_usd": 0.007677,
+        "pending_usd": 0.0,
+        "received_p95_ms": 1819,
+        "cached_input_tokens": 16558,
+        "reasoning_tokens": 0,
+        "teacher_standard_estimate_usd": null,
+        "served_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      },
+      "teacher": {
+        "requests": 2,
+        "input_tokens": 1426,
+        "output_tokens": 719,
+        "accounting": [
+          "rate_ceiling"
+        ],
+        "accounted_usd": 0.013776,
+        "pending_usd": 0.0,
+        "received_p95_ms": 9150,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 444,
+        "teacher_standard_estimate_usd": 0.005021,
+        "served_models": [
+          "gpt-6.1-terra"
+        ]
+      }
+    }
+  }
+}

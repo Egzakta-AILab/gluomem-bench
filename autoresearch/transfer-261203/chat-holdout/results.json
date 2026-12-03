@@ -1,0 +1,1337 @@
+{
+  "calls": 120,
+  "actual_microusd": 9723,
+  "unsettled_holds_microusd": 0,
+  "input_tokens": 83573,
+  "output_tokens": 953,
+  "arms": {
+    "native": {
+      "exact": 21,
+      "task_macro": 0.6666666666666666,
+      "task_exact": {
+        "ordinary": [
+          3,
+          6
+        ],
+        "multi_hop": [
+          4,
+          6
+        ],
+        "temporal": [
+          10,
+          12
+        ],
+        "unanswerable": [
+          4,
+          6
+        ]
+      },
+      "history_exact": {
+        "chat-broom-gallery": 4,
+        "chat-fog-orchard": 4,
+        "chat-radio-drama": 1,
+        "chat-loom-trade": 4,
+        "chat-map-archive": 4,
+        "chat-swim-club": 4
+      },
+      "witness_coverage": {
+        "witnesses_recalled": 34,
+        "witnesses_total": 36,
+        "full_cases": 22,
+        "supported_cases": 24
+      },
+      "reader": {
+        "actual_microusd": 4232,
+        "input_tokens": 31988,
+        "output_tokens": 265
+      },
+      "median_evidence_bytes": 3778.5,
+      "request_retrieval_ms": {
+        "p50": 7.42625,
+        "p95": 9.3763
+      },
+      "reader_ms": {
+        "p50": 735.6152500000001,
+        "p95": 2142.5623
+      }
+    },
+    "unexpanded": {
+      "exact": 24,
+      "task_macro": 0.7916666666666667,
+      "task_exact": {
+        "ordinary": [
+          5,
+          6
+        ],
+        "multi_hop": [
+          5,
+          6
+        ],
+        "temporal": [
+          10,
+          12
+        ],
+        "unanswerable": [
+          4,
+          6
+        ]
+      },
+      "history_exact": {
+        "chat-broom-gallery": 5,
+        "chat-fog-orchard": 4,
+        "chat-radio-drama": 2,
+        "chat-loom-trade": 5,
+        "chat-map-archive": 4,
+        "chat-swim-club": 4
+      },
+      "witness_coverage": {
+        "witnesses_recalled": 35,
+        "witnesses_total": 36,
+        "full_cases": 23,
+        "supported_cases": 24
+      },
+      "reader": {
+        "actual_microusd": 2324,
+        "input_tokens": 19652,
+        "output_tokens": 252
+      },
+      "median_evidence_bytes": 2234.5,
+      "request_retrieval_ms": {
+        "p50": 0.0211,
+        "p95": 0.0314
+      },
+      "reader_ms": {
+        "p50": 656.19535,
+        "p95": 1229.4974
+      }
+    },
+    "expanded": {
+      "exact": 25,
+      "task_macro": 0.8125,
+      "task_exact": {
+        "ordinary": [
+          5,
+          6
+        ],
+        "multi_hop": [
+          5,
+          6
+        ],
+        "temporal": [
+          11,
+          12
+        ],
+        "unanswerable": [
+          4,
+          6
+        ]
+      },
+      "history_exact": {
+        "chat-broom-gallery": 5,
+        "chat-fog-orchard": 4,
+        "chat-radio-drama": 3,
+        "chat-loom-trade": 5,
+        "chat-map-archive": 4,
+        "chat-swim-club": 4
+      },
+      "witness_coverage": {
+        "witnesses_recalled": 35,
+        "witnesses_total": 36,
+        "full_cases": 23,
+        "supported_cases": 24
+      },
+      "reader": {
+        "actual_microusd": 2643,
+        "input_tokens": 28672,
+        "output_tokens": 256
+      },
+      "median_evidence_bytes": 3865.0,
+      "request_retrieval_ms": {
+        "p50": 0.07405,
+        "p95": 0.096
+      },
+      "reader_ms": {
+        "p50": 652.27455,
+        "p95": 1125.4533
+      }
+    },
+    "empty": {
+      "exact": 6,
+      "task_macro": 0.25,
+      "task_exact": {
+        "ordinary": [
+          0,
+          6
+        ],
+        "multi_hop": [
+          0,
+          6
+        ],
+        "temporal": [
+          0,
+          12
+        ],
+        "unanswerable": [
+          6,
+          6
+        ]
+      },
+      "history_exact": {
+        "chat-broom-gallery": 1,
+        "chat-fog-orchard": 1,
+        "chat-radio-drama": 1,
+        "chat-loom-trade": 1,
+        "chat-map-archive": 1,
+        "chat-swim-club": 1
+      },
+      "witness_coverage": {
+        "witnesses_recalled": 0,
+        "witnesses_total": 36,
+        "full_cases": 0,
+        "supported_cases": 24
+      },
+      "reader": {
+        "actual_microusd": 524,
+        "input_tokens": 3261,
+        "output_tokens": 180
+      },
+      "median_evidence_bytes": 0.0,
+      "request_retrieval_ms": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "reader_ms": {
+        "p50": 581.47775,
+        "p95": 1288.555
+      }
+    }
+  },
+  "paired": {
+    "unexpanded_vs_native": {
+      "tie": 27,
+      "gain": 3
+    },
+    "expanded_vs_native": {
+      "tie": 26,
+      "gain": 4
+    },
+    "unexpanded_vs_expanded": {
+      "tie": 29,
+      "loss": 1
+    },
+    "unexpanded_vs_empty": {
+      "gain": 20,
+      "tie": 8,
+      "loss": 2
+    }
+  },
+  "builds": {
+    "chat-broom-gallery": {
+      "page_writes": 3,
+      "native_write_ms": 99.485,
+      "turn_index_ms": 0.4778
+    },
+    "chat-fog-orchard": {
+      "page_writes": 3,
+      "native_write_ms": 66.1802,
+      "turn_index_ms": 1.0898
+    },
+    "chat-radio-drama": {
+      "page_writes": 3,
+      "native_write_ms": 62.5871,
+      "turn_index_ms": 0.7668
+    },
+    "chat-loom-trade": {
+      "page_writes": 3,
+      "native_write_ms": 110.9039,
+      "turn_index_ms": 0.7222
+    },
+    "chat-map-archive": {
+      "page_writes": 3,
+      "native_write_ms": 87.6903,
+      "turn_index_ms": 0.7073
+    },
+    "chat-swim-club": {
+      "page_writes": 3,
+      "native_write_ms": 85.8776,
+      "turn_index_ms": 0.6689
+    }
+  },
+  "cases": {
+    "chat-broom-gallery-q01": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3867,
+        "reader_ms": 797.1898,
+        "retrieval_ms": 9.3763,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-13"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 3676,
+        "reader_ms": 805.1897,
+        "retrieval_ms": 0.0329,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-13"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3821,
+        "reader_ms": 1034.6118,
+        "retrieval_ms": 0.2056,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-13"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 538.1189,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-broom-gallery-q02": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3867,
+        "reader_ms": 1171.7692,
+        "retrieval_ms": 8.2602,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-03"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1395,
+        "reader_ms": 668.1013,
+        "retrieval_ms": 0.0229,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-03",
+          "chat-broom-gallery-turn-07"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 2780,
+        "reader_ms": 512.6285,
+        "retrieval_ms": 0.0912,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-03",
+          "chat-broom-gallery-turn-07"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 1096.7869,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-broom-gallery-q03": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3873,
+        "reader_ms": 729.5915,
+        "retrieval_ms": 8.0357,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2015,
+        "reader_ms": 768.3117,
+        "retrieval_ms": 0.0135,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3504,
+        "reader_ms": 429.2219,
+        "retrieval_ms": 0.0612,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 417.8237,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-broom-gallery-q04": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3873,
+        "reader_ms": 1121.2281,
+        "retrieval_ms": 4.7512,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-09",
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2879,
+        "reader_ms": 605.9745,
+        "retrieval_ms": 0.0162,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-09",
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4096,
+        "reader_ms": 807.0703,
+        "retrieval_ms": 0.0671,
+        "matched_witnesses": [
+          "chat-broom-gallery-turn-09",
+          "chat-broom-gallery-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 276.4449,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-broom-gallery-q05": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3867,
+        "reader_ms": 523.1452,
+        "retrieval_ms": 4.7106,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1572,
+        "reader_ms": 888.6907,
+        "retrieval_ms": 0.0133,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 2758,
+        "reader_ms": 561.8259,
+        "retrieval_ms": 0.0528,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 391.2425,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-fog-orchard-q01": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3819,
+        "reader_ms": 343.9528,
+        "retrieval_ms": 8.7746,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-13"
+        ]
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 3623,
+        "reader_ms": 442.93,
+        "retrieval_ms": 0.0292,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-13"
+        ]
+      },
+      "expanded": {
+        "correct": false,
+        "evidence_bytes": 4092,
+        "reader_ms": 1080.2993,
+        "retrieval_ms": 0.0922,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-13"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 1086.5334,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-fog-orchard-q02": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3819,
+        "reader_ms": 1137.0127,
+        "retrieval_ms": 8.2036,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-03",
+          "chat-fog-orchard-turn-06"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2574,
+        "reader_ms": 1086.146,
+        "retrieval_ms": 0.0262,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-03",
+          "chat-fog-orchard-turn-06"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4074,
+        "reader_ms": 612.3723,
+        "retrieval_ms": 0.0866,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-03",
+          "chat-fog-orchard-turn-06"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 794.8981,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-fog-orchard-q03": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3870,
+        "reader_ms": 624.1876,
+        "retrieval_ms": 7.7953,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1833,
+        "reader_ms": 507.4047,
+        "retrieval_ms": 0.0244,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3489,
+        "reader_ms": 527.3252,
+        "retrieval_ms": 0.0824,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 409.1859,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-fog-orchard-q04": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3870,
+        "reader_ms": 658.3682,
+        "retrieval_ms": 5.6039,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-08",
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1526,
+        "reader_ms": 282.6283,
+        "retrieval_ms": 0.0195,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-08",
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3796,
+        "reader_ms": 660.6255,
+        "retrieval_ms": 0.0513,
+        "matched_witnesses": [
+          "chat-fog-orchard-turn-08",
+          "chat-fog-orchard-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 396.5486,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-fog-orchard-q05": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3819,
+        "reader_ms": 890.7348,
+        "retrieval_ms": 6.7794,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1053,
+        "reader_ms": 780.7639,
+        "retrieval_ms": 0.0197,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 2551,
+        "reader_ms": 532.7385,
+        "retrieval_ms": 0.071,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 462.7257,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-radio-drama-q01": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3778,
+        "reader_ms": 1182.2347,
+        "retrieval_ms": 9.7087,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1475,
+        "reader_ms": 268.5676,
+        "retrieval_ms": 0.0241,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-10"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3117,
+        "reader_ms": 407.725,
+        "retrieval_ms": 0.0859,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-10"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 828.8962,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-radio-drama-q02": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3778,
+        "reader_ms": 741.639,
+        "retrieval_ms": 8.736,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-03",
+          "chat-radio-drama-turn-06"
+        ]
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 1330,
+        "reader_ms": 644.2894,
+        "retrieval_ms": 0.0129,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-03"
+        ]
+      },
+      "expanded": {
+        "correct": false,
+        "evidence_bytes": 2237,
+        "reader_ms": 922.8987,
+        "retrieval_ms": 0.0515,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-03"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 590.7382,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-radio-drama-q03": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3779,
+        "reader_ms": 837.6402,
+        "retrieval_ms": 6.2286,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 3286,
+        "reader_ms": 483.2452,
+        "retrieval_ms": 0.0197,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4026,
+        "reader_ms": 460.0565,
+        "retrieval_ms": 0.072,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 1980.3713,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-radio-drama-q04": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3779,
+        "reader_ms": 801.5616,
+        "retrieval_ms": 6.7237,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-08",
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 3734,
+        "reader_ms": 725.4306,
+        "retrieval_ms": 0.0221,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-08",
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": false,
+        "evidence_bytes": 4023,
+        "reader_ms": 921.1043,
+        "retrieval_ms": 0.0826,
+        "matched_witnesses": [
+          "chat-radio-drama-turn-08",
+          "chat-radio-drama-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 454.0278,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-radio-drama-q05": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3778,
+        "reader_ms": 1044.9893,
+        "retrieval_ms": 5.9748,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2702,
+        "reader_ms": 443.4921,
+        "retrieval_ms": 0.019,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4032,
+        "reader_ms": 528.758,
+        "retrieval_ms": 0.0701,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 655.1899,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-loom-trade-q01": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3758,
+        "reader_ms": 769.3221,
+        "retrieval_ms": 8.4341,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 4033,
+        "reader_ms": 962.9432,
+        "retrieval_ms": 0.0314,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3867,
+        "reader_ms": 569.4482,
+        "retrieval_ms": 0.096,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 1288.555,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-loom-trade-q02": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3664,
+        "reader_ms": 329.9573,
+        "retrieval_ms": 7.9413,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-03",
+          "chat-loom-trade-turn-06"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 3436,
+        "reader_ms": 705.0215,
+        "retrieval_ms": 0.0307,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-03",
+          "chat-loom-trade-turn-06"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4035,
+        "reader_ms": 513.3486,
+        "retrieval_ms": 0.0935,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-03",
+          "chat-loom-trade-turn-06"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 345.5247,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-loom-trade-q03": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3758,
+        "reader_ms": 701.6552,
+        "retrieval_ms": 7.265,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1650,
+        "reader_ms": 557.5741,
+        "retrieval_ms": 0.0225,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4006,
+        "reader_ms": 433.5936,
+        "retrieval_ms": 0.0761,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 888.8854,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-loom-trade-q04": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3758,
+        "reader_ms": 526.6933,
+        "retrieval_ms": 7.8266,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-08",
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1799,
+        "reader_ms": 570.7457,
+        "retrieval_ms": 0.0266,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-08",
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4006,
+        "reader_ms": 643.9236,
+        "retrieval_ms": 0.0884,
+        "matched_witnesses": [
+          "chat-loom-trade-turn-08",
+          "chat-loom-trade-turn-11"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 459.3288,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-loom-trade-q05": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3758,
+        "reader_ms": 474.521,
+        "retrieval_ms": 7.4083,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1204,
+        "reader_ms": 905.5653,
+        "retrieval_ms": 0.0201,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 2511,
+        "reader_ms": 204.6982,
+        "retrieval_ms": 0.0644,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 690.8902,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-map-archive-q01": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3815,
+        "reader_ms": 493.5138,
+        "retrieval_ms": 8.3389,
+        "matched_witnesses": [
+          "chat-map-archive-turn-14"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2559,
+        "reader_ms": 498.198,
+        "retrieval_ms": 0.0252,
+        "matched_witnesses": [
+          "chat-map-archive-turn-14"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3923,
+        "reader_ms": 1059.6628,
+        "retrieval_ms": 0.0854,
+        "matched_witnesses": [
+          "chat-map-archive-turn-14"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 554.4312,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-map-archive-q02": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3667,
+        "reader_ms": 498.378,
+        "retrieval_ms": 8.0773,
+        "matched_witnesses": [
+          "chat-map-archive-turn-03",
+          "chat-map-archive-turn-06"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2097,
+        "reader_ms": 915.2923,
+        "retrieval_ms": 0.0254,
+        "matched_witnesses": [
+          "chat-map-archive-turn-03",
+          "chat-map-archive-turn-06"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3306,
+        "reader_ms": 841.2332,
+        "retrieval_ms": 0.0845,
+        "matched_witnesses": [
+          "chat-map-archive-turn-03",
+          "chat-map-archive-turn-06"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 619.592,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-map-archive-q03": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3815,
+        "reader_ms": 614.9792,
+        "retrieval_ms": 7.4442,
+        "matched_witnesses": [
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1948,
+        "reader_ms": 857.4552,
+        "retrieval_ms": 0.023,
+        "matched_witnesses": [
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4046,
+        "reader_ms": 1305.9489,
+        "retrieval_ms": 0.0807,
+        "matched_witnesses": [
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 589.5587,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-map-archive-q04": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3815,
+        "reader_ms": 1562.6509,
+        "retrieval_ms": 7.4079,
+        "matched_witnesses": [
+          "chat-map-archive-turn-08",
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 3148,
+        "reader_ms": 1229.4974,
+        "retrieval_ms": 0.029,
+        "matched_witnesses": [
+          "chat-map-archive-turn-08",
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4047,
+        "reader_ms": 1125.4533,
+        "retrieval_ms": 0.0859,
+        "matched_witnesses": [
+          "chat-map-archive-turn-08",
+          "chat-map-archive-turn-11"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 163.6445,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-map-archive-q05": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3667,
+        "reader_ms": 503.3102,
+        "retrieval_ms": 5.9321,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 1228,
+        "reader_ms": 1896.543,
+        "retrieval_ms": 0.0101,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": false,
+        "evidence_bytes": 2871,
+        "reader_ms": 886.1889,
+        "retrieval_ms": 0.0421,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 573.3968,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-swim-club-q01": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3632,
+        "reader_ms": 686.9859,
+        "retrieval_ms": 8.2601,
+        "matched_witnesses": [
+          "chat-swim-club-turn-14"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2394,
+        "reader_ms": 600.3088,
+        "retrieval_ms": 0.0133,
+        "matched_witnesses": [
+          "chat-swim-club-turn-14"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3736,
+        "reader_ms": 814.2276,
+        "retrieval_ms": 0.0558,
+        "matched_witnesses": [
+          "chat-swim-club-turn-14"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 436.5591,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-swim-club-q02": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3632,
+        "reader_ms": 314.6871,
+        "retrieval_ms": 4.7386,
+        "matched_witnesses": [
+          "chat-swim-club-turn-03",
+          "chat-swim-club-turn-06"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 1783,
+        "reader_ms": 673.1462,
+        "retrieval_ms": 0.0139,
+        "matched_witnesses": [
+          "chat-swim-club-turn-03",
+          "chat-swim-club-turn-06"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3863,
+        "reader_ms": 713.76,
+        "retrieval_ms": 0.0561,
+        "matched_witnesses": [
+          "chat-swim-club-turn-03",
+          "chat-swim-club-turn-06"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 958.2835,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-swim-club-q03": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3772,
+        "reader_ms": 2332.153,
+        "retrieval_ms": 4.2728,
+        "matched_witnesses": [
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 2372,
+        "reader_ms": 457.8664,
+        "retrieval_ms": 0.0136,
+        "matched_witnesses": [
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 3997,
+        "reader_ms": 986.3988,
+        "retrieval_ms": 0.0528,
+        "matched_witnesses": [
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 523.9061,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-swim-club-q04": {
+      "native": {
+        "correct": true,
+        "evidence_bytes": 3772,
+        "reader_ms": 2142.5623,
+        "retrieval_ms": 5.0377,
+        "matched_witnesses": [
+          "chat-swim-club-turn-08",
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "unexpanded": {
+        "correct": true,
+        "evidence_bytes": 3264,
+        "reader_ms": 445.4796,
+        "retrieval_ms": 0.0173,
+        "matched_witnesses": [
+          "chat-swim-club-turn-08",
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "expanded": {
+        "correct": true,
+        "evidence_bytes": 4000,
+        "reader_ms": 620.532,
+        "retrieval_ms": 0.0667,
+        "matched_witnesses": [
+          "chat-swim-club-turn-08",
+          "chat-swim-club-turn-12"
+        ]
+      },
+      "empty": {
+        "correct": false,
+        "evidence_bytes": 0,
+        "reader_ms": 1056.9105,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    },
+    "chat-swim-club-q05": {
+      "native": {
+        "correct": false,
+        "evidence_bytes": 3632,
+        "reader_ms": 927.0495,
+        "retrieval_ms": 4.6779,
+        "matched_witnesses": []
+      },
+      "unexpanded": {
+        "correct": false,
+        "evidence_bytes": 2523,
+        "reader_ms": 350.9146,
+        "retrieval_ms": 0.0133,
+        "matched_witnesses": []
+      },
+      "expanded": {
+        "correct": false,
+        "evidence_bytes": 3575,
+        "reader_ms": 719.1982,
+        "retrieval_ms": 0.0535,
+        "matched_witnesses": []
+      },
+      "empty": {
+        "correct": true,
+        "evidence_bytes": 0,
+        "reader_ms": 964.0803,
+        "retrieval_ms": 0.0,
+        "matched_witnesses": []
+      }
+    }
+  }
+}

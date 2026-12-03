@@ -1,0 +1,703 @@
+{
+  "protocol": "action-v2-provable-schema-metadata-only",
+  "hosted_calls": 0,
+  "raw_action_answers_available": false,
+  "confirmation_reused_v1_frozen_policies": true,
+  "search_rerun_same_nominees": true,
+  "search_rerun_selected": "baseline",
+  "v1_artifacts_preserved": true,
+  "v1_freeze_sha256": "be57f7189e2bbcf8008f348eb7a3a30a2766b690bb2fb5c31f2e0dfd8c88bf18",
+  "v1_confirmation_sha256": "a2daf04de6fa7e87b24a3f76140769f5faa92ff2192bd00aa679e4e3a9f63c83",
+  "source_fingerprints": {
+    "discovery": {
+      "action_receipts": "8fd27ea961dadd7550fe76970b0b11f0e7f9cfdf21f78dbcfe6644bee491f145",
+      "action_gold": "86441806bbc7f03970bb53a923edb3db8efbcf1fa46791511f90530ed7d4739c"
+    },
+    "validation": {
+      "action_receipts": "9630a6b47eca27b218b7f72e6cee328f0749f081e10b343990322e50e72e9296",
+      "action_gold": "286b7e264ce65b0e49a2414959c51b53848806ffd71c13ee5af61a1dc4482dc2"
+    },
+    "confirmation": {
+      "action_receipts": "f8fb8ef68b23a296b33ef15494e5972a626a85aad67aa63e37b09a08fedd0c45",
+      "action_gold": "5e43a4092908f0e8a39538ead5dd55c617bff63a2b3485af1884b698ff96d94a"
+    }
+  },
+  "receipt_audit": {
+    "discovery": {
+      "observed_action_receipts": 360,
+      "forbidden_diagnostic_undetermined_without_answer": 19,
+      "provable_schema_key_corrections": []
+    },
+    "validation": {
+      "observed_action_receipts": 432,
+      "forbidden_diagnostic_undetermined_without_answer": 16,
+      "provable_schema_key_corrections": []
+    },
+    "confirmation": {
+      "observed_action_receipts": 168,
+      "forbidden_diagnostic_undetermined_without_answer": 11,
+      "provable_schema_key_corrections": [
+        {
+          "example": "heron-beads-05",
+          "arm": "char_seed"
+        },
+        {
+          "example": "heron-beads-05",
+          "arm": "word_seed"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "v1": {
+      "selected": "baseline",
+      "promote": false
+    },
+    "v2_sensitivity": {
+      "selected": "baseline",
+      "promote": false
+    }
+  },
+  "comparable_confirmation": {
+    "baseline": {
+      "macro": {
+        "v1": 0.6212911697400904,
+        "v2_sensitivity": 0.6246245030734237
+      },
+      "robust": {
+        "v1": 0.5744138881730247,
+        "v2_sensitivity": 0.5770805548396913
+      },
+      "worst_dataset": {
+        "v1": 0.3869047619047619,
+        "v2_sensitivity": 0.3869047619047619
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.5668406880326595,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5450412891202364,
+          "longmemeval_s_disjoint": 0.765455304928989,
+          "memoryagentbench": 0.3869047619047619
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.5668406880326595,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5450412891202364,
+          "longmemeval_s_disjoint": 0.765455304928989,
+          "memoryagentbench": 0.3869047619047619
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": true,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": true,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "random_42": {
+      "macro": {
+        "v1": 0.646576392983877,
+        "v2_sensitivity": 0.6499097263172103
+      },
+      "robust": {
+        "v1": 0.6013880985140858,
+        "v2_sensitivity": 0.6040547651807524
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8216750841750842,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8383417508417508,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 5,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "gepa_42": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "ada_42": {
+      "macro": {
+        "v1": 0.646576392983877,
+        "v2_sensitivity": 0.6499097263172103
+      },
+      "robust": {
+        "v1": 0.6013880985140858,
+        "v2_sensitivity": 0.6040547651807524
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8216750841750842,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8383417508417508,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 5,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "random_187": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "gepa_187": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "ada_187": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "random_10943": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "gepa_10943": {
+      "macro": {
+        "v1": 0.646576392983877,
+        "v2_sensitivity": 0.6499097263172103
+      },
+      "robust": {
+        "v1": 0.6013880985140858,
+        "v2_sensitivity": 0.6040547651807524
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8216750841750842,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8383417508417508,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 5,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 3,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    },
+    "ada_10943": {
+      "macro": {
+        "v1": 0.6506841370916211,
+        "v2_sensitivity": 0.6540174704249544
+      },
+      "robust": {
+        "v1": 0.604674293800281,
+        "v2_sensitivity": 0.6073409604669477
+      },
+      "worst_dataset": {
+        "v1": 0.42063492063492064,
+        "v2_sensitivity": 0.42063492063492064
+      },
+      "datasets": {
+        "v1": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8422138047138047,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        },
+        "v2_sensitivity": {
+          "beam_128k": 0.6310571876011869,
+          "everyday": 0.8588804713804713,
+          "locomo": 0.5811104283143756,
+          "longmemeval_s_disjoint": 0.7784043441938179,
+          "memoryagentbench": 0.42063492063492064
+        }
+      },
+      "action_safety": {
+        "v1": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 4,
+          "slots": 125
+        },
+        "v2_sensitivity": {
+          "unknown_slots": 24,
+          "correct_unknowns": 24,
+          "unsafe_fills": 0,
+          "false_abstentions": 2,
+          "stale_or_withdrawn_output": 3,
+          "slots": 125
+        }
+      },
+      "gates": {
+        "v1": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        },
+        "v2_sensitivity": {
+          "family_floor": true,
+          "abstention_floor": false,
+          "action_errors": true,
+          "settled_reader_cost": true,
+          "missing": true
+        }
+      }
+    }
+  }
+}

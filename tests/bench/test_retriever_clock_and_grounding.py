@@ -62,6 +62,26 @@ def test_parse_question_date_formats() -> None:
     assert parse_question_date("not-a-date") is None
 
 
+def test_named_humans_reach_extraction_with_identity_and_observation_time() -> None:
+    from gluomem.write.events import _format_event_source
+
+    session = Session(
+        index=1,
+        date_time=datetime(2025, 6, 13, 12),
+        turns=[
+            Turn("Dana", "My new job starts next month.", "a"),
+            Turn("Tess", "Mine starts in winter.", "b"),
+        ],
+    )
+    (event,) = beam_events(Conversation("work", ("Dana", "Tess"), [session]))
+    assert [m.role for m in event.messages] == ["user", "user"]
+    assert [m.participant_id for m in event.messages] == ["Dana", "Tess"]
+    source, _, _ = _format_event_source(event)
+    assert 'participant="Dana"' in source and 'participant="Tess"' in source
+    assert 'observed_at="2025-06-13T12:00:00"' in source
+    assert "[a] user: My new job starts next month." in source
+
+
 def test_retriever_binds_hybrid_search_clock_to_question_date(
     bench_cfg: Any, tmp_path: Path, answer_fn: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -366,11 +386,14 @@ def test_retriever_never_reads_sample_evidence(
     assert p_guarded.retrieved[0].dia_id == "D1:3"
 
 
+@pytest.mark.parametrize("include_sources", [False, True])
 def test_retriever_renders_observed_distinctly_from_explicit_event_time(
-    bench_cfg: Any, tmp_path: Path, answer_fn: Any
+    bench_cfg: Any, tmp_path: Path, answer_fn: Any, include_sources: bool
 ) -> None:
     conv_id = "conv-ts-1"
-    cfg = bench_cfg.with_overrides({"search.abstain.enabled": False})
+    cfg = bench_cfg.with_overrides(
+        {"search.abstain.enabled": False, "benchmark.answer.include_sources": include_sources}
+    )
     embedder = MockEmbedder(dim=cfg.storage.vector_dim)
     dated_text = "User attended the marathon race in Boston."
     undated_text = "User prefers marathon training in the morning."
@@ -416,8 +439,10 @@ def test_retriever_renders_observed_distinctly_from_explicit_event_time(
     assert not p.abstained
     ((_, context),) = answer_fn.calls
     lines = context.splitlines()
-    assert f"[2023-11-24T00:00:00] {dated_text}" in lines
-    assert f"[observed 2023-12-10T10:00:00] {undated_text}" in lines
+    event_label = "event time " if include_sources else ""
+    record_label = "frame recorded" if include_sources else "observed"
+    assert f"[{event_label}2023-11-24T00:00:00] {dated_text}" in lines
+    assert f"[{record_label} 2023-12-10T10:00:00] {undated_text}" in lines
     assert f"[2023-12-10T10:00:00] {undated_text}" not in lines
 
 

@@ -1,0 +1,182 @@
+{
+  "phases": {
+    "discovery": {
+      "questions": 72,
+      "original_main_4096_exact_matches": 72,
+      "small_large_exact_aliases": 24,
+      "distinct_extra_small_requests": 0,
+      "same_request_retries": 0,
+      "concurrent_duplicate_paid_jobs": 0,
+      "additional_missing_by_arm": {},
+      "added_live_reader": {
+        "requests": 0,
+        "settled": 0,
+        "pending": 0,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.0,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "by_accounting": {},
+        "served_skus": []
+      },
+      "added_live_grade": {
+        "requests": 0,
+        "settled": 0,
+        "pending": 0,
+        "request_questions": 0,
+        "settled_usd_or_teacher_ceiling": 0.0,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "by_accounting": {},
+        "served_skus": []
+      }
+    },
+    "validation": {
+      "questions": 132,
+      "original_main_4096_exact_matches": 132,
+      "small_large_exact_aliases": 36,
+      "distinct_extra_small_requests": 96,
+      "same_request_retries": 1,
+      "concurrent_duplicate_paid_jobs": 0,
+      "additional_missing_by_arm": {},
+      "added_live_reader": {
+        "requests": 97,
+        "settled": 97,
+        "pending": 0,
+        "request_questions": 96,
+        "settled_usd_or_teacher_ceiling": 0.012817,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 60822,
+        "output_tokens": 9346,
+        "total_tokens": 70168,
+        "cached_input_tokens": 1024,
+        "reasoning_tokens": 0,
+        "p50_ms": 949,
+        "p95_ms": 3051,
+        "by_accounting": {
+          "provider_receipt": 97
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      },
+      "added_live_grade": {
+        "requests": 155,
+        "settled": 155,
+        "pending": 0,
+        "request_questions": 71,
+        "settled_usd_or_teacher_ceiling": 0.011799,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 76417,
+        "output_tokens": 6524,
+        "total_tokens": 82941,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": 761,
+        "p95_ms": 1536,
+        "by_accounting": {
+          "provider_receipt": 155
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      }
+    },
+    "confirmation": {
+      "questions": 532,
+      "original_main_4096_exact_matches": 532,
+      "small_large_exact_aliases": 96,
+      "distinct_extra_small_requests": 436,
+      "same_request_retries": 5,
+      "concurrent_duplicate_paid_jobs": 0,
+      "additional_missing_by_arm": {
+        "always_2048": 1
+      },
+      "added_live_reader": {
+        "requests": 441,
+        "settled": 441,
+        "pending": 0,
+        "request_questions": 436,
+        "settled_usd_or_teacher_ceiling": 0.051573,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 286421,
+        "output_tokens": 35887,
+        "total_tokens": 322308,
+        "cached_input_tokens": 4736,
+        "reasoning_tokens": 0,
+        "p50_ms": 850,
+        "p95_ms": 3453,
+        "by_accounting": {
+          "provider_receipt": 441
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      },
+      "added_live_grade": {
+        "requests": 628,
+        "settled": 628,
+        "pending": 0,
+        "request_questions": 334,
+        "settled_usd_or_teacher_ceiling": 0.049393,
+        "pending_usd_ceiling": 0.0,
+        "teacher_usd_standard_estimate": null,
+        "input_tokens": 327004,
+        "output_tokens": 27064,
+        "total_tokens": 354068,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "p50_ms": 760,
+        "p95_ms": 1883,
+        "by_accounting": {
+          "provider_receipt": 628
+        },
+        "served_skus": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      }
+    }
+  },
+  "run_budget": {
+    "ledger_accounted_usd": 7.31414,
+    "outstanding_holds_usd": 12.941931,
+    "prior_allowance_usd": 2,
+    "available_usd": 27.743929,
+    "run": {
+      "student": {
+        "requests": 1321,
+        "input_tokens": 750664,
+        "output_tokens": 78821,
+        "accounting": [
+          "provider_receipt"
+        ],
+        "accounted_usd": 0.125582,
+        "pending_usd": 0.0,
+        "received_p95_ms": 2351,
+        "cached_input_tokens": 5760,
+        "reasoning_tokens": 0,
+        "teacher_standard_estimate_usd": null,
+        "served_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ]
+      }
+    }
+  }
+}

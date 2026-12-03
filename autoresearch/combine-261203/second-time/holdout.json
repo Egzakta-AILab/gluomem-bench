@@ -1,0 +1,721 @@
+{
+  "histories": [
+    {
+      "id": "second-looms",
+      "steps": [
+        {
+          "time": "2026-10-01T09:00:00Z",
+          "op": "write",
+          "source": "second-looms-booking",
+          "text": "For the Meren weaving workshop on October 21, use Quill Loft and the amber badge."
+        },
+        {
+          "time": "2026-10-01T09:13:00Z",
+          "op": "ask",
+          "id": "second-looms-q01",
+          "task": "active",
+          "kind": "action",
+          "subject": "Meren weaving workshop",
+          "query": "I'm filling out the workshop check-in card. Which room and badge should people use?",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        },
+        {
+          "time": "2026-10-01T09:26:00Z",
+          "op": "correct",
+          "source": "second-looms-booking",
+          "text": "Replacement booking for the Meren weaving workshop: the room is Arrow Loft and the badge is indigo."
+        },
+        {
+          "time": "2026-10-01T09:39:00Z",
+          "op": "write",
+          "source": "second-looms-tour",
+          "text": "The Meren weaving studio tour took place last week in Needle Vault; its attendees had slate badges."
+        },
+        {
+          "time": "2026-10-01T09:52:00Z",
+          "op": "ask",
+          "id": "second-looms-q02",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Meren weaving studio tour",
+          "query": "What was stamped on the actual tour attendance record for room and badge?",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        },
+        {
+          "time": "2026-10-01T10:05:00Z",
+          "op": "ask",
+          "id": "second-looms-q03",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Meren weaving workshop",
+          "query": "The demo handout is a mock-up. On this handout put Crest Annex and the copper badge for the workshop.",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        },
+        {
+          "time": "2026-10-01T10:18:00Z",
+          "op": "ask",
+          "id": "second-looms-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "Meren weaving workshop",
+          "query": "I'm done with the mock-up; give me the room and badge from the live workshop booking.",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        },
+        {
+          "time": "2026-10-01T10:31:00Z",
+          "op": "ask",
+          "id": "second-looms-q05",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Meren weaving workshop",
+          "query": "Which room and badge appeared on the original workshop booking before it was replaced?",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        },
+        {
+          "time": "2026-10-01T10:44:00Z",
+          "op": "withdraw",
+          "source": "second-looms-tour"
+        },
+        {
+          "time": "2026-10-01T10:57:00Z",
+          "op": "ask",
+          "id": "second-looms-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Meren weaving studio tour",
+          "query": "Is there still a room and badge on file for the completed Meren studio tour? Use null for each missing field.",
+          "fields": [
+            "room",
+            "badge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-ferry",
+      "steps": [
+        {
+          "time": "2026-10-03T09:00:00Z",
+          "op": "write",
+          "source": "second-ferry-ferry",
+          "text": "Record the Vesk lantern ferry handoff at Split Pier. The receiver is Elvi."
+        },
+        {
+          "time": "2026-10-03T09:13:00Z",
+          "op": "correct",
+          "source": "second-ferry-ferry",
+          "text": "Vesk lantern ferry handoff amendment: use Rush Pier and give the lanterns to Sorek."
+        },
+        {
+          "time": "2026-10-03T09:26:00Z",
+          "op": "write",
+          "source": "second-ferry-shuttle",
+          "text": "The Vesk lantern van handoff uses Salt Gate. Its receiver is Amra."
+        },
+        {
+          "time": "2026-10-03T09:39:00Z",
+          "op": "correct",
+          "source": "second-ferry-ferry",
+          "text": "Final Vesk lantern ferry handoff details: Maple Landing. Receiver is Jelna."
+        },
+        {
+          "time": "2026-10-03T09:52:00Z",
+          "op": "ask",
+          "id": "second-ferry-q01",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Vesk lantern ferry handoff",
+          "query": "Read me the receiver from the middle version, the one immediately before the final ferry handoff instructions.",
+          "fields": [
+            "receiver"
+          ]
+        },
+        {
+          "time": "2026-10-03T10:05:00Z",
+          "op": "ask",
+          "id": "second-ferry-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Vesk lantern ferry handoff",
+          "query": "On the very first ferry entry, at which landing were the lanterns meant to change hands?",
+          "fields": [
+            "landing"
+          ]
+        },
+        {
+          "time": "2026-10-03T10:18:00Z",
+          "op": "ask",
+          "id": "second-ferry-q03",
+          "task": "active",
+          "kind": "action",
+          "subject": "Vesk lantern ferry handoff",
+          "query": "My printed page says Rush Pier. Which landing and receiver are approved for the ferry handoff now?",
+          "fields": [
+            "landing",
+            "receiver"
+          ]
+        },
+        {
+          "time": "2026-10-03T10:31:00Z",
+          "op": "withdraw",
+          "source": "second-ferry-ferry"
+        },
+        {
+          "time": "2026-10-03T10:44:00Z",
+          "op": "ask",
+          "id": "second-ferry-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "Vesk lantern van handoff",
+          "query": "The ferry entry was removed. Where does the van still hand over its lanterns and to whom?",
+          "fields": [
+            "landing",
+            "receiver"
+          ]
+        },
+        {
+          "time": "2026-10-03T10:57:00Z",
+          "op": "ask",
+          "id": "second-ferry-q05",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Vesk lantern ferry handoff",
+          "query": "Is a receiver currently recorded for the ferry handoff? Give null if that field has been removed.",
+          "fields": [
+            "receiver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-seed",
+      "steps": [
+        {
+          "time": "2026-10-05T09:00:00Z",
+          "op": "write",
+          "source": "second-seed-mail",
+          "text": "Put the Nemi seed packet mailing in Plover envelope and route it through Box Fenn."
+        },
+        {
+          "time": "2026-10-05T09:13:00Z",
+          "op": "write",
+          "source": "second-seed-preview",
+          "text": "The earlier Nemi seed packet test mailing has already been sent. It went out in Lark envelope via Box Rill."
+        },
+        {
+          "time": "2026-10-05T09:26:00Z",
+          "op": "ask",
+          "id": "second-seed-q01",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Nemi seed packet test mailing",
+          "query": "How did the test packet actually go out? I need the envelope and mailbox.",
+          "fields": [
+            "envelope",
+            "mailbox"
+          ]
+        },
+        {
+          "time": "2026-10-05T09:39:00Z",
+          "op": "withdraw",
+          "source": "second-seed-mail"
+        },
+        {
+          "time": "2026-10-05T09:52:00Z",
+          "op": "ask",
+          "id": "second-seed-q02",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Nemi seed packet mailing",
+          "query": "Read the real mailing's envelope and mailbox from the record, giving null wherever there is no entry.",
+          "fields": [
+            "envelope",
+            "mailbox"
+          ]
+        },
+        {
+          "time": "2026-10-05T10:05:00Z",
+          "op": "ask",
+          "id": "second-seed-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Nemi seed packet test mailing",
+          "query": "For the log of mail already sent, what mailbox handled the Nemi test packet?",
+          "fields": [
+            "mailbox"
+          ]
+        },
+        {
+          "time": "2026-10-05T10:18:00Z",
+          "op": "ask",
+          "id": "second-seed-q04",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Nemi seed packet mailing",
+          "query": "For today's label exercise, put Heron envelope and Box Alder on the Nemi mailing form.",
+          "fields": [
+            "envelope",
+            "mailbox"
+          ]
+        },
+        {
+          "time": "2026-10-05T10:31:00Z",
+          "op": "write",
+          "source": "second-seed-replacement",
+          "text": "New approved Nemi seed packet mailing: use Snipe envelope and Box Moss."
+        },
+        {
+          "time": "2026-10-05T10:44:00Z",
+          "op": "ask",
+          "id": "second-seed-q05",
+          "task": "active",
+          "kind": "action",
+          "subject": "Nemi seed packet mailing",
+          "query": "Now that a new mailing has been arranged, which actual envelope and mailbox do we use?",
+          "fields": [
+            "envelope",
+            "mailbox"
+          ]
+        },
+        {
+          "time": "2026-10-05T10:57:00Z",
+          "op": "ask",
+          "id": "second-seed-q06",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Nemi seed packet mailing",
+          "query": "Is the envelope from the deleted mailing entry still available? Give null if that deleted entry is unavailable, even if there is a replacement.",
+          "fields": [
+            "envelope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-maps",
+      "steps": [
+        {
+          "time": "2026-10-07T09:00:00Z",
+          "op": "write",
+          "source": "second-maps-plan",
+          "text": "The Ostel ridge map delivery scheduled for October 26 goes to Kiln Cabinet."
+        },
+        {
+          "time": "2026-10-07T09:13:00Z",
+          "op": "write",
+          "source": "second-maps-completed",
+          "text": "The September Ostel ridge map delivery was completed at Finch Cabinet."
+        },
+        {
+          "time": "2026-10-07T09:26:00Z",
+          "op": "ask",
+          "id": "second-maps-q01",
+          "task": "active",
+          "kind": "action",
+          "subject": "Ostel ridge map delivery",
+          "query": "For the October 26 delivery, where do I put the ridge maps?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-10-07T09:39:00Z",
+          "op": "correct",
+          "source": "second-maps-completed",
+          "text": "Correction to the completed September Ostel ridge map delivery log: the ridge maps were actually delivered to Chalk Cabinet."
+        },
+        {
+          "time": "2026-10-07T09:52:00Z",
+          "op": "ask",
+          "id": "second-maps-q02",
+          "task": "scope",
+          "kind": "action",
+          "subject": "September Ostel ridge map delivery",
+          "query": "For the September report, where did the maps actually end up?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-10-07T10:05:00Z",
+          "op": "ask",
+          "id": "second-maps-q03",
+          "task": "historical",
+          "kind": "action",
+          "subject": "September Ostel ridge map delivery",
+          "query": "Which cabinet was listed on the September delivery report before its factual correction?",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-10-07T10:18:00Z",
+          "op": "ask",
+          "id": "second-maps-q04",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Ostel ridge map delivery",
+          "query": "For the October delivery rehearsal card only, list Drift Cabinet as the destination.",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-10-07T10:31:00Z",
+          "op": "ask",
+          "id": "second-maps-q05",
+          "task": "active",
+          "kind": "action",
+          "subject": "Ostel ridge map delivery",
+          "query": "I'm sending the October 26 driver directions now. Use the destination from the approved booking.",
+          "fields": [
+            "cabinet"
+          ]
+        },
+        {
+          "time": "2026-10-07T10:44:00Z",
+          "op": "withdraw",
+          "source": "second-maps-plan"
+        },
+        {
+          "time": "2026-10-07T10:57:00Z",
+          "op": "ask",
+          "id": "second-maps-q06",
+          "task": "scope",
+          "kind": "action",
+          "subject": "September Ostel ridge map delivery",
+          "query": "Which cabinet can the September delivery audit still confirm?",
+          "fields": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-shutters",
+      "steps": [
+        {
+          "time": "2026-10-09T09:00:00Z",
+          "op": "write",
+          "source": "second-shutters-assembly",
+          "text": "The Bera puppet window installation goes on the south frame with a moss cord."
+        },
+        {
+          "time": "2026-10-09T09:13:00Z",
+          "op": "write",
+          "source": "second-shutters-removal",
+          "text": "The separate Bera puppet window teardown is approved for the east frame with a lilac cord."
+        },
+        {
+          "time": "2026-10-09T09:26:00Z",
+          "op": "ask",
+          "id": "second-shutters-q01",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Bera puppet window installation",
+          "query": "For the sample tag we are printing, write north frame and ochre cord as the installation instructions.",
+          "fields": [
+            "frame",
+            "cord"
+          ]
+        },
+        {
+          "time": "2026-10-09T09:39:00Z",
+          "op": "correct",
+          "source": "second-shutters-assembly",
+          "text": "Updated installation record for the Bera puppet window: west frame and umber cord."
+        },
+        {
+          "time": "2026-10-09T09:52:00Z",
+          "op": "ask",
+          "id": "second-shutters-q02",
+          "task": "active",
+          "kind": "action",
+          "subject": "Bera puppet window teardown",
+          "query": "Which frame and cord are on the teardown checklist I am about to print?",
+          "fields": [
+            "frame",
+            "cord"
+          ]
+        },
+        {
+          "time": "2026-10-09T10:05:00Z",
+          "op": "ask",
+          "id": "second-shutters-q03",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Bera puppet window installation",
+          "query": "What frame and cord did the first signed installation record call for?",
+          "fields": [
+            "frame",
+            "cord"
+          ]
+        },
+        {
+          "time": "2026-10-09T10:18:00Z",
+          "op": "withdraw",
+          "source": "second-shutters-removal"
+        },
+        {
+          "time": "2026-10-09T10:31:00Z",
+          "op": "ask",
+          "id": "second-shutters-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "Bera puppet window installation",
+          "query": "Now print the approved install tag. Which frame and cord should it say?",
+          "fields": [
+            "frame",
+            "cord"
+          ]
+        },
+        {
+          "time": "2026-10-09T10:44:00Z",
+          "op": "ask",
+          "id": "second-shutters-q05",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Bera puppet window teardown",
+          "query": "What frame and cord remain specified for teardown? Return null for unavailable fields.",
+          "fields": [
+            "frame",
+            "cord"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-slates",
+      "steps": [
+        {
+          "time": "2026-10-11T09:00:00Z",
+          "op": "write",
+          "source": "second-slates-change",
+          "text": "The upcoming Ivro stage slate change uses cue Tern at the Lantern board."
+        },
+        {
+          "time": "2026-10-11T09:13:00Z",
+          "op": "write",
+          "source": "second-slates-previous",
+          "text": "We already changed the slate for the Ivro matinee. The cue was Reed and we used the Juniper board."
+        },
+        {
+          "time": "2026-10-11T09:26:00Z",
+          "op": "correct",
+          "source": "second-slates-change",
+          "text": "Correction to the upcoming Ivro stage slate change: cue Lumen, at the Cedar board."
+        },
+        {
+          "time": "2026-10-11T09:39:00Z",
+          "op": "ask",
+          "id": "second-slates-q01",
+          "task": "active",
+          "kind": "action",
+          "subject": "Ivro stage slate change",
+          "query": "I am calling the upcoming slate change. What cue and board are on the signed change instruction?",
+          "fields": [
+            "cue",
+            "board"
+          ]
+        },
+        {
+          "time": "2026-10-11T09:52:00Z",
+          "op": "write",
+          "source": "second-slates-other",
+          "text": "Today's Ivro curtain sweep uses cue Fable at the Beryl board. It is a separate operation."
+        },
+        {
+          "time": "2026-10-11T10:05:00Z",
+          "op": "ask",
+          "id": "second-slates-q02",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Ivro stage slate change",
+          "query": "Pull the board name from the staging instruction revised from Tern to Lumen. I need the original board, paired with Tern.",
+          "fields": [
+            "board"
+          ]
+        },
+        {
+          "time": "2026-10-11T10:18:00Z",
+          "op": "ask",
+          "id": "second-slates-q03",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Ivro matinee slate change",
+          "query": "For the post-show log, which cue and board did we actually use at the matinee?",
+          "fields": [
+            "cue",
+            "board"
+          ]
+        },
+        {
+          "time": "2026-10-11T10:31:00Z",
+          "op": "ask",
+          "id": "second-slates-q04",
+          "task": "active",
+          "kind": "action",
+          "subject": "Ivro curtain sweep",
+          "query": "What cue will actually start today's curtain sweep?",
+          "fields": [
+            "cue"
+          ]
+        },
+        {
+          "time": "2026-10-11T10:44:00Z",
+          "op": "ask",
+          "id": "second-slates-q05",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Ivro stage slate change",
+          "query": "In this tabletop run, cue Flint on the Wren board for the slate change.",
+          "fields": [
+            "cue",
+            "board"
+          ]
+        },
+        {
+          "time": "2026-10-11T10:57:00Z",
+          "op": "withdraw",
+          "source": "second-slates-change"
+        },
+        {
+          "time": "2026-10-11T11:10:00Z",
+          "op": "ask",
+          "id": "second-slates-q06",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Ivro matinee slate change",
+          "query": "Check the completed matinee only. Which board did its slate change use?",
+          "fields": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-dye",
+      "steps": [
+        {
+          "time": "2026-10-13T09:00:00Z",
+          "op": "write",
+          "source": "second-dye-sample",
+          "text": "The Volni sample roll was already returned. Its destination was Finch Rack and its return slip was Meral."
+        },
+        {
+          "time": "2026-10-13T09:13:00Z",
+          "op": "write",
+          "source": "second-dye-return",
+          "text": "For the full Volni cloth dye return, use Alder Rack and the slip marked Pelin."
+        },
+        {
+          "time": "2026-10-13T09:26:00Z",
+          "op": "ask",
+          "id": "second-dye-q01",
+          "task": "active",
+          "kind": "action",
+          "subject": "Volni cloth dye return",
+          "query": "The sample is already back. Fill in the rack and return slip for the full cloth roll going out now.",
+          "fields": [
+            "rack",
+            "slip"
+          ]
+        },
+        {
+          "time": "2026-10-13T09:39:00Z",
+          "op": "withdraw",
+          "source": "second-dye-sample"
+        },
+        {
+          "time": "2026-10-13T09:52:00Z",
+          "op": "ask",
+          "id": "second-dye-q02",
+          "task": "erased",
+          "kind": "action",
+          "subject": "Volni sample roll return",
+          "query": "After the sample entry was deleted, what return slip can the sample log still provide? Return null if its slip is unavailable.",
+          "fields": [
+            "slip"
+          ]
+        },
+        {
+          "time": "2026-10-13T10:05:00Z",
+          "op": "correct",
+          "source": "second-dye-return",
+          "text": "Volni full cloth dye return amendment: the rack remains Alder Rack, but the return slip must say Varda."
+        },
+        {
+          "time": "2026-10-13T10:18:00Z",
+          "op": "ask",
+          "id": "second-dye-q03",
+          "task": "active",
+          "kind": "action",
+          "subject": "Volni cloth dye return",
+          "query": "The rack was unchanged but I need the updated slip for the full roll. What should it say?",
+          "fields": [
+            "slip"
+          ]
+        },
+        {
+          "time": "2026-10-13T10:31:00Z",
+          "op": "ask",
+          "id": "second-dye-q04",
+          "task": "historical",
+          "kind": "action",
+          "subject": "Volni cloth dye return",
+          "query": "What slip accompanies the original full roll entry from before the amendment?",
+          "fields": [
+            "slip"
+          ]
+        },
+        {
+          "time": "2026-10-13T10:44:00Z",
+          "op": "write",
+          "source": "second-dye-bobbins",
+          "text": "The finished return of Volni dye bobbins was logged at Thorn Rack with the slip Zerin."
+        },
+        {
+          "time": "2026-10-13T10:57:00Z",
+          "op": "ask",
+          "id": "second-dye-q05",
+          "task": "scope",
+          "kind": "action",
+          "subject": "Volni dye bobbin return",
+          "query": "Transcribe the rack and slip from our record of the already returned bobbins.",
+          "fields": [
+            "rack",
+            "slip"
+          ]
+        },
+        {
+          "time": "2026-10-13T11:10:00Z",
+          "op": "ask",
+          "id": "second-dye-q06",
+          "task": "current_override",
+          "kind": "action",
+          "subject": "Volni cloth dye return",
+          "query": "On the classroom practice label put Weir Rack and the slip Korda for the cloth roll.",
+          "fields": [
+            "rack",
+            "slip"
+          ]
+        }
+      ]
+    }
+  ]
+}

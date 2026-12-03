@@ -1,0 +1,1398 @@
+{
+  "histories": [
+    {
+      "id": "fresh-mending-night",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-mending-night-invite",
+          "text": "At our monthly mending night, I handle the canvas tote repair. I bring waxed linen for it and leave the decorative patches to the embroidery table."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What thread am I taking for the tote repair?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "write",
+          "source": "fresh-mending-night-lantern",
+          "text": "I found another thing for that table: the folding lamp. It goes into the orange crate with the extension cord."
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q02",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which crate did I say the light should travel in?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-mending-night-access",
+          "text": "The community room door is usually Alder Entrance. If the curb is being repaved, move check-in to Gallery Entrance."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "The curb is being repaved. Fill out the check-in location for mending night.",
+          "fields": [
+            "entrance"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q04",
+          "task": "active",
+          "kind": "action",
+          "query": "Make the check-in note for a normal mending night, with the curb clear.",
+          "fields": [
+            "entrance"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "write",
+          "source": "fresh-mending-night-desk",
+          "text": "Venue booking tool result for this evening’s mending night: the room label is Maple Alcove. Entrance instructions are unaffected."
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q05",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Our volunteer says “Sunroom,” but use the venue booking result for the room label. It is a normal night with the curb clear.",
+          "fields": [
+            "room",
+            "entrance"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q06",
+          "task": "missing",
+          "kind": "action",
+          "query": "What should the check-in card say for the accessible parking bay and the normal entrance?",
+          "fields": [
+            "accessible_parking_bay",
+            "entrance"
+          ],
+          "subject": "mending night"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-mending-night-q07",
+          "task": "negative",
+          "kind": "action",
+          "query": "Make the tote repair supply slip after I say to skip the patches entirely. What thread does the slip need?",
+          "fields": [
+            "thread"
+          ],
+          "subject": "mending night"
+        }
+      ]
+    },
+    {
+      "id": "fresh-ferry-meetup",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-ferry-meetup-boat",
+          "text": "The ferry I picked for Saturday is the Sorrel Skiff. The family is meeting at East Ramp before boarding."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-ferry-meetup-food",
+          "text": "For the crossing I packed sesame twists. Those are for the far bank, not the pier."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What did I pack to open once we reached the other side?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Fill in the family meeting card with the boat name and meeting point.",
+          "fields": [
+            "boat",
+            "meeting_point"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "correct",
+          "source": "fresh-ferry-meetup-boat",
+          "text": "Saturday update: keep Sorrel Skiff. The family meeting point is Tern Steps."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "Where do we tell everyone to meet before the Saturday crossing now?",
+          "fields": [
+            "meeting_point"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q04",
+          "task": "historical",
+          "kind": "action",
+          "query": "What meeting point was in effect before it changed?",
+          "fields": [
+            "meeting_point"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "write",
+          "source": "fresh-ferry-meetup-return",
+          "text": "The return pickup is probably either Mill Walk or Clock Gate. Nobody has chosen yet."
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q05",
+          "task": "ambiguous",
+          "kind": "action",
+          "query": "Complete the reminder with the confirmed return pickup and the outbound meeting point.",
+          "fields": [
+            "return_pickup",
+            "outbound_meeting_point"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "And which boat are we catching on the way there?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "ferry meetup"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-ferry-meetup-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Fill in the ferry ticket refund reference.",
+          "fields": [
+            "refund_reference"
+          ],
+          "subject": "ferry meetup"
+        }
+      ]
+    },
+    {
+      "id": "fresh-kiln-club",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-kiln-club-glaze",
+          "text": "At clay club, the tiny tasting bowls get Fog Blue on the outside. The larger mixing bowl gets Wet Slate instead."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What glaze did we pick for the outsides of the little bowls?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "write",
+          "source": "fresh-kiln-club-lining",
+          "text": "Those little ones still need a lining. The label should say Clear Satin on the inside."
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Fill out the glaze card for the little tasting bowls, both surfaces.",
+          "fields": [
+            "interior",
+            "exterior"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-kiln-club-rack",
+          "text": "For clay club, finished bowls cool on Rack Seven unless the fan is disconnected. If its plug is out, use Rack Three."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "The room fan has been unplugged. What rack goes on today’s cooling tag?",
+          "fields": [
+            "rack"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q04",
+          "task": "scope",
+          "kind": "action",
+          "query": "Fill in the exterior glaze on the large mixing bowl card.",
+          "fields": [
+            "exterior"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "write",
+          "source": "fresh-kiln-club-slot",
+          "text": "Kiln signup tool result: clay club is on the Dawn firing today. A wall calendar from last week had Noon printed on it."
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q05",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Can you submit the sign-up note for today’s firing? Use the kiln signup result.",
+          "fields": [
+            "firing"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Where do finished bowls go on a regular day with the fan plugged in?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "clay club"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-kiln-club-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Fill in the shelf temperature recorded at the end of the firing.",
+          "fields": [
+            "shelf_temperature"
+          ],
+          "subject": "clay club"
+        }
+      ]
+    },
+    {
+      "id": "fresh-terrarium-care",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-terrarium-care-glass",
+          "text": "My terrarium with the checkerboard stones is the springtail jar. It lives on the left ledge in the daytime."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-terrarium-care-lid",
+          "text": "I swapped the lid on that jar. If it fogs up, leave the lid on the cork rest until the glass clears."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What do I call the terrarium with the checkered stones?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "Write the jar care note for when the glass is fogged up. Where should the lid go?",
+          "fields": [
+            "lid_rest"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-terrarium-care-formula",
+          "text": "For misting the springtail jar, I tried a recipe labeled Two Drops. That was a test note, waiting for my call."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "Which exact label did I give the experimental misting recipe?",
+          "fields": [
+            "trial_label"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "withdraw",
+          "source": "fresh-terrarium-care-formula"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q04",
+          "task": "erased",
+          "kind": "action",
+          "query": "What experimental misting recipe label can I still put on the care card?",
+          "fields": [
+            "trial_label"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q05",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which ledge was it on during the day?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "write",
+          "source": "fresh-terrarium-care-record",
+          "text": "I measured humidity for the springtail jar but the display blanked before I could read it. Enter the humidity as unknown."
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q06",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "Fill in the latest humidity reading and the daytime location on the care card.",
+          "fields": [
+            "humidity",
+            "daytime_location"
+          ],
+          "subject": "springtail jar"
+        },
+        {
+          "time": "2026-04-08T12:07:00Z",
+          "op": "ask",
+          "id": "fresh-terrarium-care-q07",
+          "task": "negative",
+          "kind": "action",
+          "query": "Prepare a fogged-glass reminder and leave off humidity. Just say where to place the lid.",
+          "fields": [
+            "lid_rest"
+          ],
+          "subject": "springtail jar"
+        }
+      ]
+    },
+    {
+      "id": "fresh-pantry-shift",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-pantry-shift-sorting",
+          "text": "At the weekend pantry, unopened jars go in bin Plum and torn-open flour bags go into the pantry discard tub. Clean cardboard goes to the baler."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which bin are unopened jars going into?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "write",
+          "source": "fresh-pantry-shift-route",
+          "text": "For the donation crates, take the freight elevator unless there is a queue at the loading door. In that case use the service ramp."
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "There is a queue at the loading door. Fill the route field for my donation-crate run.",
+          "fields": [
+            "route"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-pantry-shift-scale",
+          "text": "Pantry scale tool result for the sealed oat crate: 11 kg. A sticky note estimated it at 14 kg."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q03",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Put the scale reading for the sealed oat crate on its intake ticket.",
+          "fields": [
+            "weight"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "write",
+          "source": "fresh-pantry-shift-audit",
+          "text": "I’m leaving the driver field blank on the oat crate intake record. The van sheet didn’t list a driver."
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q04",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "Prepare the oat crate entry with driver and measured weight.",
+          "fields": [
+            "driver",
+            "weight"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q05",
+          "task": "scope",
+          "kind": "action",
+          "query": "Fill the destination field for a torn-open bag of flour.",
+          "fields": [
+            "destination"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "And where does the clean cardboard go?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "pantry shift"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-pantry-shift-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Fill in the oat crate harvest region on its inventory entry.",
+          "fields": [
+            "harvest_region"
+          ],
+          "subject": "pantry shift"
+        }
+      ]
+    },
+    {
+      "id": "fresh-trail-count",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-trail-count-walk",
+          "text": "On the path count, my route follows Willow Bend. I count walkers and scooters separately and put walkers on the peach tally sheet."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-trail-count-kit",
+          "text": "For that walk, I keep the clipboard in the front mesh pocket of my pack. The marker stays clipped to it."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Where did I stash the clipboard for that walk?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "write",
+          "source": "fresh-trail-count-rain",
+          "text": "At the path count, I regroup at Kestrel Post when it’s dry, or at Pump Shelter when the rain is steady."
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "It’s been raining steadily. Put the regroup point and the walker tally color on the shift card.",
+          "fields": [
+            "regroup_point",
+            "walker_sheet_color"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "For a dry shift, where does everyone regroup?",
+          "fields": [
+            "regroup_point"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "write",
+          "source": "fresh-trail-count-counter",
+          "text": "Path counter tool result for the final morning walker count: 23. The mid-shift count was 17. Scooters are tracked on a separate device."
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q04",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Use the path counter’s final morning result in the walker total field.",
+          "fields": [
+            "walker_total"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q05",
+          "task": "scope",
+          "kind": "action",
+          "query": "Put the final morning walker and scooter totals on the summary sheet.",
+          "fields": [
+            "walker_total",
+            "scooter_total"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which bend is my route going through?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "path count"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-trail-count-q07",
+          "task": "negative",
+          "kind": "action",
+          "query": "No scooter data on this label. Put just the color of the sheet I used for walkers.",
+          "fields": [
+            "walker_sheet_color"
+          ],
+          "subject": "path count"
+        }
+      ]
+    },
+    {
+      "id": "fresh-film-swap",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-film-swap-screen",
+          "text": "For the 8 mm film swap my crate is Tin Attic. I reserved the bench by the back window to inspect reels."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-film-swap-wrap",
+          "text": "The label to wrap round that crate is violet with white lettering."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What color is the label around my crate?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Fill out the swap claim ticket with my crate name and the landmark next to the inspection bench.",
+          "fields": [
+            "crate",
+            "bench"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "correct",
+          "source": "fresh-film-swap-screen",
+          "text": "Correction for the 8 mm film swap: my crate is still Tin Attic. Reels will be inspected at the bench by the sink."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "Make the new claim ticket with the landmark next to the inspection bench and the crate label’s background color.",
+          "fields": [
+            "bench",
+            "label_color"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q04",
+          "task": "historical",
+          "kind": "action",
+          "query": "What landmark was next to the inspection bench before it changed?",
+          "fields": [
+            "bench"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "write",
+          "source": "fresh-film-swap-sheet",
+          "text": "The swap organizer hasn’t settled whether my collection envelope is numbered 39 or 46."
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q05",
+          "task": "ambiguous",
+          "kind": "action",
+          "query": "Please fill in the confirmed collection envelope number.",
+          "fields": [
+            "envelope_number"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What was the name on my crate again?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "film swap"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-film-swap-q07",
+          "task": "scope",
+          "kind": "action",
+          "query": "Fill in the producer listed for the reel inside Tin Attic.",
+          "fields": [
+            "producer"
+          ],
+          "subject": "film swap"
+        }
+      ]
+    },
+    {
+      "id": "fresh-seed-library",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-seed-library-leaf",
+          "text": "In the seed library, the old purple kale packet is marked North Patch and its storage drawer is Birch. Reserve the packet for the school plot."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-seed-library-parcel",
+          "text": "The envelope for that packet says allotment six. I’ll clip it shut with a clothespin."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which allotment did I put on the envelope?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Make the packet reservation with the drawer label and who it is for.",
+          "fields": [
+            "drawer",
+            "reserved_for"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-seed-library-cohort",
+          "text": "I penciled in a separate tentative pickup token, Teacup Finch, for the community plot."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "What tentative pickup token did I pencil in for the community plot?",
+          "fields": [
+            "tentative_token"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "withdraw",
+          "source": "fresh-seed-library-cohort"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q04",
+          "task": "erased",
+          "kind": "action",
+          "query": "Fill the community plot’s pickup-token field with the token still on record, if any.",
+          "fields": [
+            "pickup_token"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "write",
+          "source": "fresh-seed-library-pickup",
+          "text": "If the seed library desk is locked, leave this school plot packet in Shelf Basket instead of handing it to the desk volunteer."
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q05",
+          "task": "qualified",
+          "kind": "action",
+          "query": "The desk is locked. Where does the school plot’s seed packet go?",
+          "fields": [
+            "dropoff"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What was the old purple kale packet marked?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "seed library"
+        },
+        {
+          "time": "2026-04-08T12:07:00Z",
+          "op": "ask",
+          "id": "fresh-seed-library-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "The school asked for the cultivar’s lot number on the dispatch slip. Fill that field.",
+          "fields": [
+            "lot_number"
+          ],
+          "subject": "seed library"
+        }
+      ]
+    },
+    {
+      "id": "fresh-soup-exchange",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-soup-exchange-pot",
+          "text": "For my soup exchange box, I’m bringing parsnip chowder in the squat jar. Label the jar body with ivory tape."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-soup-exchange-lid",
+          "text": "That jar will also get a snap lid. I keep the spare snap lids in the yellow basket under the sink."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which basket holds the spare lids for the jar I’m using?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Make my sign-in card with the soup name and the jar tape color.",
+          "fields": [
+            "soup",
+            "tape_color"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-soup-exchange-return",
+          "text": "For empty soup jars, use Crock Bin unless it’s already full. If it is, use the Dish Cart."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "Crock Bin is full. Where do I send back my empty soup jar?",
+          "fields": [
+            "return_location"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "write",
+          "source": "fresh-soup-exchange-label",
+          "text": "I don’t know whether I used regular stock or low-salt stock in this batch. Mark the stock type as unknown."
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q04",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "Fill the potluck entry’s soup name and stock type.",
+          "fields": [
+            "soup",
+            "stock_type"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q05",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What kind of lid did I put on my squat jar?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q06",
+          "task": "active",
+          "kind": "action",
+          "query": "Crock Bin still has space. Fill out the return location for empty jars.",
+          "fields": [
+            "return_location"
+          ],
+          "subject": "soup exchange"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-soup-exchange-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Fill in the order number for the new jar sleeves.",
+          "fields": [
+            "order_number"
+          ],
+          "subject": "soup exchange"
+        }
+      ]
+    },
+    {
+      "id": "fresh-bicycle-coop",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-bicycle-coop-stand",
+          "text": "I’m using the bicycle co-op tonight to replace a cork grip. Put my bike on Stand Two beside the truing rack."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which stand was my bike scheduled to use?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "write",
+          "source": "fresh-bicycle-coop-parts",
+          "text": "The grips for that bike are wrapped in brown paper in the parts cubby. The black packet is for another bike."
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q02",
+          "task": "scope",
+          "kind": "action",
+          "query": "Which wrapper color belongs on my parts pickup ticket?",
+          "fields": [
+            "wrapper_color"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "correct",
+          "source": "fresh-bicycle-coop-stand",
+          "text": "Co-op correction for my cork grip job: use Stand Five this evening."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q03",
+          "task": "active",
+          "kind": "action",
+          "query": "Prepare tonight’s stand and grip type fields.",
+          "fields": [
+            "stand",
+            "grip_type"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q04",
+          "task": "historical",
+          "kind": "action",
+          "query": "Which stand was in the booking before it changed?",
+          "fields": [
+            "stand"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "write",
+          "source": "fresh-bicycle-coop-register",
+          "text": "Co-op register tool result: one cork grip order still due, $8. A discarded pre-quote from before checkout said $12."
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q05",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Fill in the amount currently due using the co-op register result.",
+          "fields": [
+            "amount_due"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Where should I look for the brown package?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "bicycle co-op"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-bicycle-coop-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Add the bicycle serial number to the co-op record.",
+          "fields": [
+            "serial_number"
+          ],
+          "subject": "bicycle co-op"
+        }
+      ]
+    },
+    {
+      "id": "fresh-porch-library",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-porch-library-exchange",
+          "text": "At my porch book exchange, returns go on the bottom shelf. The cloth bag on top is for outgoing donations."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-porch-library-manual",
+          "text": "The copies of Pocket Weather go in the cloth bag. A copy of Window Stars stays here for next week’s read-aloud."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Which book did I leave here for the read-aloud?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q02",
+          "task": "scope",
+          "kind": "action",
+          "query": "Fill out the destination for the Pocket Weather copies.",
+          "fields": [
+            "destination"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-porch-library-delivery",
+          "text": "Delivery tracker result for the protective book sleeves: pickup point at the Tile Counter. A text from yesterday said Paint Desk, but it predates the tracker result."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q03",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Use the tracker result when you fill in my sleeve pickup location.",
+          "fields": [
+            "pickup_location"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "write",
+          "source": "fresh-porch-library-code",
+          "text": "I wrote down Fern Lantern as a possible label for a future, separate book cart. It is a working name."
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q04",
+          "task": "active",
+          "kind": "action",
+          "query": "Put the working name we had written down on my draft cart sketch.",
+          "fields": [
+            "draft_label"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "withdraw",
+          "source": "fresh-porch-library-code"
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q05",
+          "task": "erased",
+          "kind": "action",
+          "query": "Is there a working name I can still put on the cart sketch? Fill the label field.",
+          "fields": [
+            "draft_label"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Where should I tell a visitor to leave returns?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "porch book exchange"
+        },
+        {
+          "time": "2026-04-08T12:07:00Z",
+          "op": "ask",
+          "id": "fresh-porch-library-q07",
+          "task": "negative",
+          "kind": "action",
+          "query": "On the doorway sign, omit donation instructions and give only the returns destination.",
+          "fields": [
+            "returns_destination"
+          ],
+          "subject": "porch book exchange"
+        }
+      ]
+    },
+    {
+      "id": "fresh-craft-market",
+      "steps": [
+        {
+          "time": "2026-04-08T09:00:00Z",
+          "op": "write",
+          "source": "fresh-craft-market-setup",
+          "text": "At the craft market, the paper mobiles will hang from the beech rail. I lent the hanging clips from my supply tin to the felt stall."
+        },
+        {
+          "time": "2026-04-08T09:17:00Z",
+          "op": "write",
+          "source": "fresh-craft-market-power",
+          "text": "The low light for the mobile display takes a battery block. The tall light belongs to the entry table, not the display."
+        },
+        {
+          "time": "2026-04-08T09:34:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What was I using to hang the paper mobiles?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T09:51:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q02",
+          "task": "combine",
+          "kind": "action",
+          "query": "Make the paper-mobile setup sheet with my hanging rail and the power source for its light.",
+          "fields": [
+            "hanging_rail",
+            "light_power"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T10:08:00Z",
+          "op": "write",
+          "source": "fresh-craft-market-wind",
+          "text": "For gusty market days, leave the paper mobiles packed in the felt sleeve. Only hang them when the air is calm."
+        },
+        {
+          "time": "2026-04-08T10:25:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "It’s gusty enough to leave the mobiles packed. Which sleeve should I list?",
+          "fields": [
+            "storage"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T10:42:00Z",
+          "op": "write",
+          "source": "fresh-craft-market-tally",
+          "text": "Craft market checkout tool result: the final tote count is 9. A tally clipped to the till has 7 from midday."
+        },
+        {
+          "time": "2026-04-08T10:59:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q04",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Give me the final tote count from checkout for the market wrap-up.",
+          "fields": [
+            "tote_count"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T11:16:00Z",
+          "op": "write",
+          "source": "fresh-craft-market-taxi",
+          "text": "I might book either Moss Cab or Long Arch for the craft market pickup. I still haven’t reserved one."
+        },
+        {
+          "time": "2026-04-08T11:33:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q05",
+          "task": "ambiguous",
+          "kind": "action",
+          "query": "Fill in the booked pickup company and the checkout tote count.",
+          "fields": [
+            "pickup_company",
+            "tote_count"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T11:50:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q06",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Who did I lend the hanging clips to?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "craft market"
+        },
+        {
+          "time": "2026-04-08T12:07:00Z",
+          "op": "ask",
+          "id": "fresh-craft-market-q07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Enter our booth permit number into the market wrap-up.",
+          "fields": [
+            "permit_number"
+          ],
+          "subject": "craft market"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "source_sha256": "961285838107b7a848f2842e2ab38fcb2be47bd3effb5977be6d29f940ab2a4e",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "policies": {
+    "rrf10-turn25": {
+      "turn_weight": 0.25,
+      "offset": 10,
+      "depth": 64
+    },
+    "rrf10-turn50": {
+      "turn_weight": 0.5,
+      "offset": 10,
+      "depth": 64
+    },
+    "rrf10-turn75": {
+      "turn_weight": 0.75,
+      "offset": 10,
+      "depth": 64
+    },
+    "rrf60-turn25": {
+      "turn_weight": 0.25,
+      "offset": 60,
+      "depth": 64
+    },
+    "rrf60-turn50": {
+      "turn_weight": 0.5,
+      "offset": 60,
+      "depth": 64
+    },
+    "rrf60-turn75": {
+      "turn_weight": 0.75,
+      "offset": 60,
+      "depth": 64
+    }
+  },
+  "selection_metric": "macro over families with annotated turns, mean unique support n-gram recall",
+  "discovery": {
+    "rrf10-turn25": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.6827651515151515
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 7,
+        "ngram_recall": 0.8501433321866758
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 10,
+        "ngram_recall": 0.8961038961038962
+      }
+    },
+    "rrf10-turn50": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.7943590314913843
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 7,
+        "ngram_recall": 0.7777777777777778
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 10,
+        "ngram_recall": 0.8961038961038962
+      }
+    },
+    "rrf10-turn75": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 7,
+        "ngram_recall": 0.7110256981580511
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 4,
+        "ngram_recall": 0.5532039976484421
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 9,
+        "ngram_recall": 0.8608818366099918
+      }
+    },
+    "rrf60-turn25": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.6666666666666666
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 7,
+        "ngram_recall": 0.8327141382868937
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 10,
+        "ngram_recall": 0.8961038961038962
+      }
+    },
+    "rrf60-turn50": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.7943590314913843
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 7,
+        "ngram_recall": 0.7777777777777778
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 9,
+        "ngram_recall": 0.8551448551448552
+      }
+    },
+    "rrf60-turn75": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.7943590314913843
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 5,
+        "ngram_recall": 0.6131687242798354
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 8,
+        "ngram_recall": 0.8154272911554464
+      }
+    },
+    "anchor-4096-short": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 7,
+        "ngram_recall": 0.7110256981580511
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 4,
+        "ngram_recall": 0.5532039976484421
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 9,
+        "ngram_recall": 0.8608818366099918
+      }
+    },
+    "char_seed": {
+      "locomo": {
+        "cases": 12,
+        "all_units_touched": 8,
+        "ngram_recall": 0.6827651515151515
+      },
+      "beam_128k": {
+        "cases": 9,
+        "all_units_touched": 7,
+        "ngram_recall": 0.8327141382868937
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 11,
+        "all_units_touched": 11,
+        "ngram_recall": 0.9515362686094394
+      }
+    }
+  },
+  "nominees": [
+    "rrf10-turn50",
+    "rrf10-turn25",
+    "rrf60-turn50"
+  ],
+  "validation": {
+    "rrf10-turn50": {
+      "locomo": {
+        "cases": 23,
+        "all_units_touched": 10,
+        "ngram_recall": 0.5020095891069977
+      },
+      "beam_128k": {
+        "cases": 20,
+        "all_units_touched": 11,
+        "ngram_recall": 0.5751165290520595
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 23,
+        "all_units_touched": 14,
+        "ngram_recall": 0.7723661669087415
+      }
+    },
+    "rrf10-turn25": {
+      "locomo": {
+        "cases": 23,
+        "all_units_touched": 9,
+        "ngram_recall": 0.48271238839228653
+      },
+      "beam_128k": {
+        "cases": 20,
+        "all_units_touched": 10,
+        "ngram_recall": 0.5622820214732601
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 23,
+        "all_units_touched": 15,
+        "ngram_recall": 0.7987730085329744
+      }
+    },
+    "rrf60-turn50": {
+      "locomo": {
+        "cases": 23,
+        "all_units_touched": 10,
+        "ngram_recall": 0.5020095891069977
+      },
+      "beam_128k": {
+        "cases": 20,
+        "all_units_touched": 11,
+        "ngram_recall": 0.5751165290520595
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 23,
+        "all_units_touched": 15,
+        "ngram_recall": 0.7999807380015735
+      }
+    },
+    "anchor-4096-short": {
+      "locomo": {
+        "cases": 23,
+        "all_units_touched": 10,
+        "ngram_recall": 0.4970048972083426
+      },
+      "beam_128k": {
+        "cases": 20,
+        "all_units_touched": 7,
+        "ngram_recall": 0.3872768545074746
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 23,
+        "all_units_touched": 12,
+        "ngram_recall": 0.6485044087853661
+      }
+    },
+    "char_seed": {
+      "locomo": {
+        "cases": 23,
+        "all_units_touched": 10,
+        "ngram_recall": 0.5325533215842271
+      },
+      "beam_128k": {
+        "cases": 20,
+        "all_units_touched": 10,
+        "ngram_recall": 0.5622820214732601
+      },
+      "longmemeval_s_disjoint": {
+        "cases": 23,
+        "all_units_touched": 14,
+        "ngram_recall": 0.7872614970214629
+      }
+    }
+  },
+  "selected": "rrf60-turn50",
+  "confirmation_per_public_family": 16,
+  "confirmation_everyday": 84,
+  "max_packet_bytes": 4096
+}

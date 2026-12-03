@@ -1,0 +1,928 @@
+{
+  "run": "dec03-multitask-joint-v1",
+  "dataset_hashes": {
+    "locomo": {
+      "file": "locomo10.json",
+      "url": "https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json",
+      "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "excluded": {
+        "adversarial_category": 446,
+        "missing_gold": 0
+      },
+      "status": "loaded",
+      "questions": 1540,
+      "groups": 10,
+      "histories": 10,
+      "tasks": {
+        "temporal": 321,
+        "open-ended": 96,
+        "multi-hop": 282,
+        "single-hop": 841
+      },
+      "rows_by_split": {
+        "sealed": 503,
+        "train": 887,
+        "dev": 150
+      },
+      "turn_labeled": 1527,
+      "session_labeled": 0,
+      "prefer_support": false,
+      "sampled": 273,
+      "sampled_by_split": {
+        "dev": 81,
+        "sealed": 96,
+        "train": 96
+      }
+    },
+    "longmemeval_s": {
+      "file": "longmemeval_s_cleaned.json",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "status": "loaded",
+      "questions": 500,
+      "groups": 1,
+      "histories": 500,
+      "tasks": {
+        "single-session-user": 64,
+        "abstention": 30,
+        "multi-session": 121,
+        "single-session-preference": 30,
+        "temporal-reasoning": 127,
+        "knowledge-update": 72,
+        "single-session-assistant": 56
+      },
+      "rows_by_split": {
+        "diagnostic": 500
+      },
+      "turn_labeled": 479,
+      "session_labeled": 500,
+      "prefer_support": false,
+      "sampled": 168,
+      "sampled_by_split": {
+        "diagnostic": 168
+      }
+    },
+    "longmemeval_oracle": {
+      "file": "longmemeval_oracle.json",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_oracle.json",
+      "sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
+      "status": "loaded",
+      "questions": 500,
+      "groups": 1,
+      "histories": 500,
+      "tasks": {
+        "temporal-reasoning": 127,
+        "abstention": 30,
+        "multi-session": 121,
+        "knowledge-update": 72,
+        "single-session-preference": 30,
+        "single-session-assistant": 56,
+        "single-session-user": 64
+      },
+      "rows_by_split": {
+        "diagnostic": 500
+      },
+      "turn_labeled": 479,
+      "session_labeled": 500,
+      "prefer_support": false,
+      "sampled": 168,
+      "sampled_by_split": {
+        "diagnostic": 168
+      }
+    },
+    "longmemeval_s_disjoint": {
+      "file": "longmemeval_s_cleaned.json",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "scope": "adapted S with cross-fold distractor sessions removed",
+      "status": "loaded",
+      "questions": 500,
+      "groups": 453,
+      "histories": 500,
+      "tasks": {
+        "single-session-user": 64,
+        "abstention": 30,
+        "multi-session": 121,
+        "single-session-preference": 30,
+        "temporal-reasoning": 127,
+        "knowledge-update": 72,
+        "single-session-assistant": 56
+      },
+      "rows_by_split": {
+        "train": 298,
+        "sealed": 99,
+        "dev": 103
+      },
+      "turn_labeled": 479,
+      "session_labeled": 500,
+      "prefer_support": false,
+      "sampled": 348,
+      "sampled_by_split": {
+        "dev": 101,
+        "sealed": 96,
+        "train": 151
+      }
+    },
+    "beam_128k": {
+      "file": "100K-00000-of-00001.parquet",
+      "size_bytes": 5429768,
+      "sha256": "c0519be25907005ba873c927c50877471d550873039d96c041554d0075a78ace",
+      "url": "https://huggingface.co/datasets/Mohammadta/BEAM/resolve/3205395e897e7318c7b094ef4e6047b9b82dbb03/data/100K-00000-of-00001.parquet",
+      "release_histories": 20,
+      "tier": "128K",
+      "storage_split": "100K",
+      "status": "loaded",
+      "questions": 400,
+      "groups": 20,
+      "histories": 20,
+      "tasks": {
+        "abstention": 40,
+        "contradiction_resolution": 40,
+        "event_ordering": 40,
+        "information_extraction": 40,
+        "instruction_following": 40,
+        "knowledge_update": 40,
+        "multi_session_reasoning": 40,
+        "preference_following": 40,
+        "summarization": 40,
+        "temporal_reasoning": 40
+      },
+      "rows_by_split": {
+        "dev": 80,
+        "train": 260,
+        "sealed": 60
+      },
+      "turn_labeled": 353,
+      "session_labeled": 0,
+      "prefer_support": false,
+      "sampled": 380,
+      "sampled_by_split": {
+        "dev": 80,
+        "sealed": 60,
+        "train": 240
+      }
+    },
+    "memoryagentbench": {
+      "data_revision": "7ea066982b140a19337e17e60d45d4076e042faf",
+      "scope": "four official families, lossless chunks up to 768 UTF-8 bytes",
+      "files": {
+        "data/Accurate_Retrieval-00000-of-00001.parquet": "56c3cd80fb6731a3e53cd1a6be3148f54df60ff2d290ee50e28f8acebf9655c1",
+        "data/Conflict_Resolution-00000-of-00001.parquet": "24d5c3f09ce0ce15625cb9f8a98f44f0d864ca6c94d7b4ad04eb697ca3a5ff45",
+        "data/Long_Range_Understanding-00000-of-00001.parquet": "5ab175461954db67770d4a4cb69e569b513ebb96aceb9ee79b57f67488bcd539",
+        "data/Test_Time_Learning-00000-of-00001.parquet": "5338753be48f925d03318eed66117286e3489025fabe050a547bd086cd7d79c0"
+      },
+      "status": "loaded",
+      "questions": 3671,
+      "groups": 11,
+      "histories": 146,
+      "tasks": {
+        "ruler_qa1_197K": 100,
+        "ruler_qa2_421K": 100,
+        "eventqa_full": 500,
+        "eventqa_65536": 500,
+        "eventqa_131072": 500,
+        "longmemeval_s*": 300,
+        "recsys_redial_full": 200,
+        "icl_banking77_5900shot_balance": 100,
+        "icl_clinic150_7050shot_balance": 100,
+        "icl_nlu_8296shot_balance": 100,
+        "icl_trec_coarse_6600shot_balance": 100,
+        "icl_trec_fine_6400shot_balance": 100,
+        "infbench_sum_eng_shots2": 100,
+        "detective_qa": 71,
+        "factconsolidation_mh_6k": 100,
+        "factconsolidation_mh_32k": 100,
+        "factconsolidation_mh_64k": 100,
+        "factconsolidation_mh_262k": 100,
+        "factconsolidation_sh_6k": 100,
+        "factconsolidation_sh_32k": 100,
+        "factconsolidation_sh_64k": 100,
+        "factconsolidation_sh_262k": 100
+      },
+      "rows_by_split": {
+        "train": 2771,
+        "dev": 200,
+        "diagnostic": 300,
+        "sealed": 400
+      },
+      "turn_labeled": 0,
+      "session_labeled": 0,
+      "prefer_support": false,
+      "sampled": 528,
+      "sampled_by_split": {
+        "dev": 48,
+        "diagnostic": 24,
+        "sealed": 72,
+        "train": 384
+      }
+    }
+  },
+  "train": [
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-30",
+      "example": "conv-30:qa:67"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-43",
+      "example": "conv-43:qa:9"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-30",
+      "example": "conv-30:qa:33"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-43",
+      "example": "conv-43:qa:34"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-43",
+      "example": "conv-43:qa:173"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:3"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-43",
+      "example": "conv-43:qa:23"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-44",
+      "example": "conv-44:qa:20"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-44",
+      "example": "conv-44:qa:68"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-48",
+      "example": "conv-48:qa:88"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-44",
+      "example": "conv-44:qa:58"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-48",
+      "example": "conv-48:qa:48"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:2"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:13"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:17"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-10",
+      "example": "beam-100K-10:qa:11"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-12",
+      "example": "beam-100K-12:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-12",
+      "example": "beam-100K-12:qa:8"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "0e5e2d1a",
+      "example": "0e5e2d1a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "06f04340",
+      "example": "06f04340"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "2c63a862",
+      "example": "2c63a862"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "0a995998",
+      "example": "0a995998"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "118b2229",
+      "example": "118b2229"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "031748ae",
+      "example": "031748ae_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "031748ae",
+      "example": "031748ae"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "18dcd5a5",
+      "example": "18dcd5a5"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "07b6f563",
+      "example": "07b6f563"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "4dfccbf7",
+      "example": "4dfccbf8"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "10d9b85a",
+      "example": "10d9b85a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "1e043500",
+      "example": "1e043500"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_6k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-0:qa:30"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-1:qa:71"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_full",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-3:qa:66"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "eventqa_131072",
+      "group": "mab-Accurate_Retrieval-row-10",
+      "example": "mab-Accurate_Retrieval-row-16:qa:98"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_32k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-5:qa:67"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-3:qa:93"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-6:qa:82"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_mh_64k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-2:qa:25"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_clinic150_7050shot_balance",
+      "group": "mab-Test_Time_Learning-row-2",
+      "example": "mab-Test_Time_Learning-row-2:qa:31"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "factconsolidation_sh_262k",
+      "group": "mab-Conflict_Resolution-row-0",
+      "example": "mab-Conflict_Resolution-row-7:qa:3"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_banking77_5900shot_balance",
+      "group": "mab-Test_Time_Learning-row-1",
+      "example": "mab-Test_Time_Learning-row-1:qa:28"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa1_197K",
+      "group": "mab-Accurate_Retrieval-row-0",
+      "example": "mab-Accurate_Retrieval-row-0:qa:70"
+    }
+  ],
+  "dev": [
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:121"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:38"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:52"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:12"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:97"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:60"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:64"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:19"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:70"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:18"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:23"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:6"
+    },
+    {
+      "dataset": "locomo",
+      "task": "single-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:87"
+    },
+    {
+      "dataset": "locomo",
+      "task": "multi-hop",
+      "group": "conv-47",
+      "example": "conv-47:qa:49"
+    },
+    {
+      "dataset": "locomo",
+      "task": "temporal",
+      "group": "conv-47",
+      "example": "conv-47:qa:13"
+    },
+    {
+      "dataset": "locomo",
+      "task": "open-ended",
+      "group": "conv-47",
+      "example": "conv-47:qa:36"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:19"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:9"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:15"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:4"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:3"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:0"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "multi_session_reasoning",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:13"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "summarization",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:16"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "information_extraction",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:6"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "knowledge_update",
+      "group": "beam-100K-1",
+      "example": "beam-100K-1:qa:10"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "temporal_reasoning",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:18"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "instruction_following",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:8"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "preference_following",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:14"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "event_ordering",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:5"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "contradiction_resolution",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:3"
+    },
+    {
+      "dataset": "beam_128k",
+      "task": "abstention",
+      "group": "beam-100K-11",
+      "example": "beam-100K-11:qa:0"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1568498a",
+      "example": "1568498a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "06878be2",
+      "example": "06878be2"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "0bc8ad92",
+      "example": "0bc8ad93"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "078150f1",
+      "example": "078150f1"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "001be529",
+      "example": "001be529"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "19b5f2b3",
+      "example": "19b5f2b3_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "06db6396",
+      "example": "06db6396"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1903aded",
+      "example": "1903aded"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "0a34ad58",
+      "example": "0a34ad58"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "temporal-reasoning",
+      "group": "2ebe6c90",
+      "example": "2ebe6c92"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "multi-session",
+      "group": "099778bb",
+      "example": "099778bb"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-user",
+      "group": "19b5f2b3",
+      "example": "19b5f2b3"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "abstention",
+      "group": "2698e78f",
+      "example": "2698e78f_abs"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "knowledge-update",
+      "group": "0f05491a",
+      "example": "0f05491a"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-assistant",
+      "group": "1b9b7252",
+      "example": "1b9b7252"
+    },
+    {
+      "dataset": "longmemeval_s_disjoint",
+      "task": "single-session-preference",
+      "group": "195a1a1b",
+      "example": "195a1a1b"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:7"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:46"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:36"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:7"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:47"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:74"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:4"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:18"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:62"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:78"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:77"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:10"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:72"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:41"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "ruler_qa2_421K",
+      "group": "mab-Accurate_Retrieval-row-1",
+      "example": "mab-Accurate_Retrieval-row-1:qa:80"
+    },
+    {
+      "dataset": "memoryagentbench",
+      "task": "icl_nlu_8296shot_balance",
+      "group": "mab-Test_Time_Learning-row-3",
+      "example": "mab-Test_Time_Learning-row-3:qa:6"
+    }
+  ],
+  "seed": {
+    "instructions": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "program": {
+      "architecture": "turn",
+      "window": 0,
+      "neighbors": 0,
+      "pack": "rank"
+    }
+  },
+  "manual": {
+    "instructions": "Use the supplied records to complete the request. Distinguish people, past and current states, events and plans. Check every requested part against the records. If the records leave a needed fact unknown, say which fact is missing. For a recommendation or procedure, apply the user's stated constraints. Follow the requested format and language.",
+    "program": {
+      "architecture": "fusion",
+      "window": 1,
+      "neighbors": 0,
+      "pack": "rank"
+    }
+  },
+  "attempts": 2,
+  "teacher": "gpt-6.1-terra",
+  "student": "deepseek/deepseek-v4.1-flash-1017",
+  "bytes": 4096,
+  "output_tokens": 768,
+  "cap_usd": 18,
+  "code": {
+    "multitask_data.py": "0d7e8796d0b1216bcee991724fdbd176f56083915d2a698b5df86b1ff365c3b8",
+    "multitask_grading.py": "02c2b5e9664bb3173bddcce2bcd6f7409ccd4fd05fe3bb79f0682c48a6e4ae8b",
+    "multitask_live.py": "59b256dcabcc1486cd098fda6e92c2b7cfb11921c582bf733dcd1b7a33c22fa5",
+    "multitask_objective.py": "60ab65411c8013c0da574649f9ac264a55c374c799361e7d585a928cc0bc9189",
+    "multitask_optimizers.py": "ccd293d493729976f0368f263da1bd993f8bfb7b9321306b681e860b898b8059",
+    "multitask_outcomes.py": "0a0cc540f3313d05b13816329d0c128b042afe63c19c28bc8869d49c25d23ae7",
+    "multitask_search.py": "72b13dda61b0d37ced9d8d872e5d5cffdb1be7e9b42a99fc6c212f439b2aaac1"
+  }
+}

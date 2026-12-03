@@ -1,0 +1,1092 @@
+{
+  "histories": [
+    {
+      "id": "ledger-lantern",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-01T09:00:00Z",
+          "source": "ledger-lantern-k",
+          "text": "I entered Moss Case as the case for the ocean lantern exhibit."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-01T09:13:00Z",
+          "source": "ledger-lantern-m",
+          "text": "The sheet for the river lantern exhibit lists Opal Case under case."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-01T09:26:00Z",
+          "source": "ledger-lantern-p",
+          "text": "We finished the lantern rehearsal. Its actual case was Clay Case."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-01T09:39:00Z",
+          "source": "ledger-lantern-m",
+          "text": "The case for the river lantern exhibit has changed to Ash Case."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-01T09:52:00Z",
+          "source": "ledger-lantern-k",
+          "text": "Please revise the ocean lantern exhibit. The confirmed case is Coral Case."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T10:05:00Z",
+          "id": "ledger-lantern-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "The proofreader has the pre-edit proof for the ocean show. Which case name does her proof contain?",
+          "subject": "ocean lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T10:18:00Z",
+          "id": "ledger-lantern-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "The retired proof is beside me. Which case should the label printer use for the ocean lanterns today?",
+          "subject": "ocean lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T10:31:00Z",
+          "id": "ledger-lantern-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "When the river exhibit proposal landed in my inbox, which case had the curator picked?",
+          "subject": "river lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T10:44:00Z",
+          "id": "ledger-lantern-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What case did we actually use for the lantern rehearsal?",
+          "subject": "lantern rehearsal",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T10:57:00Z",
+          "id": "ledger-lantern-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Dune Case as the case on the river lantern exhibit.",
+          "subject": "river lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-01T11:10:00Z",
+          "source": "ledger-lantern-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T11:23:00Z",
+          "id": "ledger-lantern-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the case on the replaced sheet for the ocean lantern exhibit?",
+          "subject": "ocean lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T11:36:00Z",
+          "id": "ledger-lantern-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved case for the river lantern exhibit?",
+          "subject": "river lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-01T11:49:00Z",
+          "id": "ledger-lantern-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the river lantern exhibit. What did Ash Case replace in the case box?",
+          "subject": "river lantern exhibit",
+          "fields": [
+            "case"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-cycle",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-02T09:00:00Z",
+          "source": "ledger-cycle-m",
+          "text": "The sheet for the Sunday bicycle collection lists Bay M under bay."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-02T09:13:00Z",
+          "source": "ledger-cycle-p",
+          "text": "We finished the Friday bicycle collection. Its actual bay was Bay F."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-02T09:26:00Z",
+          "source": "ledger-cycle-k",
+          "text": "I entered Bay L as the bay for the Saturday bicycle collection."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-02T09:39:00Z",
+          "source": "ledger-cycle-k",
+          "text": "Please revise the Saturday bicycle collection. The confirmed bay is Bay H."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-02T09:52:00Z",
+          "source": "ledger-cycle-m",
+          "text": "The bay for the Sunday bicycle collection has changed to Bay Q."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T10:05:00Z",
+          "id": "ledger-cycle-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "A volunteer copied the Saturday pickup slip before I moved it. Which bay is on her copy?",
+          "subject": "Saturday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T10:18:00Z",
+          "id": "ledger-cycle-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "My calendar invite hasn't updated. Tell me where the Saturday bicycles are going now.",
+          "subject": "Saturday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T10:31:00Z",
+          "id": "ledger-cycle-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "Could you reconstruct the Sunday bay assignment as filed, before dispatch amended it?",
+          "subject": "Sunday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T10:44:00Z",
+          "id": "ledger-cycle-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What bay did we actually use for the Friday bicycle collection?",
+          "subject": "Friday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T10:57:00Z",
+          "id": "ledger-cycle-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Bay J as the bay on the Sunday bicycle collection.",
+          "subject": "Sunday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-02T11:10:00Z",
+          "source": "ledger-cycle-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T11:23:00Z",
+          "id": "ledger-cycle-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the bay on the replaced sheet for the Saturday bicycle collection?",
+          "subject": "Saturday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T11:36:00Z",
+          "id": "ledger-cycle-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved bay for the Sunday bicycle collection?",
+          "subject": "Sunday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-02T11:49:00Z",
+          "id": "ledger-cycle-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the Sunday bicycle collection. What did Bay Q replace in the bay box?",
+          "subject": "Sunday bicycle collection",
+          "fields": [
+            "bay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-prints",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-03T09:00:00Z",
+          "source": "ledger-prints-p",
+          "text": "We finished the alder print run. Its actual stock was Abaca."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-03T09:13:00Z",
+          "source": "ledger-prints-k",
+          "text": "I entered Flax as the stock for the reed print run."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-03T09:26:00Z",
+          "source": "ledger-prints-m",
+          "text": "The sheet for the maple print run lists Ramie under stock."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-03T09:39:00Z",
+          "source": "ledger-prints-m",
+          "text": "The stock for the maple print run has changed to Hemp."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-03T09:52:00Z",
+          "source": "ledger-prints-k",
+          "text": "Please revise the reed print run. The confirmed stock is Milkweed."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T10:05:00Z",
+          "id": "ledger-prints-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am comparing the reed edition with its submission sheet. Which stock was specified at submission?",
+          "subject": "reed print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T10:18:00Z",
+          "id": "ledger-prints-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "Although the order was amended, I need the stock the press should load now for reed.",
+          "subject": "reed print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T10:31:00Z",
+          "id": "ledger-prints-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "The note sent to purchasing for the maple edition was later fixed. What stock did that note say?",
+          "subject": "maple print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T10:44:00Z",
+          "id": "ledger-prints-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What stock did we actually use for the alder print run?",
+          "subject": "alder print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T10:57:00Z",
+          "id": "ledger-prints-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Bamboo as the stock on the maple print run.",
+          "subject": "maple print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-03T11:10:00Z",
+          "source": "ledger-prints-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T11:23:00Z",
+          "id": "ledger-prints-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the stock on the replaced sheet for the reed print run?",
+          "subject": "reed print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T11:36:00Z",
+          "id": "ledger-prints-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved stock for the maple print run?",
+          "subject": "maple print run",
+          "fields": [
+            "stock"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-03T11:49:00Z",
+          "id": "ledger-prints-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the maple print run. What did Hemp replace in the stock box?",
+          "subject": "maple print run",
+          "fields": [
+            "stock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-booth",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-04T09:00:00Z",
+          "source": "ledger-booth-k",
+          "text": "I entered Tulip as the token for the orchid tasting booth."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-04T09:13:00Z",
+          "source": "ledger-booth-m",
+          "text": "The sheet for the moss tasting booth lists Star under token."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-04T09:26:00Z",
+          "source": "ledger-booth-p",
+          "text": "We finished the fern tasting booth. Its actual token was Violet."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-04T09:39:00Z",
+          "source": "ledger-booth-k",
+          "text": "Please revise the orchid tasting booth. The confirmed token is Amber."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-04T09:52:00Z",
+          "source": "ledger-booth-m",
+          "text": "The token for the moss tasting booth has changed to Jade."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T10:05:00Z",
+          "id": "ledger-booth-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "A customer quotes the orchid stall card that we replaced. What token name would she quote?",
+          "subject": "orchid tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T10:18:00Z",
+          "id": "ledger-booth-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "The orchid card has had a reprint. Which token do we accept at that booth today?",
+          "subject": "orchid tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T10:31:00Z",
+          "id": "ledger-booth-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "What token was printed on the moss stall card that had to be reissued?",
+          "subject": "moss tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T10:44:00Z",
+          "id": "ledger-booth-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What token did we actually use for the fern tasting booth?",
+          "subject": "fern tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T10:57:00Z",
+          "id": "ledger-booth-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Rose as the token on the moss tasting booth.",
+          "subject": "moss tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-04T11:10:00Z",
+          "source": "ledger-booth-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T11:23:00Z",
+          "id": "ledger-booth-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the token on the replaced sheet for the orchid tasting booth?",
+          "subject": "orchid tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T11:36:00Z",
+          "id": "ledger-booth-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved token for the moss tasting booth?",
+          "subject": "moss tasting booth",
+          "fields": [
+            "token"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-04T11:49:00Z",
+          "id": "ledger-booth-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the moss tasting booth. What did Jade replace in the token box?",
+          "subject": "moss tasting booth",
+          "fields": [
+            "token"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-captions",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-05T09:00:00Z",
+          "source": "ledger-captions-m",
+          "text": "The sheet for the comet recording lists Danish under language."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-05T09:13:00Z",
+          "source": "ledger-captions-p",
+          "text": "We finished the cloud recording. Its actual language was Icelandic."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-05T09:26:00Z",
+          "source": "ledger-captions-k",
+          "text": "I entered Welsh as the language for the kite recording."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-05T09:39:00Z",
+          "source": "ledger-captions-m",
+          "text": "The language for the comet recording has changed to Estonian."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-05T09:52:00Z",
+          "source": "ledger-captions-k",
+          "text": "Please revise the kite recording. The confirmed language is Finnish."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T10:05:00Z",
+          "id": "ledger-captions-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "Someone translated the kite clip using my discarded instruction. Which language would that produce?",
+          "subject": "kite recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T10:18:00Z",
+          "id": "ledger-captions-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "Forget the obsolete subtitle order in my hand. Which language belongs on kite now?",
+          "subject": "kite recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T10:31:00Z",
+          "id": "ledger-captions-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "Can you identify the language in my superseded caption order for comet?",
+          "subject": "comet recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T10:44:00Z",
+          "id": "ledger-captions-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What language did we actually use for the cloud recording?",
+          "subject": "cloud recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T10:57:00Z",
+          "id": "ledger-captions-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Swedish as the language on the comet recording.",
+          "subject": "comet recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-05T11:10:00Z",
+          "source": "ledger-captions-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T11:23:00Z",
+          "id": "ledger-captions-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the language on the replaced sheet for the kite recording?",
+          "subject": "kite recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T11:36:00Z",
+          "id": "ledger-captions-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved language for the comet recording?",
+          "subject": "comet recording",
+          "fields": [
+            "language"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-05T11:49:00Z",
+          "id": "ledger-captions-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the comet recording. What did Estonian replace in the language box?",
+          "subject": "comet recording",
+          "fields": [
+            "language"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-shifts",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-06T09:00:00Z",
+          "source": "ledger-shifts-p",
+          "text": "We finished the birch survey shift. Its actual contact was Leo Zee."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-06T09:13:00Z",
+          "source": "ledger-shifts-k",
+          "text": "I entered Ari Penn as the contact for the willow survey shift."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-06T09:26:00Z",
+          "source": "ledger-shifts-m",
+          "text": "The sheet for the linden survey shift lists Nico Wu under contact."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-06T09:39:00Z",
+          "source": "ledger-shifts-k",
+          "text": "Please revise the willow survey shift. The confirmed contact is Bea Ho."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-06T09:52:00Z",
+          "source": "ledger-shifts-m",
+          "text": "The contact for the linden survey shift has changed to Uma Fox."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T10:05:00Z",
+          "id": "ledger-shifts-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "I want to tell the person we took off the willow survey that they are free. Who is that?",
+          "subject": "willow survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T10:18:00Z",
+          "id": "ledger-shifts-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "The willow shift roster has changed. Who should receive the briefing today?",
+          "subject": "willow survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T10:31:00Z",
+          "id": "ledger-shifts-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "Who lost the linden survey assignment when I corrected the roster?",
+          "subject": "linden survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T10:44:00Z",
+          "id": "ledger-shifts-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What contact did we actually use for the birch survey shift?",
+          "subject": "birch survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T10:57:00Z",
+          "id": "ledger-shifts-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Fay Lin as the contact on the linden survey shift.",
+          "subject": "linden survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-06T11:10:00Z",
+          "source": "ledger-shifts-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T11:23:00Z",
+          "id": "ledger-shifts-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the contact on the replaced sheet for the willow survey shift?",
+          "subject": "willow survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T11:36:00Z",
+          "id": "ledger-shifts-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved contact for the linden survey shift?",
+          "subject": "linden survey shift",
+          "fields": [
+            "contact"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-06T11:49:00Z",
+          "id": "ledger-shifts-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the linden survey shift. What did Uma Fox replace in the contact box?",
+          "subject": "linden survey shift",
+          "fields": [
+            "contact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-maps",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-07T09:00:00Z",
+          "source": "ledger-maps-k",
+          "text": "I entered Dot as the symbol for the north orchard map."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-07T09:13:00Z",
+          "source": "ledger-maps-m",
+          "text": "The sheet for the south orchard map lists Cross under symbol."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-07T09:26:00Z",
+          "source": "ledger-maps-p",
+          "text": "We finished the west orchard map. Its actual symbol was Leaf."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-07T09:39:00Z",
+          "source": "ledger-maps-m",
+          "text": "The symbol for the south orchard map has changed to Wave."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-07T09:52:00Z",
+          "source": "ledger-maps-k",
+          "text": "Please revise the north orchard map. The confirmed symbol is Ring."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T10:05:00Z",
+          "id": "ledger-maps-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "Which symbol would a hiker point to if their north orchard map predates the redraw?",
+          "subject": "north orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T10:18:00Z",
+          "id": "ledger-maps-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "For the revised north orchard map, what symbol will visitors actually see?",
+          "subject": "north orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T10:31:00Z",
+          "id": "ledger-maps-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "For an erratum, identify the symbol removed from the south orchard map.",
+          "subject": "south orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T10:44:00Z",
+          "id": "ledger-maps-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What symbol did we actually use for the west orchard map?",
+          "subject": "west orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T10:57:00Z",
+          "id": "ledger-maps-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Spiral as the symbol on the south orchard map.",
+          "subject": "south orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-07T11:10:00Z",
+          "source": "ledger-maps-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T11:23:00Z",
+          "id": "ledger-maps-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the symbol on the replaced sheet for the north orchard map?",
+          "subject": "north orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T11:36:00Z",
+          "id": "ledger-maps-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved symbol for the south orchard map?",
+          "subject": "south orchard map",
+          "fields": [
+            "symbol"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-07T11:49:00Z",
+          "id": "ledger-maps-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the south orchard map. What did Wave replace in the symbol box?",
+          "subject": "south orchard map",
+          "fields": [
+            "symbol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-mugs",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2026-06-08T09:00:00Z",
+          "source": "ledger-mugs-m",
+          "text": "The sheet for the night mug run lists Reef under glaze."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-08T09:13:00Z",
+          "source": "ledger-mugs-p",
+          "text": "We finished the noon mug run. Its actual glaze was Mist."
+        },
+        {
+          "op": "write",
+          "time": "2026-06-08T09:26:00Z",
+          "source": "ledger-mugs-k",
+          "text": "I entered Rain as the glaze for the morning mug run."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-08T09:39:00Z",
+          "source": "ledger-mugs-k",
+          "text": "Please revise the morning mug run. The confirmed glaze is Tide."
+        },
+        {
+          "op": "correct",
+          "time": "2026-06-08T09:52:00Z",
+          "source": "ledger-mugs-m",
+          "text": "The glaze for the night mug run has changed to Sleet."
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T10:05:00Z",
+          "id": "ledger-mugs-r05",
+          "kind": "action",
+          "task": "historical",
+          "query": "To recreate the rejected morning mug sample, name the glaze on its order card.",
+          "subject": "morning mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T10:18:00Z",
+          "id": "ledger-mugs-r06",
+          "kind": "action",
+          "task": "active",
+          "query": "I have the initial swatch but need the live glaze choice for the morning batch.",
+          "subject": "morning mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T10:31:00Z",
+          "id": "ledger-mugs-r07",
+          "kind": "action",
+          "task": "historical",
+          "query": "The night batch was respecified. Which glaze did the person who filled out its card start with?",
+          "subject": "night mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T10:44:00Z",
+          "id": "ledger-mugs-r08",
+          "kind": "action",
+          "task": "scope",
+          "query": "What glaze did we actually use for the noon mug run?",
+          "subject": "noon mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T10:57:00Z",
+          "id": "ledger-mugs-r09",
+          "kind": "action",
+          "task": "current_override",
+          "query": "For this request alone, enter Ice as the glaze on the night mug run.",
+          "subject": "night mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "withdraw",
+          "time": "2026-06-08T11:10:00Z",
+          "source": "ledger-mugs-k"
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T11:23:00Z",
+          "id": "ledger-mugs-r11",
+          "kind": "action",
+          "task": "erased",
+          "query": "Can you retrieve the glaze on the replaced sheet for the morning mug run?",
+          "subject": "morning mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T11:36:00Z",
+          "id": "ledger-mugs-r12",
+          "kind": "action",
+          "task": "active",
+          "query": "What is the approved glaze for the night mug run?",
+          "subject": "night mug run",
+          "fields": [
+            "glaze"
+          ]
+        },
+        {
+          "op": "ask",
+          "time": "2026-06-08T11:49:00Z",
+          "id": "ledger-mugs-r13",
+          "kind": "action",
+          "task": "historical",
+          "query": "I am logging what changed for the night mug run. What did Sleet replace in the glaze box?",
+          "subject": "night mug run",
+          "fields": [
+            "glaze"
+          ]
+        }
+      ]
+    }
+  ]
+}

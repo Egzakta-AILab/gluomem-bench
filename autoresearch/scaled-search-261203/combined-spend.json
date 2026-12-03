@@ -1,0 +1,266 @@
+{
+  "question_audit": {
+    "question_key": "dataset and example ID, deduplicated across policies, stages and runs",
+    "limit": 640,
+    "unique_dispatched": 640,
+    "unique_settled": 640,
+    "unique_positive_charge": 640,
+    "unique_with_ambiguous_pending": 2,
+    "bounds_unique_paid_including_pending": [
+      640,
+      640
+    ],
+    "unique_dispatched_by_run": {
+      "dec03-scaled-dense-v1": 128,
+      "dec03-scaled-empty-memory-v1": 448,
+      "dec03-scaled-outcomes-v1": 640,
+      "dec03-scaled-reader-reflection-recovery-v1": 101
+    },
+    "unique_dispatched_by_split": {
+      "dev": 128,
+      "sealed": 136,
+      "train": 376
+    },
+    "unscoped_requests": {
+      "teacher": 25
+    },
+    "pass": true
+  },
+  "all_student_case_ids_match_frozen_roster": true,
+  "by_run": {
+    "dec03-scaled-rank-v1": {
+      "requests": 14,
+      "settled": 14,
+      "pending": 0,
+      "request_questions": 0,
+      "settled_usd_or_teacher_ceiling": 0.143584,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": 0.032686,
+      "input_tokens": 21656,
+      "output_tokens": 2966,
+      "total_tokens": 24622,
+      "cached_input_tokens": 4000,
+      "reasoning_tokens": 2402,
+      "p50_ms": 4778,
+      "p95_ms": 9624,
+      "by_accounting": {
+        "rate_ceiling": 14
+      },
+      "served_skus": [
+        "gpt-6.1-terra"
+      ]
+    },
+    "dec03-scaled-outcomes-v1": {
+      "requests": 10869,
+      "settled": 10869,
+      "pending": 0,
+      "request_questions": 640,
+      "settled_usd_or_teacher_ceiling": 1.254035,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 7716276,
+      "output_tokens": 670406,
+      "total_tokens": 8386682,
+      "cached_input_tokens": 19253,
+      "reasoning_tokens": 0,
+      "p50_ms": 778,
+      "p95_ms": 2549,
+      "by_accounting": {
+        "provider_receipt": 10869
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "dec03-scaled-dense-v1": {
+      "requests": 335,
+      "settled": 335,
+      "pending": 0,
+      "request_questions": 128,
+      "settled_usd_or_teacher_ceiling": 0.045063,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 249692,
+      "output_tokens": 20246,
+      "total_tokens": 269938,
+      "cached_input_tokens": 512,
+      "reasoning_tokens": 0,
+      "p50_ms": 805,
+      "p95_ms": 2245,
+      "by_accounting": {
+        "provider_receipt": 335
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "dec03-scaled-empty-memory-v1": {
+      "requests": 2059,
+      "settled": 2059,
+      "pending": 0,
+      "request_questions": 448,
+      "settled_usd_or_teacher_ceiling": 0.153352,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 772657,
+      "output_tokens": 115081,
+      "total_tokens": 887738,
+      "cached_input_tokens": 1488,
+      "reasoning_tokens": 0,
+      "p50_ms": 787,
+      "p95_ms": 2175,
+      "by_accounting": {
+        "provider_receipt": 2059
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "dec03-scaled-reader-reflection-v1": {
+      "requests": 9,
+      "settled": 8,
+      "pending": 1,
+      "request_questions": 0,
+      "settled_usd_or_teacher_ceiling": 0.090108,
+      "pending_usd_ceiling": 0.313159,
+      "teacher_usd_standard_estimate": 0.014407,
+      "input_tokens": 14320,
+      "output_tokens": 1375,
+      "total_tokens": 15695,
+      "cached_input_tokens": 7148,
+      "reasoning_tokens": 412,
+      "p50_ms": 6651,
+      "p95_ms": 8181,
+      "by_accounting": {
+        "rate_ceiling": 8
+      },
+      "served_skus": [
+        "gpt-6.1-terra"
+      ]
+    },
+    "dec03-scaled-reader-reflection-recovery-v1": {
+      "requests": 465,
+      "settled": 463,
+      "pending": 2,
+      "request_questions": 101,
+      "settled_usd_or_teacher_ceiling": 0.07862,
+      "pending_usd_ceiling": 0.63099,
+      "teacher_usd_standard_estimate": 0.003861,
+      "input_tokens": 351692,
+      "output_tokens": 31508,
+      "total_tokens": 383200,
+      "cached_input_tokens": 2197,
+      "reasoning_tokens": 130,
+      "p50_ms": 771,
+      "p95_ms": 2599,
+      "by_accounting": {
+        "rate_ceiling": 2,
+        "provider_receipt": 461
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017",
+        "gpt-6.1-terra"
+      ]
+    }
+  },
+  "by_stage": {
+    "grader": {
+      "requests": 8761,
+      "settled": 8761,
+      "pending": 0,
+      "request_questions": 479,
+      "settled_usd_or_teacher_ceiling": 0.66754,
+      "pending_usd_ceiling": 0.0,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 4152057,
+      "output_tokens": 332271,
+      "total_tokens": 4484328,
+      "cached_input_tokens": 4159,
+      "reasoning_tokens": 0,
+      "p50_ms": 664,
+      "p95_ms": 1827,
+      "by_accounting": {
+        "provider_receipt": 8761
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "reader": {
+      "requests": 4965,
+      "settled": 4963,
+      "pending": 2,
+      "request_questions": 640,
+      "settled_usd_or_teacher_ceiling": 0.840141,
+      "pending_usd_ceiling": 0.63099,
+      "teacher_usd_standard_estimate": null,
+      "input_tokens": 4934567,
+      "output_tokens": 504597,
+      "total_tokens": 5439164,
+      "cached_input_tokens": 17504,
+      "reasoning_tokens": 0,
+      "p50_ms": 961,
+      "p95_ms": 3726,
+      "by_accounting": {
+        "provider_receipt": 4963
+      },
+      "served_skus": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    "teacher": {
+      "requests": 25,
+      "settled": 24,
+      "pending": 1,
+      "request_questions": 0,
+      "settled_usd_or_teacher_ceiling": 0.257081,
+      "pending_usd_ceiling": 0.313159,
+      "teacher_usd_standard_estimate": 0.050954,
+      "input_tokens": 39669,
+      "output_tokens": 4714,
+      "total_tokens": 44383,
+      "cached_input_tokens": 12935,
+      "reasoning_tokens": 2944,
+      "p50_ms": 6317,
+      "p95_ms": 9224,
+      "by_accounting": {
+        "rate_ceiling": 24
+      },
+      "served_skus": [
+        "gpt-6.1-terra"
+      ]
+    }
+  },
+  "iteration": {
+    "requests": 13751,
+    "settled": 13748,
+    "pending": 3,
+    "request_questions": 640,
+    "settled_usd_or_teacher_ceiling": 1.764762,
+    "pending_usd_ceiling": 0.944149,
+    "teacher_usd_standard_estimate": 0.050954,
+    "input_tokens": 9126293,
+    "output_tokens": 841582,
+    "total_tokens": 9967875,
+    "cached_input_tokens": 34598,
+    "reasoning_tokens": 2944,
+    "p50_ms": 781,
+    "p95_ms": 2549,
+    "by_accounting": {
+      "rate_ceiling": 24,
+      "provider_receipt": 13724
+    },
+    "served_skus": [
+      "deepseek/deepseek-v4.1-flash-1017",
+      "gpt-6.1-terra"
+    ]
+  },
+  "iteration_ceiling_usd": 12,
+  "campaign_ceiling_usd": 50,
+  "shared_budget": {
+    "ledger_accounted_usd": 5.485962,
+    "outstanding_holds_usd": 8.504149,
+    "prior_allowance_usd": 2,
+    "available_usd": 34.009889
+  }
+}

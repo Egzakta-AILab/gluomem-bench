@@ -1,0 +1,471 @@
+{
+  "cases": {
+    "locomo": 16,
+    "beam_128k": 16,
+    "longmemeval_s_disjoint": 16,
+    "memoryagentbench": 16
+  },
+  "histories": {
+    "longmemeval_s_disjoint": 16,
+    "memoryagentbench": 4,
+    "locomo": 2,
+    "beam_128k": 8
+  },
+  "reader_costs": {
+    "fusion": {
+      "tokens": 82547,
+      "actual_microusd": 12057
+    },
+    "anchor-4096-short": {
+      "tokens": 79423,
+      "actual_microusd": 10923
+    },
+    "char_seed": {
+      "tokens": 83258,
+      "actual_microusd": 12536
+    }
+  },
+  "new_paid_usage": {
+    "actual_microusd": 19010,
+    "unsettled_holds_microusd": 0,
+    "tokens": 131980,
+    "calls": 155
+  },
+  "reader_payload_digests_verified": 64,
+  "identical_turn_reader_reuses": 0,
+  "everyday_diagnostics": {},
+  "comparisons": {
+    "anchor-4096-short": {
+      "win_tie_loss": {
+        "locomo": {
+          "missing_as_zero": {
+            "W": 2,
+            "T": 13,
+            "L": 1
+          },
+          "complete_pair": {
+            "W": 2,
+            "T": 13,
+            "L": 1
+          }
+        },
+        "longmemeval_s_disjoint": {
+          "missing_as_zero": {
+            "W": 1,
+            "T": 13,
+            "L": 2
+          },
+          "complete_pair": {
+            "W": 1,
+            "T": 13,
+            "L": 2
+          }
+        },
+        "beam_128k": {
+          "missing_as_zero": {
+            "W": 4,
+            "T": 9,
+            "L": 3
+          },
+          "complete_pair": {
+            "W": 3,
+            "T": 8,
+            "L": 3
+          }
+        },
+        "memoryagentbench": {
+          "missing_as_zero": {
+            "W": 1,
+            "T": 13,
+            "L": 2
+          },
+          "complete_pair": {
+            "W": 1,
+            "T": 12,
+            "L": 2
+          }
+        },
+        "everyday": {
+          "missing_as_zero": {
+            "W": 0,
+            "T": 0,
+            "L": 0
+          },
+          "complete_pair": {
+            "W": 0,
+            "T": 0,
+            "L": 0
+          }
+        },
+        "all": {
+          "missing_as_zero": {
+            "W": 8,
+            "T": 48,
+            "L": 8
+          },
+          "complete_pair": {
+            "W": 7,
+            "T": 46,
+            "L": 8
+          }
+        }
+      },
+      "missing": {
+        "locomo": {
+          "candidate": 0,
+          "control": 0,
+          "either": 0,
+          "both": 0
+        },
+        "beam_128k": {
+          "candidate": 1,
+          "control": 2,
+          "either": 2,
+          "both": 1
+        },
+        "longmemeval_s_disjoint": {
+          "candidate": 0,
+          "control": 0,
+          "either": 0,
+          "both": 0
+        },
+        "memoryagentbench": {
+          "candidate": 1,
+          "control": 1,
+          "either": 1,
+          "both": 1
+        }
+      },
+      "weighted": {
+        "missing_as_zero": {
+          "beam_128k": {
+            "candidate": 0.6251190476190476,
+            "control": 0.5267857142857143,
+            "delta": 0.09833333333333327,
+            "interval_95": [
+              -0.010442604885537277,
+              0.20588097211246353
+            ]
+          },
+          "locomo": {
+            "candidate": 0.5416666666666666,
+            "control": 0.49999999999999994,
+            "delta": 0.041666666666666685,
+            "interval_95": [
+              0.0021876258686079897,
+              0.08119466485170607
+            ]
+          },
+          "longmemeval_s_disjoint": {
+            "candidate": 0.7142857142857143,
+            "control": 0.8095238095238095,
+            "delta": -0.09523809523809523,
+            "interval_95": [
+              -0.14103719258345448,
+              -0.023149735539249594
+            ]
+          },
+          "memoryagentbench": {
+            "candidate": 0.35714285714285715,
+            "control": 0.42857142857142855,
+            "delta": -0.0714285714285714,
+            "interval_95": [
+              -0.0714285714285714,
+              -0.0714285714285714
+            ]
+          },
+          "family_macro": {
+            "candidate": 0.5595535714285714,
+            "control": 0.5662202380952381,
+            "delta": -0.00666666666666671,
+            "interval_95": [
+              -0.041605582772112126,
+              0.028584971716818397
+            ]
+          },
+          "robust": {
+            "candidate": 0.5190714285714286,
+            "control": 0.5386904761904763,
+            "delta": -0.019619047619047647,
+            "interval_95": [
+              -0.047570180503404,
+              0.008944162252046195
+            ]
+          }
+        },
+        "complete_pair": {
+          "beam_128k": {
+            "candidate": 0.6688988095238095,
+            "control": 0.6584821428571429,
+            "delta": 0.01041666666666663,
+            "interval_95": [
+              -0.1255532561069217,
+              0.14485121514057941
+            ]
+          },
+          "locomo": {
+            "candidate": 0.5416666666666666,
+            "control": 0.49999999999999994,
+            "delta": 0.041666666666666685,
+            "interval_95": [
+              0.0021876258686079897,
+              0.08119466485170607
+            ]
+          },
+          "longmemeval_s_disjoint": {
+            "candidate": 0.7142857142857143,
+            "control": 0.8095238095238095,
+            "delta": -0.09523809523809523,
+            "interval_95": [
+              -0.14103719258345448,
+              -0.023149735539249594
+            ]
+          },
+          "memoryagentbench": {
+            "candidate": 0.38461538461538464,
+            "control": 0.46153846153846156,
+            "delta": -0.07692307692307693,
+            "interval_95": [
+              -0.07692307692307693,
+              -0.07692307692307693
+            ]
+          },
+          "family_macro": {
+            "candidate": 0.5773666437728938,
+            "control": 0.6073861034798534,
+            "delta": -0.030019459706959628,
+            "interval_95": [
+              -0.0708214153159823,
+              0.010999175539564088
+            ]
+          },
+          "robust": {
+            "candidate": 0.538816391941392,
+            "control": 0.5782165750915751,
+            "delta": -0.03940018315018312,
+            "interval_95": [
+              -0.07202576996461996,
+              -0.003262599572654512
+            ]
+          }
+        }
+      }
+    },
+    "char_seed": {
+      "win_tie_loss": {
+        "locomo": {
+          "missing_as_zero": {
+            "W": 1,
+            "T": 12,
+            "L": 3
+          },
+          "complete_pair": {
+            "W": 1,
+            "T": 12,
+            "L": 3
+          }
+        },
+        "longmemeval_s_disjoint": {
+          "missing_as_zero": {
+            "W": 1,
+            "T": 13,
+            "L": 2
+          },
+          "complete_pair": {
+            "W": 1,
+            "T": 13,
+            "L": 2
+          }
+        },
+        "beam_128k": {
+          "missing_as_zero": {
+            "W": 3,
+            "T": 11,
+            "L": 2
+          },
+          "complete_pair": {
+            "W": 3,
+            "T": 10,
+            "L": 2
+          }
+        },
+        "memoryagentbench": {
+          "missing_as_zero": {
+            "W": 2,
+            "T": 11,
+            "L": 3
+          },
+          "complete_pair": {
+            "W": 2,
+            "T": 10,
+            "L": 3
+          }
+        },
+        "everyday": {
+          "missing_as_zero": {
+            "W": 0,
+            "T": 0,
+            "L": 0
+          },
+          "complete_pair": {
+            "W": 0,
+            "T": 0,
+            "L": 0
+          }
+        },
+        "all": {
+          "missing_as_zero": {
+            "W": 7,
+            "T": 47,
+            "L": 10
+          },
+          "complete_pair": {
+            "W": 7,
+            "T": 45,
+            "L": 10
+          }
+        }
+      },
+      "missing": {
+        "locomo": {
+          "candidate": 0,
+          "control": 0,
+          "either": 0,
+          "both": 0
+        },
+        "beam_128k": {
+          "candidate": 1,
+          "control": 1,
+          "either": 1,
+          "both": 1
+        },
+        "longmemeval_s_disjoint": {
+          "candidate": 0,
+          "control": 0,
+          "either": 0,
+          "both": 0
+        },
+        "memoryagentbench": {
+          "candidate": 1,
+          "control": 1,
+          "either": 1,
+          "both": 1
+        }
+      },
+      "weighted": {
+        "missing_as_zero": {
+          "beam_128k": {
+            "candidate": 0.6251190476190476,
+            "control": 0.6776190476190476,
+            "delta": -0.05249999999999999,
+            "interval_95": [
+              -0.13632163400062303,
+              0.032351219212785165
+            ]
+          },
+          "locomo": {
+            "candidate": 0.5416666666666666,
+            "control": 0.625,
+            "delta": -0.08333333333333337,
+            "interval_95": [
+              -0.08333333333333337,
+              -0.08333333333333326
+            ]
+          },
+          "longmemeval_s_disjoint": {
+            "candidate": 0.7142857142857143,
+            "control": 0.8095238095238095,
+            "delta": -0.09523809523809523,
+            "interval_95": [
+              -0.14086619828711733,
+              -0.02280787565257103
+            ]
+          },
+          "memoryagentbench": {
+            "candidate": 0.35714285714285715,
+            "control": 0.39285714285714285,
+            "delta": -0.0357142857142857,
+            "interval_95": [
+              -0.0357142857142857,
+              -0.0357142857142857
+            ]
+          },
+          "family_macro": {
+            "candidate": 0.5595535714285714,
+            "control": 0.62625,
+            "delta": -0.06669642857142855,
+            "interval_95": [
+              -0.09300574089494096,
+              -0.039064542797427104
+            ]
+          },
+          "robust": {
+            "candidate": 0.5190714285714286,
+            "control": 0.5795714285714286,
+            "delta": -0.0605,
+            "interval_95": [
+              -0.0815474498588099,
+              -0.038394491380798756
+            ]
+          }
+        },
+        "complete_pair": {
+          "beam_128k": {
+            "candidate": 0.6945767195767195,
+            "control": 0.7529100529100529,
+            "delta": -0.05833333333333335,
+            "interval_95": [
+              -0.15146848222291454,
+              0.035945799125316924
+            ]
+          },
+          "locomo": {
+            "candidate": 0.5416666666666666,
+            "control": 0.625,
+            "delta": -0.08333333333333337,
+            "interval_95": [
+              -0.08333333333333337,
+              -0.08333333333333326
+            ]
+          },
+          "longmemeval_s_disjoint": {
+            "candidate": 0.7142857142857143,
+            "control": 0.8095238095238095,
+            "delta": -0.09523809523809523,
+            "interval_95": [
+              -0.14086619828711733,
+              -0.02280787565257103
+            ]
+          },
+          "memoryagentbench": {
+            "candidate": 0.38461538461538464,
+            "control": 0.4230769230769231,
+            "delta": -0.038461538461538436,
+            "interval_95": [
+              -0.038461538461538436,
+              -0.038461538461538436
+            ]
+          },
+          "family_macro": {
+            "candidate": 0.5837861212861213,
+            "control": 0.6526276963776964,
+            "delta": -0.06884157509157507,
+            "interval_95": [
+              -0.09712489923011447,
+              -0.03948234384740057
+            ]
+          },
+          "robust": {
+            "candidate": 0.543951973951974,
+            "control": 0.6067175417175418,
+            "delta": -0.06276556776556774,
+            "interval_95": [
+              -0.08539222707639926,
+              -0.03927818277022821
+            ]
+          }
+        }
+      }
+    }
+  }
+}

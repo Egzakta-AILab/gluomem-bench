@@ -1,0 +1,682 @@
+{
+  "aliases": {
+    "base": "outcome.confirmation.00",
+    "random": "outcome.confirmation.01",
+    "gepa": "outcome.confirmation.02",
+    "ada": "outcome.confirmation.03"
+  },
+  "selected": "random",
+  "scope": "Descriptive paired question means on answerable turn-annotated cases. Complete means every labeled turn is present. Differences may also reflect reader instructions, redundant sources, task difficulty, or grader variation.",
+  "support_transitions": {
+    "outcome.confirmation.00": {
+      "all_annotated": {
+        "complete_to_complete": {
+          "questions": 154,
+          "paired_grades": 154,
+          "base_mean": 0.9123376623376623,
+          "candidate_mean": 0.9123376623376623,
+          "wins": 0,
+          "ties": 154,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 158,
+          "paired_grades": 156,
+          "base_mean": 0.36241487802267114,
+          "candidate_mean": 0.36241487802267114,
+          "wins": 0,
+          "ties": 156,
+          "losses": 0
+        }
+      },
+      "beam_128k": {
+        "complete_to_complete": {
+          "questions": 25,
+          "paired_grades": 25,
+          "base_mean": 0.78,
+          "candidate_mean": 0.78,
+          "wins": 0,
+          "ties": 25,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 75,
+          "paired_grades": 73,
+          "base_mean": 0.4868043968703657,
+          "candidate_mean": 0.4868043968703657,
+          "wins": 0,
+          "ties": 73,
+          "losses": 0
+        }
+      },
+      "locomo": {
+        "complete_to_complete": {
+          "questions": 53,
+          "paired_grades": 53,
+          "base_mean": 0.9433962264150944,
+          "candidate_mean": 0.9433962264150944,
+          "wins": 0,
+          "ties": 53,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 59,
+          "paired_grades": 59,
+          "base_mean": 0.2711864406779661,
+          "candidate_mean": 0.2711864406779661,
+          "wins": 0,
+          "ties": 59,
+          "losses": 0
+        }
+      },
+      "longmemeval_s_disjoint": {
+        "complete_to_complete": {
+          "questions": 76,
+          "paired_grades": 76,
+          "base_mean": 0.9342105263157895,
+          "candidate_mean": 0.9342105263157895,
+          "wins": 0,
+          "ties": 76,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 24,
+          "paired_grades": 24,
+          "base_mean": 0.20833333333333334,
+          "candidate_mean": 0.20833333333333334,
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        }
+      }
+    },
+    "outcome.confirmation.01": {
+      "all_annotated": {
+        "complete_to_complete": {
+          "questions": 146,
+          "paired_grades": 146,
+          "base_mean": 0.9075342465753424,
+          "candidate_mean": 0.9143835616438356,
+          "wins": 7,
+          "ties": 133,
+          "losses": 6
+        },
+        "complete_to_incomplete": {
+          "questions": 8,
+          "paired_grades": 8,
+          "base_mean": 1.0,
+          "candidate_mean": 0.25,
+          "wins": 0,
+          "ties": 2,
+          "losses": 6
+        },
+        "incomplete_to_complete": {
+          "questions": 50,
+          "paired_grades": 48,
+          "base_mean": 0.3854166666666667,
+          "candidate_mean": 0.8125,
+          "wins": 26,
+          "ties": 17,
+          "losses": 5
+        },
+        "incomplete_to_incomplete": {
+          "questions": 108,
+          "paired_grades": 106,
+          "base_mean": 0.34185585822204434,
+          "candidate_mean": 0.3864566353931732,
+          "wins": 27,
+          "ties": 64,
+          "losses": 15
+        }
+      },
+      "beam_128k": {
+        "complete_to_complete": {
+          "questions": 23,
+          "paired_grades": 23,
+          "base_mean": 0.7608695652173914,
+          "candidate_mean": 0.7608695652173914,
+          "wins": 3,
+          "ties": 17,
+          "losses": 3
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "incomplete_to_complete": {
+          "questions": 28,
+          "paired_grades": 26,
+          "base_mean": 0.5961538461538461,
+          "candidate_mean": 0.7692307692307693,
+          "wins": 9,
+          "ties": 13,
+          "losses": 4
+        },
+        "incomplete_to_incomplete": {
+          "questions": 47,
+          "paired_grades": 45,
+          "base_mean": 0.4052604660341488,
+          "candidate_mean": 0.46587563003725246,
+          "wins": 19,
+          "ties": 17,
+          "losses": 9
+        }
+      },
+      "locomo": {
+        "complete_to_complete": {
+          "questions": 49,
+          "paired_grades": 49,
+          "base_mean": 0.9387755102040817,
+          "candidate_mean": 0.9591836734693877,
+          "wins": 1,
+          "ties": 48,
+          "losses": 0
+        },
+        "complete_to_incomplete": {
+          "questions": 4,
+          "paired_grades": 4,
+          "base_mean": 1.0,
+          "candidate_mean": 0.25,
+          "wins": 0,
+          "ties": 1,
+          "losses": 3
+        },
+        "incomplete_to_complete": {
+          "questions": 9,
+          "paired_grades": 9,
+          "base_mean": 0.0,
+          "candidate_mean": 0.8888888888888888,
+          "wins": 8,
+          "ties": 1,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 50,
+          "paired_grades": 50,
+          "base_mean": 0.32,
+          "candidate_mean": 0.38,
+          "wins": 8,
+          "ties": 37,
+          "losses": 5
+        }
+      },
+      "longmemeval_s_disjoint": {
+        "complete_to_complete": {
+          "questions": 74,
+          "paired_grades": 74,
+          "base_mean": 0.9324324324324325,
+          "candidate_mean": 0.9324324324324325,
+          "wins": 3,
+          "ties": 68,
+          "losses": 3
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.0,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2
+        },
+        "incomplete_to_complete": {
+          "questions": 13,
+          "paired_grades": 13,
+          "base_mean": 0.23076923076923078,
+          "candidate_mean": 0.8461538461538461,
+          "wins": 9,
+          "ties": 3,
+          "losses": 1
+        },
+        "incomplete_to_incomplete": {
+          "questions": 11,
+          "paired_grades": 11,
+          "base_mean": 0.18181818181818182,
+          "candidate_mean": 0.09090909090909091,
+          "wins": 0,
+          "ties": 10,
+          "losses": 1
+        }
+      }
+    },
+    "outcome.confirmation.02": {
+      "all_annotated": {
+        "complete_to_complete": {
+          "questions": 146,
+          "paired_grades": 146,
+          "base_mean": 0.9075342465753424,
+          "candidate_mean": 0.9023972602739726,
+          "wins": 10,
+          "ties": 126,
+          "losses": 10
+        },
+        "complete_to_incomplete": {
+          "questions": 8,
+          "paired_grades": 8,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 4,
+          "losses": 4
+        },
+        "incomplete_to_complete": {
+          "questions": 50,
+          "paired_grades": 46,
+          "base_mean": 0.358695652173913,
+          "candidate_mean": 0.7663043478260869,
+          "wins": 24,
+          "ties": 20,
+          "losses": 2
+        },
+        "incomplete_to_incomplete": {
+          "questions": 108,
+          "paired_grades": 105,
+          "base_mean": 0.34320686639558756,
+          "candidate_mean": 0.3344524757188495,
+          "wins": 26,
+          "ties": 62,
+          "losses": 17
+        }
+      },
+      "beam_128k": {
+        "complete_to_complete": {
+          "questions": 23,
+          "paired_grades": 23,
+          "base_mean": 0.7608695652173914,
+          "candidate_mean": 0.8152173913043478,
+          "wins": 5,
+          "ties": 15,
+          "losses": 3
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "incomplete_to_complete": {
+          "questions": 28,
+          "paired_grades": 24,
+          "base_mean": 0.5625,
+          "candidate_mean": 0.71875,
+          "wins": 9,
+          "ties": 13,
+          "losses": 2
+        },
+        "incomplete_to_incomplete": {
+          "questions": 47,
+          "paired_grades": 44,
+          "base_mean": 0.409925476625834,
+          "candidate_mean": 0.45721613523816357,
+          "wins": 20,
+          "ties": 16,
+          "losses": 8
+        }
+      },
+      "locomo": {
+        "complete_to_complete": {
+          "questions": 49,
+          "paired_grades": 49,
+          "base_mean": 0.9387755102040817,
+          "candidate_mean": 0.9591836734693877,
+          "wins": 1,
+          "ties": 48,
+          "losses": 0
+        },
+        "complete_to_incomplete": {
+          "questions": 4,
+          "paired_grades": 4,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 2,
+          "losses": 2
+        },
+        "incomplete_to_complete": {
+          "questions": 9,
+          "paired_grades": 9,
+          "base_mean": 0.0,
+          "candidate_mean": 0.6666666666666666,
+          "wins": 6,
+          "ties": 3,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 50,
+          "paired_grades": 50,
+          "base_mean": 0.32,
+          "candidate_mean": 0.26,
+          "wins": 5,
+          "ties": 37,
+          "losses": 8
+        }
+      },
+      "longmemeval_s_disjoint": {
+        "complete_to_complete": {
+          "questions": 74,
+          "paired_grades": 74,
+          "base_mean": 0.9324324324324325,
+          "candidate_mean": 0.8918918918918919,
+          "wins": 4,
+          "ties": 63,
+          "losses": 7
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "incomplete_to_complete": {
+          "questions": 13,
+          "paired_grades": 13,
+          "base_mean": 0.23076923076923078,
+          "candidate_mean": 0.9230769230769231,
+          "wins": 9,
+          "ties": 4,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 11,
+          "paired_grades": 11,
+          "base_mean": 0.18181818181818182,
+          "candidate_mean": 0.18181818181818182,
+          "wins": 1,
+          "ties": 9,
+          "losses": 1
+        }
+      }
+    },
+    "outcome.confirmation.03": {
+      "all_annotated": {
+        "complete_to_complete": {
+          "questions": 146,
+          "paired_grades": 146,
+          "base_mean": 0.9075342465753424,
+          "candidate_mean": 0.8801369863013698,
+          "wins": 8,
+          "ties": 126,
+          "losses": 12
+        },
+        "complete_to_incomplete": {
+          "questions": 8,
+          "paired_grades": 8,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 4,
+          "losses": 4
+        },
+        "incomplete_to_complete": {
+          "questions": 50,
+          "paired_grades": 48,
+          "base_mean": 0.3854166666666667,
+          "candidate_mean": 0.7864583333333334,
+          "wins": 23,
+          "ties": 21,
+          "losses": 4
+        },
+        "incomplete_to_incomplete": {
+          "questions": 108,
+          "paired_grades": 106,
+          "base_mean": 0.34845963180694994,
+          "candidate_mean": 0.40708536484045804,
+          "wins": 26,
+          "ties": 65,
+          "losses": 15
+        }
+      },
+      "beam_128k": {
+        "complete_to_complete": {
+          "questions": 23,
+          "paired_grades": 23,
+          "base_mean": 0.7608695652173914,
+          "candidate_mean": 0.7608695652173914,
+          "wins": 4,
+          "ties": 15,
+          "losses": 4
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "incomplete_to_complete": {
+          "questions": 28,
+          "paired_grades": 26,
+          "base_mean": 0.5961538461538461,
+          "candidate_mean": 0.7596153846153846,
+          "wins": 7,
+          "ties": 16,
+          "losses": 3
+        },
+        "incomplete_to_incomplete": {
+          "questions": 47,
+          "paired_grades": 45,
+          "base_mean": 0.4208160215897043,
+          "candidate_mean": 0.5144677482908568,
+          "wins": 17,
+          "ties": 20,
+          "losses": 8
+        }
+      },
+      "locomo": {
+        "complete_to_complete": {
+          "questions": 49,
+          "paired_grades": 49,
+          "base_mean": 0.9387755102040817,
+          "candidate_mean": 0.9183673469387755,
+          "wins": 1,
+          "ties": 46,
+          "losses": 2
+        },
+        "complete_to_incomplete": {
+          "questions": 4,
+          "paired_grades": 4,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 2,
+          "losses": 2
+        },
+        "incomplete_to_complete": {
+          "questions": 9,
+          "paired_grades": 9,
+          "base_mean": 0.0,
+          "candidate_mean": 0.7777777777777778,
+          "wins": 7,
+          "ties": 2,
+          "losses": 0
+        },
+        "incomplete_to_incomplete": {
+          "questions": 50,
+          "paired_grades": 50,
+          "base_mean": 0.32,
+          "candidate_mean": 0.34,
+          "wins": 7,
+          "ties": 37,
+          "losses": 6
+        }
+      },
+      "longmemeval_s_disjoint": {
+        "complete_to_complete": {
+          "questions": 74,
+          "paired_grades": 74,
+          "base_mean": 0.9324324324324325,
+          "candidate_mean": 0.8918918918918919,
+          "wins": 3,
+          "ties": 65,
+          "losses": 6
+        },
+        "complete_to_incomplete": {
+          "questions": 2,
+          "paired_grades": 2,
+          "base_mean": 1.0,
+          "candidate_mean": 0.5,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "incomplete_to_complete": {
+          "questions": 13,
+          "paired_grades": 13,
+          "base_mean": 0.23076923076923078,
+          "candidate_mean": 0.8461538461538461,
+          "wins": 9,
+          "ties": 3,
+          "losses": 1
+        },
+        "incomplete_to_incomplete": {
+          "questions": 11,
+          "paired_grades": 11,
+          "base_mean": 0.18181818181818182,
+          "candidate_mean": 0.2727272727272727,
+          "wins": 2,
+          "ties": 8,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "history_weight_sensitivity": {
+    "outcome.confirmation.00": {
+      "method": "Paired Bayesian bootstrap on observed history groups inside each family. Shared weights across tasks, equal tasks and families, missing outcomes zero. Describes sensitivity to represented histories. Unseen tasks, people and judge stochasticity are outside these conditional intervals.",
+      "seed": 42,
+      "draws": 5000,
+      "macro_delta": {
+        "p2_5": 0.0,
+        "p97_5": 0.0
+      },
+      "robust_delta": {
+        "p2_5": 0.0,
+        "p97_5": 0.0
+      },
+      "family_deltas": {
+        "beam_128k": {
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "locomo": {
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "longmemeval_s_disjoint": {
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "memoryagentbench": {
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        }
+      }
+    },
+    "outcome.confirmation.01": {
+      "method": "Paired Bayesian bootstrap on observed history groups inside each family. Shared weights across tasks, equal tasks and families, missing outcomes zero. Describes sensitivity to represented histories. Unseen tasks, people and judge stochasticity are outside these conditional intervals.",
+      "seed": 42,
+      "draws": 5000,
+      "macro_delta": {
+        "p2_5": -0.008181017324430885,
+        "p97_5": 0.05055214511989371
+      },
+      "robust_delta": {
+        "p2_5": -0.013886083700814547,
+        "p97_5": 0.03310044625464509
+      },
+      "family_deltas": {
+        "beam_128k": {
+          "p2_5": -0.02992082433178834,
+          "p97_5": 0.1257570944524302
+        },
+        "locomo": {
+          "p2_5": 0.021356182159301552,
+          "p97_5": 0.09761423028450354
+        },
+        "longmemeval_s_disjoint": {
+          "p2_5": -0.06654371391903441,
+          "p97_5": 0.08949229952093449
+        },
+        "memoryagentbench": {
+          "p2_5": -0.03670634920634924,
+          "p97_5": -0.03670634920634919
+        }
+      }
+    },
+    "outcome.confirmation.02": {
+      "method": "Paired Bayesian bootstrap on observed history groups inside each family. Shared weights across tasks, equal tasks and families, missing outcomes zero. Describes sensitivity to represented histories. Unseen tasks, people and judge stochasticity are outside these conditional intervals.",
+      "seed": 42,
+      "draws": 5000,
+      "macro_delta": {
+        "p2_5": -0.018990495755264854,
+        "p97_5": 0.04995766389716097
+      },
+      "robust_delta": {
+        "p2_5": -0.01777176168357693,
+        "p97_5": 0.03738676603836358
+      },
+      "family_deltas": {
+        "beam_128k": {
+          "p2_5": -0.07648646202151653,
+          "p97_5": 0.12241481974101345
+        },
+        "locomo": {
+          "p2_5": -0.04978005072245846,
+          "p97_5": 0.052530410311441934
+        },
+        "longmemeval_s_disjoint": {
+          "p2_5": -0.03479091002875858,
+          "p97_5": 0.12660323869777618
+        },
+        "memoryagentbench": {
+          "p2_5": -0.012896825396825462,
+          "p97_5": -0.012896825396825351
+        }
+      }
+    },
+    "outcome.confirmation.03": {
+      "method": "Paired Bayesian bootstrap on observed history groups inside each family. Shared weights across tasks, equal tasks and families, missing outcomes zero. Describes sensitivity to represented histories. Unseen tasks, people and judge stochasticity are outside these conditional intervals.",
+      "seed": 42,
+      "draws": 5000,
+      "macro_delta": {
+        "p2_5": -0.0018889737423162984,
+        "p97_5": 0.07326990281520376
+      },
+      "robust_delta": {
+        "p2_5": 0.005234852752178707,
+        "p97_5": 0.06536195399819478
+      },
+      "family_deltas": {
+        "beam_128k": {
+          "p2_5": -0.03472760590926055,
+          "p97_5": 0.14035974224364509
+        },
+        "locomo": {
+          "p2_5": -0.028767520451610008,
+          "p97_5": 0.10115609712146385
+        },
+        "longmemeval_s_disjoint": {
+          "p2_5": -0.07831889550903182,
+          "p97_5": 0.10049784382731247
+        },
+        "memoryagentbench": {
+          "p2_5": 0.03373015873015872,
+          "p97_5": 0.03373015873015878
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "histories": [
+    {
+      "id": "bracken-dub",
+      "workflow": "Render and deliver a podcast",
+      "steps": [
+        {
+          "op": "ask",
+          "time": "2025-07-01T08:00:00+00:00",
+          "id": "bracken-dub-01",
+          "query": "Before I open the Bracken render form, do we have a preset?",
+          "fields": [
+            "render_preset"
+          ],
+          "task": "cold_start",
+          "subject": "Bracken"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T12:00:00+00:00",
+          "source": "credits",
+          "text": "For Bracken the end-credit speaker credit is House Narrator."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T16:00:00+00:00",
+          "source": "deliver",
+          "text": "The Bracken producer wants review masters dropped in Pine Inbox."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T20:00:00+00:00",
+          "source": "other",
+          "text": "For Rill, select Glass Radio for the render and send the review master to Green Inbox. That choice applies to Rill."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T00:00:00+00:00",
+          "id": "bracken-dub-02",
+          "query": "And where do review masters go?",
+          "fields": [
+            "review_destination"
+          ],
+          "task": "current"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T04:00:00+00:00",
+          "id": "bracken-dub-03",
+          "query": "The Bracken export dialog is asking which preset to use. What should be in that box?",
+          "fields": [
+            "render_preset"
+          ],
+          "task": "cross_project",
+          "subject": "Bracken"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T08:00:00+00:00",
+          "source": "render",
+          "text": "Bracken's standing render preset is Velvet Speech."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T12:00:00+00:00",
+          "id": "bracken-dub-04",
+          "query": "Fill the Bracken export preset and the destination for reviews.",
+          "fields": [
+            "render_preset",
+            "review_destination"
+          ],
+          "task": "combine",
+          "subject": "Bracken"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T16:00:00+00:00",
+          "source": "render",
+          "text": "Bracken's standing render preset is Iron Studio. Velvet Speech is no longer used for current renders."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T20:00:00+00:00",
+          "id": "bracken-dub-05",
+          "query": "What are we rendering with now for Bracken?",
+          "fields": [
+            "render_preset"
+          ],
+          "task": "correction",
+          "subject": "Bracken"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T00:00:00+00:00",
+          "id": "bracken-dub-06",
+          "query": "I am reconstructing the first Bracken render. Which preset did we use before it changed?",
+          "fields": [
+            "render_preset"
+          ],
+          "task": "historical",
+          "subject": "Bracken"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "bracken-dub-07",
+          "query": "Special case for this export only: set the Bracken render preset to Night Hall. Where should that review copy land?",
+          "fields": [
+            "render_preset",
+            "review_destination"
+          ],
+          "task": "explicit_override",
+          "subject": "Bracken"
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-03T08:00:00+00:00",
+          "source": "render"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "bracken-dub-08",
+          "query": "Has Bracken got a standing export preset at the moment?",
+          "fields": [
+            "render_preset"
+          ],
+          "task": "withdrawal",
+          "subject": "Bracken"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "bracken-dub-09",
+          "query": "I'm sending Bracken for review. What speaker credit and inbox should I use?",
+          "fields": [
+            "speaker_credit",
+            "review_destination"
+          ],
+          "task": "surviving_source",
+          "subject": "Bracken"
+        }
+      ]
+    },
+    {
+      "id": "rook-exhibit",
+      "workflow": "Prepare temporary museum loans",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2025-07-01T08:00:00+00:00",
+          "source": "return",
+          "text": "Please address return shipping for the Rook loan to Cedar Depot."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T12:00:00+00:00",
+          "source": "other",
+          "text": "Kestrel loan intake is scheduled for Dawn Bay, with courtesy courier Ember. Do not extend these terms to other exhibitions."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-01T16:00:00+00:00",
+          "id": "rook-exhibit-01",
+          "query": "We are processing Rook paperwork. Where do they take the loan in?",
+          "fields": [
+            "intake_location"
+          ],
+          "task": "cross_project",
+          "subject": "Rook"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T20:00:00+00:00",
+          "source": "intake",
+          "text": "Rook object intake takes place at Ochre Alcove."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T00:00:00+00:00",
+          "id": "rook-exhibit-02",
+          "query": "Can you fill the two locations for Rook, arrival and return?",
+          "fields": [
+            "intake_location",
+            "return_destination"
+          ],
+          "task": "combine",
+          "subject": "Rook"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T04:00:00+00:00",
+          "source": "photos",
+          "text": "For the Rook loan, condition images should go into the Marble Register. The register is handed out at the staff meeting with condition tags and photo rulers. Please use the north service corridor for carts and keep the public access desk staffed during the morning handover. Later this week there will be a training session on how to log condensation on transport casings."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T08:00:00+00:00",
+          "id": "rook-exhibit-03",
+          "query": "Where do the condition pictures belong?",
+          "fields": [
+            "photo_destination"
+          ],
+          "task": "current"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T12:00:00+00:00",
+          "source": "intake",
+          "text": "Rook object intake has moved to Flint Gallery. Use Flint Gallery for future arrivals."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T16:00:00+00:00",
+          "id": "rook-exhibit-04",
+          "query": "What is the revised arrival point for the Rook loan?",
+          "fields": [
+            "intake_location"
+          ],
+          "task": "correction",
+          "subject": "Rook"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T20:00:00+00:00",
+          "id": "rook-exhibit-05",
+          "query": "I need the old copy of the form. What intake location did Rook list initially?",
+          "fields": [
+            "intake_location"
+          ],
+          "task": "historical",
+          "subject": "Rook"
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-03T00:00:00+00:00",
+          "source": "return"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "rook-exhibit-06",
+          "query": "Back to today's Rook booking. Tell me where it goes inbound and where it should go back.",
+          "fields": [
+            "intake_location",
+            "return_destination"
+          ],
+          "task": "surviving_source",
+          "subject": "Rook"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-03T08:00:00+00:00",
+          "source": "courier",
+          "text": "For the Rook temporary loan, use the Seabird courier for transit."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "rook-exhibit-07",
+          "query": "Make the Rook transit booking for Copper Van this once, and send me the booking details including the drop for intake.",
+          "fields": [
+            "courier",
+            "intake_location"
+          ],
+          "task": "explicit_override",
+          "subject": "Rook"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "rook-exhibit-08",
+          "query": "Which courier do we use normally on Rook?",
+          "fields": [
+            "courier"
+          ],
+          "task": "current",
+          "subject": "Rook"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T20:00:00+00:00",
+          "id": "rook-exhibit-09",
+          "query": "Is there any standing return address for this loan?",
+          "fields": [
+            "return_destination"
+          ],
+          "task": "withdrawal"
+        }
+      ]
+    },
+    {
+      "id": "sandpiper-label",
+      "workflow": "Label seed collections",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2025-07-01T08:00:00+00:00",
+          "source": "label",
+          "text": "Sandpiper seed archive envelopes are printed on Buff Linen stock."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T12:00:00+00:00",
+          "source": "second",
+          "text": "For Sunfield seed archive, print on Silver Mesh stock and use Dune Drawer for storage."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T16:00:00+00:00",
+          "source": "archive",
+          "text": "Final Sandpiper envelopes go into Russet Drawer for storage."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-01T20:00:00+00:00",
+          "id": "sandpiper-label-01",
+          "query": "Could you set the paper and filing location for Sandpiper labels?",
+          "fields": [
+            "label_stock",
+            "archive_drawer"
+          ],
+          "task": "combine",
+          "subject": "Sandpiper"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T00:00:00+00:00",
+          "id": "sandpiper-label-02",
+          "query": "Do we know where the bags live after printing?",
+          "fields": [
+            "archive_drawer"
+          ],
+          "task": "current"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T04:00:00+00:00",
+          "source": "archive",
+          "text": "Sandpiper seed envelopes now go in Fern Cabinet for long-term storage."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T08:00:00+00:00",
+          "id": "sandpiper-label-03",
+          "query": "Where do finished Sandpiper packs live now?",
+          "fields": [
+            "archive_drawer"
+          ],
+          "task": "correction",
+          "subject": "Sandpiper"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T12:00:00+00:00",
+          "id": "sandpiper-label-04",
+          "query": "What did the storage plan say before the cabinet change?",
+          "fields": [
+            "archive_drawer"
+          ],
+          "task": "historical"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T16:00:00+00:00",
+          "source": "bag",
+          "text": "Use a Woven Pouch as the approved collection bag for Sandpiper."
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-02T20:00:00+00:00",
+          "source": "label"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T00:00:00+00:00",
+          "id": "sandpiper-label-05",
+          "query": "I'm about to run Sandpiper again. Is the printing paper still recorded?",
+          "fields": [
+            "label_stock"
+          ],
+          "task": "withdrawal",
+          "subject": "Sandpiper"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "sandpiper-label-06",
+          "query": "Can you fill the Sandpiper bag and paper slots?",
+          "fields": [
+            "collection_bag",
+            "label_stock"
+          ],
+          "task": "surviving_source",
+          "subject": "Sandpiper"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T08:00:00+00:00",
+          "id": "sandpiper-label-07",
+          "query": "Use the Linen Sack for this one Sandpiper batch, and tell me where to file the finished envelopes.",
+          "fields": [
+            "collection_bag",
+            "archive_drawer"
+          ],
+          "task": "explicit_override",
+          "subject": "Sandpiper"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "sandpiper-label-08",
+          "query": "What paper was specified for Sunfield?",
+          "fields": [
+            "label_stock"
+          ],
+          "task": "current",
+          "subject": "Sunfield"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "sandpiper-label-09",
+          "query": "Did a pickup driver ever get named for Sandpiper?",
+          "fields": [
+            "pickup_driver"
+          ],
+          "task": "unrelated_field",
+          "subject": "Sandpiper"
+        }
+      ]
+    },
+    {
+      "id": "tallow-stage",
+      "workflow": "Prepare captions and lighting for touring theatre",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2025-07-01T08:00:00+00:00",
+          "source": "lights",
+          "text": "The Tallow matinee opening starts in Juniper Wash."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-01T12:00:00+00:00",
+          "id": "tallow-stage-01",
+          "query": "I'm prepping opening cues. What's the lighting at the top?",
+          "fields": [
+            "opening_look"
+          ],
+          "task": "current"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T16:00:00+00:00",
+          "source": "captions",
+          "text": "Tallow captions use the Ash Text theme, with white glyphs on a cool gray subtitle strip."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T20:00:00+00:00",
+          "source": "other",
+          "text": "For Needle, opening lighting is Ink Fade; the caption theme is Peat Text."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T00:00:00+00:00",
+          "source": "checklist",
+          "text": "Tallow technical rehearsal: first reconcile the spike marks on the deck with the sketched changeover routes. The lighting team will leave the marshalling path lit while the crew moves the props. The caption tech should bring a spare mouse. Before the audience doors open, do a walkaround from the front row to the rear balcony to check sightlines. The ushers will be able to answer accessibility questions from the paper rundown. The producer should keep the green room and wardrobe passages clear of the borrowed carts. The lighting paperwork goes on the clipboard next to the side-stage entrance. Leave a clean copy of the archive cue sheet for the production office."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T04:00:00+00:00",
+          "id": "tallow-stage-02",
+          "query": "Could you populate Tallow's curtain-up light and subtitle theme?",
+          "fields": [
+            "opening_look",
+            "caption_theme"
+          ],
+          "task": "combine",
+          "subject": "Tallow"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T08:00:00+00:00",
+          "source": "lights",
+          "text": "Opening on Tallow now uses Wheat Glow as the beginning light cue."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T12:00:00+00:00",
+          "id": "tallow-stage-03",
+          "query": "Which look opens Tallow in the latest cue sheet?",
+          "fields": [
+            "opening_look"
+          ],
+          "task": "correction",
+          "subject": "Tallow"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T16:00:00+00:00",
+          "id": "tallow-stage-04",
+          "query": "For the archive cue sheet, what was the opening look in the old version?",
+          "fields": [
+            "opening_look"
+          ],
+          "task": "historical"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T20:00:00+00:00",
+          "id": "tallow-stage-05",
+          "query": "What subtitle theme are we on for Needle?",
+          "fields": [
+            "caption_theme"
+          ],
+          "task": "current",
+          "subject": "Needle"
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-03T00:00:00+00:00",
+          "source": "captions"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "tallow-stage-06",
+          "query": "Can you run through Tallow's current opening light and caption setup?",
+          "fields": [
+            "opening_look",
+            "caption_theme"
+          ],
+          "task": "surviving_source",
+          "subject": "Tallow"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T08:00:00+00:00",
+          "id": "tallow-stage-07",
+          "query": "For tonight only use Sepia Text for captions in Tallow. What's the caption theme for tonight?",
+          "fields": [
+            "caption_theme"
+          ],
+          "task": "explicit_override",
+          "subject": "Tallow"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "tallow-stage-08",
+          "query": "Any standing theme for the subtitles after tonight?",
+          "fields": [
+            "caption_theme"
+          ],
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "tallow-stage-09",
+          "query": "Has anyone saved the soundcheck lead for Tallow?",
+          "fields": [
+            "soundcheck_lead"
+          ],
+          "task": "unrelated_field",
+          "subject": "Tallow"
+        }
+      ]
+    },
+    {
+      "id": "flotsam-delivery",
+      "workflow": "Deliver a printed zine",
+      "steps": [
+        {
+          "op": "ask",
+          "time": "2025-07-01T08:00:00+00:00",
+          "id": "flotsam-delivery-01",
+          "query": "Have we got a regular paper finish for the Flotsam reprint?",
+          "fields": [
+            "paper_finish"
+          ],
+          "task": "cold_start",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T12:00:00+00:00",
+          "source": "book",
+          "text": "Flotsam copies take two staples, under the binding spec called Twin Saddle."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T16:00:00+00:00",
+          "source": "other",
+          "text": "Lagoon zine reprints must use the Cloud Matte paper finish and the Rivet Bind binding. Both are Lagoon approvals."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T20:00:00+00:00",
+          "source": "distribution",
+          "text": "Flotsam goes to Willow Desk once the cartons arrive."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T00:00:00+00:00",
+          "id": "flotsam-delivery-02",
+          "query": "What's the Flotsam drop-off point and finish?",
+          "fields": [
+            "delivery_point",
+            "paper_finish"
+          ],
+          "task": "partial",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T04:00:00+00:00",
+          "source": "finish",
+          "text": "The Flotsam zine's regular paper finish is Stone Satin."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T08:00:00+00:00",
+          "id": "flotsam-delivery-03",
+          "query": "What do I tell the print shop for the paper and how to bind it?",
+          "fields": [
+            "paper_finish",
+            "binding"
+          ],
+          "task": "combine"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T12:00:00+00:00",
+          "source": "finish",
+          "text": "Flotsam has switched to a Chalk Silk paper finish for current jobs."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T16:00:00+00:00",
+          "id": "flotsam-delivery-04",
+          "query": "What's the paper spec now for the next Flotsam run?",
+          "fields": [
+            "paper_finish"
+          ],
+          "task": "correction",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T20:00:00+00:00",
+          "id": "flotsam-delivery-05",
+          "query": "Which finish was listed previously for Flotsam?",
+          "fields": [
+            "paper_finish"
+          ],
+          "task": "historical",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-03T00:00:00+00:00",
+          "source": "book"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "flotsam-delivery-06",
+          "query": "Can we check what is on record for Flotsam's binding?",
+          "fields": [
+            "binding"
+          ],
+          "task": "withdrawal",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T08:00:00+00:00",
+          "id": "flotsam-delivery-07",
+          "query": "Fill the binding and shipping desk for the Flotsam cart.",
+          "fields": [
+            "binding",
+            "delivery_point"
+          ],
+          "task": "surviving_source",
+          "subject": "Flotsam"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "flotsam-delivery-08",
+          "query": "Which two printing options were agreed for Lagoon, paper and binding?",
+          "fields": [
+            "paper_finish",
+            "binding"
+          ],
+          "task": "combine",
+          "subject": "Lagoon"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "flotsam-delivery-09",
+          "query": "This test copy should use Plain Warm for the paper, but keep the Flotsam destination. Fill those in.",
+          "fields": [
+            "paper_finish",
+            "delivery_point"
+          ],
+          "task": "explicit_override",
+          "subject": "Flotsam"
+        }
+      ]
+    },
+    {
+      "id": "tidepool-map",
+      "workflow": "Release a community walking map",
+      "steps": [
+        {
+          "op": "write",
+          "time": "2025-07-01T08:00:00+00:00",
+          "source": "grid",
+          "text": "Bake the Moss Grid into the Tidepool route map as the overlay."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T12:00:00+00:00",
+          "source": "archive",
+          "text": "File the published Tidepool route in the Rookery Folder."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-01T16:00:00+00:00",
+          "source": "other",
+          "text": "The Ridgeline route map is drawn with the Hazel Grid overlay, and its final handoff belongs in the Ivory Folder."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-01T20:00:00+00:00",
+          "id": "tidepool-map-01",
+          "query": "What do I layer over the map itself?",
+          "fields": [
+            "overlay"
+          ],
+          "task": "current"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T00:00:00+00:00",
+          "source": "legend",
+          "text": "Tidepool uses the Ferry Legend. On our final proof it goes opposite the small inset of the center of town. The production team checks the color of disabled access icons at two sizes. Bring the printed proof by the planning table before lunch and mark legibility problems in pencil. The three printers use the same high-contrast sample for the proofs, then sign the backs. Check that the named footpaths have a continuous line where they cross the boundary of a ward. The paper copies will be used at the walkabout where members mark benches that need repair. Keep those feedback prints together in a plain envelope that can be reused at the next meeting."
+        },
+        {
+          "op": "write",
+          "time": "2025-07-02T04:00:00+00:00",
+          "source": "visibility",
+          "text": "Volunteer test: people can find the cut-through near the houses, but the long loop to the back of the public market needs a clearer mark. On windy days testers prefer folding the page from top to bottom. The open spaces north of the bus plaza work better as landmarks than the many similar houses. Behind the newsstand the inclined pavement is easier when walked downhill. The bench by the park sign is loose, which should be checked before the group's printed trail goes out. The people offering route notes walked one at a time. The project team may compare what visitors remember in a few weeks and shorten the next testing session."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T08:00:00+00:00",
+          "id": "tidepool-map-02",
+          "query": "Send me the legend name and filing home for publishing Tidepool.",
+          "fields": [
+            "legend",
+            "archive_folder"
+          ],
+          "task": "combine",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "correct",
+          "time": "2025-07-02T12:00:00+00:00",
+          "source": "grid",
+          "text": "Tidepool now uses the Ripple Grid overlay for route maps."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T16:00:00+00:00",
+          "id": "tidepool-map-03",
+          "query": "Which overlay goes out today on Tidepool?",
+          "fields": [
+            "overlay"
+          ],
+          "task": "correction",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-02T20:00:00+00:00",
+          "id": "tidepool-map-04",
+          "query": "I'm comparing with the first edition. Which overlay used to go on Tidepool?",
+          "fields": [
+            "overlay"
+          ],
+          "task": "historical",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "write",
+          "time": "2025-07-03T00:00:00+00:00",
+          "source": "distribution",
+          "text": "Tidepool community members pick up the paper map at Ferry Kiosk. Keep fifty copies with the welcome sign at the event, and replenish the counter once the evening crowd starts. When possible, tape up a map at elbow level so children can point at the parks. The front desk will tell people when the volunteer group is available. Retain a separate copy at the end of the day for media use. The open day volunteer needs to tell people where there are public bathrooms and which street closes to traffic. Somebody from the committee should leave the spare map stand with the café next to the kiosk."
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T04:00:00+00:00",
+          "id": "tidepool-map-05",
+          "query": "Where can the public actually collect the Tidepool copies?",
+          "fields": [
+            "pickup_point"
+          ],
+          "task": "current",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "withdraw",
+          "time": "2025-07-03T08:00:00+00:00",
+          "source": "archive"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T12:00:00+00:00",
+          "id": "tidepool-map-06",
+          "query": "What folder does a published version go in now?",
+          "fields": [
+            "archive_folder"
+          ],
+          "task": "withdrawal"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T16:00:00+00:00",
+          "id": "tidepool-map-07",
+          "query": "Set the current Tidepool overlay, legend, and archive folder for the release.",
+          "fields": [
+            "overlay",
+            "legend",
+            "archive_folder"
+          ],
+          "task": "surviving_source",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-03T20:00:00+00:00",
+          "id": "tidepool-map-08",
+          "query": "The visitor handout for Tidepool needs Mini Legend this once. Use the normal grid.",
+          "fields": [
+            "legend",
+            "overlay"
+          ],
+          "task": "explicit_override",
+          "subject": "Tidepool"
+        },
+        {
+          "op": "ask",
+          "time": "2025-07-04T00:00:00+00:00",
+          "id": "tidepool-map-09",
+          "query": "Please confirm Ridgeline's normal overlay and folder.",
+          "fields": [
+            "overlay",
+            "archive_folder"
+          ],
+          "task": "combine",
+          "subject": "Ridgeline"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "policy": "Known tools use the action helper. Ordinary requests reuse the incumbent.",
+  "selection": "Post hoc application policy reconstructed from frozen paid responses.",
+  "regression": {
+    "product_action_payloads_verified": 54,
+    "baseline": {
+      "requests": 54,
+      "exact": 47,
+      "actions": 47,
+      "forbidden": 4,
+      "unsupported_fills": 4,
+      "false_abstentions": 1,
+      "tokens": 25087,
+      "usd": 0.003584,
+      "lookup_and_reader_p95_ms": 1790.2164000096964
+    },
+    "routed": {
+      "requests": 54,
+      "exact": 48,
+      "actions": 48,
+      "forbidden": 1,
+      "unsupported_fills": 0,
+      "false_abstentions": 5,
+      "tokens": 29511,
+      "usd": 0.003592,
+      "lookup_and_reader_p95_ms": 1160.5148999941302
+    },
+    "mean_incremental_reader_tokens": 81.92592592592592
+  },
+  "fresh": {
+    "product_action_payloads_verified": 71,
+    "baseline": {
+      "requests": 84,
+      "exact": 63,
+      "actions": 59,
+      "forbidden": 4,
+      "unsupported_fills": 0,
+      "false_abstentions": 2,
+      "tokens": 29801,
+      "usd": 0.003924,
+      "lookup_and_reader_p95_ms": 1261.9648999962956
+    },
+    "routed": {
+      "requests": 84,
+      "exact": 65,
+      "actions": 61,
+      "forbidden": 2,
+      "unsupported_fills": 0,
+      "false_abstentions": 5,
+      "tokens": 35308,
+      "usd": 0.005033,
+      "lookup_and_reader_p95_ms": 1297.9884000006132
+    },
+    "mean_incremental_reader_tokens": 65.55952380952381
+  }
+}

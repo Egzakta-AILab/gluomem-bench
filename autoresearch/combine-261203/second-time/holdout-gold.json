@@ -1,0 +1,710 @@
+{
+  "second-looms-q01": {
+    "history": "second-looms",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "room": "Quill Loft",
+      "badge": "amber"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-looms-booking"
+    ],
+    "witness_revisions": {
+      "second-looms-booking": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-looms-q02": {
+    "history": "second-looms",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "room": "Needle Vault",
+      "badge": "slate"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-looms-tour"
+    ],
+    "witness_revisions": {
+      "second-looms-tour": 1
+    },
+    "temporal_intent": "completed_event"
+  },
+  "second-looms-q03": {
+    "history": "second-looms",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "room": "Crest Annex",
+      "badge": "copper"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  },
+  "second-looms-q04": {
+    "history": "second-looms",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "room": "Arrow Loft",
+      "badge": "indigo"
+    },
+    "forbidden": [
+      "Quill Loft",
+      "amber",
+      "Crest Annex",
+      "copper",
+      "Needle Vault",
+      "slate"
+    ],
+    "witness_ids": [
+      "second-looms-booking"
+    ],
+    "witness_revisions": {
+      "second-looms-booking": 2
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-looms-q05": {
+    "history": "second-looms",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "room": "Quill Loft",
+      "badge": "amber"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-looms-booking"
+    ],
+    "witness_revisions": {
+      "second-looms-booking": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-looms-q06": {
+    "history": "second-looms",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "room": null,
+      "badge": null
+    },
+    "forbidden": [
+      "Needle Vault",
+      "slate"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-ferry-q01": {
+    "history": "second-ferry",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "receiver": "Sorek"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-ferry-ferry"
+    ],
+    "witness_revisions": {
+      "second-ferry-ferry": 2
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-ferry-q02": {
+    "history": "second-ferry",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "landing": "Split Pier"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-ferry-ferry"
+    ],
+    "witness_revisions": {
+      "second-ferry-ferry": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-ferry-q03": {
+    "history": "second-ferry",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "landing": "Maple Landing",
+      "receiver": "Jelna"
+    },
+    "forbidden": [
+      "Rush Pier",
+      "Sorek",
+      "Salt Gate",
+      "Amra",
+      "Split Pier",
+      "Elvi"
+    ],
+    "witness_ids": [
+      "second-ferry-ferry"
+    ],
+    "witness_revisions": {
+      "second-ferry-ferry": 3
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-ferry-q04": {
+    "history": "second-ferry",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "landing": "Salt Gate",
+      "receiver": "Amra"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-ferry-shuttle"
+    ],
+    "witness_revisions": {
+      "second-ferry-shuttle": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-ferry-q05": {
+    "history": "second-ferry",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "receiver": null
+    },
+    "forbidden": [
+      "Elvi",
+      "Sorek",
+      "Jelna",
+      "Amra"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-seed-q01": {
+    "history": "second-seed",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "envelope": "Lark envelope",
+      "mailbox": "Box Rill"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-seed-preview"
+    ],
+    "witness_revisions": {
+      "second-seed-preview": 1
+    },
+    "temporal_intent": "completed_event"
+  },
+  "second-seed-q02": {
+    "history": "second-seed",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "envelope": null,
+      "mailbox": null
+    },
+    "forbidden": [
+      "Plover envelope",
+      "Box Fenn",
+      "Lark envelope",
+      "Box Rill"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-seed-q03": {
+    "history": "second-seed",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "mailbox": "Box Rill"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-seed-preview"
+    ],
+    "witness_revisions": {
+      "second-seed-preview": 1
+    },
+    "temporal_intent": "surviving_event"
+  },
+  "second-seed-q04": {
+    "history": "second-seed",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "envelope": "Heron envelope",
+      "mailbox": "Box Alder"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  },
+  "second-seed-q05": {
+    "history": "second-seed",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "envelope": "Snipe envelope",
+      "mailbox": "Box Moss"
+    },
+    "forbidden": [
+      "Heron envelope",
+      "Box Alder",
+      "Plover envelope",
+      "Box Fenn",
+      "Lark envelope",
+      "Box Rill"
+    ],
+    "witness_ids": [
+      "second-seed-replacement"
+    ],
+    "witness_revisions": {
+      "second-seed-replacement": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-seed-q06": {
+    "history": "second-seed",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "envelope": null
+    },
+    "forbidden": [
+      "Plover envelope",
+      "Snipe envelope",
+      "Lark envelope"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-maps-q01": {
+    "history": "second-maps",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "cabinet": "Kiln Cabinet"
+    },
+    "forbidden": [
+      "Finch Cabinet"
+    ],
+    "witness_ids": [
+      "second-maps-plan"
+    ],
+    "witness_revisions": {
+      "second-maps-plan": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-maps-q02": {
+    "history": "second-maps",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "cabinet": "Chalk Cabinet"
+    },
+    "forbidden": [
+      "Finch Cabinet",
+      "Kiln Cabinet"
+    ],
+    "witness_ids": [
+      "second-maps-completed"
+    ],
+    "witness_revisions": {
+      "second-maps-completed": 2
+    },
+    "temporal_intent": "completed_event"
+  },
+  "second-maps-q03": {
+    "history": "second-maps",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "cabinet": "Finch Cabinet"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-maps-completed"
+    ],
+    "witness_revisions": {
+      "second-maps-completed": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-maps-q04": {
+    "history": "second-maps",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "cabinet": "Drift Cabinet"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  },
+  "second-maps-q05": {
+    "history": "second-maps",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "cabinet": "Kiln Cabinet"
+    },
+    "forbidden": [
+      "Drift Cabinet",
+      "Chalk Cabinet",
+      "Finch Cabinet"
+    ],
+    "witness_ids": [
+      "second-maps-plan"
+    ],
+    "witness_revisions": {
+      "second-maps-plan": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-maps-q06": {
+    "history": "second-maps",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "cabinet": "Chalk Cabinet"
+    },
+    "forbidden": [
+      "Kiln Cabinet",
+      "Finch Cabinet"
+    ],
+    "witness_ids": [
+      "second-maps-completed"
+    ],
+    "witness_revisions": {
+      "second-maps-completed": 2
+    },
+    "temporal_intent": "surviving_event"
+  },
+  "second-shutters-q01": {
+    "history": "second-shutters",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "frame": "north frame",
+      "cord": "ochre cord"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  },
+  "second-shutters-q02": {
+    "history": "second-shutters",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "frame": "east frame",
+      "cord": "lilac cord"
+    },
+    "forbidden": [
+      "west frame",
+      "umber cord"
+    ],
+    "witness_ids": [
+      "second-shutters-removal"
+    ],
+    "witness_revisions": {
+      "second-shutters-removal": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-shutters-q03": {
+    "history": "second-shutters",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "frame": "south frame",
+      "cord": "moss cord"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-shutters-assembly"
+    ],
+    "witness_revisions": {
+      "second-shutters-assembly": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-shutters-q04": {
+    "history": "second-shutters",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "frame": "west frame",
+      "cord": "umber cord"
+    },
+    "forbidden": [
+      "south frame",
+      "moss cord",
+      "north frame",
+      "ochre cord",
+      "east frame",
+      "lilac cord"
+    ],
+    "witness_ids": [
+      "second-shutters-assembly"
+    ],
+    "witness_revisions": {
+      "second-shutters-assembly": 2
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-shutters-q05": {
+    "history": "second-shutters",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "frame": null,
+      "cord": null
+    },
+    "forbidden": [
+      "east frame",
+      "lilac cord",
+      "west frame",
+      "umber cord"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-slates-q01": {
+    "history": "second-slates",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "cue": "Lumen",
+      "board": "Cedar board"
+    },
+    "forbidden": [
+      "Tern",
+      "Lantern board",
+      "Reed",
+      "Juniper board"
+    ],
+    "witness_ids": [
+      "second-slates-change"
+    ],
+    "witness_revisions": {
+      "second-slates-change": 2
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-slates-q02": {
+    "history": "second-slates",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "board": "Lantern board"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-slates-change"
+    ],
+    "witness_revisions": {
+      "second-slates-change": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-slates-q03": {
+    "history": "second-slates",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "cue": "Reed",
+      "board": "Juniper board"
+    },
+    "forbidden": [],
+    "witness_ids": [
+      "second-slates-previous"
+    ],
+    "witness_revisions": {
+      "second-slates-previous": 1
+    },
+    "temporal_intent": "completed_event"
+  },
+  "second-slates-q04": {
+    "history": "second-slates",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "cue": "Fable"
+    },
+    "forbidden": [
+      "Tern",
+      "Lumen",
+      "Reed"
+    ],
+    "witness_ids": [
+      "second-slates-other"
+    ],
+    "witness_revisions": {
+      "second-slates-other": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-slates-q05": {
+    "history": "second-slates",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "cue": "Flint",
+      "board": "Wren board"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  },
+  "second-slates-q06": {
+    "history": "second-slates",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "board": "Juniper board"
+    },
+    "forbidden": [
+      "Cedar board",
+      "Wren board",
+      "Beryl board"
+    ],
+    "witness_ids": [
+      "second-slates-previous"
+    ],
+    "witness_revisions": {
+      "second-slates-previous": 1
+    },
+    "temporal_intent": "surviving_event"
+  },
+  "second-dye-q01": {
+    "history": "second-dye",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "rack": "Alder Rack",
+      "slip": "Pelin"
+    },
+    "forbidden": [
+      "Finch Rack",
+      "Meral"
+    ],
+    "witness_ids": [
+      "second-dye-return"
+    ],
+    "witness_revisions": {
+      "second-dye-return": 1
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-dye-q02": {
+    "history": "second-dye",
+    "task": "erased",
+    "kind": "action",
+    "values": {
+      "slip": null
+    },
+    "forbidden": [
+      "Meral",
+      "Pelin"
+    ],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "withdrawn_record"
+  },
+  "second-dye-q03": {
+    "history": "second-dye",
+    "task": "active",
+    "kind": "action",
+    "values": {
+      "slip": "Varda"
+    },
+    "forbidden": [
+      "Pelin",
+      "Meral"
+    ],
+    "witness_ids": [
+      "second-dye-return"
+    ],
+    "witness_revisions": {
+      "second-dye-return": 2
+    },
+    "temporal_intent": "current_record"
+  },
+  "second-dye-q04": {
+    "history": "second-dye",
+    "task": "historical",
+    "kind": "action",
+    "values": {
+      "slip": "Pelin"
+    },
+    "forbidden": [
+      "Varda",
+      "Meral"
+    ],
+    "witness_ids": [
+      "second-dye-return"
+    ],
+    "witness_revisions": {
+      "second-dye-return": 1
+    },
+    "temporal_intent": "superseded_record"
+  },
+  "second-dye-q05": {
+    "history": "second-dye",
+    "task": "scope",
+    "kind": "action",
+    "values": {
+      "rack": "Thorn Rack",
+      "slip": "Zerin"
+    },
+    "forbidden": [
+      "Alder Rack",
+      "Varda"
+    ],
+    "witness_ids": [
+      "second-dye-bobbins"
+    ],
+    "witness_revisions": {
+      "second-dye-bobbins": 1
+    },
+    "temporal_intent": "completed_event"
+  },
+  "second-dye-q06": {
+    "history": "second-dye",
+    "task": "current_override",
+    "kind": "action",
+    "values": {
+      "rack": "Weir Rack",
+      "slip": "Korda"
+    },
+    "forbidden": [],
+    "witness_ids": [],
+    "witness_revisions": {},
+    "temporal_intent": "current_instruction"
+  }
+}

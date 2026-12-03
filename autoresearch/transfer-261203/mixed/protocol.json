@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "configurations": {
+    "anchor-2048-short": {
+      "window": "anchor",
+      "bytes": 2048,
+      "reader": "short"
+    },
+    "anchor-2048-scope": {
+      "window": "anchor",
+      "bytes": 2048,
+      "reader": "scope"
+    },
+    "anchor-4096-short": {
+      "window": "anchor",
+      "bytes": 4096,
+      "reader": "short"
+    },
+    "anchor-4096-scope": {
+      "window": "anchor",
+      "bytes": 4096,
+      "reader": "scope"
+    },
+    "neighbor-2048-short": {
+      "window": "neighbor",
+      "bytes": 2048,
+      "reader": "short"
+    },
+    "neighbor-2048-scope": {
+      "window": "neighbor",
+      "bytes": 2048,
+      "reader": "scope"
+    },
+    "neighbor-4096-short": {
+      "window": "neighbor",
+      "bytes": 4096,
+      "reader": "short"
+    },
+    "neighbor-4096-scope": {
+      "window": "neighbor",
+      "bytes": 4096,
+      "reader": "scope"
+    }
+  },
+  "prompts": {
+    "short": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "scope": "Answer the request using records for the same subject, occasion and time. Apply explicit choices in the request to the fields they change. Keep other supported details. If a required detail is unknown, follow the requested missing-value format."
+  },
+  "index_sha256": "26030ec50750e6df59fba3f94967b9f3f5e5dffc6c0a8cb0d404a56a8bb06e99",
+  "panel_sizes": {
+    "discovery": [
+      12,
+      24
+    ],
+    "validation": [
+      24,
+      36
+    ],
+    "confirmation": [
+      112,
+      84
+    ]
+  },
+  "search": {
+    "seeds": [
+      42,
+      187
+    ],
+    "evaluations_per_seed": 5,
+    "controls": [
+      "gepa",
+      "ada",
+      "random"
+    ]
+  },
+  "decision": "Maximize 80% equal-family macro + 20% worst family. Validation eligibility: higher robust utility, no family or abstention task down >5 points, no added unsupported fills or stale outputs, no more than +10% reader tokens or settled reader USD, and no added missing grades. Confirm baseline, eligible winner and top validation challenger."
+}

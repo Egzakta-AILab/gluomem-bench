@@ -1,0 +1,17 @@
+{
+  "goal": "Build and evaluate a group-partitioned multi-benchmark memory training objective covering prompt, retrieval and architecture choices.",
+  "archetype": "build-feature",
+  "predicate": ".venv/Scripts/python.exe -m pytest -q tests/optimization/test_multitask_objective.py",
+  "acceptance": "Four benchmark-native answer outcomes are evaluated on frozen, separated groups, with joint search, costs, a paired comparison, subgroup regressions and eligibility limits reported.",
+  "terminal_choice": "stop-at-verified",
+  "cycle": 3,
+  "units_remaining": [3, 2, 1, 0],
+  "pipeline_log": [
+    {"cycle": 1, "outcome": "verified", "work": "Grouped source adapters and benchmark answer protocols"},
+    {"cycle": 2, "outcome": "verified", "work": "Offline joint search and benchmark-family transfer"},
+    {"cycle": 3, "outcome": "verified", "work": "Live train and dev, fixed controls, annotation and empty-memory contrasts, product archive, metering and independent replay"}
+  ],
+  "incumbent": "Original product configuration. The manual research candidate remains experimental.",
+  "fork_rounds_since_progress": 0,
+  "verdict": "VERIFIED"
+}

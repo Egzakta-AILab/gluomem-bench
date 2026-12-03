@@ -1,0 +1,28 @@
+{
+  "version": "2.1.0",
+  "source": "loop",
+  "timestamp": "2026-12-03T19:28:54+00:00",
+  "status": "COMPLETE",
+  "results_tsv": "results.tsv",
+  "findings": [
+    "The semantic SDK at 4 KiB scored 29/48 and 110/150; the previous SDK scored 24/48 and 95/150.",
+    "The adjacent lexical CPU SDK scored 28/48 and 106/150 at 4 KiB, reproduced 396/396 frozen packets and ran in 6.3 ms p95.",
+    "Mem0 matched or exceeded the new SDK answer scores with substantially fewer reader tokens.",
+    "The frozen 4 KiB semantic retriever improved evidence recall across all eight additional histories.",
+    "The six-family held-family-out budget selector saved 4.84% of reader tokens and lost 4.55 quality points on its worst family."
+  ],
+  "config": {
+    "goal": "Improve general-purpose memory quality, token use and latency.",
+    "scope": "Embedded verified transcript retrieval and mixed-family answer evaluation.",
+    "metric": "Native answer utility by family and history; exact actions; supporting-turn coverage; reader tokens, fees and p95.",
+    "direction": "Maximize native outcomes and minimize resource costs subject to source eligibility.",
+    "verify": [
+      "semantic-product/results.json",
+      "lexical-adjacent/sdk-parity.json",
+      "history-transfer/result.json",
+      "joint-answers/results.json",
+      "accounting.json"
+    ]
+  },
+  "full_report": "../../docs/research/SEMANTIC_MEMORY_ITERATION.md"
+}

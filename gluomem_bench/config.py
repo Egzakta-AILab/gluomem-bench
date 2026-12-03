@@ -91,6 +91,7 @@ class BenchmarkAnswerConfig(BaseModel):
     task: str = "answer"
     backend: str = "dspy"
     context_k: int = Field(default=50, ge=1)
+    include_sources: bool = False
     abstain_text: str = "I don't know."
     style: str = "preference_aware"
 

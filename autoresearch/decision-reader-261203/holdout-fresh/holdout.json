@@ -1,0 +1,1348 @@
+{
+  "histories": [
+    {
+      "id": "rail-ink",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-01",
+          "task": "missing",
+          "kind": "action",
+          "query": "Could you finish the Railbird platform placard? What wording belongs on the north arrow?",
+          "fields": [
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "base",
+          "text": "Railbird's street entrances use physical landmarks as arrow captions. Use Clock Arch on the north arrow, and print the route name in navy."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "write",
+          "source": "other",
+          "text": "The Gullwing signs team settled on Soapworks Steps for the north arrow and black ink for names. Their map uses the old canal datum."
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-02",
+          "task": "combine",
+          "kind": "action",
+          "query": "I'm laying out Railbird's normal street signs. Give me the heading color and what to put under the north arrow.",
+          "fields": [
+            "name_color",
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-03",
+          "task": "current_override",
+          "kind": "action",
+          "query": "For the Railbird mock-up on yellow paper, show the route in charcoal. Fill the paint and arrow caption entries for me.",
+          "fields": [
+            "name_color",
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "write",
+          "source": "temporary",
+          "text": "For the Railbird open-streets weekend only, the barriers cover Clock Arch, so caption that arrow Tin Fountain. After the event revert to the standard caption."
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-04",
+          "task": "qualified",
+          "kind": "action",
+          "query": "It's the open-streets edition of Railbird. What should I place below the north arrow?",
+          "fields": [
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-05",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Why was the Railbird weekend arrow caption changed?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "correct",
+          "source": "base",
+          "text": "Railbird's normal arrow caption changed from Clock Arch to Steps at Holborn because the old clock entrance closed. Route names are still printed in navy."
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-06",
+          "task": "historical",
+          "kind": "action",
+          "query": "I'm transcribing the old version of the normal Railbird sign from before it changed. What did its north arrow say?",
+          "fields": [
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        },
+        {
+          "time": "2026-02-03T20:00:00+00:00",
+          "op": "ask",
+          "id": "rail-ink-07",
+          "task": "active",
+          "kind": "action",
+          "query": "For the permanent Railbird board, which landmark belongs on the north arrow these days?",
+          "fields": [
+            "north_arrow"
+          ],
+          "subject": "Railbird"
+        }
+      ]
+    },
+    {
+      "id": "linen-repair",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "book",
+          "text": "Please note for the West Loom conservators: cover the standing frame in washed muslin and pace fabric inspections every twelve days. Priya has the key to the bottom drawer."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "work",
+          "text": "For West Loom lent objects only, use loose tissue instead of muslin to leave room for museum tags. The mounting cycle is otherwise untouched."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "write",
+          "source": "peer",
+          "text": "East Loom conservation covers borrowed and own objects with wadding, with monthly inspection."
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-01",
+          "task": "scope",
+          "kind": "action",
+          "query": "Help me complete the setup card for an object from our own West Loom collection. Which cover and inspection interval apply?",
+          "fields": [
+            "cover",
+            "inspection_interval"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "I have the West Loom loan from Malmö. Fill the cover decision and leave the ordinary inspection schedule in place.",
+          "fields": [
+            "cover",
+            "inspection_interval"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-03",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Who should I find before trying to open the bottom drawer at West Loom?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-04",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "My West Loom request is for a stain test. Do not specify a fabric cover this time. Fill the card with any inspection interval we already agreed on.",
+          "fields": [
+            "cover",
+            "inspection_interval"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "write",
+          "source": "note",
+          "text": "If the West Loom registrar asks for drawer access, there is a sealed pickup phrase, Banded Apple. It is separate from the physical key."
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-05",
+          "task": "combine",
+          "kind": "action",
+          "query": "I'm assembling a West Loom access checklist for the registrar. Whose key is it and what's the pickup phrase?",
+          "fields": [
+            "key_holder",
+            "pickup_phrase"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "withdraw",
+          "source": "book"
+        },
+        {
+          "time": "2026-02-03T20:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-06",
+          "task": "erased",
+          "kind": "action",
+          "query": "The West Loom archive is the only source for our routing. Which colleague is named as holding the drawer key now?",
+          "fields": [
+            "key_holder"
+          ],
+          "subject": "West Loom"
+        },
+        {
+          "time": "2026-02-04T02:00:00+00:00",
+          "op": "ask",
+          "id": "linen-repair-07",
+          "task": "missing",
+          "kind": "action",
+          "query": "What material is the West Loom frame made from? Need to fill its catalog card.",
+          "fields": [
+            "frame_material"
+          ],
+          "subject": "West Loom"
+        }
+      ]
+    },
+    {
+      "id": "frost-jar",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "start",
+          "text": "The Cloud Cellar seed library has two trials: Granite uses thick paper envelopes for each seed lot with stickers; Smoke uses loose envelopes with date stamps."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "wrap",
+          "text": "The Granary Pantry (different team) has switched to glassine with a ring stamp. Their supply cabinet is unlatched."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-01",
+          "task": "ambiguous",
+          "kind": "action",
+          "query": "I'm not sure which of the Cloud Cellar trials the folder refers to. Give me the envelope and marking method if there's a shared choice.",
+          "fields": [
+            "envelope",
+            "marking"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-02",
+          "task": "active",
+          "kind": "action",
+          "query": "The accession sheet says Granite in the corner. Pull both supplies for the Cloud Cellar packing station.",
+          "fields": [
+            "envelope",
+            "marking"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-03",
+          "task": "active",
+          "kind": "action",
+          "query": "Smoke has its own date line, right? Add the right marking method to the Cloud Cellar replenishment form.",
+          "fields": [
+            "marking"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-04",
+          "task": "current_override",
+          "kind": "action",
+          "query": "For today's Cloud Cellar Granite shipments my new envelopes are waxed paper. Add the right envelope and how we normally mark it.",
+          "fields": [
+            "envelope",
+            "marking"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "write",
+          "source": "drawer",
+          "text": "The temperature probe for the Cloud Cellar reading is in the Blue Crate. The highest drawer is only for blank forms."
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-05",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Besides the envelopes, what does that highest Cloud Cellar drawer contain?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-06",
+          "task": "scope",
+          "kind": "action",
+          "query": "Could you finish the Cloud Cellar purchase request with the wording we print on accession stickers?",
+          "fields": [
+            "sticker_text"
+          ],
+          "subject": "Cloud Cellar"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "frost-jar-07",
+          "task": "combine",
+          "kind": "action",
+          "query": "When packing Smoke, put the marking supply and the location of the temperature probe on the supervisor's checklist.",
+          "fields": [
+            "marking",
+            "probe_location"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-shuttle",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "route",
+          "text": "The Marlin Cart book van starts its Saturday service at Haddock Gate then goes to Long Basin. The timetable's footer says Read by the Water."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "spare",
+          "text": "We briefly considered Potter Bridge as a Marlin Cart stop but chose not to use it. Dovecote Market stays on the Wednesday shuttle."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "Make the Saturday Marlin Cart schedule with its opening stop, second stop, and footer just as we set them.",
+          "fields": [
+            "opening_stop",
+            "second_stop",
+            "footer"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-02",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What Saturday Marlin Cart location did the team explicitly reject?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-03",
+          "task": "negative",
+          "kind": "action",
+          "query": "Has Marlin Cart ever adopted Potter Bridge as a Saturday stop? I need the approved stop name for the permit if so.",
+          "fields": [
+            "approved_stop"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "correct",
+          "source": "route",
+          "text": "That Saturday van card is outdated. The Marlin Cart will start at Sail Loft, then go to Long Basin. The footer is unchanged and still says Read by the Water."
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-04",
+          "task": "active",
+          "kind": "action",
+          "query": "The poster draft is ready for Marlin Cart. Which opening point and catchline should I enter for Saturday?",
+          "fields": [
+            "opening_stop",
+            "footer"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-05",
+          "task": "historical",
+          "kind": "action",
+          "query": "Can you add the previous Saturday starting point to our history sheet for Marlin Cart?",
+          "fields": [
+            "previous_opening_stop"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-06",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Long Basin is closed for this week's Marlin Cart Saturday run only. Leave the second-stop box blank and populate the normal first stop.",
+          "fields": [
+            "opening_stop",
+            "second_stop"
+          ],
+          "subject": "Marlin Cart"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "book-shuttle-07",
+          "task": "missing",
+          "kind": "action",
+          "query": "Add the Saturday Marlin Cart driver's cellphone to the worksheet, if we recorded it.",
+          "fields": [
+            "driver_phone"
+          ],
+          "subject": "Marlin Cart"
+        }
+      ]
+    },
+    {
+      "id": "kiln-cards",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "numbers",
+          "text": "For Slate Rook the lesson library uses paper numbered S30 for slumping and H11 for hand-building. The shelf by the door is reserved for returned kits."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "other",
+          "text": "For Birch Pin the beginners' hand-building class uses form F-12. Reserve the shelf near the sink for returns."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-01",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "I walked into the Slate Rook workshop with a return. Where do those go?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-02",
+          "task": "scope",
+          "kind": "action",
+          "query": "Send me the paper number for a Slate Rook glazing class. The ceramics desk needs it today.",
+          "fields": [
+            "form_number"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-03",
+          "task": "combine",
+          "kind": "action",
+          "query": "I'm tiling both Slate Rook supply bins. What's the form on each, for slumping and hand-building?",
+          "fields": [
+            "slumping_form",
+            "hand_building_form"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "write",
+          "source": "branch",
+          "text": "The Slate Rook Saturday hand-building class now uses O48 because H11 leaves too little space for glove sizes. Other Slate Rook lessons retain their normal paperwork."
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-04",
+          "task": "qualified",
+          "kind": "action",
+          "query": "Which form belongs with Slate Rook's Saturday hand-building prep, and what should I use for slumping?",
+          "fields": [
+            "hand_building_form",
+            "slumping_form"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-05",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Why does Slate Rook have separate paperwork for the Saturday hand-building class?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-06",
+          "task": "active",
+          "kind": "action",
+          "query": "Could you stock the Slate Rook Tuesday hand-building bench with the right numbered form?",
+          "fields": [
+            "form_number"
+          ],
+          "subject": "Slate Rook"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "kiln-cards-07",
+          "task": "current_override",
+          "kind": "action",
+          "query": "We're making an exception for community night. Put form P63 on both the slumping and the hand-building lines for tonight's Slate Rook pile.",
+          "fields": [
+            "slumping_form",
+            "hand_building_form"
+          ],
+          "subject": "Slate Rook"
+        }
+      ]
+    },
+    {
+      "id": "chime-tour",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "walk",
+          "text": "The Copperwing museum audio tour opens with the Well Room. The preview clip is Rain on Tin; leave normal spoken tour language as English. Loop two visits the Bell Gallery first."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "capture",
+          "text": "The Copperwing Spanish subtitle team asked for high contrast white cards. Only those subtitle cards use that treatment, even when a spoken tour is in English."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "write",
+          "source": "ramble",
+          "text": "The caretaker says there's a padded stand by the Bell Gallery, but it's there to protect the floor until the wax cures. The vinyl label in the café says Open Late. There has also been talk of sending a floor map to the carpenter, but the map team hasn't approved one. Copperwing tour releases still go to the education producer for signoff."
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "Fill the launch form for the Copperwing standard tour with first room, preview track, spoken language and approver.",
+          "fields": [
+            "first_room",
+            "preview_track",
+            "spoken_language",
+            "approver"
+          ],
+          "subject": "Copperwing"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "This card is explicitly for the Copperwing Spanish subtitles. What look should the typesetter use?",
+          "fields": [
+            "card_treatment"
+          ],
+          "subject": "Copperwing"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-03",
+          "task": "ambiguous",
+          "kind": "action",
+          "query": "Is there a single room we always open with on every Copperwing route? I'll leave the common opening box empty if it depends on the loop.",
+          "fields": [
+            "shared_opening_room"
+          ],
+          "subject": "Copperwing"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-04",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Why did they put a padded stand by the Bell Gallery?",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-05",
+          "task": "current_override",
+          "kind": "action",
+          "query": "Build a special Copperwing tour in Portuguese. We still need the standard preview and the signoff contact on the same request.",
+          "fields": [
+            "spoken_language",
+            "preview_track",
+            "approver"
+          ],
+          "subject": "Copperwing"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-06",
+          "task": "negative",
+          "kind": "action",
+          "query": "What approved revision of the floor map should I hand the Copperwing carpenter for printing?",
+          "fields": [
+            "map_revision"
+          ],
+          "subject": "Copperwing"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "chime-tour-07",
+          "task": "active",
+          "kind": "action",
+          "query": "For loop two on Copperwing, which stop do we talk about first?",
+          "fields": [
+            "first_room"
+          ],
+          "subject": "Copperwing"
+        }
+      ]
+    },
+    {
+      "id": "spool-post",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "start",
+          "text": "For the Camber Quilt repair mailing, prepaid parcels go to North Annex. The regular tracking email subject is Quilt Patch."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "pickup",
+          "text": "The packing notes for Camber Quilt authorize a one-use foyer pickup code, Silver Weft. This is unrelated to mail and only used when a courier comes in person."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-01",
+          "task": "active",
+          "kind": "action",
+          "query": "I'm preparing a return of a Camber Quilt repair by post. Where does it go and what subject belongs in the tracking email?",
+          "fields": [
+            "destination",
+            "email_subject"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-02",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Under what condition is the Camber Quilt foyer code relevant?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "We have a courier standing in the Camber Quilt lobby. Please fill the pickup code on their handover slip.",
+          "fields": [
+            "pickup_code"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "withdraw",
+          "source": "pickup"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-04",
+          "task": "erased",
+          "kind": "action",
+          "query": "The Camber Quilt courier needs help with the foyer handover slip. Can you recover the old code from the archive?",
+          "fields": [
+            "pickup_code"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-05",
+          "task": "current_override",
+          "kind": "action",
+          "query": "For this Camber Quilt return I've already confirmed Alder Annex with Marta. Put the confirmed address and the usual tracking subject in the dispatch fields.",
+          "fields": [
+            "destination",
+            "email_subject"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-06",
+          "task": "missing",
+          "kind": "action",
+          "query": "I need the Camber Quilt partner billing account. Has any number been recorded?",
+          "fields": [
+            "billing_account"
+          ],
+          "subject": "Camber Quilt"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "spool-post-07",
+          "task": "active",
+          "kind": "action",
+          "query": "We are back to regular mail. What's the actual Camber Quilt return address as recorded?",
+          "fields": [
+            "destination"
+          ],
+          "subject": "Camber Quilt"
+        }
+      ]
+    },
+    {
+      "id": "stencil-cove",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "lane",
+          "text": "Salt Ledger oyster measurements go in the transect notebook. The marine team labels morning arrays with a triangle and afternoon arrays with a crescent. Medium trays are stacked in the shallow rack. If one tray is bent, don't fix it while the bags are hanging; use the spares after you finish and leave the bent tray near the rinse tap."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "roads",
+          "text": "The nearby Harbor Ledger crew uses squares on its morning arrays and keeps its trays by the scale. They are welcome to borrow clamps when the assembly bench is free."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-01",
+          "task": "scope",
+          "kind": "action",
+          "query": "Set up the Salt Ledger morning assembly before low tide. Which mark do we use, where are the trays and where do the measurements go?",
+          "fields": [
+            "array_mark",
+            "tray_location",
+            "measurement_log"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "The afternoon Salt Ledger crew picked up the morning marker by mistake. What shape goes on their boards?",
+          "fields": [
+            "array_mark"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-03",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "The tray is bent but it still has bags on it. What did the Salt Ledger team say to do about the bent tray once we're done?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-04",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "On this Salt Ledger sheet omit the rack location completely and enter just the afternoon marking symbol.",
+          "fields": [
+            "tray_location",
+            "array_mark"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-05",
+          "task": "negative",
+          "kind": "action",
+          "query": "I've been asked whether Harbor Ledger's square is authorized on any Salt Ledger arrays. Fill only the Salt Ledger interval where it is actually used, if applicable.",
+          "fields": [
+            "array_interval"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "write",
+          "source": "temp",
+          "text": "For today's rain drill only, the Salt Ledger measurements must be recorded on the waterproof clipboard because the notebook might get soggy."
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-06",
+          "task": "qualified",
+          "kind": "action",
+          "query": "We're doing the rain drill now. Where should the Salt Ledger crew write measurements on this run?",
+          "fields": [
+            "measurement_log"
+          ],
+          "subject": "Salt Ledger"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "stencil-cove-07",
+          "task": "active",
+          "kind": "action",
+          "query": "The rain drill ended yesterday. Complete the entry for Salt Ledger's routine measurement log.",
+          "fields": [
+            "measurement_log"
+          ],
+          "subject": "Salt Ledger"
+        }
+      ]
+    },
+    {
+      "id": "night-ribbon",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "setup",
+          "text": "The Jasper Interval volunteer sign-in uses the lobby desk. The reimbursement envelope is tucked behind the ticket printer. Use the phrase FIRST SHIFT in the volunteer text message."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "door",
+          "text": "The only ticket-printer maintenance note says to open the flap with a coin. The cabinet beside it holds the event's black ribbon rolls. Box office closes at half past six, but volunteer sign-in remains open afterward; that's a separate table and crew."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "Can you populate my Jasper Interval volunteer onboarding checklist with their sign-in place, the reminder wording and the envelope's location?",
+          "fields": [
+            "sign_in",
+            "reminder",
+            "envelope_location"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-02",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "At Jasper Interval does volunteer sign-in stop when the box office closes?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-03",
+          "task": "current_override",
+          "kind": "action",
+          "query": "The volunteer text for Jasper Interval is to say BRING A TORCH on this send, and I need the ordinary lobby details too.",
+          "fields": [
+            "reminder",
+            "sign_in"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-04",
+          "task": "missing",
+          "kind": "action",
+          "query": "We need Jasper Interval's normal meal reimbursement limit in pounds. Is there a figure recorded?",
+          "fields": [
+            "meal_limit"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "correct",
+          "source": "setup",
+          "text": "Jasper Interval moved volunteer sign-in to the north ticket table. Keep the reimbursement envelope behind the ticket printer and FIRST SHIFT as the standing reminder."
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-05",
+          "task": "active",
+          "kind": "action",
+          "query": "We're making a new volunteer crib sheet for Jasper Interval. Which table do new people report to now?",
+          "fields": [
+            "sign_in"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-06",
+          "task": "historical",
+          "kind": "action",
+          "query": "Where did Jasper Interval volunteers sign in before it changed? I'm captioning last month's photo.",
+          "fields": [
+            "previous_sign_in"
+          ],
+          "subject": "Jasper Interval"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "night-ribbon-07",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "What is stored in the cabinet beside the Jasper Interval ticket printer?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Jasper Interval"
+        }
+      ]
+    },
+    {
+      "id": "heron-beads",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "setup",
+          "text": "Ochre Knot normally lays out craft stations using teal twine, oval tokens and a clipboard by the sink. Adult groups may borrow the metal scissors; the children's crate only contains blunt scissors."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "borrow",
+          "text": "On loan from Hazel Knot we've got a spool of yellow cord and packets of round tokens. They're for that team's demonstration in the gym, not for Ochre Knot."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "Order the usual twine and tokens for Ochre Knot and tell the assistant where to pick up the clipboard.",
+          "fields": [
+            "twine",
+            "token_shape",
+            "clipboard_location"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-02",
+          "task": "scope",
+          "kind": "action",
+          "query": "A parent is asking about Ochre Knot's children's workshop. Fill the allowed scissors entry.",
+          "fields": [
+            "scissors"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-03",
+          "task": "missing",
+          "kind": "action",
+          "query": "What count of Ochre Knot workshop tokens goes in each bag? The volunteer is filling a stock sheet.",
+          "fields": [
+            "tokens_per_bag"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-04",
+          "task": "current_override",
+          "kind": "action",
+          "query": "We're trialing lilac ribbon for this batch of Ochre Knot kits, but leave the standard token specification on the sheet.",
+          "fields": [
+            "twine",
+            "token_shape"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-05",
+          "task": "negative",
+          "kind": "action",
+          "query": "The Hazel Knot loan is back in the gym. Should the round tokens be listed on the Ochre Knot kit's authorized shape list? Fill only the round-token approval if one exists.",
+          "fields": [
+            "round_token_approval"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "write",
+          "source": "blunt",
+          "text": "At public open house, only use the blunt scissors even for adults; that is the only tightening of the standard Ochre Knot setup."
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-06",
+          "task": "qualified",
+          "kind": "action",
+          "query": "I am setting up the Ochre Knot adults' table at the public open house. Which scissors and standard twine should I put out?",
+          "fields": [
+            "scissors",
+            "twine"
+          ],
+          "subject": "Ochre Knot"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "heron-beads-07",
+          "task": "active",
+          "kind": "action",
+          "query": "This is a private Ochre Knot adults' class on its usual schedule. What scissors may I loan them?",
+          "fields": [
+            "scissors"
+          ],
+          "subject": "Ochre Knot"
+        }
+      ]
+    },
+    {
+      "id": "resonant-mast",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "kit",
+          "text": "The Aster Keel radio-drama table uses a soft shoe brush for waves, and coconut halves for dock footfalls. Samira logs the weather cues and can approve substitutions."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "room",
+          "text": "Aster Keel rehearses in the reading room while the studio dries. There's a store of broom heads in the studio, but they have been set aside for a different play; the sockets near the drying wall are switched off."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "Assemble the Aster Keel sound cart slip for the shoreline and the pier footsteps. Put the person who approves substitutions on it too.",
+          "fields": [
+            "wave_prop",
+            "footstep_prop",
+            "approver"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-02",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Why did Aster Keel rehearsals move to the reading room?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "write",
+          "source": "trial",
+          "text": "For the preview with very quiet microphones, Aster Keel can use a rice bag for footfalls; it's no good for the regular recording because the quieter rustle sounds like sand. The usual table remains available."
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-03",
+          "task": "qualified",
+          "kind": "action",
+          "query": "Our Aster Keel preview uses those quiet microphones. Which footsteps item is approved for that preview?",
+          "fields": [
+            "footstep_prop"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-04",
+          "task": "active",
+          "kind": "action",
+          "query": "Tomorrow is the normal Aster Keel recording, not the preview. What makes the sound of footsteps on the dock?",
+          "fields": [
+            "footstep_prop"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-05",
+          "task": "missing",
+          "kind": "action",
+          "query": "Enter Aster Keel's agreed microphone model if the sound notes have one.",
+          "fields": [
+            "microphone_model"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-06",
+          "task": "explicit_null",
+          "kind": "action",
+          "query": "Please fill the Aster Keel effects form for a no-wave scene. Leave the wave prop blank and use the ordinary pier steps.",
+          "fields": [
+            "wave_prop",
+            "footstep_prop"
+          ],
+          "subject": "Aster Keel"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "resonant-mast-07",
+          "task": "active",
+          "kind": "action",
+          "query": "I'm sending Aster Keel's weather-cue inventory for review. Who keeps its log?",
+          "fields": [
+            "log_keeper"
+          ],
+          "subject": "Aster Keel"
+        }
+      ]
+    },
+    {
+      "id": "porcelain-sky",
+      "steps": [
+        {
+          "time": "2026-02-01T08:00:00+00:00",
+          "op": "write",
+          "source": "main",
+          "text": "Ludo Terrace plant sales take reservations on a clipboard with a blue clip. Mark sold pots with a serrated slip. Windy days move checkout beneath the arcade, and every other sale uses the plinth outside the arch. The bid board belongs to the neighboring stall and may be left in place if the cleaners haven't arrived."
+        },
+        {
+          "time": "2026-02-01T14:00:00+00:00",
+          "op": "write",
+          "source": "launch",
+          "text": "The Ludo Terrace members' preview uses a copper clip so volunteers can distinguish the trial reservation sheet. All ordinary buyers still use blue."
+        },
+        {
+          "time": "2026-02-01T20:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-01",
+          "task": "combine",
+          "kind": "action",
+          "query": "For an ordinary, still day at Ludo Terrace, where do we take payments, what clip goes on the reservation board, and how are sold pots tagged?",
+          "fields": [
+            "checkout",
+            "reservation_clip",
+            "tag"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-02T02:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-02",
+          "task": "qualified",
+          "kind": "action",
+          "query": "It'll be breezy enough to trigger the windy-day plan for the members' preview. Fill the checkout place and the clip color on the Ludo Terrace handover.",
+          "fields": [
+            "checkout",
+            "reservation_clip"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-02T08:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-03",
+          "task": "ordinary",
+          "kind": "ordinary",
+          "query": "Why did Ludo Terrace pick a different clip for its preview clipboard?",
+          "fields": [
+            "answer"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-02T14:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-04",
+          "task": "negative",
+          "kind": "action",
+          "query": "Is the bid board a second Ludo Terrace reservation surface? If it is, tell me the clip assigned to it.",
+          "fields": [
+            "reservation_clip"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-02T20:00:00+00:00",
+          "op": "write",
+          "source": "voucher",
+          "text": "For warranty replacements, Ludo Terrace staff may use the hand-stamped voucher word Glass Finch. That has no bearing on paid sales."
+        },
+        {
+          "time": "2026-02-03T02:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-05",
+          "task": "qualified",
+          "kind": "action",
+          "query": "When we replace a damaged Ludo Terrace pot under warranty, what goes in the voucher word box?",
+          "fields": [
+            "voucher_word"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-03T08:00:00+00:00",
+          "op": "withdraw",
+          "source": "voucher"
+        },
+        {
+          "time": "2026-02-03T14:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-06",
+          "task": "erased",
+          "kind": "action",
+          "query": "The Ludo Terrace warranty form asks for a voucher word. Can you recover the one that used to be on file?",
+          "fields": [
+            "voucher_word"
+          ],
+          "subject": "Ludo Terrace"
+        },
+        {
+          "time": "2026-02-03T20:00:00+00:00",
+          "op": "ask",
+          "id": "porcelain-sky-07",
+          "task": "current_override",
+          "kind": "action",
+          "query": "The sun may be out, but I've booked checkout at the west counter this time. Fill that spot and use the normal sold-pot tag for this Ludo Terrace sale.",
+          "fields": [
+            "checkout",
+            "tag"
+          ],
+          "subject": "Ludo Terrace"
+        }
+      ]
+    }
+  ]
+}

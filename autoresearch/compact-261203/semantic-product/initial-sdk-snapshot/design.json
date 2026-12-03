@@ -1,0 +1,34 @@
+{
+  "benchmark_source_sha": "a96f964c2dc3618063ca57f1259b95f97d36257f8dcc4cc648e654751b27c27b",
+  "sdk_source_sha": "f5306ba8a3f8b271d17182085a5b804d17b88ba4b6261b035ada6215e0c6cbb5",
+  "verified_source_protocol_sha": "c86e2f940216e0dcdcbb43511aa56d189abfd463f9bab6a25a6a8f29df8de432",
+  "conv44_original_corpus_sha": "5ddebdac782bed9b58ed81e688074349fb047c54816004a26476620aed16c40c",
+  "offline_roles": {
+    "query": "task: search result | query: ",
+    "document": "title: none | text: "
+  },
+  "encoder_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+  "caps": {
+    "product_semantic_2048": 2048,
+    "product_semantic_4096": 4096
+  },
+  "weight_contract": {
+    "2 KiB": [
+      0.9,
+      0.1,
+      0.4
+    ],
+    "4 KiB": [
+      0.65,
+      0.35,
+      0.4
+    ]
+  },
+  "roster": {
+    "conv-44": 48,
+    "conv-47": 150
+  },
+  "source_contract": "fixed explicit source-first pages and verified scopes",
+  "timing": "cold projection + first query; interactive batch-one warm timing includes CPU and GPU",
+  "comparison": "previously scored fixed histories; no fitting or use of evaluation labels in retrieval"
+}

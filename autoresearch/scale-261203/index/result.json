@@ -1,0 +1,378 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.8",
+  "sqlite": "3.50.4",
+  "local_only": true,
+  "repeats": 5,
+  "sizes": [
+    {
+      "admitted_events": 256,
+      "units": 512,
+      "source_bytes": 138568,
+      "ingest_ms": 684.282100002747,
+      "baseline_db_bytes": 2535424,
+      "indexed_db_bytes": 2801664,
+      "marginal_index_bytes": 266240,
+      "build_ms": 16.91759999084752,
+      "verified_reference_load_ms": 3.7462000036612153,
+      "prebuilt_reference_build_ms": 8.557300010579638,
+      "queries": {
+        "rare-head": {
+          "reopen_ms": {
+            "median": 4.297899999073707,
+            "p95": 5.280999990645796
+          },
+          "warm_ms": {
+            "median": 1.4121999993221834,
+            "p95": 1.4590000064345077
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.011799987987615168,
+            "p95": 0.01479999627918005
+          },
+          "full_scan_reference_ms": 4.359899990959093,
+          "exact_checks": 15,
+          "packet_bytes": 448
+        },
+        "rare-tail": {
+          "reopen_ms": {
+            "median": 3.9747999981045723,
+            "p95": 4.0945000073406845
+          },
+          "warm_ms": {
+            "median": 1.4082000125199556,
+            "p95": 1.5629999979864806
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.011199997970834374,
+            "p95": 0.011800002539530396
+          },
+          "full_scan_reference_ms": 4.294899990782142,
+          "exact_checks": 15,
+          "packet_bytes": 447
+        },
+        "common": {
+          "reopen_ms": {
+            "median": 5.477900005644187,
+            "p95": 5.578700001933612
+          },
+          "warm_ms": {
+            "median": 2.576800005044788,
+            "p95": 2.7002999995602295
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.17780000052880496,
+            "p95": 0.18510001245886087
+          },
+          "full_scan_reference_ms": 4.590299999108538,
+          "exact_checks": 15,
+          "packet_bytes": 4091
+        },
+        "medium": {
+          "reopen_ms": {
+            "median": 4.7341000026790425,
+            "p95": 4.866999996011145
+          },
+          "warm_ms": {
+            "median": 1.7516000079922378,
+            "p95": 1.7953000060515478
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.028099995688535273,
+            "p95": 0.029800008633174002
+          },
+          "full_scan_reference_ms": 4.443899990292266,
+          "exact_checks": 15,
+          "packet_bytes": 4049
+        },
+        "unicode": {
+          "reopen_ms": {
+            "median": 4.618099992512725,
+            "p95": 5.032599990954623
+          },
+          "warm_ms": {
+            "median": 1.785200001904741,
+            "p95": 1.8341999966651201
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.07569999434053898,
+            "p95": 0.08070000330917537
+          },
+          "full_scan_reference_ms": 4.641899999114685,
+          "exact_checks": 15,
+          "packet_bytes": 1022
+        },
+        "miss": {
+          "reopen_ms": {
+            "median": 4.02330000360962,
+            "p95": 4.091700000572018
+          },
+          "warm_ms": {
+            "median": 1.340399991022423,
+            "p95": 1.3589000009233132
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.010500007192604244,
+            "p95": 0.01060000795405358
+          },
+          "full_scan_reference_ms": 4.414800001541153,
+          "exact_checks": 15,
+          "packet_bytes": 0
+        }
+      },
+      "revision_and_withdrawal_ms": 6.474199995864183,
+      "after_mutation_read_ms": {
+        "median": 1.428999996278435,
+        "p95": 2.645400003530085
+      },
+      "mutation_exact_checks": 5,
+      "rebuild_ms": 16.890700004296377
+    },
+    {
+      "admitted_events": 4096,
+      "units": 8192,
+      "source_bytes": 2217106,
+      "ingest_ms": 11184.321900000214,
+      "baseline_db_bytes": 30109696,
+      "indexed_db_bytes": 32227328,
+      "marginal_index_bytes": 2117632,
+      "build_ms": 292.90600000240374,
+      "verified_reference_load_ms": 142.62120000785217,
+      "prebuilt_reference_build_ms": 163.5351000004448,
+      "queries": {
+        "rare-head": {
+          "reopen_ms": {
+            "median": 34.80779999517836,
+            "p95": 37.76629999629222
+          },
+          "warm_ms": {
+            "median": 31.45809999841731,
+            "p95": 33.150300005218014
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.015700003132224083,
+            "p95": 0.018699996871873736
+          },
+          "full_scan_reference_ms": 69.96500000241213,
+          "exact_checks": 15,
+          "packet_bytes": 448
+        },
+        "rare-tail": {
+          "reopen_ms": {
+            "median": 35.68410000298172,
+            "p95": 36.263600006350316
+          },
+          "warm_ms": {
+            "median": 31.465300009585917,
+            "p95": 32.642000005580485
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.01829999382607639,
+            "p95": 0.045900000259280205
+          },
+          "full_scan_reference_ms": 68.08490000548773,
+          "exact_checks": 15,
+          "packet_bytes": 448
+        },
+        "common": {
+          "reopen_ms": {
+            "median": 58.10499998915475,
+            "p95": 71.64449999982025
+          },
+          "warm_ms": {
+            "median": 54.24420000053942,
+            "p95": 58.478099992498755
+          },
+          "prebuilt_reference_ms": {
+            "median": 3.093399995123036,
+            "p95": 4.305000009480864
+          },
+          "full_scan_reference_ms": 76.00460000685416,
+          "exact_checks": 15,
+          "packet_bytes": 4091
+        },
+        "medium": {
+          "reopen_ms": {
+            "median": 40.537299995776266,
+            "p95": 41.200299994670786
+          },
+          "warm_ms": {
+            "median": 37.711099997977726,
+            "p95": 39.74219999508932
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.21579999884124845,
+            "p95": 0.23269999655894935
+          },
+          "full_scan_reference_ms": 68.07870000193361,
+          "exact_checks": 15,
+          "packet_bytes": 4049
+        },
+        "unicode": {
+          "reopen_ms": {
+            "median": 43.25760000210721,
+            "p95": 44.96199999994133
+          },
+          "warm_ms": {
+            "median": 41.0245999955805,
+            "p95": 54.46880000818055
+          },
+          "prebuilt_reference_ms": {
+            "median": 1.2439999991329387,
+            "p95": 1.5618000034010038
+          },
+          "full_scan_reference_ms": 71.91090000560507,
+          "exact_checks": 15,
+          "packet_bytes": 1022
+        },
+        "miss": {
+          "reopen_ms": {
+            "median": 34.47009999945294,
+            "p95": 36.38649999629706
+          },
+          "warm_ms": {
+            "median": 31.58330000587739,
+            "p95": 33.42730000440497
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.019099999917671084,
+            "p95": 0.01960000372491777
+          },
+          "full_scan_reference_ms": 68.78030000370927,
+          "exact_checks": 15,
+          "packet_bytes": 0
+        }
+      },
+      "revision_and_withdrawal_ms": 19.152299995766953,
+      "after_mutation_read_ms": {
+        "median": 32.49570000480162,
+        "p95": 55.6944999989355
+      },
+      "mutation_exact_checks": 5,
+      "rebuild_ms": 1046.0842000029515
+    },
+    {
+      "admitted_events": 16384,
+      "units": 32768,
+      "source_bytes": 8868424,
+      "ingest_ms": 46209.96879998711,
+      "baseline_db_bytes": 117194752,
+      "indexed_db_bytes": 126373888,
+      "marginal_index_bytes": 9179136,
+      "build_ms": 2396.2480000045616,
+      "verified_reference_load_ms": 1520.4698000015924,
+      "prebuilt_reference_build_ms": 614.0419999865117,
+      "queries": {
+        "rare-head": {
+          "reopen_ms": {
+            "median": 135.11570000264328,
+            "p95": 147.1045999933267
+          },
+          "warm_ms": {
+            "median": 134.21289999678265,
+            "p95": 162.9973999952199
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.017600003047846258,
+            "p95": 0.02160000440198928
+          },
+          "full_scan_reference_ms": 273.5320999927353,
+          "exact_checks": 15,
+          "packet_bytes": 448
+        },
+        "rare-tail": {
+          "reopen_ms": {
+            "median": 137.50879999133758,
+            "p95": 146.34120000118855
+          },
+          "warm_ms": {
+            "median": 134.79140000708867,
+            "p95": 143.0731000000378
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.019800005247816443,
+            "p95": 0.023599990527145565
+          },
+          "full_scan_reference_ms": 272.13370001118165,
+          "exact_checks": 15,
+          "packet_bytes": 447
+        },
+        "common": {
+          "reopen_ms": {
+            "median": 227.96370000287425,
+            "p95": 250.91050000628456
+          },
+          "warm_ms": {
+            "median": 221.60469999653287,
+            "p95": 256.8401000025915
+          },
+          "prebuilt_reference_ms": {
+            "median": 12.212100002216175,
+            "p95": 12.60780000302475
+          },
+          "full_scan_reference_ms": 300.6320999993477,
+          "exact_checks": 15,
+          "packet_bytes": 4091
+        },
+        "medium": {
+          "reopen_ms": {
+            "median": 157.33020000334363,
+            "p95": 165.01560001051985
+          },
+          "warm_ms": {
+            "median": 156.25,
+            "p95": 191.8485999922268
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.9476999985054135,
+            "p95": 1.0649999894667417
+          },
+          "full_scan_reference_ms": 274.4436999928439,
+          "exact_checks": 15,
+          "packet_bytes": 4049
+        },
+        "unicode": {
+          "reopen_ms": {
+            "median": 167.50619999947958,
+            "p95": 171.1695999983931
+          },
+          "warm_ms": {
+            "median": 167.55699999339413,
+            "p95": 194.61299999966286
+          },
+          "prebuilt_reference_ms": {
+            "median": 5.095699991215952,
+            "p95": 7.446499992511235
+          },
+          "full_scan_reference_ms": 290.50529999949504,
+          "exact_checks": 15,
+          "packet_bytes": 1022
+        },
+        "miss": {
+          "reopen_ms": {
+            "median": 137.9665999993449,
+            "p95": 142.3316000000341
+          },
+          "warm_ms": {
+            "median": 135.95880000502802,
+            "p95": 138.24749999912456
+          },
+          "prebuilt_reference_ms": {
+            "median": 0.015900004655122757,
+            "p95": 0.023599990527145565
+          },
+          "full_scan_reference_ms": 281.2396999943303,
+          "exact_checks": 15,
+          "packet_bytes": 0
+        }
+      },
+      "revision_and_withdrawal_ms": 58.000400007585995,
+      "after_mutation_read_ms": {
+        "median": 141.3992000016151,
+        "p95": 230.16649999772198
+      },
+      "mutation_exact_checks": 5,
+      "rebuild_ms": 17941.688199993223
+    }
+  ]
+}

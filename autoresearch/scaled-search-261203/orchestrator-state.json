@@ -1,0 +1,19 @@
+{
+  "goal": "Compare GEPA, AdaEvolve and random search on larger, group-separated memory outcomes under equal search and evidence budgets.",
+  "archetype": "optimize-metric",
+  "predicate": ".venv/Scripts/python.exe -m pytest -q tests/optimization",
+  "acceptance": "The completed reader campaign covers its 640 frozen questions. Paired results, robust quality, family floors, coverage, uncertainty, tokens and costs determine the disposition of the validation-selected challenger.",
+  "terminal_choice": "stop-at-verified",
+  "cycle": 1,
+  "units_remaining": [],
+  "verdict": "VERIFIED",
+  "pipeline_log": [
+    {"phase": "rank", "result": "952 labeled questions, two seeds, 32 distinct policies each for random, GEPA and AdaEvolve"},
+    {"phase": "discovery", "result": "19 distinct joint reader/retriever configurations, eight per search method, 64 questions"},
+    {"phase": "validation", "result": "Validation selected the random-search joint nominee, GEPA character retrieval with the Resolve reader, over the original BM25 reader. All four frozen arms advanced to confirmation."},
+    {"phase": "transfer", "result": "Dense stopped at validation due to a LongMemEval regression. Symbolic alternatives, everyday SDK tasks, preference-source span packing, and a reusable history-only index produced separate measured outcomes."},
+    {"phase": "confirmation", "result": "448 questions times 4 frozen arms. Validation-selected challenger failed the promotion rule. The already frozen character retrieval plus original reader passed as a secondary candidate."},
+    {"phase": "controls", "result": "896 empty-memory responses; each configuration has 440 usable matched on/off pairs. Free-text reader mutations did not pass discovery on corrected receipt replay."},
+    {"phase": "verify", "result": "640 authorized distinct questions across all six runs. 169 tests passed in the main environment, and the remaining pinned SkyDiscover integration test passed separately in its isolated runtime. Combined settled and reserved exposures reconciled to $2.708911."}
+  ]
+}

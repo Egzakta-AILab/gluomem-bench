@@ -1,0 +1,149 @@
+{
+  "arms": {
+    "gluomem": {
+      "complete": 150,
+      "old_correct": 62,
+      "correct": 60,
+      "truncated": 0,
+      "changed": {
+        "0->0": 87,
+        "1->1": 59,
+        "1->0": 3,
+        "0->1": 1
+      },
+      "by_category": {
+        "multi-hop": {
+          "n": 20,
+          "correct": 4
+        },
+        "open-ended": {
+          "n": 13,
+          "correct": 2
+        },
+        "single-hop": {
+          "n": 83,
+          "correct": 49
+        },
+        "temporal": {
+          "n": 34,
+          "correct": 5
+        }
+      },
+      "changed_with_truncated_packet": 0,
+      "reader_input_tokens": 59735,
+      "reader_output_tokens": 3127,
+      "reader_p95_ms": 1914,
+      "retrieval_p95_ms": null,
+      "cost_by_stage_microusd": {
+        "answer": 8318,
+        "grade": 1630
+      }
+    },
+    "mem0": {
+      "complete": 150,
+      "old_correct": 118,
+      "correct": 115,
+      "truncated": 0,
+      "changed": {
+        "0->0": 31,
+        "1->1": 114,
+        "1->0": 4,
+        "0->1": 1
+      },
+      "by_category": {
+        "multi-hop": {
+          "n": 20,
+          "correct": 9
+        },
+        "open-ended": {
+          "n": 13,
+          "correct": 5
+        },
+        "single-hop": {
+          "n": 83,
+          "correct": 75
+        },
+        "temporal": {
+          "n": 34,
+          "correct": 26
+        }
+      },
+      "changed_with_truncated_packet": 0,
+      "reader_input_tokens": 87115,
+      "reader_output_tokens": 3226,
+      "reader_p95_ms": 1613,
+      "retrieval_p95_ms": null,
+      "cost_by_stage_microusd": {
+        "answer": 10612,
+        "grade": 1508
+      }
+    },
+    "cognee": {
+      "complete": 150,
+      "old_correct": 89,
+      "correct": 79,
+      "truncated": 115,
+      "changed": {
+        "0->0": 59,
+        "1->1": 77,
+        "1->0": 12,
+        "0->1": 2
+      },
+      "by_category": {
+        "multi-hop": {
+          "n": 20,
+          "correct": 6
+        },
+        "open-ended": {
+          "n": 13,
+          "correct": 5
+        },
+        "single-hop": {
+          "n": 83,
+          "correct": 60
+        },
+        "temporal": {
+          "n": 34,
+          "correct": 8
+        }
+      },
+      "changed_with_truncated_packet": 13,
+      "reader_input_tokens": 164265,
+      "reader_output_tokens": 3405,
+      "reader_p95_ms": 2538,
+      "retrieval_p95_ms": null,
+      "cost_by_stage_microusd": {
+        "answer": 18842,
+        "grade": 1769
+      }
+    }
+  },
+  "paired_scores": {
+    "gluomem/mem0": {
+      "0/1": 59,
+      "1/0": 4,
+      "1/1": 56,
+      "0/0": 31
+    },
+    "gluomem/cognee": {
+      "0/1": 41,
+      "1/0": 22,
+      "1/1": 38,
+      "0/0": 49
+    },
+    "mem0/cognee": {
+      "1/1": 74,
+      "0/0": 30,
+      "1/0": 41,
+      "0/1": 5
+    }
+  },
+  "usage": {
+    "costs_microusd": 42679,
+    "pending_microusd": 0,
+    "prompt_tokens": 348376,
+    "completion_tokens": 10658,
+    "receipts": 900
+  },
+  "question_count": 150
+}

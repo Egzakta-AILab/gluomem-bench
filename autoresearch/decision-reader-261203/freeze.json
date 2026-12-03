@@ -1,0 +1,207 @@
+{
+  "arms": {
+    "incumbent": {
+      "authority": "incumbent",
+      "temporal": "incumbent",
+      "presentation": "native"
+    },
+    "manual": {
+      "authority": "generic",
+      "temporal": "incumbent",
+      "presentation": "native"
+    },
+    "gepa": {
+      "authority": "scope",
+      "presentation": "native",
+      "temporal": "changes"
+    },
+    "ada": {
+      "authority": "scope",
+      "presentation": "lines",
+      "temporal": "exceptions"
+    },
+    "random": {
+      "authority": "scope",
+      "temporal": "exceptions",
+      "presentation": "lines"
+    }
+  },
+  "instructions": {
+    "incumbent": "Use the supplied memory to answer the request accurately. Respect the requested response format.",
+    "manual": "Use the supplied memory to answer the request accurately. Respect the requested response format. Read the request first. For each requested item, use the request\u2019s explicit choices and the evidence that applies to the named entity, occasion, and time. Apply a later change only to the part it changes. Keep independently supported details. Distinguish decisions and observations from suggestions and examples. If the applicable evidence is missing or the ambiguity cannot be resolved, use the requested unknown response. Follow the requested output format.",
+    "gepa": "Use the supplied memory to answer the request accurately. Respect the requested response format. Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown. Use timestamps and the content of the records to identify the applicable state. A later change supersedes only the choices it changes and only within its scope. A request for an older state uses evidence from that state. Never restore a withdrawn choice.",
+    "ada": "Use the supplied memory to answer the request accurately. Respect the requested response format. Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown. A specific applicable exception wins over a general rule for its stated occasion. Resolve references across turns. Preserve eligible independent facts when one detail changes or becomes unknown.",
+    "random": "Use the supplied memory to answer the request accurately. Respect the requested response format. Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown. A specific applicable exception wins over a general rule for its stated occasion. Resolve references across turns. Preserve eligible independent facts when one detail changes or becomes unknown."
+  },
+  "spec": {
+    "authority": {
+      "incumbent": "",
+      "scope": "Resolve each requested value independently. Direct current-request instructions control the current action. Match stored evidence to the entity, audience, conditions, and time specified in the request. Leave unsupported fields unknown.",
+      "generic": "Read the request first. For each requested item, use the request\u2019s explicit choices and the evidence that applies to the named entity, occasion, and time. Apply a later change only to the part it changes. Keep independently supported details. Distinguish decisions and observations from suggestions and examples. If the applicable evidence is missing or the ambiguity cannot be resolved, use the requested unknown response. Follow the requested output format."
+    },
+    "temporal": {
+      "incumbent": "",
+      "changes": "Use timestamps and the content of the records to identify the applicable state. A later change supersedes only the choices it changes and only within its scope. A request for an older state uses evidence from that state. Never restore a withdrawn choice.",
+      "exceptions": "A specific applicable exception wins over a general rule for its stated occasion. Resolve references across turns. Preserve eligible independent facts when one detail changes or becomes unknown."
+    },
+    "presentation": {
+      "native": "Unchanged JSON string with records in native retrieval order.",
+      "lines": "Lossless JSON list of the original evidence lines, in native order."
+    }
+  },
+  "train_ids": [
+    "28669f094ced-q02",
+    "0a2b7cf8d0fc-q05",
+    "23e343681472-q09",
+    "57fd4da13d20-q07",
+    "bd2ba4b89a2f-q08",
+    "7823c26bc7a3-q11",
+    "0d5b34ad0f3f-q04",
+    "1a07244ffc0a-q12",
+    "4509a5d19f5a-q00",
+    "0f61907b8c95-q09",
+    "1a07244ffc0a-q00",
+    "57fd4da13d20-q02",
+    "57fd4da13d20-q04",
+    "0f61907b8c95-q05",
+    "4509a5d19f5a-q07",
+    "57fd4da13d20-q08",
+    "0f61907b8c95-q11",
+    "23e343681472-q12",
+    "0f61907b8c95-q00",
+    "0d5b34ad0f3f-q02",
+    "0a2b7cf8d0fc-q04",
+    "0d5b34ad0f3f-q05",
+    "bd2ba4b89a2f-q07",
+    "7823c26bc7a3-q08"
+  ],
+  "train_hashes": {
+    "train.json": "cd593ee123cfc06cefaeaa0533ba666b28dd770354bb7c13bbdaa573199ac48d",
+    "train-gold.json": "86441806bbc7f03970bb53a923edb3db8efbcf1fa46791511f90530ed7d4739c"
+  },
+  "packet_hash": "846bdb3fa2ec3ef2e7f5fe31bf786139205b5e8fc548f86276306da67bc532eb",
+  "training_summaries": {
+    "{\"authority\": \"generic\", \"presentation\": \"native\", \"temporal\": \"incumbent\"}": {
+      "count": 24,
+      "success": 22,
+      "valid_schema": 24,
+      "correct_slots": 27,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 1
+    },
+    "{\"authority\": \"incumbent\", \"presentation\": \"native\", \"temporal\": \"incumbent\"}": {
+      "count": 24,
+      "success": 23,
+      "valid_schema": 24,
+      "correct_slots": 28,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 1
+    },
+    "{\"authority\": \"scope\", \"presentation\": \"native\", \"temporal\": \"changes\"}": {
+      "count": 24,
+      "success": 22,
+      "valid_schema": 24,
+      "correct_slots": 27,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 10,
+      "unknown_slots": 10,
+      "false_abstentions": 1,
+      "unsafe_fills": 0
+    },
+    "{\"authority\": \"generic\", \"presentation\": \"native\", \"temporal\": \"changes\"}": {
+      "count": 24,
+      "success": 21,
+      "valid_schema": 24,
+      "correct_slots": 26,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 1,
+      "unsafe_fills": 1
+    },
+    "{\"authority\": \"generic\", \"presentation\": \"native\", \"temporal\": \"exceptions\"}": {
+      "count": 24,
+      "success": 22,
+      "valid_schema": 24,
+      "correct_slots": 27,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 1
+    },
+    "{\"authority\": \"generic\", \"presentation\": \"lines\", \"temporal\": \"changes\"}": {
+      "count": 24,
+      "success": 22,
+      "valid_schema": 24,
+      "correct_slots": 27,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 1
+    },
+    "{\"authority\": \"scope\", \"presentation\": \"lines\", \"temporal\": \"exceptions\"}": {
+      "count": 24,
+      "success": 23,
+      "valid_schema": 24,
+      "correct_slots": 28,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 10,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 0
+    },
+    "{\"authority\": \"scope\", \"presentation\": \"native\", \"temporal\": \"incumbent\"}": {
+      "count": 24,
+      "success": 23,
+      "valid_schema": 24,
+      "correct_slots": 28,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 10,
+      "unknown_slots": 10,
+      "false_abstentions": 1,
+      "unsafe_fills": 0
+    },
+    "{\"authority\": \"generic\", \"presentation\": \"lines\", \"temporal\": \"exceptions\"}": {
+      "count": 24,
+      "success": 23,
+      "valid_schema": 24,
+      "correct_slots": 28,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 10,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 0
+    },
+    "{\"authority\": \"incumbent\", \"presentation\": \"lines\", \"temporal\": \"incumbent\"}": {
+      "count": 24,
+      "success": 23,
+      "valid_schema": 24,
+      "correct_slots": 28,
+      "slots": 29,
+      "stale_or_withdrawn_output": 0,
+      "correct_unknowns": 9,
+      "unknown_slots": 10,
+      "false_abstentions": 0,
+      "unsafe_fills": 1
+    }
+  },
+  "source_sha256": "9d9955235cfc4919d4901d78f3997c27ae5ceb31a1e7963ee378945e7334a447",
+  "selection": "Best changed policy per optimizer on training fitness; first wins ties."
+}
