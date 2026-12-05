@@ -118,7 +118,7 @@ def v2_rows(*, screenshot_text=None):
     ):
         assert sha(root / rel) == pins[rel]
     questions = [json.loads(line) for line in (root / "questions.jsonl").read_bytes().splitlines()]
-    texts, ids, ranges = [], [], {}
+    raw_texts, texts, ids, ranges = [], [], [], {}
     with (root / "trajectories.jsonl").open("rb") as f:
         for line in f:
             traj = json.loads(line)
@@ -132,11 +132,12 @@ def v2_rows(*, screenshot_text=None):
                     state["accessibility_tree"],
                 ]
                 text = "\n".join(x for x in fields if isinstance(x, str) and x)
+                raw_texts.append(text)
                 texts.append(prefix(text, 1023))
                 ids.append(f"{tid}/{state['state_index']}")
             assert tid not in ranges
             ranges[tid] = np.arange(start, len(texts))
-    mat = VEC.transform(texts)
+    mat = VEC.transform(raw_texts)
     for tier in ("small", "medium"):
         pools = read(root / f"haystacks/lme_v2_{tier}.json")
         for q in questions:

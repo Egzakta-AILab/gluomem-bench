@@ -93,7 +93,11 @@ def main():
                 exact=sum(r[arm]["exact"] for r in rows),
                 f1=fmean(r[arm]["f1"] for r in rows),
                 input=fmean(r[arm]["input"] for r in rows),
-                reference_in_witness=sum(r[arm]["reference_in_witness"] for r in rows),
+                reference_in_witness=sum(
+                    bool(r[arm]["reference_in_witness"])
+                    for r in rows
+                    if r[arm]["reference_in_witness"] is not None
+                ),
             )
     save(
         RUN / "screenshots.json",

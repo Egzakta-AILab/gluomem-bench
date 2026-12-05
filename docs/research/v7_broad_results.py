@@ -49,7 +49,8 @@ def interval(rows, metric):
 
 def summary(rows, ci=True):
     labeled = [r for r in rows if all(r["arms"][a]["hit"] is not None for a in ARMS)]
-    answers = [r for r in rows if "correct" in r["arms"]["one"]]
+    answers = [r for r in rows if "correct" in r["arms"]["one"] or "native" in r["arms"]["one"]]
+    binary_answers = [r for r in answers if "correct" in r["arms"]["one"]]
     result = dict(
         n=len(rows),
         groups=len({r["group"] for r in rows}),
@@ -66,7 +67,6 @@ def summary(rows, ci=True):
         )
         if answers:
             s.update(
-                correct=sum(r["arms"][a]["correct"] for r in answers),
                 input=round(fmean(r["arms"][a]["input"] for r in answers), 2),
                 system_input=round(
                     fmean(
@@ -83,6 +83,8 @@ def summary(rows, ci=True):
                     2,
                 ),
             )
+            if binary_answers:
+                s["correct"] = sum(r["arms"][a]["correct"] for r in binary_answers)
         for metric in ("recall", "unsafe", "exposed", "f1", "rouge_l", "calls"):
             values = [r["arms"][a][metric] for r in rows if r["arms"][a].get(metric) is not None]
             if values:
@@ -90,8 +92,8 @@ def summary(rows, ci=True):
     if ci:
         if labeled:
             result["support_delta_95pp"] = interval(labeled, "hit")
-        if answers:
-            result["answer_delta_95pp"] = interval(answers, "correct")
+        if binary_answers:
+            result["answer_delta_95pp"] = interval(binary_answers, "correct")
     if any("native" in r for r in rows):
         result["prior_sdk"] = dict(
             hits=sum(r["native"]["hit"] for r in rows),
@@ -156,19 +158,17 @@ def reconcile():
             choice = "one" if gate["choice"] == "1" else "wide"
             arms = r["arms"]
             if panel in ("controls-packets-mab", "controls-packets-v2"):
-                # Equalize total budgets for the main trial, keeping original controls archived.
-                refs = [normalized(v) for v in r["gold"] if isinstance(v, str) and v.strip()]
+                # Share the 2,048-byte packet budget across all k selected witnesses
+                # so wide (k=4) does not starve witnesses 3 and 4 behind 1,023-byte prefixes.
+                refs = [n for v in r["gold"] if isinstance(v, str) and (n := normalized(v)).strip()]
                 for a, k in (("one", 1), ("two", 2), ("wide", 4)):
-                    room = 2048
+                    selected = r["witnesses"][:k]
+                    slot = (2048 - max(0, len(selected) - 1)) // max(1, len(selected))
                     pieces = []
-                    for w in r["witnesses"][:k]:
-                        text = w["text"].encode()[:room].decode(errors="ignore")
-                        if not text:
-                            break
-                        pieces.append(text)
-                        room -= len(text.encode()) + 1
-                        if room <= 0:
-                            break
+                    for w in selected:
+                        text = w["text"].encode()[:slot].decode(errors="ignore")
+                        if text:
+                            pieces.append(text)
                     arms[a] = dict(
                         bytes=len("\n".join(pieces).encode()),
                         hit=any(ref in normalized(t) for t in pieces for ref in refs)

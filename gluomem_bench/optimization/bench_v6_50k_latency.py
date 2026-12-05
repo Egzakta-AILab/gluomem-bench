@@ -14,11 +14,11 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-
 from gluomem.search.late_interaction import quantize_token_matrix
+from gluomem.search.multilingual import fold_multilingual_text
 from gluomem.search.transcript_store import recall_dual_loop
 from gluomem.storage.db import MindDB
-from gluomem.storage.scope import MemoryScope
+from gluomem.storage.scope import MemoryScope, scope_fts_token
 
 OUT_PATH = (
     Path(__file__).resolve().parents[3]
@@ -36,7 +36,7 @@ def main() -> None:
         db = MindDB(Path(td) / "scale50k.db", dim=384)
         try:
             t_load = perf_counter()
-            # Bulk insert 1 parent source_event + 50,000 transcript units + FTS5 + int8 multi-vectors
+            # Bulk insert 1 source_event + 50,000 transcript units + FTS5 + int8 multi-vectors
             ev_id = db.backend.insert_returning_id(
                 "INSERT INTO source_events("
                 "tenant_id, principal_id, namespace, event_id, revision, source_type, "
@@ -67,6 +67,7 @@ def main() -> None:
                 "machine learning embedding benchmark",
                 "database migration schema validation",
             ]
+            scope_status = f"{scope_fts_token(scope)}_active"
             unit_rows = []
             fts_rows = []
             vec_rows = []
@@ -96,7 +97,7 @@ def main() -> None:
                         "2026-05-01T00:00:00",
                     )
                 )
-                fts_rows.append((uid, txt))
+                fts_rows.append((uid, scope_status, fold_multilingual_text(txt)))
                 mean_b, mv_b = pool_blobs[i % len(pool_blobs)]
                 vec_rows.append((uid, dim, mean_b, mv_b))
 
@@ -110,7 +111,8 @@ def main() -> None:
                     unit_rows,
                 )
                 db.backend.executemany(
-                    "INSERT INTO transcript_units_fts(rowid, dated_content) VALUES (?, ?)",
+                    "INSERT INTO transcript_units_fts(rowid, scope_status, search_content) "
+                    "VALUES (?, ?, ?)",
                     fts_rows,
                 )
                 db.backend.executemany(
