@@ -1,0 +1,18 @@
+{
+  "cohort": "eval-v2-private-holdout-261204",
+  "file": "sealed-holdout-private.json",
+  "sha256": "f87a8add1279dff8aa1bac44986df2c194a3a563653887b95db658f799289480",
+  "n_histories": 10,
+  "n_questions": 32,
+  "questions_by_stratum": {
+    "multi_session_qa": 16,
+    "implicit_personalization": 5,
+    "bilingual_sr_en": 6,
+    "entity_scoped_actions": 5
+  },
+  "public_unseen_targets": [
+    "QMSum validation split (35 unseen meetings, pinned SHA fc7444e241...)",
+    "PersonaMem-v3 / ConvoMem (to be fetched & SHA-sealed prior to Stage 3)"
+  ],
+  "rule": "NEVER tune, reflect, or inspect errors on this cohort before Stage-3 final freeze."
+}

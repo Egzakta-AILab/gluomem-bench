@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import re
 import subprocess
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict
@@ -30,8 +31,46 @@ class Grade(TypedDict):
     details: dict[str, Any]
 
 
+_MAB_LABEL_PREFIX = re.compile(r"^\s*label\s*:\s*", re.IGNORECASE)
+_MAB_NUMERIC_ICL_SOURCES = frozenset(
+    {"icl_banking77", "icl_clinic150", "icl_nlu", "icl_trec_coarse", "icl_trec_fine"}
+)
+
+
+def normalize_mab_prediction(source: str, prediction: str) -> str:
+    """Normalize known prompt-vs-scorer format mismatches for Eval v2 scoring.
+
+    Historical native scoring keeps raw predictions unchanged by default.
+    """
+    text = prediction.strip()
+    if source in _MAB_NUMERIC_ICL_SOURCES:
+        first_line = text.splitlines()[0] if text else ""
+        stripped = _MAB_LABEL_PREFIX.sub("", first_line).strip()
+        if stripped:
+            return stripped
+    if source == "detective_qa" and text.startswith("{") and text.endswith("}"):
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            parsed = None
+        if isinstance(parsed, Mapping):
+            ans = parsed.get("answer")
+            if isinstance(ans, str) and ans.strip():
+                return ans.strip()
+    return prediction
+
+
 class NativeGrader:
-    def __init__(self, *, judge_model, lme_prompt=None, beam=None, mab=None, mab_python=None):
+    def __init__(
+        self,
+        *,
+        judge_model,
+        lme_prompt=None,
+        beam=None,
+        mab=None,
+        mab_python=None,
+        normalize_mab: bool = False,
+    ):
         self.judge_model = judge_model
         self.lme_prompt = lme_prompt
         self.beam = beam
@@ -39,6 +78,7 @@ class NativeGrader:
         self.mab_cases = {} if mab is None else {c.sample.id: c for c in mab.cases}
         self.mab_scorer = None if mab is None else mab.scorer()
         self.mab_python = mab_python
+        self.normalize_mab = bool(normalize_mab)
         self.mab_objective_in_process = all(
             importlib.util.find_spec(name) is not None for name in ("editdistance", "rouge_score")
         )
@@ -144,7 +184,10 @@ class NativeGrader:
             raise ValueError("MAB sample differs from frozen native source and answer aliases")
         if sample.query != case.sample.question and sample.query != self.mab.reader_question(case):
             raise ValueError("MAB sample question differs from the pinned native question")
-        requests = self.mab_scorer.judge_requests(case, prediction)
+        scored_prediction = (
+            normalize_mab_prediction(case.source, prediction) if self.normalize_mab else prediction
+        )
+        requests = self.mab_scorer.judge_requests(case, scored_prediction)
         if requests:
             responses = tuple(
                 mab_suite.JudgeResponse(
@@ -159,11 +202,11 @@ class NativeGrader:
                 )
                 for request in requests
             )
-            result = asdict(self.mab_scorer.score(case, prediction, judgments=responses))
+            result = asdict(self.mab_scorer.score(case, scored_prediction, judgments=responses))
         elif self.mab_objective_in_process:
-            result = asdict(self.mab_scorer.score(case, prediction))
+            result = asdict(self.mab_scorer.score(case, scored_prediction))
         elif self.mab_python is not None:
-            result = _score_isolated(self.mab_python, self.mab.root, case, prediction)
+            result = _score_isolated(self.mab_python, self.mab.root, case, scored_prediction)
         else:
             return None, "unavailable", {"reason": "native MAB objective dependencies unavailable"}
         value = result["value"]

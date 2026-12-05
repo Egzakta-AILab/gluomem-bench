@@ -1,0 +1,260 @@
+{
+  "tag": "dualloop_v5_corroborate_glm_read",
+  "distiller_model": "deepseek/deepseek-v4.1-flash-1017",
+  "reader_model": "z-ai/glm-5.3-flash",
+  "judge_model": "gpt-6.1-terra",
+  "obs_fraction": 0.45,
+  "distill_cost_usd": 0.041398,
+  "results": {
+    "2048": {
+      "conv-44": {
+        "correct": 32,
+        "total": 48,
+        "acc": 0.6667,
+        "avg_reader_in_tok": 665.6,
+        "avg_obs": 7.8,
+        "reader_usd": 0.00958,
+        "judge_usd": 0.02197,
+        "categories": {
+          "multi-hop": {
+            "correct": 8,
+            "total": 17,
+            "acc": 0.4706
+          },
+          "open-ended": {
+            "correct": 1,
+            "total": 4,
+            "acc": 0.25
+          },
+          "single-hop": {
+            "correct": 16,
+            "total": 16,
+            "acc": 1.0
+          },
+          "temporal": {
+            "correct": 7,
+            "total": 11,
+            "acc": 0.6364
+          }
+        }
+      },
+      "conv-47": {
+        "correct": 119,
+        "total": 150,
+        "acc": 0.7933,
+        "avg_reader_in_tok": 672.6,
+        "avg_obs": 7.6,
+        "reader_usd": 0.03008,
+        "judge_usd": 0.06619,
+        "categories": {
+          "multi-hop": {
+            "correct": 13,
+            "total": 20,
+            "acc": 0.65
+          },
+          "open-ended": {
+            "correct": 2,
+            "total": 13,
+            "acc": 0.1538
+          },
+          "single-hop": {
+            "correct": 78,
+            "total": 83,
+            "acc": 0.9398
+          },
+          "temporal": {
+            "correct": 26,
+            "total": 34,
+            "acc": 0.7647
+          }
+        }
+      }
+    },
+    "4096": {
+      "conv-44": {
+        "correct": 31,
+        "total": 48,
+        "acc": 0.6458,
+        "avg_reader_in_tok": 1211.0,
+        "avg_obs": 15.2,
+        "reader_usd": 0.01656,
+        "judge_usd": 0.02103,
+        "categories": {
+          "multi-hop": {
+            "correct": 9,
+            "total": 17,
+            "acc": 0.5294
+          },
+          "open-ended": {
+            "correct": 1,
+            "total": 4,
+            "acc": 0.25
+          },
+          "single-hop": {
+            "correct": 16,
+            "total": 16,
+            "acc": 1.0
+          },
+          "temporal": {
+            "correct": 5,
+            "total": 11,
+            "acc": 0.4545
+          }
+        }
+      },
+      "conv-47": {
+        "correct": 121,
+        "total": 150,
+        "acc": 0.8067,
+        "avg_reader_in_tok": 1213.2,
+        "avg_obs": 14.9,
+        "reader_usd": 0.04436,
+        "judge_usd": 0.06908,
+        "categories": {
+          "multi-hop": {
+            "correct": 12,
+            "total": 20,
+            "acc": 0.6
+          },
+          "open-ended": {
+            "correct": 6,
+            "total": 13,
+            "acc": 0.4615
+          },
+          "single-hop": {
+            "correct": 78,
+            "total": 83,
+            "acc": 0.9398
+          },
+          "temporal": {
+            "correct": 25,
+            "total": 34,
+            "acc": 0.7353
+          }
+        }
+      }
+    }
+  },
+  "ledgers": {
+    "openrouter": {
+      "provider": "openrouter",
+      "cap_usd": 100.0,
+      "spent_usd": 1.58499,
+      "pending_usd": 0.005872,
+      "remaining_usd": 98.409138,
+      "n_calls": 6444,
+      "by_run": {
+        "stage2-action-eval-gepa_v1_tok1536_deepseek": {
+          "calls": 588,
+          "usd": 0.176323
+        },
+        "stage2-action-eval-gepa_v2_protocol_fixed_deepseek": {
+          "calls": 608,
+          "usd": 0.157961
+        },
+        "stage2-action-eval-gepa_v3_alias_fixed_deepseek": {
+          "calls": 610,
+          "usd": 0.163016
+        },
+        "stage2-action-gepa-gepa_v1_deepseek": {
+          "calls": 1636,
+          "usd": 0.342788
+        },
+        "stage2-distill-dualloop_v1_deepseek": {
+          "calls": 53,
+          "usd": 0.066991
+        },
+        "stage2-distill-dualloop_v2_deepseek": {
+          "calls": 59,
+          "usd": 0.040852
+        },
+        "stage2-distill-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 59,
+          "usd": 0.0501
+        },
+        "stage2-distill-dualloop_v4_ds_distill_ds_read": {
+          "calls": 59,
+          "usd": 0.041398
+        },
+        "stage2-dualloop-read-dualloop_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.076446
+        },
+        "stage2-dualloop-read-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 396,
+          "usd": 0.07622
+        },
+        "stage2-dualloop-read-dualloop_v4_ds_distill_ds_read": {
+          "calls": 396,
+          "usd": 0.075309
+        },
+        "stage2-dualloop-read-dualloop_v5_corroborate_ds_read": {
+          "calls": 396,
+          "usd": 0.074237
+        },
+        "stage2-dualloop-read-dualloop_v5_corroborate_glm_read": {
+          "calls": 396,
+          "usd": 0.100575
+        },
+        "stage2-locomo-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.080408
+        },
+        "stage2-locomo-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.068238
+        }
+      }
+    },
+    "openai": {
+      "provider": "openai",
+      "cap_usd": 100.0,
+      "spent_usd": 1.731223,
+      "pending_usd": 0.0,
+      "remaining_usd": 98.268777,
+      "n_calls": 2780,
+      "by_run": {
+        "stage1-skydiscover-small": {
+          "calls": 1,
+          "usd": 0.344
+        },
+        "stage1-skydiscover-xsmall": {
+          "calls": 1,
+          "usd": 0.25
+        },
+        "stage2-action-proposer-gepa_v1_deepseek": {
+          "calls": 6,
+          "usd": 0.070983
+        },
+        "stage2-dualloop-judge-dualloop_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.148772
+        },
+        "stage2-dualloop-judge-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 396,
+          "usd": 0.153231
+        },
+        "stage2-dualloop-judge-dualloop_v4_ds_distill_ds_read": {
+          "calls": 396,
+          "usd": 0.150072
+        },
+        "stage2-dualloop-judge-dualloop_v5_corroborate_ds_read": {
+          "calls": 396,
+          "usd": 0.150607
+        },
+        "stage2-dualloop-judge-dualloop_v5_corroborate_glm_read": {
+          "calls": 396,
+          "usd": 0.178269
+        },
+        "stage2-locomo-judge-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.147828
+        },
+        "stage2-locomo-judge-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.137461
+        }
+      }
+    }
+  }
+}

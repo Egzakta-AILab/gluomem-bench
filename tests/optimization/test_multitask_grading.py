@@ -1,7 +1,11 @@
 import json
 from types import SimpleNamespace
 
-from gluomem_bench.optimization.multitask_grading import NativeGrader, build_grader
+from gluomem_bench.optimization.multitask_grading import (
+    NativeGrader,
+    build_grader,
+    normalize_mab_prediction,
+)
 
 
 def _sample(dataset, *, task="temporal", example_id="question"):
@@ -72,3 +76,17 @@ def test_beam_uses_tau_without_f1_and_limits_alignment_calls():
     assert grade["status"] == "unjudged"
     assert grade["value"] is None
     assert grade["judge_calls"] == 128
+
+
+def test_normalize_mab_prediction_strips_icl_label_prefix_and_detective_json():
+    assert normalize_mab_prediction("icl_banking77", "label: 42\nBecause card lost") == "42"
+    assert normalize_mab_prediction("icl_nlu", "Label: 17") == "17"
+    assert (
+        normalize_mab_prediction(
+            "detective_qa",
+            '{"reasoning": "The butler was absent", "answer": "B. The butler"}',
+        )
+        == "B. The butler"
+    )
+    # Non-ICL sources remain untouched
+    assert normalize_mab_prediction("factconsolidation_sh_6k", "label: keep me") == "label: keep me"

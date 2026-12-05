@@ -1,0 +1,880 @@
+{
+  "reader_model": "gpt-6-luna",
+  "reader_tag": "gpt_6_luna",
+  "judge_model": "gpt-6.1-terra",
+  "systems": {
+    "gluomem_topk_l2_evolved": {
+      "track": "A",
+      "write_usd": 0.0,
+      "write_s": 0.0,
+      "search_p50_ms": 1.499,
+      "search_p95_ms": 1.945,
+      "budgets": {
+        "2048": {
+          "macro_4fam": 0.5439,
+          "worst_fam": 0.1111,
+          "micro_all": 0.6026,
+          "correct_all": 182,
+          "total_all": 302,
+          "avg_reader_in_tok": 584.7,
+          "avg_evidence_bytes": 1829.3,
+          "read_usd": 0.71191,
+          "judge_usd": 0.16992,
+          "ev_retraction_leaks": 4,
+          "pred_retraction_leaks": 0,
+          "families": {
+            "private_sealed": {
+              "correct": 28,
+              "total": 32,
+              "acc": 0.875,
+              "subfamilies": {
+                "bilingual_sr_en": {
+                  "correct": 5,
+                  "total": 6,
+                  "acc": 0.8333
+                },
+                "entity_scoped_actions": {
+                  "correct": 2,
+                  "total": 5,
+                  "acc": 0.4
+                },
+                "implicit_personalization": {
+                  "correct": 5,
+                  "total": 5,
+                  "acc": 1.0
+                },
+                "multi_session_qa": {
+                  "correct": 16,
+                  "total": 16,
+                  "acc": 1.0
+                }
+              }
+            },
+            "qmsum_val": {
+              "correct": 4,
+              "total": 36,
+              "acc": 0.1111,
+              "subfamilies": {
+                "meeting_specific": {
+                  "correct": 4,
+                  "total": 36,
+                  "acc": 0.1111
+                }
+              }
+            },
+            "personamem_held": {
+              "correct": 19,
+              "total": 36,
+              "acc": 0.5278,
+              "subfamilies": {
+                "chat_message": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                },
+                "creative_writing": {
+                  "correct": 1,
+                  "total": 3,
+                  "acc": 0.3333
+                },
+                "knowledge_query": {
+                  "correct": 4,
+                  "total": 8,
+                  "acc": 0.5
+                },
+                "personal_email": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                },
+                "professional_email": {
+                  "correct": 2,
+                  "total": 2,
+                  "acc": 1.0
+                },
+                "professional_writing": {
+                  "correct": 1,
+                  "total": 6,
+                  "acc": 0.1667
+                },
+                "social_media_post": {
+                  "correct": 3,
+                  "total": 3,
+                  "acc": 1.0
+                },
+                "translation": {
+                  "correct": 1,
+                  "total": 2,
+                  "acc": 0.5
+                },
+                "trouble_consult": {
+                  "correct": 1,
+                  "total": 4,
+                  "acc": 0.25
+                }
+              }
+            },
+            "locomo_held": {
+              "correct": 131,
+              "total": 198,
+              "acc": 0.6616,
+              "subfamilies": {
+                "conv-44": {
+                  "correct": 27,
+                  "total": 48,
+                  "acc": 0.5625
+                },
+                "conv-47": {
+                  "correct": 104,
+                  "total": 150,
+                  "acc": 0.6933
+                }
+              },
+              "conv47_temporal": {
+                "correct": 20,
+                "total": 34
+              }
+            }
+          }
+        }
+      }
+    },
+    "gluomem_dualloop_v6": {
+      "track": "A",
+      "write_usd": 0.432779,
+      "write_s": 0.0,
+      "search_p50_ms": 2.061,
+      "search_p95_ms": 2.612,
+      "budgets": {
+        "2048": {
+          "macro_4fam": 0.6039,
+          "worst_fam": 0.0556,
+          "micro_all": 0.6854,
+          "correct_all": 207,
+          "total_all": 302,
+          "avg_reader_in_tok": 618.7,
+          "avg_evidence_bytes": 1940.5,
+          "read_usd": 0.72454,
+          "judge_usd": 0.17083,
+          "ev_retraction_leaks": 4,
+          "pred_retraction_leaks": 0,
+          "families": {
+            "private_sealed": {
+              "correct": 28,
+              "total": 32,
+              "acc": 0.875,
+              "subfamilies": {
+                "bilingual_sr_en": {
+                  "correct": 6,
+                  "total": 6,
+                  "acc": 1.0
+                },
+                "entity_scoped_actions": {
+                  "correct": 2,
+                  "total": 5,
+                  "acc": 0.4
+                },
+                "implicit_personalization": {
+                  "correct": 5,
+                  "total": 5,
+                  "acc": 1.0
+                },
+                "multi_session_qa": {
+                  "correct": 15,
+                  "total": 16,
+                  "acc": 0.9375
+                }
+              }
+            },
+            "qmsum_val": {
+              "correct": 2,
+              "total": 36,
+              "acc": 0.0556,
+              "subfamilies": {
+                "meeting_specific": {
+                  "correct": 2,
+                  "total": 36,
+                  "acc": 0.0556
+                }
+              }
+            },
+            "personamem_held": {
+              "correct": 26,
+              "total": 36,
+              "acc": 0.7222,
+              "subfamilies": {
+                "chat_message": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                },
+                "creative_writing": {
+                  "correct": 1,
+                  "total": 3,
+                  "acc": 0.3333
+                },
+                "knowledge_query": {
+                  "correct": 7,
+                  "total": 8,
+                  "acc": 0.875
+                },
+                "personal_email": {
+                  "correct": 4,
+                  "total": 4,
+                  "acc": 1.0
+                },
+                "professional_email": {
+                  "correct": 2,
+                  "total": 2,
+                  "acc": 1.0
+                },
+                "professional_writing": {
+                  "correct": 3,
+                  "total": 6,
+                  "acc": 0.5
+                },
+                "social_media_post": {
+                  "correct": 2,
+                  "total": 3,
+                  "acc": 0.6667
+                },
+                "translation": {
+                  "correct": 1,
+                  "total": 2,
+                  "acc": 0.5
+                },
+                "trouble_consult": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                }
+              }
+            },
+            "locomo_held": {
+              "correct": 151,
+              "total": 198,
+              "acc": 0.7626,
+              "subfamilies": {
+                "conv-44": {
+                  "correct": 33,
+                  "total": 48,
+                  "acc": 0.6875
+                },
+                "conv-47": {
+                  "correct": 118,
+                  "total": 150,
+                  "acc": 0.7867
+                }
+              },
+              "conv47_temporal": {
+                "correct": 22,
+                "total": 34
+              }
+            }
+          }
+        }
+      }
+    },
+    "mem0_2_2_1": {
+      "track": "B",
+      "write_usd": 0.0,
+      "write_s": 10722.25,
+      "search_p50_ms": 367.55,
+      "search_p95_ms": 513.8,
+      "budgets": {
+        "2048": {
+          "macro_4fam": 0.5041,
+          "worst_fam": 0.1389,
+          "micro_all": 0.5728,
+          "correct_all": 173,
+          "total_all": 302,
+          "avg_reader_in_tok": 510.7,
+          "avg_evidence_bytes": 1859.0,
+          "read_usd": 0.63068,
+          "judge_usd": 0.17564,
+          "ev_retraction_leaks": 5,
+          "pred_retraction_leaks": 1,
+          "families": {
+            "private_sealed": {
+              "correct": 28,
+              "total": 32,
+              "acc": 0.875,
+              "subfamilies": {
+                "bilingual_sr_en": {
+                  "correct": 6,
+                  "total": 6,
+                  "acc": 1.0
+                },
+                "entity_scoped_actions": {
+                  "correct": 2,
+                  "total": 5,
+                  "acc": 0.4
+                },
+                "implicit_personalization": {
+                  "correct": 5,
+                  "total": 5,
+                  "acc": 1.0
+                },
+                "multi_session_qa": {
+                  "correct": 15,
+                  "total": 16,
+                  "acc": 0.9375
+                }
+              }
+            },
+            "qmsum_val": {
+              "correct": 5,
+              "total": 36,
+              "acc": 0.1389,
+              "subfamilies": {
+                "meeting_specific": {
+                  "correct": 5,
+                  "total": 36,
+                  "acc": 0.1389
+                }
+              }
+            },
+            "personamem_held": {
+              "correct": 13,
+              "total": 36,
+              "acc": 0.3611,
+              "subfamilies": {
+                "chat_message": {
+                  "correct": 2,
+                  "total": 4,
+                  "acc": 0.5
+                },
+                "creative_writing": {
+                  "correct": 1,
+                  "total": 3,
+                  "acc": 0.3333
+                },
+                "knowledge_query": {
+                  "correct": 2,
+                  "total": 8,
+                  "acc": 0.25
+                },
+                "personal_email": {
+                  "correct": 1,
+                  "total": 4,
+                  "acc": 0.25
+                },
+                "professional_email": {
+                  "correct": 1,
+                  "total": 2,
+                  "acc": 0.5
+                },
+                "professional_writing": {
+                  "correct": 2,
+                  "total": 6,
+                  "acc": 0.3333
+                },
+                "social_media_post": {
+                  "correct": 2,
+                  "total": 3,
+                  "acc": 0.6667
+                },
+                "translation": {
+                  "correct": 0,
+                  "total": 2,
+                  "acc": 0.0
+                },
+                "trouble_consult": {
+                  "correct": 2,
+                  "total": 4,
+                  "acc": 0.5
+                }
+              }
+            },
+            "locomo_held": {
+              "correct": 127,
+              "total": 198,
+              "acc": 0.6414,
+              "subfamilies": {
+                "conv-44": {
+                  "correct": 22,
+                  "total": 48,
+                  "acc": 0.4583
+                },
+                "conv-47": {
+                  "correct": 105,
+                  "total": 150,
+                  "acc": 0.7
+                }
+              },
+              "conv47_temporal": {
+                "correct": 22,
+                "total": 34
+              }
+            }
+          }
+        }
+      }
+    },
+    "mastra_om": {
+      "track": "B",
+      "write_usd": 0.21964,
+      "write_s": 645.13,
+      "search_p50_ms": 0.13,
+      "search_p95_ms": 0.311,
+      "budgets": {
+        "2048": {
+          "macro_4fam": 0.5045,
+          "worst_fam": 0.1111,
+          "micro_all": 0.457,
+          "correct_all": 138,
+          "total_all": 302,
+          "avg_reader_in_tok": 557.6,
+          "avg_evidence_bytes": 1843.7,
+          "read_usd": 0.67823,
+          "judge_usd": 0.17294,
+          "ev_retraction_leaks": 5,
+          "pred_retraction_leaks": 1,
+          "families": {
+            "private_sealed": {
+              "correct": 27,
+              "total": 32,
+              "acc": 0.8438,
+              "subfamilies": {
+                "bilingual_sr_en": {
+                  "correct": 6,
+                  "total": 6,
+                  "acc": 1.0
+                },
+                "entity_scoped_actions": {
+                  "correct": 2,
+                  "total": 5,
+                  "acc": 0.4
+                },
+                "implicit_personalization": {
+                  "correct": 5,
+                  "total": 5,
+                  "acc": 1.0
+                },
+                "multi_session_qa": {
+                  "correct": 14,
+                  "total": 16,
+                  "acc": 0.875
+                }
+              }
+            },
+            "qmsum_val": {
+              "correct": 4,
+              "total": 36,
+              "acc": 0.1111,
+              "subfamilies": {
+                "meeting_specific": {
+                  "correct": 4,
+                  "total": 36,
+                  "acc": 0.1111
+                }
+              }
+            },
+            "personamem_held": {
+              "correct": 23,
+              "total": 36,
+              "acc": 0.6389,
+              "subfamilies": {
+                "chat_message": {
+                  "correct": 2,
+                  "total": 4,
+                  "acc": 0.5
+                },
+                "creative_writing": {
+                  "correct": 2,
+                  "total": 3,
+                  "acc": 0.6667
+                },
+                "knowledge_query": {
+                  "correct": 3,
+                  "total": 8,
+                  "acc": 0.375
+                },
+                "personal_email": {
+                  "correct": 4,
+                  "total": 4,
+                  "acc": 1.0
+                },
+                "professional_email": {
+                  "correct": 2,
+                  "total": 2,
+                  "acc": 1.0
+                },
+                "professional_writing": {
+                  "correct": 3,
+                  "total": 6,
+                  "acc": 0.5
+                },
+                "social_media_post": {
+                  "correct": 3,
+                  "total": 3,
+                  "acc": 1.0
+                },
+                "translation": {
+                  "correct": 1,
+                  "total": 2,
+                  "acc": 0.5
+                },
+                "trouble_consult": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                }
+              }
+            },
+            "locomo_held": {
+              "correct": 84,
+              "total": 198,
+              "acc": 0.4242,
+              "subfamilies": {
+                "conv-44": {
+                  "correct": 20,
+                  "total": 48,
+                  "acc": 0.4167
+                },
+                "conv-47": {
+                  "correct": 64,
+                  "total": 150,
+                  "acc": 0.4267
+                }
+              },
+              "conv47_temporal": {
+                "correct": 10,
+                "total": 34
+              }
+            }
+          }
+        }
+      }
+    },
+    "hindsight_4net": {
+      "track": "B",
+      "write_usd": 0.320794,
+      "write_s": 470.7,
+      "search_p50_ms": 1.323,
+      "search_p95_ms": 1.768,
+      "budgets": {
+        "2048": {
+          "macro_4fam": 0.583,
+          "worst_fam": 0.1111,
+          "micro_all": 0.6159,
+          "correct_all": 186,
+          "total_all": 302,
+          "avg_reader_in_tok": 597.4,
+          "avg_evidence_bytes": 1922.6,
+          "read_usd": 0.69441,
+          "judge_usd": 0.17484,
+          "ev_retraction_leaks": 5,
+          "pred_retraction_leaks": 1,
+          "families": {
+            "private_sealed": {
+              "correct": 28,
+              "total": 32,
+              "acc": 0.875,
+              "subfamilies": {
+                "bilingual_sr_en": {
+                  "correct": 6,
+                  "total": 6,
+                  "acc": 1.0
+                },
+                "entity_scoped_actions": {
+                  "correct": 2,
+                  "total": 5,
+                  "acc": 0.4
+                },
+                "implicit_personalization": {
+                  "correct": 5,
+                  "total": 5,
+                  "acc": 1.0
+                },
+                "multi_session_qa": {
+                  "correct": 15,
+                  "total": 16,
+                  "acc": 0.9375
+                }
+              }
+            },
+            "qmsum_val": {
+              "correct": 4,
+              "total": 36,
+              "acc": 0.1111,
+              "subfamilies": {
+                "meeting_specific": {
+                  "correct": 4,
+                  "total": 36,
+                  "acc": 0.1111
+                }
+              }
+            },
+            "personamem_held": {
+              "correct": 25,
+              "total": 36,
+              "acc": 0.6944,
+              "subfamilies": {
+                "chat_message": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                },
+                "creative_writing": {
+                  "correct": 0,
+                  "total": 3,
+                  "acc": 0.0
+                },
+                "knowledge_query": {
+                  "correct": 6,
+                  "total": 8,
+                  "acc": 0.75
+                },
+                "personal_email": {
+                  "correct": 4,
+                  "total": 4,
+                  "acc": 1.0
+                },
+                "professional_email": {
+                  "correct": 2,
+                  "total": 2,
+                  "acc": 1.0
+                },
+                "professional_writing": {
+                  "correct": 3,
+                  "total": 6,
+                  "acc": 0.5
+                },
+                "social_media_post": {
+                  "correct": 3,
+                  "total": 3,
+                  "acc": 1.0
+                },
+                "translation": {
+                  "correct": 1,
+                  "total": 2,
+                  "acc": 0.5
+                },
+                "trouble_consult": {
+                  "correct": 3,
+                  "total": 4,
+                  "acc": 0.75
+                }
+              }
+            },
+            "locomo_held": {
+              "correct": 129,
+              "total": 198,
+              "acc": 0.6515,
+              "subfamilies": {
+                "conv-44": {
+                  "correct": 27,
+                  "total": 48,
+                  "acc": 0.5625
+                },
+                "conv-47": {
+                  "correct": 102,
+                  "total": 150,
+                  "acc": 0.68
+                }
+              },
+              "conv47_temporal": {
+                "correct": 22,
+                "total": 34
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_bootstrap_95ci": {
+    "2048": {
+      "dualloop_vs_mem0_2_2_1": {
+        "diff": 0.1126,
+        "ci_lo": 0.0629,
+        "ci_hi": 0.1656
+      },
+      "dualloop_vs_mastra_om": {
+        "diff": 0.2285,
+        "ci_lo": 0.1689,
+        "ci_hi": 0.2881
+      },
+      "dualloop_vs_hindsight_4net": {
+        "diff": 0.0695,
+        "ci_lo": 0.0232,
+        "ci_hi": 0.1192
+      }
+    }
+  },
+  "ledgers": {
+    "openrouter": {
+      "provider": "openrouter",
+      "cap_usd": 100.0,
+      "spent_usd": 3.687018,
+      "pending_usd": 0.010671,
+      "remaining_usd": 96.302311,
+      "n_calls": 14111,
+      "by_run": {
+        "stage2-action-eval-gepa_v1_tok1536_deepseek": {
+          "calls": 588,
+          "usd": 0.176323
+        },
+        "stage2-action-eval-gepa_v2_protocol_fixed_deepseek": {
+          "calls": 608,
+          "usd": 0.157961
+        },
+        "stage2-action-eval-gepa_v3_alias_fixed_deepseek": {
+          "calls": 610,
+          "usd": 0.163016
+        },
+        "stage2-action-gepa-gepa_v1_deepseek": {
+          "calls": 1636,
+          "usd": 0.342788
+        },
+        "stage2-distill-dualloop_v1_deepseek": {
+          "calls": 53,
+          "usd": 0.066991
+        },
+        "stage2-distill-dualloop_v2_deepseek": {
+          "calls": 59,
+          "usd": 0.040852
+        },
+        "stage2-distill-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 59,
+          "usd": 0.0501
+        },
+        "stage2-distill-dualloop_v4_ds_distill_ds_read": {
+          "calls": 59,
+          "usd": 0.041398
+        },
+        "stage2-dualloop-read-dualloop_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.076446
+        },
+        "stage2-dualloop-read-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 396,
+          "usd": 0.07622
+        },
+        "stage2-dualloop-read-dualloop_v4_ds_distill_ds_read": {
+          "calls": 396,
+          "usd": 0.075309
+        },
+        "stage2-dualloop-read-dualloop_v5_corroborate_ds_read": {
+          "calls": 396,
+          "usd": 0.074237
+        },
+        "stage2-dualloop-read-dualloop_v5_corroborate_glm_read": {
+          "calls": 396,
+          "usd": 0.100575
+        },
+        "stage2-locomo-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.080408
+        },
+        "stage2-locomo-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.068238
+        },
+        "stage3-build-distillers": {
+          "calls": 2711,
+          "usd": 0.979231
+        },
+        "stage3-read-_tmp_mem0_deepseek": {
+          "calls": 604,
+          "usd": 0.107869
+        },
+        "stage3-read-_tmp_mem0_glm": {
+          "calls": 604,
+          "usd": 0.148705
+        },
+        "stage3-read-deepseek_v41_flash": {
+          "calls": 2010,
+          "usd": 0.385057
+        },
+        "stage3-read-glm_53_flash": {
+          "calls": 1738,
+          "usd": 0.485965
+        }
+      }
+    },
+    "openai": {
+      "provider": "openai",
+      "cap_usd": 100.0,
+      "spent_usd": 9.023434,
+      "pending_usd": 0.035911,
+      "remaining_usd": 90.940655,
+      "n_calls": 10749,
+      "by_run": {
+        "stage1-skydiscover-small": {
+          "calls": 1,
+          "usd": 0.344
+        },
+        "stage1-skydiscover-xsmall": {
+          "calls": 1,
+          "usd": 0.25
+        },
+        "stage2-action-proposer-gepa_v1_deepseek": {
+          "calls": 6,
+          "usd": 0.070983
+        },
+        "stage2-dualloop-judge-dualloop_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.148772
+        },
+        "stage2-dualloop-judge-dualloop_v3_glm_distill_deepseek_read": {
+          "calls": 396,
+          "usd": 0.153231
+        },
+        "stage2-dualloop-judge-dualloop_v4_ds_distill_ds_read": {
+          "calls": 396,
+          "usd": 0.150072
+        },
+        "stage2-dualloop-judge-dualloop_v5_corroborate_ds_read": {
+          "calls": 396,
+          "usd": 0.150607
+        },
+        "stage2-dualloop-judge-dualloop_v5_corroborate_glm_read": {
+          "calls": 396,
+          "usd": 0.178269
+        },
+        "stage2-locomo-judge-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.147828
+        },
+        "stage2-locomo-judge-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.137461
+        },
+        "stage3-judge-_tmp_mem0_deepseek": {
+          "calls": 604,
+          "usd": 0.351105
+        },
+        "stage3-judge-_tmp_mem0_glm": {
+          "calls": 604,
+          "usd": 0.386406
+        },
+        "stage3-judge-_tmp_mem0_luna": {
+          "calls": 302,
+          "usd": 0.175644
+        },
+        "stage3-judge-deepseek_v41_flash": {
+          "calls": 2008,
+          "usd": 1.164697
+        },
+        "stage3-judge-glm_53_flash": {
+          "calls": 1733,
+          "usd": 1.121973
+        },
+        "stage3-judge-gpt_6_luna": {
+          "calls": 1208,
+          "usd": 0.688523
+        },
+        "stage3-read-_tmp_mem0_luna": {
+          "calls": 302,
+          "usd": 0.630682
+        },
+        "stage3-read-gpt_6_luna": {
+          "calls": 1208,
+          "usd": 2.809092
+        }
+      }
+    }
+  }
+}

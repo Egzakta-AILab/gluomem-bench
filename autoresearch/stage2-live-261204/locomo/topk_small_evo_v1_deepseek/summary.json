@@ -1,0 +1,213 @@
+{
+  "tag": "topk_small_evo_v1_deepseek",
+  "cache": "tmp\\stage2-caches\\locomo_held_topk_small_d256.pkl",
+  "policy_path": "gluomem-bench\\autoresearch\\stage1-skydiscover-261204\\topk_small_d256\\best_policy.py",
+  "policy_sha": "54469aa6dd9bf044",
+  "reader_model": "deepseek/deepseek-v4.1-flash-1017",
+  "judge_model": "gpt-6.1-terra",
+  "append_resolved_dates": true,
+  "results": {
+    "2048": {
+      "conv-44": {
+        "correct": 26,
+        "total": 48,
+        "acc": 0.5417,
+        "all_support": 0.4583,
+        "avg_reader_in_tok": 673.4,
+        "avg_evidence_bytes": 1964.6,
+        "reader_usd": 0.00821,
+        "judge_usd": 0.01726,
+        "categories": {
+          "multi-hop": {
+            "correct": 6,
+            "total": 17,
+            "acc": 0.3529
+          },
+          "open-ended": {
+            "correct": 0,
+            "total": 4,
+            "acc": 0.0
+          },
+          "single-hop": {
+            "correct": 16,
+            "total": 16,
+            "acc": 1.0
+          },
+          "temporal": {
+            "correct": 4,
+            "total": 11,
+            "acc": 0.3636
+          }
+        }
+      },
+      "conv-47": {
+        "correct": 103,
+        "total": 150,
+        "acc": 0.6867,
+        "all_support": 0.7267,
+        "avg_reader_in_tok": 678.0,
+        "avg_evidence_bytes": 1969.3,
+        "reader_usd": 0.02341,
+        "judge_usd": 0.05565,
+        "categories": {
+          "multi-hop": {
+            "correct": 7,
+            "total": 20,
+            "acc": 0.35
+          },
+          "open-ended": {
+            "correct": 3,
+            "total": 13,
+            "acc": 0.2308
+          },
+          "single-hop": {
+            "correct": 71,
+            "total": 83,
+            "acc": 0.8554
+          },
+          "temporal": {
+            "correct": 22,
+            "total": 34,
+            "acc": 0.6471
+          }
+        }
+      }
+    },
+    "4096": {
+      "conv-44": {
+        "correct": 27,
+        "total": 48,
+        "acc": 0.5625,
+        "all_support": 0.4583,
+        "avg_reader_in_tok": 1231.8,
+        "avg_evidence_bytes": 3998.8,
+        "reader_usd": 0.01438,
+        "judge_usd": 0.01841,
+        "categories": {
+          "multi-hop": {
+            "correct": 7,
+            "total": 17,
+            "acc": 0.4118
+          },
+          "open-ended": {
+            "correct": 1,
+            "total": 4,
+            "acc": 0.25
+          },
+          "single-hop": {
+            "correct": 16,
+            "total": 16,
+            "acc": 1.0
+          },
+          "temporal": {
+            "correct": 3,
+            "total": 11,
+            "acc": 0.2727
+          }
+        }
+      },
+      "conv-47": {
+        "correct": 113,
+        "total": 150,
+        "acc": 0.7533,
+        "all_support": 0.7933,
+        "avg_reader_in_tok": 1237.1,
+        "avg_evidence_bytes": 4012.5,
+        "reader_usd": 0.03441,
+        "judge_usd": 0.05651,
+        "categories": {
+          "multi-hop": {
+            "correct": 9,
+            "total": 20,
+            "acc": 0.45
+          },
+          "open-ended": {
+            "correct": 6,
+            "total": 13,
+            "acc": 0.4615
+          },
+          "single-hop": {
+            "correct": 75,
+            "total": 83,
+            "acc": 0.9036
+          },
+          "temporal": {
+            "correct": 23,
+            "total": 34,
+            "acc": 0.6765
+          }
+        }
+      }
+    }
+  },
+  "ledgers": {
+    "openrouter": {
+      "provider": "openrouter",
+      "cap_usd": 100.0,
+      "spent_usd": 0.524597,
+      "pending_usd": 0.008719,
+      "remaining_usd": 99.466684,
+      "n_calls": 2239,
+      "by_run": {
+        "stage2-action-gepa-gepa_v1_deepseek": {
+          "calls": 1299,
+          "usd": 0.269443
+        },
+        "stage2-distill-dualloop_v1_deepseek": {
+          "calls": 53,
+          "usd": 0.066991
+        },
+        "stage2-distill-dualloop_v2_deepseek": {
+          "calls": 59,
+          "usd": 0.040852
+        },
+        "stage2-dualloop-read-dualloop_v2_deepseek": {
+          "calls": 36,
+          "usd": 0.007384
+        },
+        "stage2-locomo-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.080408
+        },
+        "stage2-locomo-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.068238
+        }
+      }
+    },
+    "openai": {
+      "provider": "openai",
+      "cap_usd": 100.0,
+      "spent_usd": 0.949048,
+      "pending_usd": 0.007188,
+      "remaining_usd": 99.043764,
+      "n_calls": 831,
+      "by_run": {
+        "stage1-skydiscover-small": {
+          "calls": 1,
+          "usd": 0.344
+        },
+        "stage1-skydiscover-xsmall": {
+          "calls": 1,
+          "usd": 0.25
+        },
+        "stage2-action-proposer-gepa_v1_deepseek": {
+          "calls": 5,
+          "usd": 0.058511
+        },
+        "stage2-dualloop-judge-dualloop_v2_deepseek": {
+          "calls": 32,
+          "usd": 0.018436
+        },
+        "stage2-locomo-judge-topk_small_evo_v1_deepseek": {
+          "calls": 396,
+          "usd": 0.147828
+        },
+        "stage2-locomo-judge-topk_small_seed_v2_deepseek": {
+          "calls": 396,
+          "usd": 0.137461
+        }
+      }
+    }
+  }
+}
