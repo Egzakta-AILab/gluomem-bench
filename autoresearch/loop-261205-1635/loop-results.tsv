@@ -1,0 +1,13 @@
+iteration	timestamp	commit	metric	delta	guard	guard_metric	status	description
+1	2026-12-05T15:56:58+00:00	-	0.617764	0.0	same scoped 32	1392 queries	control	native development MRR versus native
+2	2026-12-05T15:56:58+00:00	-	0.586945	-0.030819	same scoped 32	1392 queries	discard	dense development MRR versus native
+3	2026-12-05T15:56:58+00:00	-	0.884348	0.266583	same scoped 32	1392 queries	keep	late development MRR versus native
+4	2026-12-05T15:56:58+00:00	-	0.643742	0.025978	same scoped 32	1392 queries	discard	native_dense development MRR versus native
+5	2026-12-05T15:56:58+00:00	-	0.775532	0.157768	same scoped 32	1392 queries	discard	native_late development MRR versus native
+6	2026-12-05T15:56:58+00:00	-	0.725451	0.107687	same scoped 32	1392 queries	discard	dense_late development MRR versus native
+7	2026-12-05T15:56:58+00:00	-	0.847066	0.229302	same scoped 32	1392 queries	discard	native_double_late development MRR versus native
+8	2026-12-05T15:56:58+00:00	-	0.449219	0.0	development	580.9	control	incumbent reader accuracy versus incumbent
+9	2026-12-05T15:56:58+00:00	-	0.5	0.050781	development	259.05	keep	one reader accuracy versus incumbent
+10	2026-12-05T15:56:58+00:00	-	0.494792	0.045573	development	387.13	discard	two reader accuracy versus incumbent
+11	2026-12-05T15:56:58+00:00	-	0.5	0.050781	development	286.55	discard	short reader accuracy versus incumbent
+12	2026-12-05T15:56:58+00:00	-	0.556944	0.065741	pass	0.563757	keep	frozen held-out reader accuracy and fractional input-token saving
