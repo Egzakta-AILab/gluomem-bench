@@ -1,0 +1,37 @@
+{
+  "version": "2.1.0",
+  "source": "loop",
+  "timestamp": "2026-12-05T15:56:58+00:00",
+  "status": "COMPLETE",
+  "results_tsv": "loop-results.tsv",
+  "findings": [
+    "Retain token MaxSim and one source for explicit current-document lookup.",
+    "Held-out reader gain 6.57 points and 56.4% fewer input tokens.",
+    "Measure two-source routing, Hindi shortlist coverage and the reader ceiling next."
+  ],
+  "config": {
+    "goal": "Multilingual evidence recall for agents",
+    "scope": "current ordinary sources",
+    "metric": "paired held-out reader accuracy under input-token gate",
+    "direction": "maximize",
+    "verify": "v7_focus_results.py --data REPLAY_DIR --output RUN_DIR"
+  },
+  "artifacts": [
+    "selection.json",
+    "protocol.md",
+    "results.json",
+    "receipts.jsonl.gz"
+  ],
+  "sha256": {
+    "gluomem-bench/docs/research/v7_focus.py": "5d670fbbdebaf2dbb4d80bb1cbd3c0a944afe74f597e98b8879555807ced8ec9",
+    "gluomem-bench/docs/research/v7_focus_public.py": "045379d14432e173dfa90196af91d8c819b73a8b772ff7d4e7690061485167bd",
+    "gluomem-bench/docs/research/v7_focus_results.py": "83a4941e5f27918cd360428ad75abc771ae3058049fd79bbc128c3dcf8d13049",
+    "gluomem-bench/docs/research/v7_focus_xquad.py": "541f35ea73771aee867dc9432df3c3f684587abc82a09dcac7006b79481391d6",
+    "gluomem-bench/docs/research/v7_belebele.py": "4c143fa0093411c66b7ea315ed8548b43159a14f5fe2edc1da12d05a124c65b3",
+    "gluomem-bench/docs/research/v7_belebele_reader.py": "7cf8f1ad3e5a4c66df1e0ff3af12a7a0235bf77fd60813ac93d9effe40f13e69",
+    "gluomem-bench/autoresearch/loop-261205-1635/selection.json": "77c608535b4584a5c3fc001166bf0d318cd57367093b69ea9fd63562112eadf8",
+    "gluomem-bench/autoresearch/loop-261205-1635/results.json": "5b49fe0a12a129a969567a1a30b1f5bead715b84648bd83cbc526e7e06292c4a",
+    "gluomem-bench/autoresearch/loop-261205-1635/receipts.jsonl.gz": "a047a2695d02f42dc7c1aaa408cbc867581b0feac28ea37b690fe27051d57cda",
+    "tmp/v7-belebele/xquad.zip": "142f53d54b5d26bccbf149015518d5b97d240579e39763adc1d3795a406206c4"
+  }
+}
