@@ -4,3 +4,10 @@ autoresearch/** -text
 gluomem_bench/optimization/** -text
 docs/research/*.json -text
 docs/research/*.py -text
+
+# Store compressed receipt blobs and multi-thousand-line per-case JSON dumps in Git LFS.
+*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+autoresearch/loop-261205-broad/v2-native-answers.json filter=lfs diff=lfs merge=lfs -text
+autoresearch/loop-261205-broad/screenshots.json filter=lfs diff=lfs merge=lfs -text
+autoresearch/loop-261205-broad/results.json filter=lfs diff=lfs merge=lfs -text
+autoresearch/loop-261205-broad/controls.json filter=lfs diff=lfs merge=lfs -text

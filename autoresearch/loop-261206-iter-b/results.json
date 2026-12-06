@@ -1,0 +1,412 @@
+{
+  "encoder": "tmp\\hf-models\\topk-embed-v1-small\\e54485ebab921f2c18c4d092b3f4c40dcca26781",
+  "reader_model": "deepseek/deepseek-v4.1-flash-1017",
+  "panels": [
+    "core",
+    "belebele",
+    "hotpotqa",
+    "locomo"
+  ],
+  "total_cases": 88,
+  "families": {
+    "single_source": {
+      "n": 6,
+      "arms": {
+        "fixed_one": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 171.8,
+          "accurate": 6,
+          "accuracy": 1.0,
+          "mean_f1": 0.3867,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 129.3,
+          "mean_output_tokens": 44.3,
+          "mean_total_tokens": 173.7
+        },
+        "fixed_two": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 339.3,
+          "accurate": 6,
+          "accuracy": 1.0,
+          "mean_f1": 0.5024,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 150.2,
+          "mean_output_tokens": 46.0,
+          "mean_total_tokens": 196.2
+        },
+        "wide": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 921.2,
+          "accurate": 6,
+          "accuracy": 1.0,
+          "mean_f1": 0.6719,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 210.2,
+          "mean_output_tokens": 41.3,
+          "mean_total_tokens": 251.5
+        },
+        "progressive": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 646.3,
+          "accurate": 6,
+          "accuracy": 1.0,
+          "mean_f1": 0.7653,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 341.8,
+          "mean_output_tokens": 74.7,
+          "mean_total_tokens": 416.5
+        }
+      }
+    },
+    "split_handoff": {
+      "n": 6,
+      "arms": {
+        "fixed_one": {
+          "complete": 0,
+          "complete_rate": 0.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 209.5,
+          "accurate": 0,
+          "accuracy": 0.0,
+          "mean_f1": 0.4844,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 165.0,
+          "mean_output_tokens": 126.0,
+          "mean_total_tokens": 291.0
+        },
+        "fixed_two": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 395.8,
+          "accurate": 5,
+          "accuracy": 0.8333,
+          "mean_f1": 0.5809,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 203.8,
+          "mean_output_tokens": 163.5,
+          "mean_total_tokens": 367.3
+        },
+        "wide": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 567.0,
+          "accurate": 5,
+          "accuracy": 0.8333,
+          "mean_f1": 0.6184,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 230.2,
+          "mean_output_tokens": 166.3,
+          "mean_total_tokens": 396.5
+        },
+        "progressive": {
+          "complete": 6,
+          "complete_rate": 1.0,
+          "mean_calls": 2.0,
+          "mean_wire_bytes": 764.2,
+          "accurate": 6,
+          "accuracy": 1.0,
+          "mean_f1": 0.6754,
+          "mean_llm_calls": 2.0,
+          "mean_input_tokens": 551.3,
+          "mean_output_tokens": 269.3,
+          "mean_total_tokens": 820.7
+        }
+      }
+    },
+    "long_chunk": {
+      "n": 4,
+      "arms": {
+        "fixed_one": {
+          "complete": 4,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 352.8,
+          "accurate": 3,
+          "accuracy": 0.75,
+          "mean_f1": 0.145,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 161.0,
+          "mean_output_tokens": 121.5,
+          "mean_total_tokens": 282.5
+        },
+        "fixed_two": {
+          "complete": 4,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 352.8,
+          "accurate": 4,
+          "accuracy": 1.0,
+          "mean_f1": 0.1956,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 161.0,
+          "mean_output_tokens": 97.0,
+          "mean_total_tokens": 258.0
+        },
+        "wide": {
+          "complete": 4,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 354.8,
+          "accurate": 4,
+          "accuracy": 1.0,
+          "mean_f1": 0.1724,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 161.2,
+          "mean_output_tokens": 155.2,
+          "mean_total_tokens": 316.5
+        },
+        "progressive": {
+          "complete": 4,
+          "complete_rate": 1.0,
+          "mean_calls": 1.75,
+          "mean_wire_bytes": 935.0,
+          "accurate": 4,
+          "accuracy": 1.0,
+          "mean_f1": 0.2176,
+          "mean_llm_calls": 1.75,
+          "mean_input_tokens": 489.2,
+          "mean_output_tokens": 335.0,
+          "mean_total_tokens": 824.2
+        }
+      }
+    },
+    "belebele": {
+      "n": 24,
+      "arms": {
+        "fixed_one": {
+          "complete": 24,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 584.6,
+          "accurate": 22,
+          "accuracy": 0.9167,
+          "mean_f1": 0.9167,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 222.8,
+          "mean_output_tokens": 88.8,
+          "mean_total_tokens": 311.6
+        },
+        "fixed_two": {
+          "complete": 24,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 1147.2,
+          "accurate": 22,
+          "accuracy": 0.9167,
+          "mean_f1": 0.9167,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 317.9,
+          "mean_output_tokens": 97.3,
+          "mean_total_tokens": 415.2
+        },
+        "wide": {
+          "complete": 24,
+          "complete_rate": 1.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 2564.7,
+          "accurate": 20,
+          "accuracy": 0.8333,
+          "mean_f1": 0.8333,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 547.6,
+          "mean_output_tokens": 119.4,
+          "mean_total_tokens": 667.0
+        },
+        "progressive": {
+          "complete": 24,
+          "complete_rate": 1.0,
+          "mean_calls": 1.25,
+          "mean_wire_bytes": 1385.0,
+          "accurate": 21,
+          "accuracy": 0.875,
+          "mean_f1": 0.875,
+          "mean_llm_calls": 1.25,
+          "mean_input_tokens": 626.0,
+          "mean_output_tokens": 195.0,
+          "mean_total_tokens": 820.9
+        }
+      }
+    },
+    "hotpotqa": {
+      "n": 24,
+      "arms": {
+        "fixed_one": {
+          "complete": 0,
+          "complete_rate": 0.0,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 546.9,
+          "accurate": 12,
+          "accuracy": 0.5,
+          "mean_f1": 0.1723,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 218.0,
+          "mean_output_tokens": 119.5,
+          "mean_total_tokens": 337.6
+        },
+        "fixed_two": {
+          "complete": 20,
+          "complete_rate": 0.8333,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 1017.4,
+          "accurate": 20,
+          "accuracy": 0.8333,
+          "mean_f1": 0.468,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 307.0,
+          "mean_output_tokens": 86.7,
+          "mean_total_tokens": 393.6
+        },
+        "wide": {
+          "complete": 22,
+          "complete_rate": 0.9167,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 2524.2,
+          "accurate": 20,
+          "accuracy": 0.8333,
+          "mean_f1": 0.4423,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 599.8,
+          "mean_output_tokens": 95.1,
+          "mean_total_tokens": 694.8
+        },
+        "progressive": {
+          "complete": 18,
+          "complete_rate": 0.75,
+          "mean_calls": 1.79,
+          "mean_wire_bytes": 2395.5,
+          "accurate": 21,
+          "accuracy": 0.875,
+          "mean_f1": 0.4492,
+          "mean_llm_calls": 1.79,
+          "mean_input_tokens": 891.1,
+          "mean_output_tokens": 253.8,
+          "mean_total_tokens": 1145.0
+        }
+      }
+    },
+    "locomo": {
+      "n": 24,
+      "arms": {
+        "fixed_one": {
+          "complete": 6,
+          "complete_rate": 0.25,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 347.9,
+          "accurate": 5,
+          "accuracy": 0.2083,
+          "mean_f1": 0.1973,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 173.6,
+          "mean_output_tokens": 80.2,
+          "mean_total_tokens": 253.8
+        },
+        "fixed_two": {
+          "complete": 8,
+          "complete_rate": 0.3333,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 646.5,
+          "accurate": 9,
+          "accuracy": 0.375,
+          "mean_f1": 0.219,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 231.2,
+          "mean_output_tokens": 115.4,
+          "mean_total_tokens": 346.7
+        },
+        "wide": {
+          "complete": 14,
+          "complete_rate": 0.5833,
+          "mean_calls": 1.0,
+          "mean_wire_bytes": 3082.6,
+          "accurate": 11,
+          "accuracy": 0.4583,
+          "mean_f1": 0.1938,
+          "mean_llm_calls": 1.0,
+          "mean_input_tokens": 679.0,
+          "mean_output_tokens": 166.9,
+          "mean_total_tokens": 846.0
+        },
+        "progressive": {
+          "complete": 12,
+          "complete_rate": 0.5,
+          "mean_calls": 1.75,
+          "mean_wire_bytes": 1582.0,
+          "accurate": 12,
+          "accuracy": 0.5,
+          "mean_f1": 0.2655,
+          "mean_llm_calls": 1.75,
+          "mean_input_tokens": 656.0,
+          "mean_output_tokens": 285.8,
+          "mean_total_tokens": 941.8
+        }
+      }
+    }
+  },
+  "reader_endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "api_calls": 513,
+  "api_cost_usd": 0.048673,
+  "overall": {
+    "fixed_one": {
+      "complete": 40,
+      "complete_rate": 0.4545,
+      "mean_calls": 1.0,
+      "mean_wire_bytes": 445.5,
+      "accurate": 48,
+      "accuracy": 0.5455,
+      "mean_f1": 0.4168,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 195.0,
+      "mean_output_tokens": 95.8,
+      "mean_total_tokens": 290.8
+    },
+    "fixed_two": {
+      "complete": 68,
+      "complete_rate": 0.7727,
+      "mean_calls": 1.0,
+      "mean_wire_bytes": 832.8,
+      "accurate": 66,
+      "accuracy": 0.75,
+      "mean_f1": 0.5201,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 264.9,
+      "mean_output_tokens": 100.4,
+      "mean_total_tokens": 365.3
+    },
+    "wide": {
+      "complete": 76,
+      "complete_rate": 0.8636,
+      "mean_calls": 1.0,
+      "mean_wire_bytes": 2346.2,
+      "accurate": 66,
+      "accuracy": 0.75,
+      "mean_f1": 0.4965,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 535.5,
+      "mean_output_tokens": 125.2,
+      "mean_total_tokens": 660.7
+    },
+    "progressive": {
+      "complete": 70,
+      "complete_rate": 0.7955,
+      "mean_calls": 1.59,
+      "mean_wire_bytes": 1601.2,
+      "accurate": 70,
+      "accuracy": 0.7955,
+      "mean_f1": 0.5417,
+      "mean_llm_calls": 1.59,
+      "mean_input_tokens": 675.8,
+      "mean_output_tokens": 239.0,
+      "mean_total_tokens": 914.8
+    }
+  }
+}
