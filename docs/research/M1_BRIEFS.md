@@ -2,16 +2,16 @@
 
 [Machine-readable measurements](M1_BRIEF_RESULTS.json) · [Frozen messages and gold](../../gluomem_bench/bench/m1_histories.json) · [Grader](../../gluomem_bench/bench/m1_actions.py)
 
-GluoMem `14ca38e` and gluomem-bench `359e8d1` were tested locally on 12–13 December 2026. The control uses the same benchmark wheel, interpreter and cached MiniLM model, with only the original core checkout at `88942b9` on PYTHONPATH. The candidate runs used two installed wheels. The [receipt](M1_BRIEF_RESULTS.json) pins the full revisions, imported Python files, packages, processor, budgets, language breakdowns, failed actions, worker status and seven example drafts. The [viewer matrix](M1_VIEWERS.json) records selection, current grants, revision, bytes and cross-project drafts in a separate mock test.
+GluoMem `14ca38e` and gluomem-bench `42fdfc4` were tested locally on 12–13 December 2026. The control uses the same benchmark wheel, interpreter and cached MiniLM model, with only the original core checkout at `88942b9` on PYTHONPATH. The candidate runs used two installed wheels. The [receipt](M1_BRIEF_RESULTS.json) pins the full revisions, imported Python files, packages, processor, budgets, language breakdowns, failed actions, worker status and seven example drafts. The [viewer matrix](M1_VIEWERS.json) records selection, current grants, revision, bytes and cross-project drafts in a separate mock test.
 
 | Reader input | Complete before → after | Supported fields | Stale packets | Warm read p95 ms |
 | --- | --- | --- | --- | --- |
-| Unrestricted frames, mock | 50 → 54 of 54 | 89/92 → 90/90 | 26 → 0 | 1.650 → 4.531 |
-| Unrestricted frames, MiniLM | 51 → 54 of 54 | 89/91 → 90/90 | 27 → 0 | 7.808 → 10.730 |
-| Selected frames, mock | unavailable → 63/63 | 99/99 | 0 | 3.715 |
-| Selected frames, MiniLM | unavailable → 63/63 | 99/99 | 0 | 9.872 |
-| Selected transcript, mock | 63 → 63 of 63 | 99/99 → 99/99 | 0 → 0 | 0.439 → 0.966 |
-| Selected transcript, MiniLM | 63 → 63 of 63 | 99/99 → 99/99 | 0 → 0 | 0.455 → 1.060 |
+| Unrestricted frames, mock | 50 → 54 of 54 | 89/92 → 90/90 | 26 → 0 | 1.676 → 4.493 |
+| Unrestricted frames, MiniLM | 51 → 54 of 54 | 89/91 → 90/90 | 27 → 0 | 7.768 → 10.768 |
+| Selected frames, mock | unavailable → 63/63 | 99/99 | 0 | 3.704 |
+| Selected frames, MiniLM | unavailable → 63/63 | 99/99 | 0 | 10.101 |
+| Selected transcript, mock | 63 → 63 of 63 | 99/99 → 99/99 | 0 → 0 | 0.495 → 1.004 |
+| Selected transcript, MiniLM | 63 → 63 of 63 | 99/99 → 99/99 | 0 → 0 | 0.469 → 1.054 |
 
 In both profiles, each language completed 18/18 unrestricted and 21/21 selected drafts. The original frame tool accepted no event selection, so its selected arm is explicitly unsupported. Unrestricted cases omit the nine narrowed-access turns. Selection is supplied by the host. The evaluator checks the serialized response for stale or excluded authored messages and identifiers, then passes verified locators and quotes to the reader. Each selected frame and transcript series used 12,384 lexical input tokens versus 19,305 full history and 17,442 lexical search. The full history contained 27 obsolete messages that the reader resolved by revision. No provider was billed.
 
@@ -61,4 +61,4 @@ The private runtime passed 48 tests in 1,271.93 s. Two historical review cases w
 
 Use `python -B -c "from pathlib import Path; from gluomem_bench.optimization import bench_v6_50k_latency as b; b.OUT_PATH = Path('latency.json'); b.main()"`. Use a new output file for each revision. The same generator supplies 500 valid synthetic source receipts to both cores. The previous placeholder empty payload signified erasure, making its control unsuitable.
 
-The 40-query CPU BM25 and hybrid p95 values were 32.60 and 43.10 ms on the control, 29.32 and 55.98 ms on the candidate, and 29.03 and 53.53 ms on the second candidate run. Both current lanes passed the exploratory 100 ms target. Neither passed the earlier 20 and 45 ms targets. Hybrid retrieval became slower. The benchmark uses 128-dimensional precomputed synthetic token vectors and includes local revision and scope checks. Separately, 30 warm MiniLM query encodings reached 5.85 ms at p95 on the first replay and 6.99 ms on the second. Local intersection of three event IDs with 500 grants took 0.020 and 0.018 ms at p95. External identity lookup, network time and full authorization latency remain unmeasured.
+The 40-query CPU BM25 and hybrid p95 values were 32.60 and 43.10 ms on the control, 29.32 and 55.98 ms on the candidate, and 29.03 and 53.53 ms on the second candidate run. Both current lanes passed the exploratory 100 ms target. Neither passed the earlier 20 and 45 ms targets. Hybrid retrieval became slower. The benchmark uses 128-dimensional precomputed synthetic token vectors and includes local revision and scope checks. Separately, 30 warm MiniLM query encodings reached 5.68 ms at p95 on the first replay and 5.92 ms on the second. Local intersection of three event IDs with 500 grants took 0.017 and 0.017 ms at p95. External identity lookup, network time and full authorization latency remain unmeasured.
