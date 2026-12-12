@@ -12,6 +12,20 @@ from gluomem_bench.bench.adapters.locomo import LoCoMoAdapter
 from gluomem_bench.config import AppConfig, load_config
 from gluomem_bench.llm.outputs import AnswerResult
 
+# Collected by test_comprehensive_driver_private_runtime.py in its own
+# interpreter. The production driver verifies all actual imports live there.
+PRIVATE_DRIVER_TESTS = [
+    f"test_comprehensive_driver_{name}.py" for name in ("setup", "resource", "chain")
+]
+if Path(__file__).resolve().parents[3].name != "runtime":
+    collect_ignore = PRIVATE_DRIVER_TESTS
+
+
+@pytest.fixture
+def private_driver_tests() -> list[str]:
+    return PRIVATE_DRIVER_TESTS
+
+
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "locomo_tiny.json"
 FIXTURE_SHA = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
 
