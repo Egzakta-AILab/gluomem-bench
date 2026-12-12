@@ -201,7 +201,7 @@ class GluoMemRetriever:
                 s.question,
                 limit=self._cfg.benchmark.answer.context_k,
                 now=query_now,
-                **({"include_sources": True} if self._include_sources else {}),
+                include_sources=self._include_sources,
             )
             prov_by_frame: dict[int, list[ProvenanceRecord]] = {}
             if not result.abstained and result.hits:
