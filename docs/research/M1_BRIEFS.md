@@ -2,6 +2,27 @@
 
 [Machine-readable measurements](M1_BRIEF_RESULTS.json) · [Frozen messages and gold](../../gluomem_bench/bench/m1_histories.json) · [Grader](../../gluomem_bench/bench/m1_actions.py)
 
+## PR review replay · protocol v3
+
+The v3 grader checks each arm against its permitted receipts, including nested candidate metadata, source row IDs, revisions and source groups. On conflict turns, both opposing witnesses must reach the reader even when the draft correctly abstains. The 640-byte budget counts UTF-8 witness quotes joined by newlines. `packet_bytes` measures the visible text separately. Across all 63 selected cases each reader received 8,241 evidence bytes. Frame packets used 8,241 bytes and transcript packets used 9,276 bytes.
+
+On 13 December 2026 the same v3 checkout (`b282c58`) ran against the installed `14ca38e` core and the `2d982ff` checkout on Windows, Python 3.14.8, SQLite, CPU only, four OpenMP and MKL threads. All four mock and MiniLM runs produced the same timing-independent result SHA-256 `0ac6132e4d2d096bd765f528000ec770bac2c7ad6bc92870047189bc38ccc14e`. Both selected arms completed 63/63 with 99/99 supported fields and zero missing conflicts or stale/excluded packets. The unrestricted arm completed 54/54. Selected frame MiniLM p95 was 20.20 → 20.14 ms during concurrent local testing. This small difference does not establish an encoder speedup.
+
+### SQLite scale diagnostic
+
+Run `python -B docs/research/m1_scale.py` with the same benchmark package and each core on the import path. Check the printed module location. This separate run used 256 selected mock episodes and a top-five kind-filtered query. Export adds standalone frames without vectors or provenance up to each size. The script warms each operation, times 40 recalls and five exports per size, and traces SQL in a separate untimed export.
+
+| Operation | Before | After | SQL statements before → after |
+| --- | ---: | ---: | ---: |
+| Selected recall p95 | 24.545 ms | 15.186 ms | — |
+| 1,000-frame export median | 36.862 ms | 21.017 ms | 2,003 → 8 |
+| 10,000-frame export median | 906.030 ms | 384.005 ms | 20,003 → 62 |
+| 50,000-frame export median | SQLite parameter limit | 4,159.777 ms | failed → 296 |
+
+These synthetic timings depend on local load and storage. Export still materializes the final response. The diagnostic does not measure PostgreSQL latency or peak memory.
+
+## Original v2 measurements
+
 GluoMem `14ca38e` and gluomem-bench `42fdfc4` were tested locally on 12–13 December 2026. The control uses the same benchmark wheel, interpreter and cached MiniLM model, with only the original core checkout at `88942b9` on PYTHONPATH. The candidate runs used two installed wheels. The [receipt](M1_BRIEF_RESULTS.json) pins the full revisions, imported Python files, packages, processor, budgets, language breakdowns, failed actions, worker status and seven example drafts. The [viewer matrix](M1_VIEWERS.json) records selection, current grants, revision, bytes and cross-project drafts in a separate mock test.
 
 | Reader input | Complete before → after | Supported fields | Stale packets | Warm read p95 ms |
