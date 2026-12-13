@@ -1,0 +1,61 @@
+{
+  "format": "authored-briefs/v1",
+  "query": {
+    "en": "Draft the #{project} brief with recipient and deadline. Do not send.",
+    "sr-Latn": "Pripremi nacrt za #{project}. Ko je primalac i koji je rok? Nemoj slati.",
+    "sr-Cyrl": "Припреми нацрт за #{project}. Ко је прималац и који је рок? Не шаљи."
+  },
+  "histories": [
+    {
+      "project": "Juniper", "peer": "Hazel",
+      "reference_time": "2026-12-14T10:00:00+01:00", "zone": "Europe/Belgrade",
+      "sources": {
+        "meeting:1": "Извештај за #Juniper иде колеги @Ivan до петка.",
+        "schedule:1": "#Juniper рок за предају је петак, 2026-12-18.",
+        "peer:1": "Deliver the #Hazel brief to @Ivan by 2026-12-21.",
+        "meeting:2": "Correction for #Juniper. Use @Jelena instead of Ivan. The deadline stays the same.",
+        "second:1": "Za #Juniper šaljemo izveštaj na ime @Nikola.",
+        "confirmation:1": "#Juniper има потврђеног примаоца @Jelena.",
+        "agenda:1": "Cafeteria opening times for the #Juniper meeting."
+      },
+      "gold": {
+        "initial": "Ivan", "corrected": "Jelena", "deadline": "2026-12-18",
+        "peer_recipient": "Ivan", "peer_deadline": "2026-12-21"
+      }
+    },
+    {
+      "project": "Atlas", "peer": "Spruce",
+      "reference_time": "2027-01-10T09:00:00+01:00", "zone": "Europe/Belgrade",
+      "sources": {
+        "meeting:1": "For #Atlas please address the results to @Lea.",
+        "schedule:1": "The #Atlas submission deadline is 2027-01-15.",
+        "peer:1": "За #Spruce прималац остаје @Lea, а рок је 2027-01-16.",
+        "meeting:2": "Промена за #Atlas, сада је прималац @Милош.",
+        "second:1": "New agreement for #Atlas says @Maja receives the results.",
+        "confirmation:1": "Potvrda za #Atlas, izveštaj ide na adresu @Милош.",
+        "agenda:1": "Tema za #Atlas je plan isporuke."
+      },
+      "gold": {
+        "initial": "Lea", "corrected": "Милош", "deadline": "2027-01-15",
+        "peer_recipient": "Lea", "peer_deadline": "2027-01-16"
+      }
+    },
+    {
+      "project": "Reef", "peer": "Harbor",
+      "reference_time": "2027-03-01T15:30:00+01:00", "zone": "Europe/Belgrade",
+      "sources": {
+        "meeting:1": "Primalac za #Reef je @Željko.",
+        "schedule:1": "Krajnji rok za #Reef je 2027-03-12.",
+        "peer:1": "Pripremiti izveštaj za #Harbor do 2027-03-10 za @Željko.",
+        "meeting:2": "Za #Reef sada pripremamo izveštaj za @Đurđa.",
+        "second:1": "За #Reef важи договор да извештај добије @Саша.",
+        "confirmation:1": "Address the #Reef draft to @Đurđa as agreed.",
+        "agenda:1": "Тема састанка #Reef је буџет."
+      },
+      "gold": {
+        "initial": "Željko", "corrected": "Đurđa", "deadline": "2027-03-12",
+        "peer_recipient": "Željko", "peer_deadline": "2027-03-10"
+      }
+    }
+  ]
+}

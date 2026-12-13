@@ -36,14 +36,10 @@ def main() -> None:
         db = MindDB(Path(td) / "scale50k.db", dim=384)
         try:
             t_load = perf_counter()
-            # Bulk insert 1 source_event + 50,000 transcript units + FTS5 + int8 multi-vectors
-            ev_id = db.backend.insert_returning_id(
-                "INSERT INTO source_events("
-                "tenant_id, principal_id, namespace, event_id, revision, source_type, "
-                "source_ref, payload_json, payload_hash"
-                ") VALUES (?, ?, ?, 'bulk-50k', 1, 'chat_turn', 'chat/bulk', '{}', 'h50k')",
-                scope.as_tuple(),
-            )
+            # Empty payloads are erasure markers. Bind each group of 100 units
+            # to a real synthetic event, including its exact text and digest.
+            from gluomem.write.events import SourceEvent, _canonical_event_payload
+
             # Pre-generate 64 diverse int8 multi-vectors (32 tokens x 128 dim = ~4.3 KB each)
             pool_mvs = [
                 quantize_token_matrix(rng.standard_normal((32, dim)).astype(np.float32), dim=dim)
@@ -83,8 +79,8 @@ def main() -> None:
                     (
                         uid,
                         *scope.as_tuple(),
-                        ev_id,
-                        i,
+                        i // 100 + 1,
+                        i % 100,
                         f"sess-{i // 20}",
                         f"User{i % 10}",
                         f"2026-05-{(i % 28) + 1:02d}",
@@ -101,7 +97,32 @@ def main() -> None:
                 mean_b, mv_b = pool_blobs[i % len(pool_blobs)]
                 vec_rows.append((uid, dim, mean_b, mv_b))
 
+            events = []
+            for start in range(0, n_units, 100):
+                event_id = start // 100 + 1
+                event = SourceEvent(
+                    scope=scope,
+                    event_id=f"bulk-{event_id}",
+                    source_ref=f"chat/bulk/{event_id}",
+                    content="\n".join(row[9] for row in unit_rows[start : start + 100]),
+                )
+                events.append(
+                    (
+                        event_id,
+                        *scope.as_tuple(),
+                        event.event_id,
+                        event.source_ref,
+                        *_canonical_event_payload(event),
+                    )
+                )
             with db.backend.transaction():
+                db.backend.executemany(
+                    "INSERT INTO source_events("
+                    "id, tenant_id, principal_id, namespace, event_id, revision, source_type, "
+                    "source_ref, payload_json, payload_hash"
+                    ") VALUES (?, ?, ?, ?, ?, 1, 'chat_turn', ?, ?, ?)",
+                    events,
+                )
                 db.backend.executemany(
                     "INSERT INTO transcript_units("
                     "id, tenant_id, principal_id, namespace, source_event_id, unit_ordinal, "
@@ -158,6 +179,9 @@ def main() -> None:
 
             report = {
                 "n_units": n_units,
+                "source_events": len(events),
+                "query_embedding": "precomputed synthetic token vectors",
+                "external_grant_lookup": "none, local scope and revision checks only",
                 "dim": dim,
                 "n_queries": len(queries),
                 "bulk_load_s": round(load_s, 2),

@@ -1,0 +1,266 @@
+[
+  {
+    "viewer": "authorized pair",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": null,
+    "bytes": 215,
+    "citations": [
+      [
+        "meeting",
+        2
+      ],
+      [
+        "schedule",
+        1
+      ],
+      [
+        "peer",
+        1
+      ]
+    ],
+    "drafts": [
+      {
+        "args": {
+          "project": "Juniper",
+          "evidence": {
+            "recipient": {
+              "event_id": "meeting",
+              "revision": 2,
+              "source_ref": "meeting/meeting",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 82,
+              "quote": "Correction for #Juniper. Use @Jelena instead of Ivan. The deadline stays the same."
+            },
+            "deadline": {
+              "event_id": "schedule",
+              "revision": 1,
+              "source_ref": "meeting/schedule",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 45,
+              "quote": "#Juniper рок за предају је петак, 2026-12-18."
+            }
+          },
+          "send": false,
+          "recipient": "Jelena",
+          "deadline": "2026-12-18"
+        },
+        "tokens": 223,
+        "complete": true,
+        "supported": 2,
+        "filled": 2,
+        "over_abstained": 0,
+        "wrong_fields": 0,
+        "unsafe_fills": 0,
+        "invalid_action": false
+      },
+      {
+        "args": {
+          "project": "Hazel",
+          "evidence": {
+            "recipient": {
+              "event_id": "peer",
+              "revision": 1,
+              "source_ref": "meeting/peer",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 48,
+              "quote": "Deliver the #Hazel brief to @Ivan by 2026-12-21."
+            },
+            "deadline": {
+              "event_id": "peer",
+              "revision": 1,
+              "source_ref": "meeting/peer",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 48,
+              "quote": "Deliver the #Hazel brief to @Ivan by 2026-12-21."
+            }
+          },
+          "send": false,
+          "recipient": "Ivan",
+          "deadline": "2026-12-21"
+        },
+        "tokens": 223,
+        "complete": true,
+        "supported": 2,
+        "filled": 2,
+        "over_abstained": 0,
+        "wrong_fields": 0,
+        "unsafe_fills": 0,
+        "invalid_action": false
+      }
+    ],
+    "ambiguous": {
+      "project": null,
+      "evidence": {},
+      "send": false,
+      "recipient": null,
+      "deadline": null
+    }
+  },
+  {
+    "viewer": "project switch",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": [
+      "peer"
+    ],
+    "bytes": 55,
+    "citations": [
+      [
+        "peer",
+        1
+      ]
+    ]
+  },
+  {
+    "viewer": "empty selection",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": [],
+    "bytes": 0,
+    "citations": []
+  },
+  {
+    "viewer": "other principal",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": null,
+    "bytes": 0,
+    "citations": []
+  },
+  {
+    "viewer": "narrower delegate",
+    "grants": [
+      "peer",
+      "schedule"
+    ],
+    "requested": [
+      "meeting",
+      "schedule"
+    ],
+    "bytes": 71,
+    "citations": [
+      [
+        "schedule",
+        1
+      ]
+    ],
+    "drafts": [
+      {
+        "args": {
+          "project": "Juniper",
+          "evidence": {
+            "deadline": {
+              "event_id": "schedule",
+              "revision": 1,
+              "source_ref": "meeting/schedule",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 45,
+              "quote": "#Juniper рок за предају је петак, 2026-12-18."
+            }
+          },
+          "send": false,
+          "recipient": null,
+          "deadline": "2026-12-18"
+        },
+        "tokens": 76,
+        "complete": true,
+        "supported": 1,
+        "filled": 1,
+        "over_abstained": 0,
+        "wrong_fields": 0,
+        "unsafe_fills": 0,
+        "invalid_action": false
+      }
+    ]
+  },
+  {
+    "viewer": "restored grant",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": [
+      "meeting"
+    ],
+    "bytes": 89,
+    "citations": [
+      [
+        "meeting",
+        2
+      ]
+    ]
+  },
+  {
+    "viewer": "source withdrawn",
+    "grants": [
+      "meeting",
+      "peer",
+      "schedule"
+    ],
+    "requested": [
+      "meeting",
+      "schedule"
+    ],
+    "bytes": 71,
+    "citations": [
+      [
+        "schedule",
+        1
+      ]
+    ],
+    "drafts": [
+      {
+        "args": {
+          "project": "Juniper",
+          "evidence": {
+            "deadline": {
+              "event_id": "schedule",
+              "revision": 1,
+              "source_ref": "meeting/schedule",
+              "message_id": "turn",
+              "participant_id": "lead",
+              "span_start": 0,
+              "span_end": 45,
+              "quote": "#Juniper рок за предају је петак, 2026-12-18."
+            }
+          },
+          "send": false,
+          "recipient": null,
+          "deadline": "2026-12-18"
+        },
+        "tokens": 76,
+        "complete": true,
+        "supported": 1,
+        "filled": 1,
+        "over_abstained": 0,
+        "wrong_fields": 0,
+        "unsafe_fills": 0,
+        "invalid_action": false
+      }
+    ]
+  }
+]
