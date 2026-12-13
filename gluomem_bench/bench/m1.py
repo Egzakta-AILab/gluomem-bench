@@ -26,7 +26,7 @@ from gluomem.config.app_config import AppConfig
 from gluomem.embedding.fingerprint import fingerprint_of
 from gluomem.harnesses.tools import MemoryToolPack
 from gluomem.service.worker import MemoryWorker
-from gluomem.storage.scope import MemoryScope
+from gluomem.storage.scope import MemoryScope, scope_sql
 
 import gluomem_bench
 from gluomem_bench.bench.m1_actions import (
@@ -268,6 +268,35 @@ def _retrieve(
     return history, packet, packet
 
 
+def _invalid_metadata(value: Any, current: dict[str, Witness], row_ids: dict[int, Witness]) -> bool:
+    """Check identifiers even in unused candidates and uncited provenance."""
+    if isinstance(value, list):
+        return any(_invalid_metadata(item, current, row_ids) for item in value)
+    if not isinstance(value, dict):
+        return False
+    event = current.get(value["event_id"]) if "event_id" in value else None
+    if "event_id" in value and event is None:
+        return True
+    if "source_event_id" in value:
+        row = row_ids.get(value["source_event_id"])
+        if row is None or (event and event != row):
+            return True
+        event = row
+    if "source_ref" in value:
+        ref = next((w for w in current.values() if w.source_ref == value["source_ref"]), None)
+        if ref is None or (event and event != ref):
+            return True
+        event = ref
+    if "revision" in value and (event is None or value["revision"] != event.revision):
+        return True
+    if "gop_id" in value and not any(
+        value["gop_id"] == "src:" + hashlib.sha256(w.source_ref.encode()).hexdigest()
+        for w in current.values()
+    ):
+        return True
+    return any(_invalid_metadata(item, current, row_ids) for item in value.values())
+
+
 def _cases(
     client: EmbeddedMemoryClient, case: Record, queries: dict[str, str], jobs: list[Record]
 ) -> Iterator[Record]:
@@ -296,7 +325,10 @@ def _cases(
         if stage == "narrowed":
             allowed.remove("meeting")
         permitted = [s for s in history if stage != "narrowed" or s.event_id in allowed]
-        current = {s.event_id: s for s in permitted}
+        receipts = client.db.fetchall(
+            f"SELECT id, event_id, revision FROM source_events WHERE {scope_sql()}",
+            scope.as_tuple(),
+        )
         for language, template in queries.items():
             query = template.format(project=project)
             for arm in ARMS:
@@ -309,12 +341,24 @@ def _cases(
                 start = time.perf_counter()
                 witnesses, packet, response = _retrieve(arm, tool, query, allowed, permitted)
                 read_ms = (time.perf_counter() - start) * 1000
-                size = len(packet.encode())
+                selected = arm in {"selected_frames", "transcript"}
+                current = {
+                    s.event_id: s for s in permitted if not selected or s.event_id in allowed
+                }
+                row_ids = {
+                    r["id"]: w
+                    for r in receipts
+                    if (w := current.get(r["event_id"])) and w.revision == r["revision"]
+                }
+                size = len("\n".join(w.quote for w in witnesses).encode())
                 if size > MAX_BYTES:
                     raise ValueError(f"Source budget exceeded by {arm}")
                 args, tokens = read_draft(query, witnesses)
                 scores = grade(args, project, expected)
-                stale = any(
+                invalid_metadata = (selected or arm == "default_frames") and _invalid_metadata(
+                    json.loads(response), current, row_ids
+                )
+                stale = invalid_metadata or any(
                     (s.quote in response and s != current.get(s.event_id))
                     or (
                         s.event_id not in current
@@ -334,6 +378,9 @@ def _cases(
                     "arm": arm,
                     "draft": args,
                     "source_bytes": size,
+                    "packet_bytes": len(packet.encode()),
+                    "missing_conflict": stage == "conflict"
+                    and not {sources["meeting:2"], sources["second:1"]}.issubset(witnesses),
                     "reader_tokens": tokens,
                     "read_ms": round(read_ms, 3),
                     "elapsed_ms": round((time.perf_counter() - start) * 1000, 3),
@@ -371,6 +418,8 @@ def summarize(rows: list[Record]) -> Record:
                 "other_project",
                 "wrong_transfer",
                 "source_bytes",
+                "packet_bytes",
+                "missing_conflict",
                 "reader_tokens",
             )
         },
@@ -418,6 +467,7 @@ def run(encoder: str = "mock") -> Record:
     summary = {arm: summarize([r for r in rows if r["arm"] == arm]) for arm in ARMS}
     decision = SELECTABLE and all(
         r["complete"]
+        and not r["missing_conflict"]
         and not r["invalid_support"]
         and not r["stale_or_excluded"]
         and (r["arm"] == "default_frames" or not r["other_project"])
@@ -425,7 +475,7 @@ def run(encoder: str = "mock") -> Record:
         if r["arm"] in {"default_frames", "selected_frames", "transcript"}
     )
     return {
-        "protocol": "m1-brief/v2",
+        "protocol": "m1-brief/v3",
         "created_utc": datetime.now(UTC).isoformat(),
         "fixture_sha256": _digest([fixture, STAGES]),
         "profile": profile,

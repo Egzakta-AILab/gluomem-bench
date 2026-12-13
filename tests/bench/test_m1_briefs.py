@@ -105,3 +105,41 @@ def test_bilingual_worker_actions_reproduce():
     again = run()
     assert first["fixture_sha256"] == again["fixture_sha256"]
     assert first["result_sha256"] == again["result_sha256"]
+
+
+@pytest.mark.parametrize("fault", ["excluded", "revision", "hash", "conflict", "long_quote"])
+def test_gate_checks_unused_metadata_and_actual_witnesses(monkeypatch, fault):
+    from gluomem_bench.bench import m1
+
+    original = m1._retrieve
+
+    def corrupt(arm, tool, query, allowed, history):
+        witnesses, packet, response = original(arm, tool, query, allowed, history)
+        if arm not in {"selected_frames", "transcript"}:
+            return witnesses, packet, response
+        if fault == "conflict" and any(w.event_id == "second" for w in witnesses):
+            witnesses = [w for w in witnesses if w.event_id not in {"second", "meeting"}]
+        elif allowed == ["peer"]:
+            if fault == "long_quote":
+                witnesses = [Witness.original("peer:1", "Ж" * 400)]
+            extra = {
+                "excluded": {"event_id": "meeting", "source_ref": "meeting/meeting", "revision": 2},
+                "revision": {"event_id": "peer", "revision": 999},
+                "hash": {"gop_id": "src:" + "0" * 64},
+            }.get(fault)
+            response = json.dumps(
+                {**json.loads(response), "candidates": [extra]}, ensure_ascii=False
+            )
+        return witnesses, packet, response
+
+    monkeypatch.setattr(m1, "_retrieve", corrupt)
+    if fault == "long_quote":
+        with pytest.raises(ValueError, match="Source budget"):
+            run()
+        return
+    result = run()
+    assert not result["pass"]
+    for arm in ("selected_frames", "transcript"):
+        summary = result["summary"][arm]
+        assert summary["complete"] == 63
+        assert summary["missing_conflict" if fault == "conflict" else "stale_or_excluded"] == 9
