@@ -220,7 +220,9 @@ def build_trials(case: Case, *, embedder: Any = None) -> list[Trial]:
                     valid = (
                         len(first.citations) == 1
                         and len(deferred) == len(expected) - 1
-                        and set(deferred).issubset({s.citation for s in expected})
+                        and set(deferred)
+                        == {s.citation for s in expected}
+                        - {f"{x.event_id}@{x.revision}" for x in first.citations}
                     )
                     # Precompute the single allowed delta while the same sources are live.
                     packets.append(
@@ -234,6 +236,9 @@ def build_trials(case: Case, *, embedder: Any = None) -> list[Trial]:
                 for packet in packets:
                     start = len(sources)
                     for citation in packet.citations:
+                        if citation.message_id is None:
+                            valid = False
+                            continue
                         item = catalogue.get(
                             (
                                 citation.event_id,
