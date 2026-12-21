@@ -1,0 +1,66 @@
+[
+  {
+    "group": "controls-en",
+    "id": "no-answer",
+    "query": "Which PIN did I choose for my library card?",
+    "candidates": {
+      "en-library": "I use the north branch of the library.",
+      "en-cycling": "My bike lock uses the key with a blue tag."
+    },
+    "expected": []
+  },
+  {
+    "group": "controls-en",
+    "id": "correction",
+    "query": "What time is my optician appointment?",
+    "candidates": {
+      "en-old": "My optician appointment is at nine on Tuesday.",
+      "en-current": "The optician moved my Tuesday appointment to eleven."
+    },
+    "expected": ["en-current"],
+    "forbidden": ["en-old"]
+  },
+  {
+    "group": "controls-en",
+    "id": "two-sources",
+    "query": "Which badge and which code should I use to get into the rehearsal room?",
+    "candidates": {
+      "en-badge": "Use the silver staff badge at the rehearsal room entrance.",
+      "en-code": "Enter 8642 on the keypad inside the rehearsal room vestibule.",
+      "en-decoy": "The rehearsal room has a red piano."
+    },
+    "expected": ["en-badge", "en-code"]
+  },
+  {
+    "group": "controls-sr",
+    "id": "no-answer",
+    "query": "Kako se zove veterinar kod kog vodim psa?",
+    "candidates": {
+      "sr-dog": "Moj pas se zove Žuća.",
+      "sr-vet": "Veterinarska ambulanta radi subotom do podne."
+    },
+    "expected": []
+  },
+  {
+    "group": "controls-sr",
+    "id": "correction",
+    "query": "Sa kog perona mi polazi autobus?",
+    "candidates": {
+      "sr-old": "Moj autobus polazi sa perona šest.",
+      "sr-current": "Promenjen je peron za moj autobus. Sada polazi sa perona devet."
+    },
+    "expected": ["sr-current"],
+    "forbidden": ["sr-old"]
+  },
+  {
+    "group": "controls-sr",
+    "id": "two-sources",
+    "query": "Gde mi je dogovoren prvi čas keramike i šta treba da ponesem?",
+    "candidates": {
+      "sr-location": "Prvi čas keramike je u radionici u Dunavskoj ulici.",
+      "sr-supplies": "Na prvi čas keramike treba da ponesem pamučnu kecelju.",
+      "sr-decoy": "Na kursu keramike pravićemo šolje."
+    },
+    "expected": ["sr-location", "sr-supplies"]
+  }
+]

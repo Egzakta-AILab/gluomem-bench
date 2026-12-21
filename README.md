@@ -55,3 +55,8 @@ remains a separate interface in `comparison_backends.py`.
 ```bash
 make check
 ```
+
+## Held-out service recall
+
+Generate the frozen LongMemEval and LoCoMo retrieval pools and score service
+observations with the [held-out recall protocol](docs/heldout-recall.md).
