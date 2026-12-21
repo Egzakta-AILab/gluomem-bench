@@ -8,9 +8,10 @@ import json
 import math
 import re
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 DEFAULT_MANIFEST = Path("benchmarks_data/heldout_recall_v1.json")
 SELECTION_SEED = "gluomem-heldout-recall-v1"
@@ -136,6 +137,55 @@ class RecallCase:
     forbidden: frozenset[str] = frozenset()
 
 
+def record_observation(
+    group: str,
+    case_id: str,
+    elapsed_ms: float,
+    response: Mapping,
+    *,
+    source_ids: Mapping[str, str],
+    source_field: Literal["sources", "provenance"] = "sources",
+) -> dict:
+    """Record the scored fields from a successful /v1/memories:recall response."""
+    hits, abstained = response.get("hits"), response.get("abstained")
+    if not isinstance(hits, list) or type(abstained) is not bool:
+        raise ValueError("Recall response requires a hits list and a boolean abstained flag")
+    if source_field not in ("sources", "provenance"):
+        raise ValueError("source_field must be sources or provenance")
+    if any(
+        source_id.startswith(("unmapped:", "untraceable:")) for source_id in source_ids.values()
+    ):
+        raise ValueError("The unmapped: and untraceable: prefixes are reserved for audit markers")
+
+    ranked: dict[str, None] = {}
+    unmapped: dict[str, str] = {}
+    for index, hit in enumerate(hits, 1):
+        if not isinstance(hit, dict):
+            raise ValueError("Recall hits must be objects")
+        evidence = hit if source_field == "sources" else hit.get("frame")
+        sources = evidence.get(source_field) if isinstance(evidence, dict) else None
+        if not isinstance(sources, list):
+            raise ValueError(f"Recall hits require a {source_field} list in this capture mode")
+        if not sources:
+            ranked[f"untraceable:{index}"] = None
+        for source in sources:
+            ref = source.get("source_ref") if isinstance(source, dict) else None
+            if not isinstance(ref, str) or not ref:
+                raise ValueError("A recall evidence entry requires a source_ref")
+            source_id = source_ids.get(ref)
+            if source_id is None:
+                source_id = unmapped.setdefault(ref, f"unmapped:{len(unmapped) + 1}")
+            ranked[source_id] = None
+    return {
+        "group": group,
+        "id": case_id,
+        "elapsed_ms": elapsed_ms,
+        "ranked_ids": list(ranked),
+        "abstained": abstained,
+        "hit_count": len(hits),
+    }
+
+
 def score(cases: list[RecallCase], observations: list[dict]) -> dict:
     """Count outcomes over all scheduled cases, including absent or failed calls."""
     indexed_cases = {(case.group, case.id): case for case in cases}
@@ -157,6 +207,10 @@ def score(cases: list[RecallCase], observations: list[dict]) -> dict:
             raise ValueError(f"{key}: ranked_ids must be a list of distinct source IDs")
         if "error" in row and (not isinstance(row["error"], str) or not row["error"] or ranked):
             raise ValueError(f"{key}: an error needs a nonempty message and an empty ranking")
+        if "abstained" in row and type(row["abstained"]) is not bool:
+            raise ValueError(f"{key}: abstained must be a boolean")
+        if "hit_count" in row and (type(row["hit_count"]) is not int or row["hit_count"] < 0):
+            raise ValueError(f"{key}: hit_count must be a nonnegative integer")
         indexed_observations[key] = row
 
     metrics = (
@@ -210,7 +264,8 @@ def score(cases: list[RecallCase], observations: list[dict]) -> dict:
             continue
 
         retrieved = set(ranked)
-        scope_ok = retrieved <= case.allowed
+        untraceable = bool(row.get("hit_count")) and not ranked
+        scope_ok = retrieved <= case.allowed and not untraceable
         stale = bool(retrieved & case.forbidden)
         first = scope_ok and len(expected) == 1 and bool(ranked) and ranked[0] in expected
         complete_top3 = scope_ok and bool(expected) and expected <= set(ranked[:3])
@@ -222,7 +277,8 @@ def score(cases: list[RecallCase], observations: list[dict]) -> dict:
         counts["first_choice_by_175ms"] += first and timely
         counts["expected_in_top3"] += len(expected) == 1 and complete_top3
         counts["all_evidence_in_top3"] += len(expected) > 1 and complete_top3
-        counts["clean_abstentions"] += not expected and not ranked
+        abstained = row.get("abstained") is True and row.get("hit_count") == 0
+        counts["clean_abstentions"] += not expected and not ranked and abstained
         counts["stale_results"] += stale
         counts["verified_corrections"] += bool(case.forbidden) and first and timely and not stale
 

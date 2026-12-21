@@ -48,25 +48,38 @@ normal ingestion lifecycle for each candidate and wait for all sources to be
 queryable. Keep the dataset ID mapped to the service event ID and verified
 source reference. For every query send the exact question to
 `POST /v1/memories:recall` with the 30 event IDs of its group in
-`only_event_ids`, `include_sources` enabled, and `k` of at least 3. Keep the
-profile and request shape fixed across variants. For paired runs use the same
-case order, candidate order, timeouts, and warm-up procedure.
+`only_event_ids` and `k` of at least 3. Use `include_sources: true` when
+recording attached citations. Keep the evidence field, profile, and request
+shape fixed across variants. For paired runs use the same case order,
+candidate order, timeouts, and warm-up procedure.
 
 Measure wall-clock latency around each completed lookup or terminal error.
-Use the returned, witness-checked source references in service rank order.
-Collapse duplicate references in first-occurrence order and map them to dataset
-IDs. Preserve unknown references as distinct opaque IDs so the scorer can
-detect an out-of-pool response. Keep credentials and raw service responses
-outside this checkout. The following JSONL object shows the scored fields.
+Pass the successful decoded response, wall-clock latency, and a mapping from
+source references to dataset IDs to `record_observation` in
+`gluomem_bench.heldout_recall`.
+
+The default `source_field="sources"` reads matched citations from
+`hits[].sources[].source_ref`. Use `source_field="provenance"` for a signed
+service path that exposes the verified source references in
+`hits[].frame.provenance[].source_ref`, such as a path with `include_sources`
+disabled. The frame list contains matched provenance entries and can omit
+citations present in the attached list. Score both variants using the same
+field and record which field you used.
+
+The recorder preserves hit order, collapses duplicate dataset IDs, and records
+the service's `abstained` flag and total `hit_count`. It emits an opaque marker
+for each unknown source reference or hit without evidence in the selected
+field. These markers fail the in-scope check. Keep credentials and raw service
+responses outside this checkout.
 
 ```json
-{"group":"preference","id":"c8c3f81d","elapsed_ms":92.1,"ranked_ids":["c8c3f81d"]}
+{"group":"preference","id":"c8c3f81d","elapsed_ms":92.1,"ranked_ids":["c8c3f81d"],"abstained":false,"hit_count":1}
 ```
 
-Use an empty ranking for a successfully completed lookup with no sources.
-For failed lookups add a short nonempty `error` label and leave the ranking
-empty. The scorer rejects extra or duplicate observation keys and reports
-missing rows against the original denominator.
+Use an empty ranking for a successfully completed lookup with zero hits. For
+failed lookups add a short nonempty `error` label and leave the ranking empty.
+The scorer rejects extra or duplicate observation keys and reports missing rows
+against the original denominator.
 
 ```sh
 python -m gluomem_bench.heldout_recall score \
@@ -77,7 +90,7 @@ For each pool, divide `first_choice_by_175ms` by its 30 scheduled cases for
 the primary metric. The 175 ms deadline is inclusive. `expected_in_top3`
 is independent of latency. Any out-of-pool reference fails both measures,
 even if the expected source appeared. The report also counts service errors,
-missing observations, successful empty results, and successful calls where
+missing observations, successful calls without ranked citations, and calls where
 the expected source was absent from the response. The nearest-rank p95 uses
 all observed wall-clock attempts, including failures with recorded latency.
 
@@ -104,9 +117,11 @@ python -m gluomem_bench.heldout_recall score \
   --observations /tmp/control-observations.jsonl
 ```
 
-A successful abstention returns zero sources. A verified correction returns the
-current source first by 175 ms and omits the stale source from the entire
-response. A multi-evidence success returns every required source in the first
+A clean abstention requires `abstained: true`, `hit_count: 0`, and an empty
+ranking. Older observations without the service metadata can still be replayed,
+and only observations with both fields can earn abstention credit. A verified
+correction returns the current source first by 175 ms and omits the stale
+source from the selected response evidence. A multi-evidence success returns every required source in the first
 three ranks. These are source-level smoke cases for documented facts,
 correction and multilingual retrieval. Their scope is the service response on
 these six examples.
