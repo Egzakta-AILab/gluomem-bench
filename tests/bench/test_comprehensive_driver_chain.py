@@ -97,6 +97,7 @@ def _authored_previous(tmp_path):
 def test_chain_builder_binds_immediate_predecessor_and_exact_cumulative_debit(
     tmp_path, monkeypatch
 ):
+    pytest.importorskip("mem0")
     from gluomem_bench.bench import comprehensive_driver as d
 
     previous = _authored_previous(tmp_path)

@@ -458,6 +458,7 @@ def test_full_builder_constructs_500_native_order_histories_and_seven_conditions
         "gluomem_bench.bench.upstream_scoring.load_longmemeval_prompt", lambda p: None
     )
     monkeypatch.setattr("httpx.Client", lambda *a, **kw: pytest.fail("offline preparation"))
+    pytest.importorskip("mem0")
     spec = driver.build_full_execution_spec(
         dataset=dict(name="longmemeval_s", path=str(source), sha256=sha),
         output_root=tmp_path / "full",

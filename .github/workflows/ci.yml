@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.12
+          uv pip install --python .venv/bin/python pytest ruff dspy optuna numpy httpx pydantic litellm
+          if [ -n "${GLUOMEM_PATH:-}" ] && [ -d "${GLUOMEM_PATH}" ]; then
+            uv pip install --python .venv/bin/python -e "${GLUOMEM_PATH}"
+          elif [ -d "../GluoMem" ]; then
+            uv pip install --python .venv/bin/python -e ../GluoMem
+          else
+            echo "::warning::gluomem package not provided; install via GLUOMEM_PATH or package index"
+          fi
+          uv pip install --python .venv/bin/python --no-deps -e .
+
+      - name: Lint (critical checks + held-out recall)
+        run: |
+          .venv/bin/ruff check --select E9,F63,F7,F82 gluomem_bench tests
+          .venv/bin/ruff check gluomem_bench/heldout_recall.py tests/bench/test_heldout_recall.py
+
+      - name: Test
+        run: .venv/bin/pytest -q --tb=short

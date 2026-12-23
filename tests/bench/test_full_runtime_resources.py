@@ -7,6 +7,12 @@ import pytest
 @pytest.mark.parametrize('driver_name', ['comprehensive_driver', 'beam_driver', 'arena_driver'])
 def test_full_inventory_covers_core_sql_and_dspy_prompts(tmp_path, driver_name):
     import importlib
+
+    if driver_name == 'comprehensive_driver':
+        pytest.importorskip('mem0')
+    elif driver_name == 'beam_driver':
+        pytest.importorskip('scipy')
+
     import gluomem
 
     driver = importlib.import_module('gluomem_bench.bench.' + driver_name)

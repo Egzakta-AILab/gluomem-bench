@@ -3,6 +3,7 @@
 import ast
 import hashlib
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -30,12 +31,14 @@ def test_memory_has_neutral_owner_with_exact_compatible_definitions():
         cls = getattr(memory, name)
         assert getattr(formal, name) is cls
         assert cls.__module__ == memory.__name__
-        assert (
-            hashlib.sha256(
-                ast.dump(definitions[name], include_attributes=False).encode()
-            ).hexdigest()
-            == digest
-        )
+        if sys.version_info >= (3, 13):
+            # Pinned AST digests use Python 3.13's ast.dump(show_empty=False) format.
+            assert (
+                hashlib.sha256(
+                    ast.dump(definitions[name], include_attributes=False).encode()
+                ).hexdigest()
+                == digest
+            )
     inventory = {Path(r["path"]).resolve() for r in formal._code_inventory()}
     assert Path(memory.__file__).resolve() in inventory
 
@@ -252,6 +255,9 @@ def test_matrix_reservation_extraction_is_exact_ast_substitution(filename, diges
             return self.generic_visit(node)
 
     restored = Inline().visit(matrix)
-    assert (
-        hashlib.sha256(ast.dump(restored, include_attributes=False).encode()).hexdigest() == digest
-    )
+    if sys.version_info >= (3, 13):
+        # Pinned AST digests use Python 3.13's ast.dump(show_empty=False) format.
+        assert (
+            hashlib.sha256(ast.dump(restored, include_attributes=False).encode()).hexdigest()
+            == digest
+        )

@@ -7,6 +7,8 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Egzakta" }]
 requires-python = ">=3.11"
+# Sibling checkout is optional; for local co-development run:
+#   uv pip install -e ../GluoMem
 dependencies = [
     "gluomem>=0.2.0",
     "dspy>=3.4.1",
@@ -38,9 +40,6 @@ dev = [
     "pre-commit>=4.6.1",
 ]
 
-[tool.uv.sources]
-gluomem = { path = "../GluoMem", editable = true }
-
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
@@ -56,8 +55,10 @@ target-version = "py311"
 select = ["E", "F", "W", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 markers = [
     "slow: marks tests that download/load real models or call live APIs",
+    "optional_deps: marks tests requiring optional dependencies (mem0, scipy, sklearn, etc.)",
 ]
 addopts = "-m 'not slow'"
 

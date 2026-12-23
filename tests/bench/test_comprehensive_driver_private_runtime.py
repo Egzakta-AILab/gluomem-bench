@@ -6,11 +6,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 def test_comprehensive_driver_private_runtime(
     tmp_path: Path, private_driver_tests: list[str]
 ) -> None:
+    pytest.importorskip("mem0")
     repo = Path(__file__).resolve().parents[2]
+    if not (repo.parent / "GluoMem/gluomem").is_dir():
+        pytest.skip("requires sibling ../GluoMem checkout")
     runtime = tmp_path / "runtime"
     bench = runtime / "gluomem-bench"
     core = runtime / "GluoMem"

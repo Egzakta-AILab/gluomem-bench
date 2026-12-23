@@ -1,7 +1,15 @@
 import numpy as np
+import pytest
 
-from gluomem_bench.optimization.compact_encoder_live import envelope, judge_plan
-from gluomem_bench.optimization.compact_joint_answers import choices, feasible, features, weights
+pytest.importorskip("sklearn")
+
+from gluomem_bench.optimization.compact_encoder_live import envelope, judge_plan  # noqa: E402
+from gluomem_bench.optimization.compact_joint_answers import (  # noqa: E402
+    choices,
+    feasible,
+    features,
+    weights,
+)
 
 
 def test_identical_answers_receive_one_blinded_meeting_grade():
