@@ -89,6 +89,78 @@ KNOWN_RATES: dict[str, ModelRates] = {
         cached_input_per_m=1.25,
         max_context=400_000,
     ),
+    "gpt-4o-2024-08-06": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "gpt-4o": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "gpt-4o-mini": ModelRates(
+        input_per_m=0.15,
+        output_per_m=0.60,
+        cached_input_per_m=0.075,
+        max_context=128_000,
+    ),
+    "gpt-5.4": ModelRates(
+        input_per_m=2.50,
+        output_per_m=15.00,
+        cached_input_per_m=0.25,
+        max_context=400_000,
+    ),
+    "gpt-5.4-mini": ModelRates(
+        input_per_m=0.75,
+        output_per_m=4.50,
+        cached_input_per_m=0.075,
+        max_context=400_000,
+    ),
+    "text-embedding-3-small": ModelRates(
+        input_per_m=0.02,
+        output_per_m=0.0,
+        cached_input_per_m=0.0,
+        max_context=8_191,
+    ),
+    "openai/gpt-4o-2024-08-06": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "openai/gpt-4o": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "openai/gpt-4o-mini": ModelRates(
+        input_per_m=0.15,
+        output_per_m=0.60,
+        cached_input_per_m=0.075,
+        max_context=128_000,
+    ),
+    "openai/gpt-5.4": ModelRates(
+        input_per_m=2.50,
+        output_per_m=15.00,
+        cached_input_per_m=0.25,
+        max_context=400_000,
+    ),
+    "openai/gpt-5.4-mini": ModelRates(
+        input_per_m=0.75,
+        output_per_m=4.50,
+        cached_input_per_m=0.075,
+        max_context=400_000,
+    ),
+    "openai/text-embedding-3-small": ModelRates(
+        input_per_m=0.02,
+        output_per_m=0.0,
+        cached_input_per_m=0.0,
+        max_context=8_191,
+    ),
 }
 
 
@@ -333,6 +405,10 @@ class ProviderLedger:
             "by_run": {r: {"calls": int(c), "usd": round(m / 1e6, 6)} for r, c, m in by_run},
         }
 
+    def total_usd(self) -> float:
+        s = self.summary()
+        return float(s["spent_usd"]) + float(s["pending_usd"])
+
 
 @dataclass(frozen=True)
 class LLMResponse:
@@ -433,6 +509,7 @@ class MetaLLMClient:
                     res = self._call_openai(
                         messages,
                         max_output_tokens=max_output_tokens,
+                        temperature=temperature,
                         reasoning_effort=reasoning_effort,
                         json_mode=json_mode,
                     )
@@ -516,10 +593,11 @@ class MetaLLMClient:
             "model": self.model,
             "messages": messages,
             "max_tokens": max_output_tokens,
-            "temperature": temperature,
             "usage": {"include": True},
             "provider": {"ignore": ["Alibaba"]},
         }
+        if not (self.model.startswith("openai/gpt-5") and reasoning_effort not in (None, "none")):
+            body["temperature"] = temperature
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         if reasoning_effort is not None:
@@ -568,10 +646,50 @@ class MetaLLMClient:
         messages: list[dict[str, str]],
         *,
         max_output_tokens: int,
+        temperature: float = 0.0,
         reasoning_effort: str | None,
         json_mode: bool,
     ) -> dict[str, Any]:
-        body: dict[str, Any] = {
+        # Standard non-reasoning chat models (gpt-4o, gpt-4o-mini, gpt-4o-2024-08-06)
+        # use /v1/chat/completions so temperature=0.0 is honored deterministically.
+        if self.model.startswith("gpt-4o"):
+            body: dict[str, Any] = {
+                "model": self.model,
+                "messages": messages,
+                "max_tokens": max_output_tokens,
+                "temperature": temperature,
+            }
+            if json_mode:
+                body["response_format"] = {"type": "json_object"}
+            req = urllib.request.Request(
+                "https://api.openai.com/v1/chat/completions",
+                data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            choices = data.get("choices") or []
+            msg = choices[0].get("message", {}) if choices else {}
+            text = msg.get("content") or ""
+            usage = data.get("usage") or {}
+            prompt_tokens = int(usage.get("prompt_tokens") or 0)
+            completion_tokens = int(usage.get("completion_tokens") or 0)
+            details = usage.get("prompt_tokens_details") or {}
+            cached_tokens = int(details.get("cached_tokens") or 0)
+            return {
+                "text": text,
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
+                "cached_tokens": cached_tokens,
+                "reported_micros": None,
+                "response_id": str(data.get("id") or ""),
+            }
+
+        body = {
             "model": self.model,
             "input": messages,
             "max_output_tokens": max_output_tokens,
