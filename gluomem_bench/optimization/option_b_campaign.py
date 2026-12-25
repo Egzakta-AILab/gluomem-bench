@@ -527,8 +527,19 @@ def preflight_report(data_dir: Path, lean_proof: Path | None = None) -> dict[str
             "files": file_checks,
         }
 
+    env_local_keys: set[str] = set()
+    root_dir = Path(__file__).resolve().parents[3]
+    for candidate in (root_dir / ".env.local", root_dir.parent / ".env.local"):
+        if candidate.is_file():
+            for line in candidate.read_text(encoding="utf-8").splitlines():
+                stripped = line.strip()
+                if "=" in stripped and not stripped.startswith("#"):
+                    k, v = stripped.split("=", 1)
+                    if v.strip():
+                        env_local_keys.add(k.strip())
+
     env_readiness = {
-        var: bool(os.environ.get(var, "").strip())
+        var: bool(os.environ.get(var, "").strip()) or (var in env_local_keys)
         for var in ("OPENROUTER_API_KEY", "OPENAI_API_KEY")
     }
     return {
