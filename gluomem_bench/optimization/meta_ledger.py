@@ -125,6 +125,42 @@ KNOWN_RATES: dict[str, ModelRates] = {
         cached_input_per_m=0.0,
         max_context=8_191,
     ),
+    "openai/gpt-4o-2024-08-06": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "openai/gpt-4o": ModelRates(
+        input_per_m=2.50,
+        output_per_m=10.00,
+        cached_input_per_m=1.25,
+        max_context=128_000,
+    ),
+    "openai/gpt-4o-mini": ModelRates(
+        input_per_m=0.15,
+        output_per_m=0.60,
+        cached_input_per_m=0.075,
+        max_context=128_000,
+    ),
+    "openai/gpt-5.4": ModelRates(
+        input_per_m=2.50,
+        output_per_m=15.00,
+        cached_input_per_m=0.25,
+        max_context=400_000,
+    ),
+    "openai/gpt-5.4-mini": ModelRates(
+        input_per_m=0.75,
+        output_per_m=4.50,
+        cached_input_per_m=0.075,
+        max_context=400_000,
+    ),
+    "openai/text-embedding-3-small": ModelRates(
+        input_per_m=0.02,
+        output_per_m=0.0,
+        cached_input_per_m=0.0,
+        max_context=8_191,
+    ),
 }
 
 
@@ -557,10 +593,11 @@ class MetaLLMClient:
             "model": self.model,
             "messages": messages,
             "max_tokens": max_output_tokens,
-            "temperature": temperature,
             "usage": {"include": True},
             "provider": {"ignore": ["Alibaba"]},
         }
+        if not (self.model.startswith("openai/gpt-5") and reasoning_effort not in (None, "none")):
+            body["temperature"] = temperature
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         if reasoning_effort is not None:
