@@ -23,6 +23,7 @@
 
 ## 2. Detailed Reports & Engineering Proofs
 
+- **Full 2025–2026 Market Leaderboard & Path to Absolute #1 (Options B & C):** [`FULL_MARKET_LEADERBOARD_AND_ROADMAP.md`](./FULL_MARKET_LEADERBOARD_AND_ROADMAP.md)
 - **Phase 1 Full LoCoMo Report:** [`PHASE1_LOCOMO_FULL_RESULTS.md`](./PHASE1_LOCOMO_FULL_RESULTS.md)
 - **Phase 2 Full LongMemEval-S Report:** [`PHASE2_LONGMEMEVAL_S_RESULTS.md`](./PHASE2_LONGMEMEVAL_S_RESULTS.md)
 - **Phase 3 Full BEAM 128K/1M/10M Report:** [`PHASE3_BEAM_FULL_RESULTS.md`](./PHASE3_BEAM_FULL_RESULTS.md)
